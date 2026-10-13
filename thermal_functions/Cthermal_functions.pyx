@@ -16,6 +16,7 @@ import numpy as np
 cimport numpy as np
 # end: Import numpy.
 
+from pathlib import Path
 
 from scipy.integrate import quad
 
@@ -32,10 +33,10 @@ from libc.math cimport asinh
 cdef extern from "numpy/npy_math.h":
     double inf "NPY_INFINITY"
 
-from .new_thermal_functions import zmin, zmax, intervals, rescaling
+from .thermal_functions import zmin, zmax, intervals, rescaling
 
 
-from thermal_functions_jacobian cimport jacobian_1_0, jacobian_1_1, jacobian_2_0, jacobian_2_1, jacobian_2_2, jacobian_3_0, jacobian_3_1, jacobian_3_2, jacobian_3_3
+from .thermal_functions_jacobian cimport jacobian_1_0, jacobian_1_1, jacobian_2_0, jacobian_2_1, jacobian_2_2, jacobian_3_0, jacobian_3_1, jacobian_3_2, jacobian_3_3
 
 
 # %% Fixing a datatype for numpy arrays.
@@ -43,7 +44,8 @@ DTYPE = np.double
 ctypedef np.double_t DTYPE_t
 # end: Fixing a datatype for numpy arrays.
 
-data_path = "interpolation_coefficients.npy"
+file_path = str(Path(__file__).parent)
+data_path = file_path + '/interpolation_coefficients.npy'
 coefficients_data = np.load(data_path)
 coefficients = coefficients_data[0]
 coefficients_0 = coefficients_data[1]

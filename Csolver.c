@@ -2284,7 +2284,7 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *                           double* T, double* P, double* v):
  *     cdef int maxiter = 100             # <<<<<<<<<<<<<<
  *     cdef double tol=1.11e-16
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
 */
   __pyx_v_maxiter = 0x64;
 
@@ -2292,7 +2292,7 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *                           double* T, double* P, double* v):
  *     cdef int maxiter = 100
  *     cdef double tol=1.11e-16             # <<<<<<<<<<<<<<
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
  * 
 */
   __pyx_v_tol = 1.11e-16;
@@ -2300,14 +2300,14 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
   /* "Csolver.pyx":45
  *     cdef int maxiter = 100
  *     cdef double tol=1.11e-16
- *     cdef double rtol=1.48e-10             # <<<<<<<<<<<<<<
+ *     cdef double rtol=1.48e-8             # <<<<<<<<<<<<<<
  * 
  *     cdef double x = T[0]
 */
-  __pyx_v_rtol = 1.48e-10;
+  __pyx_v_rtol = 1.48e-8;
 
   /* "Csolver.pyx":47
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
  * 
  *     cdef double x = T[0]             # <<<<<<<<<<<<<<
  *     cdef double x0 = T[0]
