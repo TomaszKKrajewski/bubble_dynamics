@@ -4,13 +4,15 @@ Created on Tue Apr 26 10:37:54 2022
 @author: Tomasz Krajewski
 """
 
+cdef double gstar
+
 cpdef double V0(const double phi)
 
 cpdef double dV0dphi(const double phi)
 
-cpdef double mf2(const double phi)
+cpdef double mh2(const double phi)
 
-cpdef double dmf2dphi(const double phi)
+cpdef double dmh2dphi(const double phi)
 
 cpdef double Vtherm(const double phi, const double T)
 
