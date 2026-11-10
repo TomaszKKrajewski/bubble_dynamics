@@ -13,7 +13,7 @@ from cpython.mem cimport PyMem_Malloc, PyMem_Realloc, PyMem_Free
 # end: Import dynamic allocation functions.
 
 # %% Importing used function.
-from libc.math cimport fmax, fmin
+from libc.math cimport fmax, fmin, fabs
 # end: Importing used functions.
 
 # %% Importing Cython array support.
@@ -130,7 +130,7 @@ def trans_antidiffusive_matrix(np.ndarray[DTYPE_t, ndim=2] A1,
     AT2[0][1] = T_inv[2] * A1[0][1] + T_inv[3] * A2[0][1]
     cdef int i
     cdef int j
-    for i in range(1, N-1):
+    for i in range(1, n_N-1):
         for j in [-1, 0, 1]:
             tauZphi2Tpv_mod(tau[i][j], Z[i][j], phi[i][j], &T, &P, &v)
             T_matrices(v, phi[i][j], T, T_mat, T_inv)
@@ -202,7 +202,8 @@ def limit_fluxes(np.ndarray[DTYPE_t, ndim=2] A1_prim,
                  np.ndarray[DTYPE_t, ndim=2] alpha_limiter1,
                  np.ndarray[DTYPE_t, ndim=2] alpha_limiter2,
                  np.ndarray[DTYPE_t, ndim=2] limited_flux_tau,
-                 np.ndarray[DTYPE_t, ndim=2] limited_flux_Z):
+                 np.ndarray[DTYPE_t, ndim=2] limited_flux_Z,
+                 const double dr, const double dt):
     P_vectors(A1_prim, P1_plus, P1_minus)
     P_vectors(A2_prim, P2_plus, P2_minus)
 
@@ -222,12 +223,18 @@ def limit_fluxes(np.ndarray[DTYPE_t, ndim=2] A1_prim,
         if i == 0:
             indexes = [0, 1]
             neighbours = [0, 1]
+        if i == 1:
+            indexes = [0, 1]
+            neighbours = [0, 1, 2]
         elif i == N:
             indexes = [-1, 0]
             neighbours = [-1, 0]
+        elif i == N - 1:
+            indexes = [-1, 0]
+            neighbours = [-2, -1, 0]
         else:
             indexes = [-1, 0, 1]
-            neighbours = [-1, 0, 1]
+            neighbours = [-2, -1, 0, 1, 2]
         # for j in indexes:
         #     tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
         #                     &T, &P, &v)
@@ -237,18 +244,34 @@ def limit_fluxes(np.ndarray[DTYPE_t, ndim=2] A1_prim,
             tau_old[k] = tau[i + k] * r[i + k]**2
             Z_prim[k] = Z_L[i + k] * r[i + k]**2
             Z_old[k] = Z[i + k] *  r[i + k]**2
-        Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i])/ r[i]**2
+            # print("tau_prim =", tau_prim[k], "i =", i, "k =", k)
+            # print("tau_old =", tau_old[k], "i =", i, "k =", k)
+            # print("Z_prim =", Z_prim[k], "i =", i, "k =", k)
+            # print("Z_old =", Z_old[k], "i =", i, "k =", k)
+        Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2
                        #Q_values_plus(tau_old, i)) / maxima_num[i]
-        Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i]) / r[i]**2
+        Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2
                         #Q_values_minus(tau_old, i)) / maxima_num[i]
-        Q2_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i]) / r[i]**2
+        Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
                        #Q_values_plus(Z_old, i)) / maxima_num[i]
-        Q2_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i]) / r[i]**2
+        Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
                         #Q_values_minus(Z_old, i)) / maxima_num[i]
         R1_plus[i] = R_values(Q1_plus, P1_plus[i])
         R1_minus[i] = R_values(Q1_minus, P1_minus[i])
         R2_plus[i] = R_values(Q2_plus, P2_plus[i])
         R2_minus[i] = R_values(Q2_minus, P2_minus[i])
+        # print("Q1_plus =", Q1_plus, "i =", i)
+        # print("Q1_minus =", Q1_minus, "i =", i)
+        # print("Q2_plus =", Q2_plus, "i =", i)
+        # print("Q2_minus =", Q2_minus, "i =", i)
+        # print("P1_plus =", P1_plus[i], "i =", i)
+        # print("P1_minus =", P1_minus[i], "i =", i)
+        # print("P2_plus =", P2_plus[i], "i =", i)
+        # print("P2_minus =", P2_minus[i], "i =", i)
+        # print("R1_plus =", R1_plus[i], "i =", i)
+        # print("R1_minus =", R1_minus[i], "i =", i)
+        # print("R2_plus =", R2_plus[i], "i =", i)
+        # print("R2_minus =", R2_minus[i], "i =", i)
 
     for i in range(0, n_N + 1):
         if i == 0:
@@ -288,99 +311,144 @@ def limit_fluxes(np.ndarray[DTYPE_t, ndim=2] A1_prim,
 cdef inline void P_vectors(np.ndarray[DTYPE_t, ndim=2] A,
                            double[:] P_plus,
                            double[:] P_minus):
-    P_plus[0] =  fmax(0, A[0][1])
-    P_minus[0] = fmin(0, A[0][1])
+    P_plus[0] =  fmax(0., A[0][1])
+    P_minus[0] = fmin(0., A[0][1])
     cdef int j
     for j in range(1, n_N):
-        P_plus[j] = fmax(0, A[j][2]) + fmax(0, A[j][1]) # index -1 = 2
-        P_minus[j] = fmin(0, A[j][1]) + fmin(0, A[j][2]) # index -1 = 2
-    P_plus[n_N] = fmax(0, A[n_N][2]) # index -1 = 2
-    P_minus[n_N] = fmin(0, A[n_N][2]) # index -1 = 2
+        P_plus[j] = fmax(0., A[j][2]) + fmax(0., A[j][1]) # index -1 = 2
+        P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2
+    P_plus[n_N] = fmax(0., A[n_N][2]) # index -1 = 2
+    P_minus[n_N] = fmin(0., A[n_N][2]) # index -1 = 2
 
 
 @cython.boundscheck(False)  # Deactivate bounds checking
 #@cython.wraparound(False)   # Deactivate negative indexing.
 cdef inline double Q_values_plus(const double[:] U, const double[:] U_d,
-                                 const int i, const double v):
-
+                                 const int i, const double v,
+                                 const double dr, const double dt):
+    cdef double U_peak_m = 0.
+    cdef double q_min_plus = 0.
+    cdef double q_min_minus = 0.
+    cdef double delta_r = 0.
+    cdef double denom = 1.
+    cdef double s_rise = 0.
+    cdef double s_fall = 0.
     if i == 0:
         return fmax(U_d[0], U[0]) - U_d[0]
     elif i == n_N:
         return fmax(U_d[0], U[0]) - U_d[0]
     else:
         if v > 0:
-            if U[-1] - U[-2] > 0 and U[1] - U[0] < 0 and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
-                delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+            s_rise = (U[-1] - U[-2]) / dr
+            s_fall = (U[1] - U[0]) / dr
+            if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
+                denom = s_rise - s_fall
+                #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+                delta_r = (U[0] - U[-1] - s_fall * dr) / denom
                 if delta_r > dt:
                     U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
                 else:
-                    U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+                    #U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+                    U_peak_m = U[-1] + s_rise * delta_r
             else:
-                U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+                U_peak_m = fmax(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
                 
                 
             q_max_minus = fmax(U[0], U_peak_m)
             return fmax(U_d[0], q_max_minus) - U_d[0]  
             
-        else:    #v < 0
-            if U[0] - U[-1] > 0 and U[2] - U[1] < 0 and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
-                delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+        elif v < 0:
+            s_rise = (U[0] - U[-1]) / dr
+            s_fall = (U[2] - U[1]) / dr
+            if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
+                denom = s_rise - s_fall
+                #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+                delta_r = (U[1] - U[0] - s_fall * dr) / denom
                 if delta_r > dt:
                     U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
                 else:
-                    U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+                    #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+                    U_peak_p = U[0] + s_rise * delta_r
             else:
                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
                 
             q_max_plus = fmax(U[0], U_peak_p)
             return fmax(U_d[0], q_max_plus) - U_d[0]
+        else:
+            U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+            q_max_minus = fmax(U[0], U_peak_m)
+            U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+            q_max_plus = fmax(U[0], U_peak_p)
+            return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]
 
 
 @cython.boundscheck(False)  # Deactivate bounds checking
 #@cython.wraparound(False)   # Deactivate negative indexing.
 cdef inline double Q_values_minus(const double[:] U, const double[:] U_d,
-                                  const int i, const double v):
-        
+                                  const int i, const double v,
+                                  const double dr, const double dt):
+    cdef double U_peak_m = 0.
+    cdef double q_min_plus = 0.
+    cdef double q_min_minus = 0.
+    cdef double delta_r = 0.
+    cdef double denom = 1.
+    cdef double s_rise = 0.
+    cdef double s_fall = 0.
     if i == 0:
         return fmin(U_d[0], U[0]) - U_d[0]
     elif i == n_N:
         return fmin(U_d[0], U[0]) - U_d[0]
     else:
         if v > 0:
-            if U[-1] - U[-2] < 0 and U[1] - U[0] > 0 and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
-                delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+            s_rise = (U[1] - U[0]) / dr
+            s_fall = (U[-1] - U[-2]) / dr
+            if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
+                denom = s_fall - s_rise
+                #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+                delta_r = (U[0] - U[-1] - s_rise * dr) / denom
                 if delta_r > dt:
                     U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
                 else:
-                    U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+                   # U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+                    U_peak_m = U[-1] + s_fall * delta_r
             else:
-                U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
-                
+                U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)        
                 
             q_min_minus = fmin(U[0], U_peak_m)
             return fmin(U_d[0], q_min_minus) - U_d[0] 
             
-        else:    #v < 0
-            if U[0] - U[-1] < 0 and U[2] - U[1] > 0 and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
-                delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+        elif v < 0:
+            s_rise = (U[2] - U[1]) / dr
+            s_fall = (U[0] - U[-1]) / dr
+            if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
+                denom = s_fall - s_rise
+                #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+                delta_r = (U[1] - U[0] - s_rise * dr) / denom
                 if delta_r > dt:
                     U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
                 else:
-                    U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+                    #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+                    U_peak_p = U[0] + s_fall * delta_r
             else:
                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
                 
             q_min_plus = fmin(U[0], U_peak_p)
             return fmin(U_d[0], q_min_plus) - U_d[0]
+        else:
+            U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)                   
+            q_min_minus = fmin(U[0], U_peak_m)
+            U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+            q_min_plus = fmin(U[0], U_peak_p)     
+            return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]
 
 
 @cython.cdivision(True)
 cdef inline double R_values(const double Q, const double P):
-    cdef double R
+    cdef double R = 1.
     if P != 0.:
-        R = fmin(1, Q / P)
+        R = fmin(1., Q / P)
     else:
-        R = 1
+        R = 1.
     return R
 
 
