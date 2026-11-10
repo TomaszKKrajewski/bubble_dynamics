@@ -20,52 +20,20 @@ pyximport.install(inplace=True, language_level='3', build_in_temp=False)
 # end: Import package for dynamical compilation of Cython code.
 
 # %% Import thermally corrected potential and its derivatives.
-from potential import VT, dVTdphi, dVTdT
+from Cpotential import VT, dVTdphi, dVTdT, d2VTdT2
 # end: Import thermally corrected potential and its derivatives.
 
+# %% Importing functions from C implementation.
+from Cthermo import eps, p, w, dpdT, depsdT, dwdT, gam
+# end: Importing functions from C implementation.
 
-# %% Defining energy density of the system.
-def eps(field, temp):
-    return VT(field, temp) - temp * dVTdT(field, temp)
-# end: Defining energy density of the system.
-
-
-# %% Defining pressure of the system.
-def p(field, temp):
-    return - VT(field, temp)
-# end: Defining pressure of the system.
-
-
-# %% Defining barotropic parameter of the system.
-def w(field, temp):
-    return eps(field, temp) + p(field, temp)
-# end: Defining barotropic parameter of the system.
-
-
-# %% Defining derivative of the pressure with respect to temperature.
-def dpdT(field, temp):
-    return - dVTdT(field, temp)
-# end: Defining derivative of the pressure with respect to temperature.
-
-
-# %% Defining derivative of the energy density with respect to temperature.
-def depsdT(field, temp):
-    return - temp * d2VTdT2(field, temp)
-# end: Defining derivative of the energy density with respect to temperature.
-
-
-# %% Defining derivative of the barotropic parameter
-#    with respect to temperature.
-def dwdT(field, temp):
-    return depsdT(field, temp) + dpdT(field, temp)
-# end: Defining derivative of the barotropic parameter
-#      with respect to temperature.
-
-
-# %% Defining relativistic gamma factor.
-def gam(vel):
-    return 1 / (1 - vel**2)**0.5
-# end: Defining relativistic gamma factor.
+eps = np.vectorize(eps)
+p = np.vectorize(p)
+w = np.vectorize(w)
+dpdT = np.vectorize(dpdT)
+depsdT = np.vectorize(depsdT)
+dwdT = np.vectorize(dwdT)
+gam = np.vectorize(gam)
 
 
 # %% Defining friction source for tau.
