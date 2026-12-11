@@ -16,18 +16,18 @@ from Cthermo cimport w, p, dpdT, dwdT, d2pdT, d2wdT
 # end: Import termodynamically corrected quantities.
 
 
-cdef inline double solve_func(const double x, const double t, const double f, const double z):
+cdef inline double solve_func(const double x, const double t, const double f, const double z) noexcept nogil:
     return t + p(f, x) - 0.5 * (w(f, x) + sqrt(w(f, x) * w(f, x) + 4 * z * z))
 
 
 @cython.cdivision(True)
-cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
+cdef inline double solve_func_prime(const double x, const double t, const double f, const double z) noexcept nogil:
     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /
                                sqrt(w(f, x) * w(f, x) + 4 * z * z))
 
 
 @cython.cdivision(True)
-cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
+cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z) noexcept nogil:
     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +
                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *
                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
@@ -39,7 +39,7 @@ cdef inline double solve_func_prime2(const double x, const double t, const doubl
 
 @cython.cdivision(True)
 cdef void tauZphi2Tpv_new(const double tau, const double Z, const double phi,
-                          double* T, double* P, double* v):
+                          double* T, double* P, double* v) noexcept nogil:
     cdef int maxiter = 100
     cdef double tol=1.11e-16
     cdef double rtol=1.48e-8
@@ -62,9 +62,9 @@ cdef void tauZphi2Tpv_new(const double tau, const double Z, const double phi,
         if fval == 0.:
             break
         fder = solve_func_prime(x0, tau, phi, Z)
-        if fder == 0:
-            msg = "Derivative was zero."
-            raise RuntimeError(msg)
+        # if fder == 0:
+        #     msg = "Derivative was zero."
+        #     raise RuntimeError(msg)
         newton_step = fval / fder
         fder2 = solve_func_prime2(x0, tau, phi, Z)
         # Halley's method:

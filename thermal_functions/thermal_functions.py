@@ -205,15 +205,15 @@ N = 2000
 Z = np.linspace(xmin, xmax, N+2)
 Z = Z[1:-1]
 
-data = [[z, [J0_full(argument_function(z)) / np.fabs(J_high(zmin, 0)),
-             J1_full(argument_function(z)) / np.fabs(J_high(zmin, 1)),
-             J2_full(argument_function(z)) / np.fabs(J_high(zmin, 2)),
-             J3_full(argument_function(z)) / np.fabs(J_high(zmin, 3))]] for z in Z]
-
 def calculate_jacobian(jacobian):
     return lambda x: [[jacobian[j][l](x) / np.fabs(J_high(zmin, j)) for l in range(p+1)] for j in range(k+1)]
 
 if not os.path.exists(file_path + "/interpolation_coefficients.npy"):
+	data = [[z, [J0_full(argument_function(z)) / np.fabs(J_high(zmin, 0)),
+             J1_full(argument_function(z)) / np.fabs(J_high(zmin, 1)),
+             J2_full(argument_function(z)) / np.fabs(J_high(zmin, 2)),
+             J3_full(argument_function(z)) / np.fabs(J_high(zmin, 3))]] for z in Z]
+    
 	dependencies = [[z, calculate_jacobian(inverse_jacobian)(argument_function(z))] for z in Z]
 	coefficients, lambdas = fit_parameters(p, k, intervals, external_bounds, data, dependencies)
 	coefficients_0 = np.copy(coefficients)
@@ -231,11 +231,11 @@ if not os.path.exists(file_path + "/interpolation_coefficients.npy"):
 			coefficients_3[(p+1) * i + m] = m*(m-1)*(m-2) * coefficients[(p+1) * i + m] / (intervals[i+1] - intervals[i])**3
 	np.save(file_path + '/interpolation_coefficients.npy', [coefficients, coefficients_0, coefficients_1, coefficients_2, coefficients_3])
 
-lambdas = get_base_functions(p, k)
-coefficients_data = np.load(file_path + '/interpolation_coefficients.npy')
-coefficients = coefficients_data[0]
-
 if __name__=='__main__':
+    lambdas = get_base_functions(p, k)
+    coefficients_data = np.load(file_path + '/interpolation_coefficients.npy')
+    coefficients = coefficients_data[0]
+
     print(coefficients_data[1])
     print(coefficients_data[2])
     print(coefficients_data[3])

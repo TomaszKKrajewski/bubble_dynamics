@@ -1350,6 +1350,18 @@ static const char* const __pyx_f[] = {
   "Cpotential.pyx",
 };
 /* #### Code section: utility_code_proto_before_types ### */
+/* ForceInitThreads.proto */
+#ifndef __PYX_FORCE_INIT_THREADS
+  #define __PYX_FORCE_INIT_THREADS 0
+#endif
+
+/* NoFastGil.proto */
+#define __Pyx_PyGILState_Ensure PyGILState_Ensure
+#define __Pyx_PyGILState_Release PyGILState_Release
+#define __Pyx_FastGIL_Remember()
+#define __Pyx_FastGIL_Forget()
+#define __Pyx_FastGilFuncInit()
+
 /* Atomics.proto (used by UnpackUnboundCMethod) */
 #include <pythread.h>
 #ifndef CYTHON_ATOMICS
@@ -1848,6 +1860,18 @@ static CYTHON_INLINE int __Pyx_ParseKeywords(
 static void __Pyx_RaiseArgtupleInvalid(const char* func_name, int exact,
     Py_ssize_t num_min, Py_ssize_t num_max, Py_ssize_t num_found);
 
+/* VoidPtrExport.proto */
+static int __Pyx_ExportVoidPtr(PyObject *api_dict, const char *name, void *p, const char *sig);
+
+/* GetApiDict.proto */
+static PyObject *__Pyx_ApiExport_GetApiDict(void);
+
+/* FunctionExport.proto */
+static int __Pyx_ExportFunction(PyObject *api_dict, const char *name, void (*f)(void), const char *sig);
+
+/* FunctionImport.proto */
+static int __Pyx_ImportFunction_3_2_3(PyObject *module, const char *funcname, void (**f)(void), const char *sig);
+
 /* PyErrExceptionMatches.proto (used by PyObjectGetAttrStrNoError) */
 #if CYTHON_FAST_THREAD_STATE
 #define __Pyx_PyErr_ExceptionMatches(err) __Pyx_PyErr_ExceptionMatchesInState(__pyx_tstate, err)
@@ -1856,8 +1880,24 @@ static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tsta
 #define __Pyx_PyErr_ExceptionMatches(err)  PyErr_ExceptionMatches(err)
 #endif
 
-/* PyObjectGetAttrStrNoError.proto (used by GetBuiltinName) */
+/* PyObjectGetAttrStrNoError.proto (used by HasAttr) */
 static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name);
+
+/* HasAttr.proto (used by ImportImpl) */
+#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
+#define __Pyx_HasAttr(o, n)  PyObject_HasAttrWithError(o, n)
+#else
+static CYTHON_INLINE int __Pyx_HasAttr(PyObject *, PyObject *);
+#endif
+
+/* ImportImpl.export */
+static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level);
+
+/* Import.proto */
+static CYTHON_INLINE PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level);
+
+/* ImportFrom.proto */
+static PyObject* __Pyx_ImportFrom(PyObject* module, PyObject* name);
 
 /* GetBuiltinName.proto (used by GetModuleGlobalName) */
 static PyObject *__Pyx_GetBuiltinName(PyObject *name);
@@ -1908,34 +1948,6 @@ static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_ve
 #define __Pyx_GetModuleGlobalNameUncached(var, name)  (var) = __Pyx__GetModuleGlobalName(name)
 static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name);
 #endif
-
-/* VoidPtrExport.proto */
-static int __Pyx_ExportVoidPtr(PyObject *api_dict, const char *name, void *p, const char *sig);
-
-/* GetApiDict.proto */
-static PyObject *__Pyx_ApiExport_GetApiDict(void);
-
-/* FunctionExport.proto */
-static int __Pyx_ExportFunction(PyObject *api_dict, const char *name, void (*f)(void), const char *sig);
-
-/* FunctionImport.proto */
-static int __Pyx_ImportFunction_3_2_3(PyObject *module, const char *funcname, void (**f)(void), const char *sig);
-
-/* HasAttr.proto (used by ImportImpl) */
-#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
-#define __Pyx_HasAttr(o, n)  PyObject_HasAttrWithError(o, n)
-#else
-static CYTHON_INLINE int __Pyx_HasAttr(PyObject *, PyObject *);
-#endif
-
-/* ImportImpl.export */
-static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level);
-
-/* Import.proto */
-static CYTHON_INLINE PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level);
-
-/* ImportFrom.proto */
-static PyObject* __Pyx_ImportFrom(PyObject* module, PyObject* name);
 
 /* dict_setdefault.proto (used by FetchCommonType) */
 static CYTHON_INLINE PyObject *__Pyx_PyDict_SetDefault(PyObject *d, PyObject *key, PyObject *default_value);
@@ -2364,8 +2376,7 @@ typedef struct {
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_pop;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_values;
   PyObject *__pyx_codeobj_tab[19];
-  PyObject *__pyx_string_tab[104];
-  PyObject *__pyx_number_tab[1];
+  PyObject *__pyx_string_tab[103];
 /* #### Code section: module_state_contents ### */
 /* CommonTypesMetaclass.module_state_decls */
 PyTypeObject *__pyx_CommonTypesMetaclassType;
@@ -2481,36 +2492,34 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_renormScaleSq __pyx_string_tab[72]
 #define __pyx_n_u_set_name __pyx_string_tab[73]
 #define __pyx_n_u_setdefault __pyx_string_tab[74]
-#define __pyx_n_u_sqrt __pyx_string_tab[75]
-#define __pyx_n_u_temp __pyx_string_tab[76]
-#define __pyx_n_u_test __pyx_string_tab[77]
-#define __pyx_n_u_v __pyx_string_tab[78]
-#define __pyx_n_u_values __pyx_string_tab[79]
-#define __pyx_n_u_yt2 __pyx_string_tab[80]
-#define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[81]
-#define __pyx_kp_b_double_double_const_int___pyx_sk __pyx_string_tab[82]
-#define __pyx_kp_b_double_double_const_int___pyx_sk_2 __pyx_string_tab[83]
-#define __pyx_kp_b_double_gstar __pyx_string_tab[84]
-#define __pyx_kp_b_iso88591_2Q_Q_Rr_A_vRq_T_2S_2Rr_B_6at1G2 __pyx_string_tab[85]
-#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_A_S_Cs_Bd_4AT_4q_2Rr __pyx_string_tab[86]
-#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_A_vRq_T_9AWCq_Bd_4DAT __pyx_string_tab[87]
-#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_S_A_vRq_T_3c_2Rr_B_6a __pyx_string_tab[88]
-#define __pyx_kp_b_iso88591_2QgRvQgQ __pyx_string_tab[89]
-#define __pyx_kp_b_iso88591_2Rs_Bb __pyx_string_tab[90]
-#define __pyx_kp_b_iso88591_2Rs_Bb_2Q __pyx_string_tab[91]
-#define __pyx_kp_b_iso88591_2Rt2WBa __pyx_string_tab[92]
-#define __pyx_kp_b_iso88591_4r __pyx_string_tab[93]
-#define __pyx_kp_b_iso88591_4r_Rwb_2Q __pyx_string_tab[94]
-#define __pyx_kp_b_iso88591_4r_b_r __pyx_string_tab[95]
-#define __pyx_kp_b_iso88591_4s_r_r __pyx_string_tab[96]
-#define __pyx_kp_b_iso88591_5_r_Rq __pyx_string_tab[97]
-#define __pyx_kp_b_iso88591_7_Bb_BgRs_A __pyx_string_tab[98]
-#define __pyx_kp_b_iso88591_Rr_A_S_3b_Bd_IQgR7Gq_AWTVVW_7_7 __pyx_string_tab[99]
-#define __pyx_kp_b_iso88591_Rr_S_A_R_q_AU_A_2Q_Bb_Ba_Q_Bb_B __pyx_string_tab[100]
-#define __pyx_kp_b_iso88591_t2Q_Cq_D_BfBa_t2Q_Bc_2S_Bb_CuBf __pyx_string_tab[101]
-#define __pyx_kp_b_iso88591_t2Q_d_A_t2S_Bb_RuBd_T_3auBa __pyx_string_tab[102]
-#define __pyx_kp_b_iso88591_uBe2WBc_1_uBe2WBc_1_t3e2Q_t2RuB __pyx_string_tab[103]
-#define __pyx_float_0_5 __pyx_number_tab[0]
+#define __pyx_n_u_temp __pyx_string_tab[75]
+#define __pyx_n_u_test __pyx_string_tab[76]
+#define __pyx_n_u_v __pyx_string_tab[77]
+#define __pyx_n_u_values __pyx_string_tab[78]
+#define __pyx_n_u_yt2 __pyx_string_tab[79]
+#define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[80]
+#define __pyx_kp_b_double_double_const_int___pyx_sk __pyx_string_tab[81]
+#define __pyx_kp_b_double_double_const_int___pyx_sk_2 __pyx_string_tab[82]
+#define __pyx_kp_b_double_gstar __pyx_string_tab[83]
+#define __pyx_kp_b_iso88591_2Q_Q_Rr_A_vRq_T_2Rs_AT_4q_Bd_7 __pyx_string_tab[84]
+#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_A_Rr_3b_QgRt1_Bd_7_AT __pyx_string_tab[85]
+#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_A_vRq_T_9AWBb_4q_at1 __pyx_string_tab[86]
+#define __pyx_kp_b_iso88591_2Q_Q_Rr_S_S_A_vRq_T_3b_AT_4q_Cs __pyx_string_tab[87]
+#define __pyx_kp_b_iso88591_2QgRvQgQ __pyx_string_tab[88]
+#define __pyx_kp_b_iso88591_2Rs_Bb __pyx_string_tab[89]
+#define __pyx_kp_b_iso88591_2Rs_Bb_2Q __pyx_string_tab[90]
+#define __pyx_kp_b_iso88591_2Rt2WBa __pyx_string_tab[91]
+#define __pyx_kp_b_iso88591_4r __pyx_string_tab[92]
+#define __pyx_kp_b_iso88591_4r_Rwb_2Q __pyx_string_tab[93]
+#define __pyx_kp_b_iso88591_4r_b_r __pyx_string_tab[94]
+#define __pyx_kp_b_iso88591_4s_r_r __pyx_string_tab[95]
+#define __pyx_kp_b_iso88591_5_r_Rq __pyx_string_tab[96]
+#define __pyx_kp_b_iso88591_7_Bb_BgRs_A __pyx_string_tab[97]
+#define __pyx_kp_b_iso88591_Rr_A_S_3b_Bd_IQgR7Gq_AWTVVW_7_7 __pyx_string_tab[98]
+#define __pyx_kp_b_iso88591_Rr_S_A_R_q_AU_A_2Q_Bb_Ba_Q_Bb_B __pyx_string_tab[99]
+#define __pyx_kp_b_iso88591_t2Q_Cq_D_BfBa_t2Q_Bc_2S_Bb_CuBf __pyx_string_tab[100]
+#define __pyx_kp_b_iso88591_t2Q_d_A_t2S_Bb_RuBd_T_3auBa __pyx_string_tab[101]
+#define __pyx_kp_b_iso88591_uBe2WBc_1_uBe2WBc_1_t3e2Q_t2T_5 __pyx_string_tab[102]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -2526,8 +2535,7 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   __Pyx_State_RemoveModule(NULL);
   #endif
   for (int i=0; i<19; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<104; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<103; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
 Py_CLEAR(clear_module_state->__pyx_CommonTypesMetaclassType);
@@ -2551,8 +2559,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_bytes);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_unicode);
   for (int i=0; i<19; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<104; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<103; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
 Py_VISIT(traverse_module_state->__pyx_CommonTypesMetaclassType);
@@ -2566,10 +2573,10 @@ return 0;
 #endif
 /* #### Code section: module_code ### */
 
-/* "Cpotential.pyx":78
+/* "Cpotential.pyx":79
  * 
  * # %% Defining zero-temperature potential of the model.
- * cpdef inline double V0(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double V0(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
@@ -2592,8 +2599,9 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
-  /* "Cpotential.pyx":84
+  /* "Cpotential.pyx":85
  *     #elif phi**2 / renormScaleSq > 0:
  *     #    return (nZp * gBL**4 / (4 * pi**2)) * phi**2 * (log((phi**2 / renormScaleSq)**(phi**2)) - 0.5 * phi**2)
  *     if phi > 0.:             # <<<<<<<<<<<<<<
@@ -2603,7 +2611,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
   __pyx_t_1 = (__pyx_v_phi > 0.);
   if (__pyx_t_1) {
 
-    /* "Cpotential.pyx":85
+    /* "Cpotential.pyx":86
  *     #    return (nZp * gBL**4 / (4 * pi**2)) * phi**2 * (log((phi**2 / renormScaleSq)**(phi**2)) - 0.5 * phi**2)
  *     if phi > 0.:
  *         a = log(phi)             # <<<<<<<<<<<<<<
@@ -2612,7 +2620,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
 */
     __pyx_v_a = log(__pyx_v_phi);
 
-    /* "Cpotential.pyx":86
+    /* "Cpotential.pyx":87
  *     if phi > 0.:
  *         a = log(phi)
  *         b = 2.0 * a - log_s - 0.5             # <<<<<<<<<<<<<<
@@ -2621,7 +2629,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
 */
     __pyx_v_b = (((2.0 * __pyx_v_a) - __pyx_v_10Cpotential_log_s) - 0.5);
 
-    /* "Cpotential.pyx":88
+    /* "Cpotential.pyx":89
  *         b = 2.0 * a - log_s - 0.5
  * 
  *         phi2 = phi * phi             # <<<<<<<<<<<<<<
@@ -2630,7 +2638,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
 */
     __pyx_v_phi2 = (__pyx_v_phi * __pyx_v_phi);
 
-    /* "Cpotential.pyx":89
+    /* "Cpotential.pyx":90
  * 
  *         phi2 = phi * phi
  *         return (nZp * gBL**4 / (4 * pi**2)) * (phi2 * phi2) * b             # <<<<<<<<<<<<<<
@@ -2640,13 +2648,15 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
     __pyx_t_2 = (__pyx_v_10Cpotential_nZp * pow(__pyx_v_10Cpotential_gBL, 4.0));
     __pyx_t_3 = (4.0 * pow(((double)M_PI), 2.0));
     if (unlikely(__pyx_t_3 == 0)) {
+      PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
       PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-      __PYX_ERR(0, 89, __pyx_L1_error)
+      __Pyx_PyGILState_Release(__pyx_gilstate_save);
+      __PYX_ERR(0, 90, __pyx_L1_error)
     }
     __pyx_r = (((__pyx_t_2 / __pyx_t_3) * (__pyx_v_phi2 * __pyx_v_phi2)) * __pyx_v_b);
     goto __pyx_L0;
 
-    /* "Cpotential.pyx":84
+    /* "Cpotential.pyx":85
  *     #elif phi**2 / renormScaleSq > 0:
  *     #    return (nZp * gBL**4 / (4 * pi**2)) * phi**2 * (log((phi**2 / renormScaleSq)**(phi**2)) - 0.5 * phi**2)
  *     if phi > 0.:             # <<<<<<<<<<<<<<
@@ -2655,7 +2665,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
 */
   }
 
-  /* "Cpotential.pyx":91
+  /* "Cpotential.pyx":92
  *         return (nZp * gBL**4 / (4 * pi**2)) * (phi2 * phi2) * b
  *     else:
  *          return 0.             # <<<<<<<<<<<<<<
@@ -2667,18 +2677,20 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_V0(double const __pyx_v_phi, CY
     goto __pyx_L0;
   }
 
-  /* "Cpotential.pyx":78
+  /* "Cpotential.pyx":79
  * 
  * # %% Defining zero-temperature potential of the model.
- * cpdef inline double V0(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double V0(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("Cpotential.V0", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2722,32 +2734,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 78, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 79, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 78, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 79, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "V0", 0) < (0)) __PYX_ERR(0, 78, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "V0", 0) < (0)) __PYX_ERR(0, 79, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("V0", 1, 1, 1, i); __PYX_ERR(0, 78, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("V0", 1, 1, 1, i); __PYX_ERR(0, 79, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 78, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 79, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 78, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 79, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("V0", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 78, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("V0", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 79, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -2777,7 +2789,7 @@ static PyObject *__pyx_pf_10Cpotential_V0(CYTHON_UNUSED PyObject *__pyx_self, do
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("V0", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_V0(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_V0(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 79, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -2794,10 +2806,10 @@ static PyObject *__pyx_pf_10Cpotential_V0(CYTHON_UNUSED PyObject *__pyx_self, do
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":94
+/* "Cpotential.pyx":95
  * 
  * 
- * cpdef inline double dV0dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dV0dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
@@ -2818,8 +2830,9 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
-  /* "Cpotential.pyx":100
+  /* "Cpotential.pyx":101
  *     #elif phi > 0:
  *     #    return (nZp * gBL**4 / pi**2) * phi * log((phi**2 / renormScaleSq)**(phi**2))
  *     if phi > 0:             # <<<<<<<<<<<<<<
@@ -2829,7 +2842,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
   __pyx_t_1 = (__pyx_v_phi > 0.0);
   if (__pyx_t_1) {
 
-    /* "Cpotential.pyx":101
+    /* "Cpotential.pyx":102
  *     #    return (nZp * gBL**4 / pi**2) * phi * log((phi**2 / renormScaleSq)**(phi**2))
  *     if phi > 0:
  *        phi2 = phi * phi             # <<<<<<<<<<<<<<
@@ -2838,7 +2851,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
 */
     __pyx_v_phi2 = (__pyx_v_phi * __pyx_v_phi);
 
-    /* "Cpotential.pyx":102
+    /* "Cpotential.pyx":103
  *     if phi > 0:
  *        phi2 = phi * phi
  *        return (nZp * gBL**4 / pi**2) * phi2 * phi * (2.0 * log(phi) - log_s)             # <<<<<<<<<<<<<<
@@ -2848,13 +2861,15 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
     __pyx_t_2 = (__pyx_v_10Cpotential_nZp * pow(__pyx_v_10Cpotential_gBL, 4.0));
     __pyx_t_3 = pow(((double)M_PI), 2.0);
     if (unlikely(__pyx_t_3 == 0)) {
+      PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
       PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-      __PYX_ERR(0, 102, __pyx_L1_error)
+      __Pyx_PyGILState_Release(__pyx_gilstate_save);
+      __PYX_ERR(0, 103, __pyx_L1_error)
     }
     __pyx_r = ((((__pyx_t_2 / __pyx_t_3) * __pyx_v_phi2) * __pyx_v_phi) * ((2.0 * log(__pyx_v_phi)) - __pyx_v_10Cpotential_log_s));
     goto __pyx_L0;
 
-    /* "Cpotential.pyx":100
+    /* "Cpotential.pyx":101
  *     #elif phi > 0:
  *     #    return (nZp * gBL**4 / pi**2) * phi * log((phi**2 / renormScaleSq)**(phi**2))
  *     if phi > 0:             # <<<<<<<<<<<<<<
@@ -2863,7 +2878,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
 */
   }
 
-  /* "Cpotential.pyx":104
+  /* "Cpotential.pyx":105
  *        return (nZp * gBL**4 / pi**2) * phi2 * phi * (2.0 * log(phi) - log_s)
  *     else:
  *          return 0.             # <<<<<<<<<<<<<<
@@ -2875,18 +2890,20 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dV0dphi(double const __pyx_v_ph
     goto __pyx_L0;
   }
 
-  /* "Cpotential.pyx":94
+  /* "Cpotential.pyx":95
  * 
  * 
- * cpdef inline double dV0dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dV0dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("Cpotential.dV0dphi", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2930,32 +2947,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 94, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 95, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 95, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dV0dphi", 0) < (0)) __PYX_ERR(0, 94, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dV0dphi", 0) < (0)) __PYX_ERR(0, 95, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dV0dphi", 1, 1, 1, i); __PYX_ERR(0, 94, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dV0dphi", 1, 1, 1, i); __PYX_ERR(0, 95, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 94, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 95, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 94, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 95, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dV0dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 94, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dV0dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 95, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -2985,7 +3002,7 @@ static PyObject *__pyx_pf_10Cpotential_2dV0dphi(CYTHON_UNUSED PyObject *__pyx_se
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dV0dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dV0dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 94, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dV0dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 95, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3002,10 +3019,10 @@ static PyObject *__pyx_pf_10Cpotential_2dV0dphi(CYTHON_UNUSED PyObject *__pyx_se
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":107
+/* "Cpotential.pyx":108
  * 
  * 
- * cpdef inline double mh2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double mh2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
 */
@@ -3020,20 +3037,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_mh2(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":108
+  /* "Cpotential.pyx":109
  * 
- * cpdef inline double mh2(const double phi) noexcept:
+ * cpdef inline double mh2(const double phi) noexcept nogil:
  *     return muHsq  + 3 * lHH * c2beta * phi**2             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double MW2(const double phi) noexcept:
+ * cpdef inline double MW2(const double phi) noexcept nogil:
 */
   __pyx_r = (__pyx_v_10Cpotential_muHsq + (((3.0 * __pyx_v_10Cpotential_lHH) * __pyx_v_10Cpotential_c2beta) * pow(((double)__pyx_v_phi), 2.0)));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":107
+  /* "Cpotential.pyx":108
  * 
  * 
- * cpdef inline double mh2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double mh2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
 */
@@ -3082,32 +3099,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 107, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 108, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 107, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 108, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "mh2", 0) < (0)) __PYX_ERR(0, 107, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "mh2", 0) < (0)) __PYX_ERR(0, 108, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("mh2", 1, 1, 1, i); __PYX_ERR(0, 107, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("mh2", 1, 1, 1, i); __PYX_ERR(0, 108, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 107, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 108, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 107, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 108, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("mh2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 107, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("mh2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 108, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3137,7 +3154,7 @@ static PyObject *__pyx_pf_10Cpotential_4mh2(CYTHON_UNUSED PyObject *__pyx_self, 
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("mh2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_mh2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 107, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_mh2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3154,10 +3171,10 @@ static PyObject *__pyx_pf_10Cpotential_4mh2(CYTHON_UNUSED PyObject *__pyx_self, 
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":110
+/* "Cpotential.pyx":111
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
- * cpdef inline double MW2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MW2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
 */
@@ -3172,20 +3189,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_MW2(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":111
+  /* "Cpotential.pyx":112
  * 
- * cpdef inline double MW2(const double phi) noexcept:
+ * cpdef inline double MW2(const double phi) noexcept nogil:
  *     return 0.25 * g2sq * c2beta * phi**2             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double MZ2(const double phi) noexcept:
+ * cpdef inline double MZ2(const double phi) noexcept nogil:
 */
   __pyx_r = (((0.25 * __pyx_v_10Cpotential_g2sq) * __pyx_v_10Cpotential_c2beta) * pow(((double)__pyx_v_phi), 2.0));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":110
+  /* "Cpotential.pyx":111
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
- * cpdef inline double MW2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MW2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
 */
@@ -3234,32 +3251,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 110, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 111, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 110, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 111, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MW2", 0) < (0)) __PYX_ERR(0, 110, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MW2", 0) < (0)) __PYX_ERR(0, 111, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MW2", 1, 1, 1, i); __PYX_ERR(0, 110, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MW2", 1, 1, 1, i); __PYX_ERR(0, 111, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 110, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 111, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 110, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 111, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("MW2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 110, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("MW2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 111, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3289,7 +3306,7 @@ static PyObject *__pyx_pf_10Cpotential_6MW2(CYTHON_UNUSED PyObject *__pyx_self, 
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("MW2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MW2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 110, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MW2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 111, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3306,10 +3323,10 @@ static PyObject *__pyx_pf_10Cpotential_6MW2(CYTHON_UNUSED PyObject *__pyx_self, 
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":113
+/* "Cpotential.pyx":114
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
- * cpdef inline double MZ2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZ2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
 */
@@ -3327,116 +3344,63 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_MZ2(double const __pyx_v_phi, C
   double __pyx_v_Alfa;
   double __pyx_v_Beta;
   double __pyx_r;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  PyObject *__pyx_t_2 = NULL;
-  PyObject *__pyx_t_3 = NULL;
-  PyObject *__pyx_t_4 = NULL;
-  size_t __pyx_t_5;
-  double __pyx_t_6;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("MZ2", 0);
 
-  /* "Cpotential.pyx":114
+  /* "Cpotential.pyx":115
  * 
- * cpdef inline double MZ2(const double phi) noexcept:
+ * cpdef inline double MZ2(const double phi) noexcept nogil:
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2             # <<<<<<<<<<<<<<
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
  *     cdef double Alfa = 0.5 * (alfa + beta)
 */
   __pyx_v_alfa = (((0.25 * __pyx_v_10Cpotential_g2sq) * __pyx_v_10Cpotential_c2beta) * pow(((double)__pyx_v_phi), 2.0));
 
-  /* "Cpotential.pyx":115
- * cpdef inline double MZ2(const double phi) noexcept:
+  /* "Cpotential.pyx":116
+ * cpdef inline double MZ2(const double phi) noexcept nogil:
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2             # <<<<<<<<<<<<<<
  *     cdef double Alfa = 0.5 * (alfa + beta)
- *     cdef double Beta = 0.5 * np.sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
+ *     cdef double Beta = 0.5 * sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
 */
   __pyx_v_beta = (((0.25 * __pyx_v_10Cpotential_g1sq) * __pyx_v_10Cpotential_c2beta) * pow(((double)__pyx_v_phi), 2.0));
 
-  /* "Cpotential.pyx":116
+  /* "Cpotential.pyx":117
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
  *     cdef double Alfa = 0.5 * (alfa + beta)             # <<<<<<<<<<<<<<
- *     cdef double Beta = 0.5 * np.sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
+ *     cdef double Beta = 0.5 * sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
  *     return Alfa + Beta
 */
   __pyx_v_Alfa = (0.5 * (__pyx_v_alfa + __pyx_v_beta));
 
-  /* "Cpotential.pyx":117
+  /* "Cpotential.pyx":118
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
  *     cdef double Alfa = 0.5 * (alfa + beta)
- *     cdef double Beta = 0.5 * np.sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)             # <<<<<<<<<<<<<<
+ *     cdef double Beta = 0.5 * sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)             # <<<<<<<<<<<<<<
  *     return Alfa + Beta
  * 
 */
-  __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 117, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_sqrt); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 117, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  __pyx_t_3 = PyFloat_FromDouble((pow((__pyx_v_alfa - __pyx_v_beta), 2.0) + (((0.25 * __pyx_v_10Cpotential_g2sq) * __pyx_v_10Cpotential_g1sq) * pow((__pyx_v_10Cpotential_c2beta * pow(((double)__pyx_v_phi), 2.0)), 2.0)))); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 117, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = 1;
-  #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_4))) {
-    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_4);
-    assert(__pyx_t_2);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
-    __Pyx_INCREF(__pyx_t_2);
-    __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
-    __pyx_t_5 = 0;
-  }
-  #endif
-  {
-    PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_t_3};
-    __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 117, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-  }
-  __pyx_t_4 = PyNumber_Multiply(__pyx_mstate_global->__pyx_float_0_5, __pyx_t_1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 117, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_6 = __Pyx_PyFloat_AsDouble(__pyx_t_4); if (unlikely((__pyx_t_6 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 117, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_v_Beta = __pyx_t_6;
+  __pyx_v_Beta = (0.5 * sqrt((pow((__pyx_v_alfa - __pyx_v_beta), 2.0) + (((0.25 * __pyx_v_10Cpotential_g2sq) * __pyx_v_10Cpotential_g1sq) * pow((__pyx_v_10Cpotential_c2beta * pow(((double)__pyx_v_phi), 2.0)), 2.0)))));
 
-  /* "Cpotential.pyx":118
+  /* "Cpotential.pyx":119
  *     cdef double Alfa = 0.5 * (alfa + beta)
- *     cdef double Beta = 0.5 * np.sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
+ *     cdef double Beta = 0.5 * sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
  *     return Alfa + Beta             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double MZp2(const double phi) noexcept:
+ * cpdef inline double MZp2(const double phi) noexcept nogil:
 */
   __pyx_r = (__pyx_v_Alfa + __pyx_v_Beta);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":113
+  /* "Cpotential.pyx":114
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
- * cpdef inline double MZ2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZ2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_2);
-  __Pyx_XDECREF(__pyx_t_3);
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_WriteUnraisable("Cpotential.MZ2", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
-  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
@@ -3479,32 +3443,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 113, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 114, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 113, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 114, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MZ2", 0) < (0)) __PYX_ERR(0, 113, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MZ2", 0) < (0)) __PYX_ERR(0, 114, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MZ2", 1, 1, 1, i); __PYX_ERR(0, 113, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MZ2", 1, 1, 1, i); __PYX_ERR(0, 114, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 113, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 114, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 113, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 114, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("MZ2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 113, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("MZ2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 114, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3534,7 +3498,7 @@ static PyObject *__pyx_pf_10Cpotential_8MZ2(CYTHON_UNUSED PyObject *__pyx_self, 
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("MZ2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MZ2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MZ2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 114, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3551,10 +3515,10 @@ static PyObject *__pyx_pf_10Cpotential_8MZ2(CYTHON_UNUSED PyObject *__pyx_self, 
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":120
+/* "Cpotential.pyx":121
  *     return Alfa + Beta
  * 
- * cpdef inline double MZp2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZp2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 4 * gBL**2 * phi**2
  * 
 */
@@ -3569,20 +3533,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_MZp2(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":121
+  /* "Cpotential.pyx":122
  * 
- * cpdef inline double MZp2(const double phi) noexcept:
+ * cpdef inline double MZp2(const double phi) noexcept nogil:
  *     return 4 * gBL**2 * phi**2             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double Mt2(const double phi) noexcept:
+ * cpdef inline double Mt2(const double phi) noexcept nogil:
 */
   __pyx_r = ((4.0 * pow(__pyx_v_10Cpotential_gBL, 2.0)) * pow(((double)__pyx_v_phi), 2.0));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":120
+  /* "Cpotential.pyx":121
  *     return Alfa + Beta
  * 
- * cpdef inline double MZp2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZp2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 4 * gBL**2 * phi**2
  * 
 */
@@ -3631,32 +3595,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 120, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 121, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 120, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 121, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MZp2", 0) < (0)) __PYX_ERR(0, 120, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "MZp2", 0) < (0)) __PYX_ERR(0, 121, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MZp2", 1, 1, 1, i); __PYX_ERR(0, 120, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("MZp2", 1, 1, 1, i); __PYX_ERR(0, 121, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 120, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 121, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 120, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 121, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("MZp2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 120, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("MZp2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 121, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3686,7 +3650,7 @@ static PyObject *__pyx_pf_10Cpotential_10MZp2(CYTHON_UNUSED PyObject *__pyx_self
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("MZp2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MZp2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 120, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_MZp2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 121, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3703,10 +3667,10 @@ static PyObject *__pyx_pf_10Cpotential_10MZp2(CYTHON_UNUSED PyObject *__pyx_self
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":123
+/* "Cpotential.pyx":124
  *     return 4 * gBL**2 * phi**2
  * 
- * cpdef inline double Mt2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double Mt2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
 */
@@ -3721,20 +3685,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_Mt2(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":124
+  /* "Cpotential.pyx":125
  * 
- * cpdef inline double Mt2(const double phi) noexcept:
+ * cpdef inline double Mt2(const double phi) noexcept nogil:
  *     return 0.5 * yt2 * c2beta * phi**2             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double dmh2dphi(const double phi) noexcept:
+ * cpdef inline double dmh2dphi(const double phi) noexcept nogil:
 */
   __pyx_r = (((0.5 * __pyx_v_10Cpotential_yt2) * __pyx_v_10Cpotential_c2beta) * pow(((double)__pyx_v_phi), 2.0));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":123
+  /* "Cpotential.pyx":124
  *     return 4 * gBL**2 * phi**2
  * 
- * cpdef inline double Mt2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double Mt2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
 */
@@ -3783,32 +3747,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 123, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 124, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 123, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 124, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "Mt2", 0) < (0)) __PYX_ERR(0, 123, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "Mt2", 0) < (0)) __PYX_ERR(0, 124, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("Mt2", 1, 1, 1, i); __PYX_ERR(0, 123, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("Mt2", 1, 1, 1, i); __PYX_ERR(0, 124, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 123, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 124, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 124, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("Mt2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 123, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("Mt2", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 124, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3838,7 +3802,7 @@ static PyObject *__pyx_pf_10Cpotential_12Mt2(CYTHON_UNUSED PyObject *__pyx_self,
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("Mt2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_Mt2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_Mt2(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 124, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -3855,10 +3819,10 @@ static PyObject *__pyx_pf_10Cpotential_12Mt2(CYTHON_UNUSED PyObject *__pyx_self,
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":126
+/* "Cpotential.pyx":127
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
- * cpdef inline double dmh2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dmh2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 6 * lHH * c2beta * phi
  * 
 */
@@ -3873,20 +3837,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_dmh2dphi(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":127
+  /* "Cpotential.pyx":128
  * 
- * cpdef inline double dmh2dphi(const double phi) noexcept:
+ * cpdef inline double dmh2dphi(const double phi) noexcept nogil:
  *     return 6 * lHH * c2beta * phi             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double dMW2dphi(const double phi) noexcept:
+ * cpdef inline double dMW2dphi(const double phi) noexcept nogil:
 */
   __pyx_r = (((6.0 * __pyx_v_10Cpotential_lHH) * __pyx_v_10Cpotential_c2beta) * __pyx_v_phi);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":126
+  /* "Cpotential.pyx":127
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
- * cpdef inline double dmh2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dmh2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 6 * lHH * c2beta * phi
  * 
 */
@@ -3935,32 +3899,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 126, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 127, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 126, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 127, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dmh2dphi", 0) < (0)) __PYX_ERR(0, 126, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dmh2dphi", 0) < (0)) __PYX_ERR(0, 127, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dmh2dphi", 1, 1, 1, i); __PYX_ERR(0, 126, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dmh2dphi", 1, 1, 1, i); __PYX_ERR(0, 127, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 126, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 127, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 126, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 127, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dmh2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 126, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dmh2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 127, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -3990,7 +3954,7 @@ static PyObject *__pyx_pf_10Cpotential_14dmh2dphi(CYTHON_UNUSED PyObject *__pyx_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dmh2dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dmh2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dmh2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 127, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4007,10 +3971,10 @@ static PyObject *__pyx_pf_10Cpotential_14dmh2dphi(CYTHON_UNUSED PyObject *__pyx_
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":129
+/* "Cpotential.pyx":130
  *     return 6 * lHH * c2beta * phi
  * 
- * cpdef inline double dMW2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMW2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * g2sq * c2beta * phi
  * 
 */
@@ -4025,20 +3989,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_dMW2dphi(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":130
+  /* "Cpotential.pyx":131
  * 
- * cpdef inline double dMW2dphi(const double phi) noexcept:
+ * cpdef inline double dMW2dphi(const double phi) noexcept nogil:
  *     return 0.5 * g2sq * c2beta * phi             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double dMZ2dphi(const double phi) noexcept:
+ * cpdef inline double dMZ2dphi(const double phi) noexcept nogil:
 */
   __pyx_r = (((0.5 * __pyx_v_10Cpotential_g2sq) * __pyx_v_10Cpotential_c2beta) * __pyx_v_phi);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":129
+  /* "Cpotential.pyx":130
  *     return 6 * lHH * c2beta * phi
  * 
- * cpdef inline double dMW2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMW2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * g2sq * c2beta * phi
  * 
 */
@@ -4087,32 +4051,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 129, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 130, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 129, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 130, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMW2dphi", 0) < (0)) __PYX_ERR(0, 129, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMW2dphi", 0) < (0)) __PYX_ERR(0, 130, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMW2dphi", 1, 1, 1, i); __PYX_ERR(0, 129, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMW2dphi", 1, 1, 1, i); __PYX_ERR(0, 130, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 129, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 130, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 129, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 130, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dMW2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 129, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dMW2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 130, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4142,7 +4106,7 @@ static PyObject *__pyx_pf_10Cpotential_16dMW2dphi(CYTHON_UNUSED PyObject *__pyx_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dMW2dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMW2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMW2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4159,10 +4123,10 @@ static PyObject *__pyx_pf_10Cpotential_16dMW2dphi(CYTHON_UNUSED PyObject *__pyx_
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":132
+/* "Cpotential.pyx":133
  *     return 0.5 * g2sq * c2beta * phi
  * 
- * cpdef inline double dMZ2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZ2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
 */
@@ -4177,20 +4141,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_dMZ2dphi(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":133
+  /* "Cpotential.pyx":134
  * 
- * cpdef inline double dMZ2dphi(const double phi) noexcept:
+ * cpdef inline double dMZ2dphi(const double phi) noexcept nogil:
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double dMZp2dphi(const double phi) noexcept:
+ * cpdef inline double dMZp2dphi(const double phi) noexcept nogil:
 */
   __pyx_r = (((0.5 * (__pyx_v_10Cpotential_g1sq + __pyx_v_10Cpotential_g2sq)) * __pyx_v_10Cpotential_c2beta) * __pyx_v_phi);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":132
+  /* "Cpotential.pyx":133
  *     return 0.5 * g2sq * c2beta * phi
  * 
- * cpdef inline double dMZ2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZ2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
 */
@@ -4239,32 +4203,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 132, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 133, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 132, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 133, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMZ2dphi", 0) < (0)) __PYX_ERR(0, 132, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMZ2dphi", 0) < (0)) __PYX_ERR(0, 133, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMZ2dphi", 1, 1, 1, i); __PYX_ERR(0, 132, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMZ2dphi", 1, 1, 1, i); __PYX_ERR(0, 133, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 132, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 133, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 132, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 133, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dMZ2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 132, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dMZ2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 133, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4294,7 +4258,7 @@ static PyObject *__pyx_pf_10Cpotential_18dMZ2dphi(CYTHON_UNUSED PyObject *__pyx_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dMZ2dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMZ2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 132, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMZ2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4311,10 +4275,10 @@ static PyObject *__pyx_pf_10Cpotential_18dMZ2dphi(CYTHON_UNUSED PyObject *__pyx_
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":135
+/* "Cpotential.pyx":136
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
- * cpdef inline double dMZp2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZp2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 8 * gBL**2 * phi
  * 
 */
@@ -4329,20 +4293,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_dMZp2dphi(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":136
+  /* "Cpotential.pyx":137
  * 
- * cpdef inline double dMZp2dphi(const double phi) noexcept:
+ * cpdef inline double dMZp2dphi(const double phi) noexcept nogil:
  *     return 8 * gBL**2 * phi             # <<<<<<<<<<<<<<
  * 
- * cpdef inline double dMt2dphi(const double phi) noexcept:
+ * cpdef inline double dMt2dphi(const double phi) noexcept nogil:
 */
   __pyx_r = ((8.0 * pow(__pyx_v_10Cpotential_gBL, 2.0)) * __pyx_v_phi);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":135
+  /* "Cpotential.pyx":136
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
- * cpdef inline double dMZp2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZp2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 8 * gBL**2 * phi
  * 
 */
@@ -4391,32 +4355,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 135, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 136, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 135, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 136, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMZp2dphi", 0) < (0)) __PYX_ERR(0, 135, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMZp2dphi", 0) < (0)) __PYX_ERR(0, 136, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMZp2dphi", 1, 1, 1, i); __PYX_ERR(0, 135, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMZp2dphi", 1, 1, 1, i); __PYX_ERR(0, 136, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 135, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 136, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dMZp2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 135, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dMZp2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 136, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4446,7 +4410,7 @@ static PyObject *__pyx_pf_10Cpotential_20dMZp2dphi(CYTHON_UNUSED PyObject *__pyx
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dMZp2dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMZp2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 135, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMZp2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4463,10 +4427,10 @@ static PyObject *__pyx_pf_10Cpotential_20dMZp2dphi(CYTHON_UNUSED PyObject *__pyx
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":138
+/* "Cpotential.pyx":139
  *     return 8 * gBL**2 * phi
  * 
- * cpdef inline double dMt2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMt2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return yt2 * c2beta * phi
  * 
 */
@@ -4481,9 +4445,9 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_dMt2dphi(double const __pyx_v_phi, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":139
+  /* "Cpotential.pyx":140
  * 
- * cpdef inline double dMt2dphi(const double phi) noexcept:
+ * cpdef inline double dMt2dphi(const double phi) noexcept nogil:
  *     return yt2 * c2beta * phi             # <<<<<<<<<<<<<<
  * 
  * 
@@ -4491,10 +4455,10 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dMt2dphi(double const __pyx_v_p
   __pyx_r = ((__pyx_v_10Cpotential_yt2 * __pyx_v_10Cpotential_c2beta) * __pyx_v_phi);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":138
+  /* "Cpotential.pyx":139
  *     return 8 * gBL**2 * phi
  * 
- * cpdef inline double dMt2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMt2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return yt2 * c2beta * phi
  * 
 */
@@ -4543,32 +4507,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 138, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 139, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 138, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 139, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMt2dphi", 0) < (0)) __PYX_ERR(0, 138, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dMt2dphi", 0) < (0)) __PYX_ERR(0, 139, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMt2dphi", 1, 1, 1, i); __PYX_ERR(0, 138, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dMt2dphi", 1, 1, 1, i); __PYX_ERR(0, 139, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 138, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 139, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 138, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 139, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dMt2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 138, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dMt2dphi", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 139, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4598,7 +4562,7 @@ static PyObject *__pyx_pf_10Cpotential_22dMt2dphi(CYTHON_UNUSED PyObject *__pyx_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dMt2dphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMt2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dMt2dphi(__pyx_v_phi, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4615,11 +4579,11 @@ static PyObject *__pyx_pf_10Cpotential_22dMt2dphi(CYTHON_UNUSED PyObject *__pyx_
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":143
+/* "Cpotential.pyx":144
  * 
  * # %% Defining thermal corrections to the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double Vtherm(const double phi, const double T) noexcept:
+ * cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
 
@@ -4637,22 +4601,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
   double __pyx_v_nb;
   double __pyx_v_nf;
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":145
+  /* "Cpotential.pyx":146
  * @cython.cdivision(True)
- * cpdef inline double Vtherm(const double phi, const double T) noexcept:
+ * cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
  *     cdef double T4 = T2 * T2
  *     cdef double y = 0
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":146
- * cpdef inline double Vtherm(const double phi, const double T) noexcept:
+  /* "Cpotential.pyx":147
+ * cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
  *     cdef double T2 = T * T
  *     cdef double T4 = T2 * T2             # <<<<<<<<<<<<<<
  *     cdef double y = 0
@@ -4660,7 +4620,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_T4 = (__pyx_v_T2 * __pyx_v_T2);
 
-  /* "Cpotential.pyx":147
+  /* "Cpotential.pyx":148
  *     cdef double T2 = T * T
  *     cdef double T4 = T2 * T2
  *     cdef double y = 0             # <<<<<<<<<<<<<<
@@ -4669,17 +4629,16 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":148
+  /* "Cpotential.pyx":149
  *     cdef double T4 = T2 * T2
  *     cdef double y = 0
  *     y += nZp * Jb0_interpolated(MZp2(phi) / T2)# + \             # <<<<<<<<<<<<<<
  *     #     nh * Jb0_interpolated(mh2(phi) / T2) + \
  *     #     nW * Jb0_interpolated(MW2(phi) / T2) + \
 */
-  __pyx_t_1 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_phi, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 148, __pyx_L1_error)
-  __pyx_v_y = (__pyx_v_y + (__pyx_v_10Cpotential_nZp * __pyx_t_1));
+  __pyx_v_y = (__pyx_v_y + (__pyx_v_10Cpotential_nZp * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_phi, 0) / __pyx_v_T2), 0)));
 
-  /* "Cpotential.pyx":153
+  /* "Cpotential.pyx":154
  *     #     nZ * Jb0_interpolated(MZ2(phi) / T2)
  *      # y += nt * Jf0_interpolated(Mt2(phi)/T2)
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
@@ -4688,7 +4647,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":154
+  /* "Cpotential.pyx":155
  *      # y += nt * Jf0_interpolated(Mt2(phi)/T2)
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     y -= nb * pi**4 / 45.             # <<<<<<<<<<<<<<
@@ -4697,7 +4656,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_y = (__pyx_v_y - ((__pyx_v_nb * pow(((double)M_PI), 4.0)) / 45.));
 
-  /* "Cpotential.pyx":155
+  /* "Cpotential.pyx":156
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     y -= nb * pi**4 / 45.
  *     cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
@@ -4706,7 +4665,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":156
+  /* "Cpotential.pyx":157
  *     y -= nb * pi**4 / 45.
  *     cdef double nf = num_fermion_dof# - nt
  *     y -= nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
@@ -4715,7 +4674,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
 */
   __pyx_v_y = (__pyx_v_y - (((__pyx_v_nf * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
 
-  /* "Cpotential.pyx":157
+  /* "Cpotential.pyx":158
  *     cdef double nf = num_fermion_dof# - nt
  *     y -= nf * 7 * pi**4 / 360.
  *     return y * T4 / (2 * pi * pi)             # <<<<<<<<<<<<<<
@@ -4725,18 +4684,15 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_Vtherm(double const __pyx_v_phi
   __pyx_r = ((__pyx_v_y * __pyx_v_T4) / ((2.0 * M_PI) * M_PI));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":143
+  /* "Cpotential.pyx":144
  * 
  * # %% Defining thermal corrections to the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double Vtherm(const double phi, const double T) noexcept:
+ * cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cpotential.Vtherm", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -4781,39 +4737,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_phi,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 143, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 144, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 143, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 144, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 143, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "Vtherm", 0) < (0)) __PYX_ERR(0, 143, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "Vtherm", 0) < (0)) __PYX_ERR(0, 144, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("Vtherm", 1, 2, 2, i); __PYX_ERR(0, 143, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("Vtherm", 1, 2, 2, i); __PYX_ERR(0, 144, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 143, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 144, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 143, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 144, __pyx_L3_error)
     }
-    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L3_error)
+    __pyx_v_phi = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_phi == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 145, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 145, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("Vtherm", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 143, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("Vtherm", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 144, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4843,7 +4799,7 @@ static PyObject *__pyx_pf_10Cpotential_24Vtherm(CYTHON_UNUSED PyObject *__pyx_se
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("Vtherm", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_Vtherm(__pyx_v_phi, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_Vtherm(__pyx_v_phi, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 144, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4860,10 +4816,10 @@ static PyObject *__pyx_pf_10Cpotential_24Vtherm(CYTHON_UNUSED PyObject *__pyx_se
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":162
+/* "Cpotential.pyx":163
  * 
  * # %% Defining thermally corrected potential of the model.
- * cpdef inline double VT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double VT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return V0(field) + Vtherm(field, temp)
  * # end: Defining thermally corrected potential of the model.
 */
@@ -4878,9 +4834,9 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static CYTHON_INLINE double __pyx_f_10Cpotential_VT(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
 
-  /* "Cpotential.pyx":163
+  /* "Cpotential.pyx":164
  * # %% Defining thermally corrected potential of the model.
- * cpdef inline double VT(const double field, const double temp) noexcept:
+ * cpdef inline double VT(const double field, const double temp) noexcept nogil:
  *     return V0(field) + Vtherm(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining thermally corrected potential of the model.
  * 
@@ -4888,10 +4844,10 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_VT(double const __pyx_v_field, 
   __pyx_r = (__pyx_f_10Cpotential_V0(__pyx_v_field, 0) + __pyx_f_10Cpotential_Vtherm(__pyx_v_field, __pyx_v_temp, 0));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":162
+  /* "Cpotential.pyx":163
  * 
  * # %% Defining thermally corrected potential of the model.
- * cpdef inline double VT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double VT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return V0(field) + Vtherm(field, temp)
  * # end: Defining thermally corrected potential of the model.
 */
@@ -4941,39 +4897,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_temp,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 162, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 163, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 162, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 163, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 162, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 163, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "VT", 0) < (0)) __PYX_ERR(0, 162, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "VT", 0) < (0)) __PYX_ERR(0, 163, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("VT", 1, 2, 2, i); __PYX_ERR(0, 162, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("VT", 1, 2, 2, i); __PYX_ERR(0, 163, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 162, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 163, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 162, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 163, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 162, __pyx_L3_error)
-    __pyx_v_temp = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_temp == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 162, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 163, __pyx_L3_error)
+    __pyx_v_temp = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_temp == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 163, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("VT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 162, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("VT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 163, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -5003,7 +4959,7 @@ static PyObject *__pyx_pf_10Cpotential_26VT(CYTHON_UNUSED PyObject *__pyx_self, 
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("VT", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 163, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -5020,11 +4976,11 @@ static PyObject *__pyx_pf_10Cpotential_26VT(CYTHON_UNUSED PyObject *__pyx_self, 
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":169
+/* "Cpotential.pyx":170
  * # %% Defining derivative with respect to the field of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdphi(const double field, const double T) noexcept:
+ * cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
 
@@ -5039,22 +4995,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdphi(double const __pyx_v_fi
   double __pyx_v_T2;
   double __pyx_v_y;
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":171
+  /* "Cpotential.pyx":172
  * @cython.cdivision(True)
- * cpdef inline double dVTdphi(const double field, const double T) noexcept:
+ * cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
  *     cdef double y = 0
  *     y += nZp * (T2 / (2 * pi**2)) * dMZp2dphi(field) * Jb1_interpolated(MZp2(field) / T2)# + \
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":172
- * cpdef inline double dVTdphi(const double field, const double T) noexcept:
+  /* "Cpotential.pyx":173
+ * cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
  *     cdef double T2 = T * T
  *     cdef double y = 0             # <<<<<<<<<<<<<<
  *     y += nZp * (T2 / (2 * pi**2)) * dMZp2dphi(field) * Jb1_interpolated(MZp2(field) / T2)# + \
@@ -5062,17 +5014,16 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdphi(double const __pyx_v_fi
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":173
+  /* "Cpotential.pyx":174
  *     cdef double T2 = T * T
  *     cdef double y = 0
  *     y += nZp * (T2 / (2 * pi**2)) * dMZp2dphi(field) * Jb1_interpolated(MZp2(field) / T2)# + \             # <<<<<<<<<<<<<<
  *     # nh * (T2 / (2 * pi**2)) * dmh2dphi(field) * Jb1_interpolated(mh2(field) / T2) + \
  *     # nW * (T2 / (2 * pi**2)) * dMW2dphi(field) * Jb1_interpolated(MW2(field) / T2) + \
 */
-  __pyx_t_1 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 173, __pyx_L1_error)
-  __pyx_v_y = (__pyx_v_y + (((__pyx_v_10Cpotential_nZp * (__pyx_v_T2 / (2.0 * pow(((double)M_PI), 2.0)))) * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * __pyx_t_1));
+  __pyx_v_y = (__pyx_v_y + (((__pyx_v_10Cpotential_nZp * (__pyx_v_T2 / (2.0 * pow(((double)M_PI), 2.0)))) * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)));
 
-  /* "Cpotential.pyx":178
+  /* "Cpotential.pyx":179
  *     # nZ * (T2 / (2 * pi**2)) * dMZ2dphi(field) * Jb1_interpolated(MZ2(field) / T2) + \
  *     # nt * (T2 / (2 * pi**2)) * dMt2dphi(field) * Jf1_interpolated(Mt2(field) / T2)
  *     return dV0dphi(field) + y             # <<<<<<<<<<<<<<
@@ -5082,18 +5033,15 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdphi(double const __pyx_v_fi
   __pyx_r = (__pyx_f_10Cpotential_dV0dphi(__pyx_v_field, 0) + __pyx_v_y);
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":169
+  /* "Cpotential.pyx":170
  * # %% Defining derivative with respect to the field of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdphi(const double field, const double T) noexcept:
+ * cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cpotential.dVTdphi", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -5138,39 +5086,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 169, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 170, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 169, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 170, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 169, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 170, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dVTdphi", 0) < (0)) __PYX_ERR(0, 169, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dVTdphi", 0) < (0)) __PYX_ERR(0, 170, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dVTdphi", 1, 2, 2, i); __PYX_ERR(0, 169, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dVTdphi", 1, 2, 2, i); __PYX_ERR(0, 170, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 169, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 170, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 169, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 170, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 170, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 170, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 171, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 171, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dVTdphi", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 169, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dVTdphi", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 170, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -5200,7 +5148,7 @@ static PyObject *__pyx_pf_10Cpotential_28dVTdphi(CYTHON_UNUSED PyObject *__pyx_s
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dVTdphi", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dVTdphi(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 169, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dVTdphi(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 170, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -5217,11 +5165,11 @@ static PyObject *__pyx_pf_10Cpotential_28dVTdphi(CYTHON_UNUSED PyObject *__pyx_s
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":185
+/* "Cpotential.pyx":186
  * # %% Defining first derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdT(const double field, const double T) noexcept:
+ * cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
@@ -5239,23 +5187,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdT(double const __pyx_v_fiel
   double __pyx_v_T3;
   double __pyx_v_y;
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":187
+  /* "Cpotential.pyx":188
  * @cython.cdivision(True)
- * cpdef inline double dVTdT(const double field, const double T) noexcept:
+ * cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
 */
   __pyx_v_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":188
- * cpdef inline double dVTdT(const double field, const double T) noexcept:
+  /* "Cpotential.pyx":189
+ * cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
  *     cdef double T2 = T * T
@@ -5263,7 +5206,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdT(double const __pyx_v_fiel
 */
   __pyx_v_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":189
+  /* "Cpotential.pyx":190
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
@@ -5272,73 +5215,52 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_dVTdT(double const __pyx_v_fiel
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":190
+  /* "Cpotential.pyx":191
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T             # <<<<<<<<<<<<<<
  *     cdef double y = 0
- *     y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \
+ *     y += nZp * 2 * T3 * Jb0_interpolated(MZp2(field) / T2) - \
 */
   __pyx_v_T3 = (__pyx_v_T2 * __pyx_v_T);
 
-  /* "Cpotential.pyx":191
+  /* "Cpotential.pyx":192
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T
  *     cdef double y = 0             # <<<<<<<<<<<<<<
- *     y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \
- *     nZp * (T / pi**2) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
+ *     y += nZp * 2 * T3 * Jb0_interpolated(MZp2(field) / T2) - \
+ *     nZp * T * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":192
- *     cdef double T3 = T2 * T
- *     cdef double y = 0
- *     y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *     nZp * (T / pi**2) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
- *     # nh * 2 * T3 / pi**2 * Jb0_interpolated(mh2(field) / T2) - \
-*/
-  __pyx_t_1 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 192, __pyx_L1_error)
-
   /* "Cpotential.pyx":193
- *     cdef double y = 0
- *     y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \
- *     nZp * (T / pi**2) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \             # <<<<<<<<<<<<<<
- *     # nh * 2 * T3 / pi**2 * Jb0_interpolated(mh2(field) / T2) - \
- *     # nh * (T / pi**2) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
-*/
-  __pyx_t_2 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 193, __pyx_L1_error)
-
-  /* "Cpotential.pyx":192
  *     cdef double T3 = T2 * T
  *     cdef double y = 0
- *     y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *     nZp * (T / pi**2) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
+ *     y += nZp * 2 * T3 * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
+ *     nZp * T * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
  *     # nh * 2 * T3 / pi**2 * Jb0_interpolated(mh2(field) / T2) - \
 */
-  __pyx_v_y = (__pyx_v_y + (((__pyx_v_10Cpotential_nZp * ((2.0 * __pyx_v_T3) / pow(((double)M_PI), 2.0))) * __pyx_t_1) - (((__pyx_v_10Cpotential_nZp * (((double)__pyx_v_T) / pow(((double)M_PI), 2.0))) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_t_2)));
+  __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * 2.0) * __pyx_v_T3) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - (((__pyx_v_10Cpotential_nZp * __pyx_v_T) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
 
-  /* "Cpotential.pyx":202
+  /* "Cpotential.pyx":203
  *     # nt * 2 * T3 / pi**2 * Jf0_interpolated(Mt2(field) / T2) - \
  *     # nt * (T / pi**2) * Mt2(field) * Jf1_interpolated(Mt2(field) / T2)
- *     return y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
+ *     return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)             # <<<<<<<<<<<<<<
  * # end: Defining first derivative with respect to the temperature of
  * #      thermally corrected potential of the model.
 */
-  __pyx_r = ((__pyx_v_y - ((((4.0 * __pyx_v_T3) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((4.0 * __pyx_v_T3) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
+  __pyx_r = (((__pyx_v_y - ((((4.0 * __pyx_v_T3) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((4.0 * __pyx_v_T3) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.)) / ((2.0 * M_PI) * M_PI));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":185
+  /* "Cpotential.pyx":186
  * # %% Defining first derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdT(const double field, const double T) noexcept:
+ * cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cpotential.dVTdT", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -5383,39 +5305,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 185, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 186, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 185, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 186, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 185, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 186, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dVTdT", 0) < (0)) __PYX_ERR(0, 185, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "dVTdT", 0) < (0)) __PYX_ERR(0, 186, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dVTdT", 1, 2, 2, i); __PYX_ERR(0, 185, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("dVTdT", 1, 2, 2, i); __PYX_ERR(0, 186, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 185, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 186, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 185, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 186, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 187, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 187, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("dVTdT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 185, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("dVTdT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 186, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -5445,7 +5367,7 @@ static PyObject *__pyx_pf_10Cpotential_30dVTdT(CYTHON_UNUSED PyObject *__pyx_sel
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("dVTdT", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -5462,11 +5384,11 @@ static PyObject *__pyx_pf_10Cpotential_30dVTdT(CYTHON_UNUSED PyObject *__pyx_sel
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":208
+/* "Cpotential.pyx":209
  * 
  * # %% Defining second mixed derivative of thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdphidT(const double field, const double T):
+ * cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
@@ -5485,23 +5407,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdphidT(double const __pyx_v
   double __pyx_v_y;
   double __pyx_r;
   int __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":210
+  /* "Cpotential.pyx":211
  * @cython.cdivision(True)
- * cpdef inline double d2VTdphidT(const double field, const double T):
+ * cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
 */
   __pyx_v_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":211
- * cpdef inline double d2VTdphidT(const double field, const double T):
+  /* "Cpotential.pyx":212
+ * cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
  *     cdef double T2 = T * T
@@ -5509,7 +5426,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdphidT(double const __pyx_v
 */
   __pyx_v_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":212
+  /* "Cpotential.pyx":213
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
@@ -5518,7 +5435,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdphidT(double const __pyx_v
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":213
+  /* "Cpotential.pyx":214
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T             # <<<<<<<<<<<<<<
@@ -5527,97 +5444,75 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdphidT(double const __pyx_v
 */
   __pyx_v_T3 = (__pyx_v_T2 * __pyx_v_T);
 
-  /* "Cpotential.pyx":214
+  /* "Cpotential.pyx":215
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T
  *     cdef double y = 0             # <<<<<<<<<<<<<<
  *     if field > 0:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":215
+  /* "Cpotential.pyx":216
  *     cdef double T3 = T2 * T
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \
- *         nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \
+ *         nZp * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2)# + \
 */
   __pyx_t_1 = (__pyx_v_field > 0.0);
   if (__pyx_t_1) {
 
-    /* "Cpotential.pyx":216
- *     cdef double y = 0
- *     if field > 0:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \
- *         # nh * dmh2dphi(field) * (T/(pi**2) * Jb1_interpolated(mh2(field)/T2) - \
-*/
-    __pyx_t_2 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 216, __pyx_L1_error)
-
     /* "Cpotential.pyx":217
- *     if field > 0:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \
- *         nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \             # <<<<<<<<<<<<<<
- *         # nh * dmh2dphi(field) * (T/(pi**2) * Jb1_interpolated(mh2(field)/T2) - \
- *         # nh * mh2(field)/(T*pi**2) * Jb2_interpolated(mh2(field)/T2)) + \
-*/
-    __pyx_t_3 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 217, __pyx_L1_error)
-
-    /* "Cpotential.pyx":216
  *     cdef double y = 0
  *     if field > 0:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \             # <<<<<<<<<<<<<<
+ *         nZp * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2)# + \
  *         # nh * dmh2dphi(field) * (T/(pi**2) * Jb1_interpolated(mh2(field)/T2) - \
 */
-    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * (((double)__pyx_v_T) / pow(((double)M_PI), 2.0))) * __pyx_t_2) - (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) / (__pyx_v_T * pow(((double)M_PI), 2.0))) * __pyx_t_3)));
+    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * __pyx_v_T) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - ((__pyx_v_10Cpotential_nZp * (__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / ((double)__pyx_v_T))) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
 
-    /* "Cpotential.pyx":215
+    /* "Cpotential.pyx":216
  *     cdef double T3 = T2 * T
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \
- *         nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \
+ *         nZp * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2)# + \
 */
     goto __pyx_L3;
   }
 
-  /* "Cpotential.pyx":227
+  /* "Cpotential.pyx":228
  *         # nt * Mt2(field)/(T*pi**2) * Jf2_interpolated(Mt2(field)/T2))
  *     else:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2)             # <<<<<<<<<<<<<<
- *     return y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2)             # <<<<<<<<<<<<<<
+ *     return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
  * # end: Defining second mixed derivative of thermally corrected potential of the model.
 */
   /*else*/ {
-    __pyx_t_3 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 227, __pyx_L1_error)
-    __pyx_v_y = (__pyx_v_y + (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * (((double)__pyx_v_T) / pow(((double)M_PI), 2.0))) * __pyx_t_3));
+    __pyx_v_y = (__pyx_v_y + (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_dMZp2dphi(__pyx_v_field, 0)) * __pyx_v_T) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)));
   }
   __pyx_L3:;
 
-  /* "Cpotential.pyx":228
+  /* "Cpotential.pyx":229
  *     else:
- *         y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2)
- *     return y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
+ *         y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2)
+ *     return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)             # <<<<<<<<<<<<<<
  * # end: Defining second mixed derivative of thermally corrected potential of the model.
  * 
 */
-  __pyx_r = ((__pyx_v_y - ((((4.0 * __pyx_v_T3) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((4.0 * __pyx_v_T3) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
+  __pyx_r = (((__pyx_v_y - ((((4.0 * __pyx_v_T3) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((4.0 * __pyx_v_T3) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.)) / ((2.0 * M_PI) * M_PI));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":208
+  /* "Cpotential.pyx":209
  * 
  * # %% Defining second mixed derivative of thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdphidT(const double field, const double T):
+ * cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cpotential.d2VTdphidT", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -5662,39 +5557,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 208, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 209, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 208, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 209, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 208, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 209, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d2VTdphidT", 0) < (0)) __PYX_ERR(0, 208, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d2VTdphidT", 0) < (0)) __PYX_ERR(0, 209, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d2VTdphidT", 1, 2, 2, i); __PYX_ERR(0, 208, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d2VTdphidT", 1, 2, 2, i); __PYX_ERR(0, 209, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 208, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 209, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 208, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 209, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 209, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 209, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 210, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 210, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("d2VTdphidT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 208, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("d2VTdphidT", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 209, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -5718,23 +5613,21 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_10Cpotential_32d2VTdphidT(CYTHON_UNUSED PyObject *__pyx_self, double __pyx_v_field, double __pyx_v_T) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
-  double __pyx_t_1;
-  PyObject *__pyx_t_2 = NULL;
+  PyObject *__pyx_t_1 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("d2VTdphidT", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT(__pyx_v_field, __pyx_v_T, 1); if (unlikely(__pyx_t_1 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 208, __pyx_L1_error)
-  __pyx_t_2 = PyFloat_FromDouble(__pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 208, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __pyx_r = __pyx_t_2;
-  __pyx_t_2 = 0;
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_d2VTdphidT(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 209, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_r = __pyx_t_1;
+  __pyx_t_1 = 0;
   goto __pyx_L0;
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_XDECREF(__pyx_t_1);
   __Pyx_AddTraceback("Cpotential.d2VTdphidT", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -5743,11 +5636,11 @@ static PyObject *__pyx_pf_10Cpotential_32d2VTdphidT(CYTHON_UNUSED PyObject *__py
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":234
+/* "Cpotential.pyx":235
  * # %% Defining second derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+ * cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
@@ -5765,24 +5658,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdT2(double const __pyx_v_fi
   double __pyx_v_y;
   double __pyx_r;
   int __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":236
+  /* "Cpotential.pyx":237
  * @cython.cdivision(True)
- * cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+ * cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
 */
   __pyx_v_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":237
- * cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+  /* "Cpotential.pyx":238
+ * cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
  *     cdef double T2 = T * T
@@ -5790,7 +5677,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdT2(double const __pyx_v_fi
 */
   __pyx_v_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":238
+  /* "Cpotential.pyx":239
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
@@ -5799,123 +5686,83 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d2VTdT2(double const __pyx_v_fi
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":239
+  /* "Cpotential.pyx":240
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
  *     cdef double y = 0             # <<<<<<<<<<<<<<
  *     if field > 0:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":240
+  /* "Cpotential.pyx":241
  *     cdef double T2 = T * T
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2) + \
 */
   __pyx_t_1 = (__pyx_v_field > 0.0);
   if (__pyx_t_1) {
 
-    /* "Cpotential.pyx":241
- *     cdef double y = 0
- *     if field > 0:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(MZp2(field) / T2)# + \
-*/
-    __pyx_t_2 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 241, __pyx_L1_error)
-
     /* "Cpotential.pyx":242
- *     if field > 0:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(MZp2(field) / T2)# + \
- *         # nh * 6 * (T2 / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
-*/
-    __pyx_t_3 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 242, __pyx_L1_error)
-
-    /* "Cpotential.pyx":243
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(MZp2(field) / T2)# + \             # <<<<<<<<<<<<<<
- *         # nh * 6 * (T2 / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
- *         # nh * mh2(field) * (5 / pi**2) * Jb1_interpolated(mh2(field) / T2) + \
-*/
-    __pyx_t_4 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 243, __pyx_L1_error)
-
-    /* "Cpotential.pyx":241
  *     cdef double y = 0
  *     if field > 0:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(MZp2(field) / T2)# + \
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2) + \
+ *         nZp * (MZp2(field)**2 / (2 * T2)) * Jb2_interpolated(MZp2(field) / T2)# + \
 */
-    __pyx_v_y = (__pyx_v_y + (((((__pyx_v_10Cpotential_nZp * 6.0) * (__pyx_v_T2 / pow(((double)M_PI), 2.0))) * __pyx_t_2) - (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * (5.0 / pow(((double)M_PI), 2.0))) * __pyx_t_3)) + (((__pyx_v_10Cpotential_nZp * pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 2.0)) / ((2.0 * __pyx_v_T2) * pow(((double)M_PI), 2.0))) * __pyx_t_4)));
+    __pyx_v_y = (__pyx_v_y + (((((__pyx_v_10Cpotential_nZp * 6.0) * __pyx_v_T2) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * 5.0) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))) + ((__pyx_v_10Cpotential_nZp * (pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 2.0) / (2.0 * __pyx_v_T2))) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
 
-    /* "Cpotential.pyx":240
+    /* "Cpotential.pyx":241
  *     cdef double T2 = T * T
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2) + \
 */
     goto __pyx_L3;
   }
 
-  /* "Cpotential.pyx":257
+  /* "Cpotential.pyx":258
  *         # nt * Mt2(field)**2 / (2 * T2 * pi**2) * Jf2_interpolated(Mt2(field) / T2)
  *     else:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2)
+ *     return (y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 */
   /*else*/ {
-    __pyx_t_4 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 257, __pyx_L1_error)
 
-    /* "Cpotential.pyx":258
+    /* "Cpotential.pyx":259
  *     else:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2)             # <<<<<<<<<<<<<<
- *     return y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2)             # <<<<<<<<<<<<<<
+ *     return (y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
  * # end: Defining second derivative with respect to the temperature of
 */
-    __pyx_t_3 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 258, __pyx_L1_error)
-
-    /* "Cpotential.pyx":257
- *         # nt * Mt2(field)**2 / (2 * T2 * pi**2) * Jf2_interpolated(Mt2(field) / T2)
- *     else:
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.
-*/
-    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * 6.0) * (__pyx_v_T2 / pow(((double)M_PI), 2.0))) * __pyx_t_4) - (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * (5.0 / pow(((double)M_PI), 2.0))) * __pyx_t_3)));
+    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * 6.0) * __pyx_v_T2) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - (((__pyx_v_10Cpotential_nZp * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * 5.0) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
   }
   __pyx_L3:;
 
-  /* "Cpotential.pyx":259
- *         y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
+  /* "Cpotential.pyx":260
+ *         y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2)
+ *     return (y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)             # <<<<<<<<<<<<<<
  * # end: Defining second derivative with respect to the temperature of
  * #      thermally corrected potential of the model.
 */
-  __pyx_r = ((__pyx_v_y - ((((12.0 * __pyx_v_T2) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((12.0 * __pyx_v_T2) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
+  __pyx_r = (((__pyx_v_y - ((((12.0 * __pyx_v_T2) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((12.0 * __pyx_v_T2) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.)) / ((2.0 * M_PI) * M_PI));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":234
+  /* "Cpotential.pyx":235
  * # %% Defining second derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+ * cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cpotential.d2VTdT2", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -5960,39 +5807,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 234, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 235, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 234, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 235, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 234, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 235, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d2VTdT2", 0) < (0)) __PYX_ERR(0, 234, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d2VTdT2", 0) < (0)) __PYX_ERR(0, 235, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d2VTdT2", 1, 2, 2, i); __PYX_ERR(0, 234, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d2VTdT2", 1, 2, 2, i); __PYX_ERR(0, 235, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 234, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 235, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 234, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 235, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 235, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 235, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 236, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 236, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("d2VTdT2", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 234, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("d2VTdT2", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 235, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -6022,7 +5869,7 @@ static PyObject *__pyx_pf_10Cpotential_34d2VTdT2(CYTHON_UNUSED PyObject *__pyx_s
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("d2VTdT2", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 234, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 235, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -6039,11 +5886,11 @@ static PyObject *__pyx_pf_10Cpotential_34d2VTdT2(CYTHON_UNUSED PyObject *__pyx_s
   return __pyx_r;
 }
 
-/* "Cpotential.pyx":266
+/* "Cpotential.pyx":267
  * # %% Defining third derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+ * cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
@@ -6063,25 +5910,18 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d3VTdT3(double const __pyx_v_fi
   double __pyx_v_y;
   double __pyx_r;
   int __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
-  double __pyx_t_5;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
-  /* "Cpotential.pyx":268
+  /* "Cpotential.pyx":269
  * @cython.cdivision(True)
- * cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+ * cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
 */
   __pyx_v_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":269
- * cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+  /* "Cpotential.pyx":270
+ * cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
  *     cdef double T2 = T * T
@@ -6089,7 +5929,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d3VTdT3(double const __pyx_v_fi
 */
   __pyx_v_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":270
+  /* "Cpotential.pyx":271
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T             # <<<<<<<<<<<<<<
@@ -6098,7 +5938,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d3VTdT3(double const __pyx_v_fi
 */
   __pyx_v_T2 = (__pyx_v_T * __pyx_v_T);
 
-  /* "Cpotential.pyx":271
+  /* "Cpotential.pyx":272
  *     cdef double nf = num_fermion_dof# - nt
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T             # <<<<<<<<<<<<<<
@@ -6107,7 +5947,7 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d3VTdT3(double const __pyx_v_fi
 */
   __pyx_v_T3 = (__pyx_v_T2 * __pyx_v_T);
 
-  /* "Cpotential.pyx":272
+  /* "Cpotential.pyx":273
  *     cdef double T2 = T * T
  *     cdef double T3 = T2 * T
  *     cdef double T5 = T2 * T3             # <<<<<<<<<<<<<<
@@ -6116,132 +5956,83 @@ static CYTHON_INLINE double __pyx_f_10Cpotential_d3VTdT3(double const __pyx_v_fi
 */
   __pyx_v_T5 = (__pyx_v_T2 * __pyx_v_T3);
 
-  /* "Cpotential.pyx":273
+  /* "Cpotential.pyx":274
  *     cdef double T3 = T2 * T
  *     cdef double T5 = T2 * T3
  *     cdef double y = 0             # <<<<<<<<<<<<<<
  *     if field > 0:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
 */
   __pyx_v_y = 0.0;
 
-  /* "Cpotential.pyx":274
+  /* "Cpotential.pyx":275
  *     cdef double T5 = T2 * T3
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
 */
   __pyx_t_1 = (__pyx_v_field > 0.0);
   if (__pyx_t_1) {
 
-    /* "Cpotential.pyx":275
- *     cdef double y = 0
- *     if field > 0:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \
-*/
-    __pyx_t_2 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 275, __pyx_L1_error)
-
     /* "Cpotential.pyx":276
- *     if field > 0:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jb3_interpolated(MZp2(field) / T2)# + \
-*/
-    __pyx_t_3 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 276, __pyx_L1_error)
-
-    /* "Cpotential.pyx":277
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jb3_interpolated(MZp2(field) / T2)# + \
- *         # nh * 12 * (T / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
-*/
-    __pyx_t_4 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 277, __pyx_L1_error)
-
-    /* "Cpotential.pyx":278
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \
- *         nZp * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jb3_interpolated(MZp2(field) / T2)# + \             # <<<<<<<<<<<<<<
- *         # nh * 12 * (T / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
- *         # nh * (12 / (T * pi**2)) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
-*/
-    __pyx_t_5 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 278, __pyx_L1_error)
-
-    /* "Cpotential.pyx":275
  *     cdef double y = 0
  *     if field > 0:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
- *         nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
+ *         nZp * MZp2(field)**2 * (9 / T3) * Jb2_interpolated(MZp2(field) / T2) - \
 */
-    __pyx_v_y = (__pyx_v_y + ((((((__pyx_v_10Cpotential_nZp * 12.0) * (((double)__pyx_v_T) / pow(((double)M_PI), 2.0))) * __pyx_t_2) - (((__pyx_v_10Cpotential_nZp * (12.0 / (__pyx_v_T * pow(((double)M_PI), 2.0)))) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_t_3)) + (((__pyx_v_10Cpotential_nZp * pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 2.0)) * (9.0 / (__pyx_v_T3 * pow(((double)M_PI), 2.0)))) * __pyx_t_4)) - (((__pyx_v_10Cpotential_nZp * pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 3.0)) * (1.0 / (__pyx_v_T5 * pow(((double)M_PI), 2.0)))) * __pyx_t_5)));
+    __pyx_v_y = (__pyx_v_y + ((((((__pyx_v_10Cpotential_nZp * 12.0) * __pyx_v_T) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - (((__pyx_v_10Cpotential_nZp * (12.0 / ((double)__pyx_v_T))) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))) + (((__pyx_v_10Cpotential_nZp * pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 2.0)) * (9.0 / __pyx_v_T3)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))) - (((__pyx_v_10Cpotential_nZp * pow(__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0), 3.0)) * (1.0 / __pyx_v_T5)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
 
-    /* "Cpotential.pyx":274
+    /* "Cpotential.pyx":275
  *     cdef double T5 = T2 * T3
  *     cdef double y = 0
  *     if field > 0:             # <<<<<<<<<<<<<<
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
 */
     goto __pyx_L3;
   }
 
-  /* "Cpotential.pyx":296
+  /* "Cpotential.pyx":297
  *         # nt * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jf3_interpolated(Mt2(field) / T2)
  *     else:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
+ *     return (y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 */
   /*else*/ {
-    __pyx_t_5 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 296, __pyx_L1_error)
 
-    /* "Cpotential.pyx":297
+    /* "Cpotential.pyx":298
  *     else:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)             # <<<<<<<<<<<<<<
- *     return y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)             # <<<<<<<<<<<<<<
+ *     return (y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
  * # end: Defining third derivative with respect to the temperature of
 */
-    __pyx_t_4 = __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 297, __pyx_L1_error)
-
-    /* "Cpotential.pyx":296
- *         # nt * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jf3_interpolated(Mt2(field) / T2)
- *     else:
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \             # <<<<<<<<<<<<<<
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.
-*/
-    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * 12.0) * (((double)__pyx_v_T) / pow(((double)M_PI), 2.0))) * __pyx_t_5) - (((__pyx_v_10Cpotential_nZp * (12.0 / (__pyx_v_T * pow(((double)M_PI), 2.0)))) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_t_4)));
+    __pyx_v_y = (__pyx_v_y + ((((__pyx_v_10Cpotential_nZp * 12.0) * __pyx_v_T) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0)) - (((__pyx_v_10Cpotential_nZp * (12.0 / ((double)__pyx_v_T))) * __pyx_f_10Cpotential_MZp2(__pyx_v_field, 0)) * __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_interpolated((__pyx_f_10Cpotential_MZp2(__pyx_v_field, 0) / __pyx_v_T2), 0))));
   }
   __pyx_L3:;
 
-  /* "Cpotential.pyx":298
- *         y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
- *         nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
- *     return y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
+  /* "Cpotential.pyx":299
+ *         y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+ *         nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
+ *     return (y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.) / (2 * pi * pi)             # <<<<<<<<<<<<<<
  * # end: Defining third derivative with respect to the temperature of
  * #      thermally corrected potential of the model.
 */
-  __pyx_r = ((__pyx_v_y - ((((24.0 * __pyx_v_T) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((24.0 * __pyx_v_T) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
+  __pyx_r = (((__pyx_v_y - ((((24.0 * __pyx_v_T) * __pyx_v_nb) * pow(((double)M_PI), 4.0)) / 45.)) - (((((24.0 * __pyx_v_T) * __pyx_v_nf) * 7.0) * pow(((double)M_PI), 4.0)) / 360.)) / ((2.0 * M_PI) * M_PI));
   goto __pyx_L0;
 
-  /* "Cpotential.pyx":266
+  /* "Cpotential.pyx":267
  * # %% Defining third derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+ * cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cpotential.d3VTdT3", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -6286,39 +6077,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_field,&__pyx_mstate_global->__pyx_n_u_T,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 266, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 267, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 266, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 267, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 266, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 267, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d3VTdT3", 0) < (0)) __PYX_ERR(0, 266, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "d3VTdT3", 0) < (0)) __PYX_ERR(0, 267, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d3VTdT3", 1, 2, 2, i); __PYX_ERR(0, 266, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("d3VTdT3", 1, 2, 2, i); __PYX_ERR(0, 267, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 266, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 267, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 266, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 267, __pyx_L3_error)
     }
-    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 267, __pyx_L3_error)
-    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 267, __pyx_L3_error)
+    __pyx_v_field = __Pyx_PyFloat_AsDouble(values[0]); if (unlikely((__pyx_v_field == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 268, __pyx_L3_error)
+    __pyx_v_T = __Pyx_PyFloat_AsDouble(values[1]); if (unlikely((__pyx_v_T == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 268, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("d3VTdT3", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 266, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("d3VTdT3", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 267, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -6348,7 +6139,7 @@ static PyObject *__pyx_pf_10Cpotential_36d3VTdT3(CYTHON_UNUSED PyObject *__pyx_s
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("d3VTdT3", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_d3VTdT3(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 266, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble(__pyx_f_10Cpotential_d3VTdT3(__pyx_v_field, __pyx_v_T, 1)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 267, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -6821,7 +6612,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   if (unlikely((__Pyx_modinit_function_import_code(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   /*--- Execution code ---*/
 
-  /* "Cpotential.pyx":18
+  /* "Cpotential.pyx":19
  * 
  * # %% Importing parameters of the model.
  * from parameters import etaV as pyetaV             # <<<<<<<<<<<<<<
@@ -6830,47 +6621,18 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_etaV};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 18, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 19, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_etaV};
     __pyx_t_3 = 0; {
-      __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 18, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-      switch (__pyx_t_3) {
-        case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyetaV, __pyx_t_4) < (0)) __PYX_ERR(0, 18, __pyx_L1_error)
-        break;
-        default:;
-      }
-      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    }
-  }
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-
-  /* "Cpotential.pyx":19
- * # %% Importing parameters of the model.
- * from parameters import etaV as pyetaV
- * from parameters import v as pyv             # <<<<<<<<<<<<<<
- * from parameters import Tc as pyTc
- * from parameters import eta as pyeta
-*/
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_v};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 19, __pyx_L1_error)
-  }
-  __pyx_t_2 = __pyx_t_1;
-  __Pyx_GOTREF(__pyx_t_2);
-  {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_v};
-    __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 19, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyv, __pyx_t_4) < (0)) __PYX_ERR(0, 19, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyetaV, __pyx_t_4) < (0)) __PYX_ERR(0, 19, __pyx_L1_error)
         break;
         default:;
       }
@@ -6880,26 +6642,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":20
+ * # %% Importing parameters of the model.
  * from parameters import etaV as pyetaV
- * from parameters import v as pyv
- * from parameters import Tc as pyTc             # <<<<<<<<<<<<<<
+ * from parameters import v as pyv             # <<<<<<<<<<<<<<
+ * from parameters import Tc as pyTc
  * from parameters import eta as pyeta
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Tc};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_v};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 20, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Tc};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_v};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 20, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyTc, __pyx_t_4) < (0)) __PYX_ERR(0, 20, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyv, __pyx_t_4) < (0)) __PYX_ERR(0, 20, __pyx_L1_error)
         break;
         default:;
       }
@@ -6909,26 +6671,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":21
+ * from parameters import etaV as pyetaV
  * from parameters import v as pyv
- * from parameters import Tc as pyTc
- * from parameters import eta as pyeta             # <<<<<<<<<<<<<<
+ * from parameters import Tc as pyTc             # <<<<<<<<<<<<<<
+ * from parameters import eta as pyeta
  * 
- * from parameters import gBL as pygBL
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_eta};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Tc};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 21, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_eta};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_Tc};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 21, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyeta, __pyx_t_4) < (0)) __PYX_ERR(0, 21, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyTc, __pyx_t_4) < (0)) __PYX_ERR(0, 21, __pyx_L1_error)
         break;
         default:;
       }
@@ -6937,27 +6699,27 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":23
- * from parameters import eta as pyeta
+  /* "Cpotential.pyx":22
+ * from parameters import v as pyv
+ * from parameters import Tc as pyTc
+ * from parameters import eta as pyeta             # <<<<<<<<<<<<<<
  * 
- * from parameters import gBL as pygBL             # <<<<<<<<<<<<<<
- * from parameters import nZp as pynZp
- * from parameters import num_fermion_dof as pynum_fermion_dof
+ * from parameters import gBL as pygBL
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_gBL};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 23, __pyx_L1_error)
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_eta};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 22, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_gBL};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_eta};
     __pyx_t_3 = 0; {
-      __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 23, __pyx_L1_error)
+      __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 22, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pygBL, __pyx_t_4) < (0)) __PYX_ERR(0, 23, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyeta, __pyx_t_4) < (0)) __PYX_ERR(0, 22, __pyx_L1_error)
         break;
         default:;
       }
@@ -6967,26 +6729,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":24
+ * from parameters import eta as pyeta
  * 
- * from parameters import gBL as pygBL
- * from parameters import nZp as pynZp             # <<<<<<<<<<<<<<
+ * from parameters import gBL as pygBL             # <<<<<<<<<<<<<<
+ * from parameters import nZp as pynZp
  * from parameters import num_fermion_dof as pynum_fermion_dof
- * from parameters import num_boson_dof as pynum_boson_dof
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZp};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_gBL};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 24, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZp};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_gBL};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 24, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynZp, __pyx_t_4) < (0)) __PYX_ERR(0, 24, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pygBL, __pyx_t_4) < (0)) __PYX_ERR(0, 24, __pyx_L1_error)
         break;
         default:;
       }
@@ -6996,26 +6758,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":25
+ * 
  * from parameters import gBL as pygBL
- * from parameters import nZp as pynZp
- * from parameters import num_fermion_dof as pynum_fermion_dof             # <<<<<<<<<<<<<<
+ * from parameters import nZp as pynZp             # <<<<<<<<<<<<<<
+ * from parameters import num_fermion_dof as pynum_fermion_dof
  * from parameters import num_boson_dof as pynum_boson_dof
- * from parameters import renormScaleSq as pyrenormScaleSq
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_fermion_dof};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZp};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 25, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_fermion_dof};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZp};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 25, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynum_fermion_dof, __pyx_t_4) < (0)) __PYX_ERR(0, 25, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynZp, __pyx_t_4) < (0)) __PYX_ERR(0, 25, __pyx_L1_error)
         break;
         default:;
       }
@@ -7025,26 +6787,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":26
+ * from parameters import gBL as pygBL
  * from parameters import nZp as pynZp
- * from parameters import num_fermion_dof as pynum_fermion_dof
- * from parameters import num_boson_dof as pynum_boson_dof             # <<<<<<<<<<<<<<
+ * from parameters import num_fermion_dof as pynum_fermion_dof             # <<<<<<<<<<<<<<
+ * from parameters import num_boson_dof as pynum_boson_dof
  * from parameters import renormScaleSq as pyrenormScaleSq
- * from parameters import nZ as pynZ
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_boson_dof};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_fermion_dof};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 26, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_boson_dof};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_fermion_dof};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 26, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynum_boson_dof, __pyx_t_4) < (0)) __PYX_ERR(0, 26, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynum_fermion_dof, __pyx_t_4) < (0)) __PYX_ERR(0, 26, __pyx_L1_error)
         break;
         default:;
       }
@@ -7054,26 +6816,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":27
+ * from parameters import nZp as pynZp
  * from parameters import num_fermion_dof as pynum_fermion_dof
- * from parameters import num_boson_dof as pynum_boson_dof
- * from parameters import renormScaleSq as pyrenormScaleSq             # <<<<<<<<<<<<<<
+ * from parameters import num_boson_dof as pynum_boson_dof             # <<<<<<<<<<<<<<
+ * from parameters import renormScaleSq as pyrenormScaleSq
  * from parameters import nZ as pynZ
- * from parameters import nW as pynW
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_renormScaleSq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_boson_dof};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 27, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_renormScaleSq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_num_boson_dof};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 27, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyrenormScaleSq, __pyx_t_4) < (0)) __PYX_ERR(0, 27, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynum_boson_dof, __pyx_t_4) < (0)) __PYX_ERR(0, 27, __pyx_L1_error)
         break;
         default:;
       }
@@ -7083,26 +6845,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":28
+ * from parameters import num_fermion_dof as pynum_fermion_dof
  * from parameters import num_boson_dof as pynum_boson_dof
- * from parameters import renormScaleSq as pyrenormScaleSq
- * from parameters import nZ as pynZ             # <<<<<<<<<<<<<<
+ * from parameters import renormScaleSq as pyrenormScaleSq             # <<<<<<<<<<<<<<
+ * from parameters import nZ as pynZ
  * from parameters import nW as pynW
- * from parameters import muHsq as pymuHsq
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZ};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_renormScaleSq};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 28, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZ};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_renormScaleSq};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 28, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynZ, __pyx_t_4) < (0)) __PYX_ERR(0, 28, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyrenormScaleSq, __pyx_t_4) < (0)) __PYX_ERR(0, 28, __pyx_L1_error)
         break;
         default:;
       }
@@ -7112,26 +6874,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":29
+ * from parameters import num_boson_dof as pynum_boson_dof
  * from parameters import renormScaleSq as pyrenormScaleSq
- * from parameters import nZ as pynZ
- * from parameters import nW as pynW             # <<<<<<<<<<<<<<
+ * from parameters import nZ as pynZ             # <<<<<<<<<<<<<<
+ * from parameters import nW as pynW
  * from parameters import muHsq as pymuHsq
- * from parameters import lHH as pylHH
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nW};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZ};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nW};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nZ};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 29, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynW, __pyx_t_4) < (0)) __PYX_ERR(0, 29, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynZ, __pyx_t_4) < (0)) __PYX_ERR(0, 29, __pyx_L1_error)
         break;
         default:;
       }
@@ -7141,26 +6903,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":30
+ * from parameters import renormScaleSq as pyrenormScaleSq
  * from parameters import nZ as pynZ
- * from parameters import nW as pynW
- * from parameters import muHsq as pymuHsq             # <<<<<<<<<<<<<<
+ * from parameters import nW as pynW             # <<<<<<<<<<<<<<
+ * from parameters import muHsq as pymuHsq
  * from parameters import lHH as pylHH
- * from parameters import c2beta as pyc2beta
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_muHsq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nW};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 30, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_muHsq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_nW};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 30, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pymuHsq, __pyx_t_4) < (0)) __PYX_ERR(0, 30, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pynW, __pyx_t_4) < (0)) __PYX_ERR(0, 30, __pyx_L1_error)
         break;
         default:;
       }
@@ -7170,26 +6932,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":31
+ * from parameters import nZ as pynZ
  * from parameters import nW as pynW
- * from parameters import muHsq as pymuHsq
- * from parameters import lHH as pylHH             # <<<<<<<<<<<<<<
+ * from parameters import muHsq as pymuHsq             # <<<<<<<<<<<<<<
+ * from parameters import lHH as pylHH
  * from parameters import c2beta as pyc2beta
- * from parameters import g2sq as pyg2sq
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_lHH};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_muHsq};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 31, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_lHH};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_muHsq};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 31, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pylHH, __pyx_t_4) < (0)) __PYX_ERR(0, 31, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pymuHsq, __pyx_t_4) < (0)) __PYX_ERR(0, 31, __pyx_L1_error)
         break;
         default:;
       }
@@ -7199,26 +6961,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":32
+ * from parameters import nW as pynW
  * from parameters import muHsq as pymuHsq
- * from parameters import lHH as pylHH
- * from parameters import c2beta as pyc2beta             # <<<<<<<<<<<<<<
+ * from parameters import lHH as pylHH             # <<<<<<<<<<<<<<
+ * from parameters import c2beta as pyc2beta
  * from parameters import g2sq as pyg2sq
- * from parameters import g1sq as pyg1sq
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_c2beta};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_lHH};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 32, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_c2beta};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_lHH};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 32, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyc2beta, __pyx_t_4) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pylHH, __pyx_t_4) < (0)) __PYX_ERR(0, 32, __pyx_L1_error)
         break;
         default:;
       }
@@ -7228,26 +6990,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":33
+ * from parameters import muHsq as pymuHsq
  * from parameters import lHH as pylHH
- * from parameters import c2beta as pyc2beta
- * from parameters import g2sq as pyg2sq             # <<<<<<<<<<<<<<
+ * from parameters import c2beta as pyc2beta             # <<<<<<<<<<<<<<
+ * from parameters import g2sq as pyg2sq
  * from parameters import g1sq as pyg1sq
- * from parameters import yt2 as pyyt2
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g2sq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_c2beta};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 33, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g2sq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_c2beta};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 33, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyg2sq, __pyx_t_4) < (0)) __PYX_ERR(0, 33, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyc2beta, __pyx_t_4) < (0)) __PYX_ERR(0, 33, __pyx_L1_error)
         break;
         default:;
       }
@@ -7257,26 +7019,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":34
+ * from parameters import lHH as pylHH
  * from parameters import c2beta as pyc2beta
- * from parameters import g2sq as pyg2sq
- * from parameters import g1sq as pyg1sq             # <<<<<<<<<<<<<<
+ * from parameters import g2sq as pyg2sq             # <<<<<<<<<<<<<<
+ * from parameters import g1sq as pyg1sq
  * from parameters import yt2 as pyyt2
- * # end: Importing parameters of the model.
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g1sq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g2sq};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 34, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g1sq};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g2sq};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 34, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyg1sq, __pyx_t_4) < (0)) __PYX_ERR(0, 34, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyg2sq, __pyx_t_4) < (0)) __PYX_ERR(0, 34, __pyx_L1_error)
         break;
         default:;
       }
@@ -7286,26 +7048,26 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":35
+ * from parameters import c2beta as pyc2beta
  * from parameters import g2sq as pyg2sq
- * from parameters import g1sq as pyg1sq
- * from parameters import yt2 as pyyt2             # <<<<<<<<<<<<<<
+ * from parameters import g1sq as pyg1sq             # <<<<<<<<<<<<<<
+ * from parameters import yt2 as pyyt2
  * # end: Importing parameters of the model.
- * 
 */
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_yt2};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g1sq};
     __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 35, __pyx_L1_error)
   }
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
   {
-    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_yt2};
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_g1sq};
     __pyx_t_3 = 0; {
       __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 35, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
       switch (__pyx_t_3) {
         case 0:
-        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyyt2, __pyx_t_4) < (0)) __PYX_ERR(0, 35, __pyx_L1_error)
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyg1sq, __pyx_t_4) < (0)) __PYX_ERR(0, 35, __pyx_L1_error)
         break;
         default:;
       }
@@ -7314,137 +7076,166 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
   }
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":38
+  /* "Cpotential.pyx":36
+ * from parameters import g2sq as pyg2sq
+ * from parameters import g1sq as pyg1sq
+ * from parameters import yt2 as pyyt2             # <<<<<<<<<<<<<<
+ * # end: Importing parameters of the model.
+ * 
+*/
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_yt2};
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_parameters, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 36, __pyx_L1_error)
+  }
+  __pyx_t_2 = __pyx_t_1;
+  __Pyx_GOTREF(__pyx_t_2);
+  {
+    PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_yt2};
+    __pyx_t_3 = 0; {
+      __pyx_t_4 = __Pyx_ImportFrom(__pyx_t_2, __pyx_imported_names[__pyx_t_3]); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 36, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_4);
+      switch (__pyx_t_3) {
+        case 0:
+        if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyyt2, __pyx_t_4) < (0)) __PYX_ERR(0, 36, __pyx_L1_error)
+        break;
+        default:;
+      }
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    }
+  }
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+
+  /* "Cpotential.pyx":39
  * # end: Importing parameters of the model.
  * 
  * import numpy as np             # <<<<<<<<<<<<<<
  * from thermal_functions.Cbosonic_thermal_functions cimport Jb0_interpolated, \
  *  Jb1_interpolated, Jb2_interpolated, Jb3_interpolated
 */
-  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 38, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 39, __pyx_L1_error)
   __pyx_t_2 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_2) < (0)) __PYX_ERR(0, 38, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_2) < (0)) __PYX_ERR(0, 39, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":45
+  /* "Cpotential.pyx":46
  * 
  * 
  * cdef double etaV = pyetaV             # <<<<<<<<<<<<<<
  * cdef double eta = pyeta
  * cdef double v = pyv
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyetaV); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 45, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyetaV); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 45, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 46, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_etaV = __pyx_t_5;
 
-  /* "Cpotential.pyx":46
+  /* "Cpotential.pyx":47
  * 
  * cdef double etaV = pyetaV
  * cdef double eta = pyeta             # <<<<<<<<<<<<<<
  * cdef double v = pyv
  * cdef double Tc = pyTc
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyeta); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 46, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyeta); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 46, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 47, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_eta = __pyx_t_5;
 
-  /* "Cpotential.pyx":47
+  /* "Cpotential.pyx":48
  * cdef double etaV = pyetaV
  * cdef double eta = pyeta
  * cdef double v = pyv             # <<<<<<<<<<<<<<
  * cdef double Tc = pyTc
  * cdef double epsilon
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyv); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 47, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyv); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 48, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 47, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 48, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_v = __pyx_t_5;
 
-  /* "Cpotential.pyx":48
+  /* "Cpotential.pyx":49
  * cdef double eta = pyeta
  * cdef double v = pyv
  * cdef double Tc = pyTc             # <<<<<<<<<<<<<<
  * cdef double epsilon
  * 
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyTc); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 48, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyTc); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 49, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 48, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 49, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_Tc = __pyx_t_5;
 
-  /* "Cpotential.pyx":51
+  /* "Cpotential.pyx":52
  * cdef double epsilon
  * 
  * cdef double gBL = pygBL             # <<<<<<<<<<<<<<
  * cdef double nZp = pynZp
  * 
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pygBL); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 51, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pygBL); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 52, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 51, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 52, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_gBL = __pyx_t_5;
 
-  /* "Cpotential.pyx":52
+  /* "Cpotential.pyx":53
  * 
  * cdef double gBL = pygBL
  * cdef double nZp = pynZp             # <<<<<<<<<<<<<<
  * 
  * cdef int num_fermion_dof = pynum_fermion_dof
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynZp); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 52, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynZp); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 53, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 52, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 53, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_nZp = __pyx_t_5;
 
-  /* "Cpotential.pyx":54
+  /* "Cpotential.pyx":55
  * cdef double nZp = pynZp
  * 
  * cdef int num_fermion_dof = pynum_fermion_dof             # <<<<<<<<<<<<<<
  * cdef int num_boson_dof = pynum_boson_dof
  * cdef double renormScaleSq = pyrenormScaleSq
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynum_fermion_dof); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 54, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynum_fermion_dof); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 55, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_6 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_6 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 54, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_6 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 55, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_num_fermion_dof = __pyx_t_6;
 
-  /* "Cpotential.pyx":55
+  /* "Cpotential.pyx":56
  * 
  * cdef int num_fermion_dof = pynum_fermion_dof
  * cdef int num_boson_dof = pynum_boson_dof             # <<<<<<<<<<<<<<
  * cdef double renormScaleSq = pyrenormScaleSq
  * 
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynum_boson_dof); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 55, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynum_boson_dof); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 56, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_6 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_6 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 55, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_6 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_num_boson_dof = __pyx_t_6;
 
-  /* "Cpotential.pyx":56
+  /* "Cpotential.pyx":57
  * cdef int num_fermion_dof = pynum_fermion_dof
  * cdef int num_boson_dof = pynum_boson_dof
  * cdef double renormScaleSq = pyrenormScaleSq             # <<<<<<<<<<<<<<
  * 
  * cdef double nh = 1.
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyrenormScaleSq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 56, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyrenormScaleSq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 57, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_renormScaleSq = __pyx_t_5;
 
-  /* "Cpotential.pyx":58
+  /* "Cpotential.pyx":59
  * cdef double renormScaleSq = pyrenormScaleSq
  * 
  * cdef double nh = 1.             # <<<<<<<<<<<<<<
@@ -7453,33 +7244,33 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_nh = 1.;
 
-  /* "Cpotential.pyx":59
+  /* "Cpotential.pyx":60
  * 
  * cdef double nh = 1.
  * cdef double nW = pynW             # <<<<<<<<<<<<<<
  * cdef double nZ = pynZ
  * cdef double nt = 12.
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynW); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 59, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynW); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 60, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 59, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 60, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_nW = __pyx_t_5;
 
-  /* "Cpotential.pyx":60
+  /* "Cpotential.pyx":61
  * cdef double nh = 1.
  * cdef double nW = pynW
  * cdef double nZ = pynZ             # <<<<<<<<<<<<<<
  * cdef double nt = 12.
  * cdef double muHsq = pymuHsq
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynZ); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pynZ); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 60, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_nZ = __pyx_t_5;
 
-  /* "Cpotential.pyx":61
+  /* "Cpotential.pyx":62
  * cdef double nW = pynW
  * cdef double nZ = pynZ
  * cdef double nt = 12.             # <<<<<<<<<<<<<<
@@ -7488,85 +7279,85 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_nt = 12.;
 
-  /* "Cpotential.pyx":62
+  /* "Cpotential.pyx":63
  * cdef double nZ = pynZ
  * cdef double nt = 12.
  * cdef double muHsq = pymuHsq             # <<<<<<<<<<<<<<
  * cdef double lHH = pylHH
  * cdef double c2beta = pyc2beta
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pymuHsq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pymuHsq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_muHsq = __pyx_t_5;
 
-  /* "Cpotential.pyx":63
+  /* "Cpotential.pyx":64
  * cdef double nt = 12.
  * cdef double muHsq = pymuHsq
  * cdef double lHH = pylHH             # <<<<<<<<<<<<<<
  * cdef double c2beta = pyc2beta
  * cdef double g2sq = pyg2sq
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pylHH); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 63, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pylHH); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 64, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 63, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 64, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_lHH = __pyx_t_5;
 
-  /* "Cpotential.pyx":64
+  /* "Cpotential.pyx":65
  * cdef double muHsq = pymuHsq
  * cdef double lHH = pylHH
  * cdef double c2beta = pyc2beta             # <<<<<<<<<<<<<<
  * cdef double g2sq = pyg2sq
  * cdef double g1sq = pyg1sq
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyc2beta); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 64, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyc2beta); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 65, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 64, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 65, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_c2beta = __pyx_t_5;
 
-  /* "Cpotential.pyx":65
+  /* "Cpotential.pyx":66
  * cdef double lHH = pylHH
  * cdef double c2beta = pyc2beta
  * cdef double g2sq = pyg2sq             # <<<<<<<<<<<<<<
  * cdef double g1sq = pyg1sq
  * cdef double yt2 = pyyt2
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyg2sq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 65, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyg2sq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 66, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 65, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 66, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_g2sq = __pyx_t_5;
 
-  /* "Cpotential.pyx":66
+  /* "Cpotential.pyx":67
  * cdef double c2beta = pyc2beta
  * cdef double g2sq = pyg2sq
  * cdef double g1sq = pyg1sq             # <<<<<<<<<<<<<<
  * cdef double yt2 = pyyt2
  * cdef double log_s = log(renormScaleSq)
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyg1sq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 66, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyg1sq); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 67, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 66, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 67, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_g1sq = __pyx_t_5;
 
-  /* "Cpotential.pyx":67
+  /* "Cpotential.pyx":68
  * cdef double g2sq = pyg2sq
  * cdef double g1sq = pyg1sq
  * cdef double yt2 = pyyt2             # <<<<<<<<<<<<<<
  * cdef double log_s = log(renormScaleSq)
  * 
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyyt2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 67, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_pyyt2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 68, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 67, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 68, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_10Cpotential_yt2 = __pyx_t_5;
 
-  /* "Cpotential.pyx":68
+  /* "Cpotential.pyx":69
  * cdef double g1sq = pyg1sq
  * cdef double yt2 = pyyt2
  * cdef double log_s = log(renormScaleSq)             # <<<<<<<<<<<<<<
@@ -7575,7 +7366,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_log_s = log(__pyx_v_10Cpotential_renormScaleSq);
 
-  /* "Cpotential.pyx":70
+  /* "Cpotential.pyx":71
  * cdef double log_s = log(renormScaleSq)
  * 
  * cdef double gstar = 0             # <<<<<<<<<<<<<<
@@ -7584,7 +7375,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_gstar = 0.0;
 
-  /* "Cpotential.pyx":71
+  /* "Cpotential.pyx":72
  * 
  * cdef double gstar = 0
  * cdef double nb = num_boson_dof - nZp# - nh - nW - nZ             # <<<<<<<<<<<<<<
@@ -7593,7 +7384,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_nb = (__pyx_v_10Cpotential_num_boson_dof - __pyx_v_10Cpotential_nZp);
 
-  /* "Cpotential.pyx":72
+  /* "Cpotential.pyx":73
  * cdef double gstar = 0
  * cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  * cdef double nf = num_fermion_dof# - nt             # <<<<<<<<<<<<<<
@@ -7602,7 +7393,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_nf = __pyx_v_10Cpotential_num_fermion_dof;
 
-  /* "Cpotential.pyx":73
+  /* "Cpotential.pyx":74
  * cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
  * cdef double nf = num_fermion_dof# - nt
  * gstar -= nb * pi**4 / 45.             # <<<<<<<<<<<<<<
@@ -7611,7 +7402,7 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_gstar = (__pyx_v_10Cpotential_gstar - ((__pyx_v_10Cpotential_nb * pow(((double)M_PI), 4.0)) / 45.));
 
-  /* "Cpotential.pyx":74
+  /* "Cpotential.pyx":75
  * cdef double nf = num_fermion_dof# - nt
  * gstar -= nb * pi**4 / 45.
  * gstar -= nf * 7 * pi**4 / 360.             # <<<<<<<<<<<<<<
@@ -7620,289 +7411,289 @@ __Pyx_RefNannySetupContext("PyInit_Cpotential", 0);
 */
   __pyx_v_10Cpotential_gstar = (__pyx_v_10Cpotential_gstar - (((__pyx_v_10Cpotential_nf * 7.0) * pow(((double)M_PI), 4.0)) / 360.));
 
-  /* "Cpotential.pyx":78
+  /* "Cpotential.pyx":79
  * 
  * # %% Defining zero-temperature potential of the model.
- * cpdef inline double V0(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double V0(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_1V0, 0, __pyx_mstate_global->__pyx_n_u_V0, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_1V0, 0, __pyx_mstate_global->__pyx_n_u_V0, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 79, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_V0, __pyx_t_2) < (0)) __PYX_ERR(0, 78, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_V0, __pyx_t_2) < (0)) __PYX_ERR(0, 79, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":94
+  /* "Cpotential.pyx":95
  * 
  * 
- * cpdef inline double dV0dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dV0dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double a, b, phi2
  *     #if phi > 1.:
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_3dV0dphi, 0, __pyx_mstate_global->__pyx_n_u_dV0dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 94, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_3dV0dphi, 0, __pyx_mstate_global->__pyx_n_u_dV0dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 95, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dV0dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 94, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dV0dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 95, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":107
+  /* "Cpotential.pyx":108
  * 
  * 
- * cpdef inline double mh2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double mh2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_5mh2, 0, __pyx_mstate_global->__pyx_n_u_mh2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 107, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_5mh2, 0, __pyx_mstate_global->__pyx_n_u_mh2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_mh2, __pyx_t_2) < (0)) __PYX_ERR(0, 107, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_mh2, __pyx_t_2) < (0)) __PYX_ERR(0, 108, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":110
+  /* "Cpotential.pyx":111
  *     return muHsq  + 3 * lHH * c2beta * phi**2
  * 
- * cpdef inline double MW2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MW2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_7MW2, 0, __pyx_mstate_global->__pyx_n_u_MW2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 110, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_7MW2, 0, __pyx_mstate_global->__pyx_n_u_MW2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 111, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MW2, __pyx_t_2) < (0)) __PYX_ERR(0, 110, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MW2, __pyx_t_2) < (0)) __PYX_ERR(0, 111, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":113
+  /* "Cpotential.pyx":114
  *     return 0.25 * g2sq * c2beta * phi**2
  * 
- * cpdef inline double MZ2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZ2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
  *     cdef double beta = 0.25 * g1sq * c2beta * phi**2
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_9MZ2, 0, __pyx_mstate_global->__pyx_n_u_MZ2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_9MZ2, 0, __pyx_mstate_global->__pyx_n_u_MZ2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 114, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MZ2, __pyx_t_2) < (0)) __PYX_ERR(0, 113, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MZ2, __pyx_t_2) < (0)) __PYX_ERR(0, 114, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":120
+  /* "Cpotential.pyx":121
  *     return Alfa + Beta
  * 
- * cpdef inline double MZp2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double MZp2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 4 * gBL**2 * phi**2
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_11MZp2, 0, __pyx_mstate_global->__pyx_n_u_MZp2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 120, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_11MZp2, 0, __pyx_mstate_global->__pyx_n_u_MZp2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 121, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MZp2, __pyx_t_2) < (0)) __PYX_ERR(0, 120, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_MZp2, __pyx_t_2) < (0)) __PYX_ERR(0, 121, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":123
+  /* "Cpotential.pyx":124
  *     return 4 * gBL**2 * phi**2
  * 
- * cpdef inline double Mt2(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double Mt2(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_13Mt2, 0, __pyx_mstate_global->__pyx_n_u_Mt2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_13Mt2, 0, __pyx_mstate_global->__pyx_n_u_Mt2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 124, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_Mt2, __pyx_t_2) < (0)) __PYX_ERR(0, 123, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_Mt2, __pyx_t_2) < (0)) __PYX_ERR(0, 124, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":126
+  /* "Cpotential.pyx":127
  *     return 0.5 * yt2 * c2beta * phi**2
  * 
- * cpdef inline double dmh2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dmh2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 6 * lHH * c2beta * phi
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_15dmh2dphi, 0, __pyx_mstate_global->__pyx_n_u_dmh2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[7])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_15dmh2dphi, 0, __pyx_mstate_global->__pyx_n_u_dmh2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[7])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 127, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dmh2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 126, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dmh2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 127, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":129
+  /* "Cpotential.pyx":130
  *     return 6 * lHH * c2beta * phi
  * 
- * cpdef inline double dMW2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMW2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * g2sq * c2beta * phi
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_17dMW2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMW2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[8])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_17dMW2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMW2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[8])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 130, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMW2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 129, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMW2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 130, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":132
+  /* "Cpotential.pyx":133
  *     return 0.5 * g2sq * c2beta * phi
  * 
- * cpdef inline double dMZ2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZ2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_19dMZ2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMZ2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[9])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 132, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_19dMZ2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMZ2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[9])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMZ2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 132, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMZ2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":135
+  /* "Cpotential.pyx":136
  *     return 0.5 * (g1sq + g2sq) * c2beta * phi
  * 
- * cpdef inline double dMZp2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMZp2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return 8 * gBL**2 * phi
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_21dMZp2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMZp2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[10])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 135, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_21dMZp2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMZp2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[10])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMZp2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 135, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMZp2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":138
+  /* "Cpotential.pyx":139
  *     return 8 * gBL**2 * phi
  * 
- * cpdef inline double dMt2dphi(const double phi) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dMt2dphi(const double phi) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return yt2 * c2beta * phi
  * 
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_23dMt2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMt2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[11])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_23dMt2dphi, 0, __pyx_mstate_global->__pyx_n_u_dMt2dphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[11])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMt2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 138, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dMt2dphi, __pyx_t_2) < (0)) __PYX_ERR(0, 139, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":143
+  /* "Cpotential.pyx":144
  * 
  * # %% Defining thermal corrections to the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double Vtherm(const double phi, const double T) noexcept:
+ * cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_25Vtherm, 0, __pyx_mstate_global->__pyx_n_u_Vtherm, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[12])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_25Vtherm, 0, __pyx_mstate_global->__pyx_n_u_Vtherm, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[12])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_Vtherm, __pyx_t_2) < (0)) __PYX_ERR(0, 143, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_Vtherm, __pyx_t_2) < (0)) __PYX_ERR(0, 144, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":162
+  /* "Cpotential.pyx":163
  * 
  * # %% Defining thermally corrected potential of the model.
- * cpdef inline double VT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double VT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return V0(field) + Vtherm(field, temp)
  * # end: Defining thermally corrected potential of the model.
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_27VT, 0, __pyx_mstate_global->__pyx_n_u_VT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[13])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_27VT, 0, __pyx_mstate_global->__pyx_n_u_VT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[13])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 163, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_VT, __pyx_t_2) < (0)) __PYX_ERR(0, 162, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_VT, __pyx_t_2) < (0)) __PYX_ERR(0, 163, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":169
+  /* "Cpotential.pyx":170
  * # %% Defining derivative with respect to the field of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdphi(const double field, const double T) noexcept:
+ * cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
  *     cdef double T2 = T * T
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_29dVTdphi, 0, __pyx_mstate_global->__pyx_n_u_dVTdphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[14])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 169, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_29dVTdphi, 0, __pyx_mstate_global->__pyx_n_u_dVTdphi, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[14])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 170, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dVTdphi, __pyx_t_2) < (0)) __PYX_ERR(0, 169, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dVTdphi, __pyx_t_2) < (0)) __PYX_ERR(0, 170, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":185
+  /* "Cpotential.pyx":186
  * # %% Defining first derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double dVTdT(const double field, const double T) noexcept:
+ * cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_31dVTdT, 0, __pyx_mstate_global->__pyx_n_u_dVTdT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[15])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_31dVTdT, 0, __pyx_mstate_global->__pyx_n_u_dVTdT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[15])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dVTdT, __pyx_t_2) < (0)) __PYX_ERR(0, 185, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_dVTdT, __pyx_t_2) < (0)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":208
+  /* "Cpotential.pyx":209
  * 
  * # %% Defining second mixed derivative of thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdphidT(const double field, const double T):
+ * cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_33d2VTdphidT, 0, __pyx_mstate_global->__pyx_n_u_d2VTdphidT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[16])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 208, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_33d2VTdphidT, 0, __pyx_mstate_global->__pyx_n_u_d2VTdphidT, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[16])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 209, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d2VTdphidT, __pyx_t_2) < (0)) __PYX_ERR(0, 208, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d2VTdphidT, __pyx_t_2) < (0)) __PYX_ERR(0, 209, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":234
+  /* "Cpotential.pyx":235
  * # %% Defining second derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+ * cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_35d2VTdT2, 0, __pyx_mstate_global->__pyx_n_u_d2VTdT2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[17])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 234, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_35d2VTdT2, 0, __pyx_mstate_global->__pyx_n_u_d2VTdT2, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[17])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 235, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d2VTdT2, __pyx_t_2) < (0)) __PYX_ERR(0, 234, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d2VTdT2, __pyx_t_2) < (0)) __PYX_ERR(0, 235, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cpotential.pyx":266
+  /* "Cpotential.pyx":267
  * # %% Defining third derivative with respect to the temperature of
  * #    thermally corrected potential of the model.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+ * cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
  *     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_37d3VTdT3, 0, __pyx_mstate_global->__pyx_n_u_d3VTdT3, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[18])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 266, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_10Cpotential_37d3VTdT3, 0, __pyx_mstate_global->__pyx_n_u_d3VTdT3, NULL, __pyx_mstate_global->__pyx_n_u_Cpotential, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[18])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 267, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d3VTdT3, __pyx_t_2) < (0)) __PYX_ERR(0, 266, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_d3VTdT3, __pyx_t_2) < (0)) __PYX_ERR(0, 267, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "Cpotential.pyx":1
@@ -7976,31 +7767,31 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 9; } index[] = {{1},{14},{1},{10},{3},{3},{4},{3},{20},{1},{2},{2},{2},{6},{18},{6},{18},{7},{10},{7},{8},{8},{9},{8},{7},{5},{7},{8},{3},{4},{5},{8},{4},{4},{3},{13},{5},{3},{8},{3},{10},{5},{2},{2},{3},{8},{2},{13},{15},{5},{10},{3},{3},{4},{8},{5},{6},{6},{6},{5},{5},{7},{4},{4},{5},{15},{17},{15},{3},{12},{5},{12},{13},{12},{10},{4},{4},{8},{1},{6},{3},{194},{118},{118},{12},{309},{178},{241},{392},{21},{19},{23},{19},{15},{23},{19},{23},{23},{27},{79},{122},{90},{72},{123}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1387 bytes) */
-const char* const cstring = "BZh91AY&SY\017\217\222\263\000\000\366\377\377\376\377\377\205\377\365\177\260\275\367\177\325\377\357\377\340@@@@@@@@@@@@@\000@\000P\005,\3606\315-&9\272%\267:\022)M\024\317S\024\364\364\2231\033!\032\236\206S\324\364!\241\240i\240\006\200\000\032\001\246\2320\202RI4i\352=C6Bj4\315OPh\000\0004\000\000\000\000\000\000\001\"HM\022i\246OM=C\322M=\004h\320\001\240\r\006\200\001\240\003L\232`A\246\207\000\000\003@\000\006F\206@\000\000\000\00022\000\000\310\022PC&\223\002\214\204\310z\247\247\252oI\352\236\230\220\332#h\002\030!\220\003!\243\324\315&\320\324g\203\005D\222\211Zl\272\036D\332\364\303\265\354\346C\006\030P\363\275\335\323\364\220\330\014PA\266\226\3427X\357\367h\240To\002\017\363m&\330\302i\211\251\336\245\037\333\006B\261A\274X\235\n\323\311,YS\020\215\361\244\2311\224\205\226\262\367\345\022#\003\002\374\304\213\004\300\246\324\016A:V\205\344\021\004^NN\211\240\365`\243KA\r\262\016\0076\024_\265\273\2208\3201\035dF75+\213\207\211\302\030\025\004\311\\\r`=<p;\026\235\004\343Eq\026\037 p\203\306\243\247\305\352\375O\357\374i@\347zK\252\025\245\2330\375\377\237^\200\326\301\225\327\352)|\304c\027\276\303(,\210\271%\252%\254\030\005\3501\\[s\242(\302\032\270\005AQ\321\230\304<\210wEC\207#\3519%R%\251\340$\025\305*0$\003\200\210\210\251\222\212\257\024d\361x<\321\250\310\2269\216\270\347\355\206@\274\266\317q\302G\254\007\254\237,\215\266\377v\001\215\026\351\303p`K\013X\236\334@@9\352r\261z@\244\221JE\n\223\004Q>?\350\250\353\033\204\304\200\220H%\003\241p\263I\314\347k\314\3611\201!RR\253,\003\016\031\023W^-]\025\215\340n\251\3004h\312\177\322x\036\236\022c\214\324\322U\0132cfjFG\034\006\247N\324y\010\336\265\202\346VVg.\214V\365_\027@6\247\305\300\350R\274S\342xH\036XQ\315\351I\255nS\327:*bE@\312Y\217\3331\311\325i]\3463{\034\224\037A\203 \320\335\003s1\266-\336\211\357\3133\237\306\032\372\305\3422\033\304DEh\305K\001oW\r|%\034U\302(\027\221\026\277\"j\212\231O(Z\234O-\343^\307\010!\271\320m\305\333\007\n\374'\242\003>\310\375\272\341\203}\237@@\342#F""\264\253+\266\214\024-\005^\355P8rb\253\021xf\311x\202\t\357>\345\253\232q\302\021S\341\252\252\350\336\013D\306\275\200\205\333\260\247\252\333\320\226\221.\224\241 V0!g'\003\3738\013/7\223n\201t$\005\253FpS5\340\252\213\241|\355\305@O\220\"FM\210\207y@Z\211\004U|LJ\232\034Z\305z\032\020epA\321\206\354\3172\262MB$\nES\34276\035a0\030=\214\275\016\347\r4\207\023\210\274\265F\001*BpL\322\224\000\237\214\262\231b\201\227L\371w\333FHa{&\334\306-\334\004\3067>|\331\234\033\303\323\326\316\024r\2662\014L\030\202\271\250\026pU\002\253\237\235V\025\2163\354U`\264\354\036\034\275\375\273\006\232i\221 \336s\032`\014\\\262\004%\006D\321X\361\311m\021U@\322\200rc\243`Idd\202\330\221E\375\341h\262p\220\223\334\020\225F[\210G$\251\"\206\030\212\374gf*K\304\351bv\263AV\302h\202L]\243\342\374.\336\244\252\236\177\331viMc\326i\247\350G\306\351\357\206\313\005\007\364 #\n\260\232\017j\334\334m\277\020\020\251\323\332\027\2150\201\307\274\215R\346\346\211\245\331\223\237\304V\2305\255\316\017cQ\230\331(\206\301\343\232\243\256\021\224\223*\026\312_f\265\321[\026\322\356\321$L\033\020\031\013M\261\267\020A\214\202\356\330\366\202Ep\361\204\320\306\252\026\356\222j\005\210\226++\300\313\254&Wby\235\372\373\346\336\237a\320]\302\206m\371\210-f\220\326j8\331e\227\336\376\264\242.9esB\003\277(\264F)\226\210\302_\2026-!\214\255`\261\217u\203$gc\245\\5\010\255\230\252\346i\314\034\025\\*\n\240\250\251\342fj@B\372@\245\214\024\017\252\017\326\005\007\221(=<|i\217[\217-l\030\202\311\256\316d\025\234\353:B\345)\027DUl\310\252\303\200\330\276)\021\210\323\300)\203z\325J\304\241\222\356\230\313\303\335\357\205\305\226\256F0\032\335\360\330.D\201\201\304D\2566\231\213\213\215@\275\200\313C\241\265\323\263x\311*\366m\027<\250c\201\374FSD\372\343t\027\355\374[_s\217\236\317?b\342\307\340\020\264\260\231*\363$\214\206J@\3450\022\220hK8\242)\300\215\374*G0\236\244\346\212J\350\270}8\260\377\305\334\221N\024$\003\343\344\254\300";
-    PyObject *data = __Pyx_DecompressString(cstring, 1387, 2);
+    const struct { const unsigned int length: 9; } index[] = {{1},{14},{1},{10},{3},{3},{4},{3},{20},{1},{2},{2},{2},{6},{18},{6},{18},{7},{10},{7},{8},{8},{9},{8},{7},{5},{7},{8},{3},{4},{5},{8},{4},{4},{3},{13},{5},{3},{8},{3},{10},{5},{2},{2},{3},{8},{2},{13},{15},{5},{10},{3},{3},{4},{8},{5},{6},{6},{6},{5},{5},{7},{4},{4},{5},{15},{17},{15},{3},{12},{5},{12},{13},{12},{10},{4},{8},{1},{6},{3},{194},{118},{118},{12},{285},{178},{225},{352},{21},{19},{23},{19},{15},{23},{19},{23},{23},{27},{79},{122},{90},{72},{121}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1374 bytes) */
+const char* const cstring = "BZh91AY&SY\001ov\330\000\000\375\377\377\377\377\377\304\376\365\177\264\277\367\177\373\277\357\377\340@@@@@@@@@@@@@\000@\000P\005\017\005\002\225#Sp\200\341$Q$\323S\364\332\207\211\033)\246\324\361\023D\3645\t\247\246\240= ha4\364F\201\243\324i\223\315\010f\220JE'\251\265<Q\352y\252m@\007\251\351\r\000\000\000\000\000\000\000\000\000\000bR\200\000\003\324~\251\352h\000\001\240\032\000h\320\006\200\006\201\240\036\220\r\003\200\000h\000h\003@\000\006\214@\000\320\000\000\000\000\320\001$@\"M\223S(\365\033B\023\312y@\036\243M\006\200\000\000\000\000\032\001\232\215\224\250\030\026yf6\232\215<\316\024\314\274\357\366\376\373o\213q\363?6\311\220\346\347\\\251\0200\034\316\224\201v\300\231>\342\345\010\0064T\245\017\367\272\0109\230f\023\003\004\347:\334R\310\270z\233\352\261 \205su\tQDts\214\t\210\272\340\020\354\270W\017<\036\003\341\241\031\266\205\236\375\tAML1\025)\2210\253\254\342\264L\254\251 D\260\234\002\017~\0272;\376\200r\242\t\201\321\346\242\265\332q> \302\332\302)\020\026d\246\211\243\020\212!'\221\211\236$\266\210\242\236@u\377p\260\020!\253F\367.O\344\365\361\271\232\240\203\220\210\216\"]\010\036\276/O6 \273+Z\265\220\264dZ\326\214p6%\212[\021\261#sl3ba\214*\0252\270\030\006.\333\221\323\210\341\353\032\234\366\003\177\233Fe{\2430V\251C\"\364\210%A*\nH\312\250\316\227\265\361\331\026\n\027\256x\334Zg\303\276}\207t\237\210\007\320Ks\260\314\314\337\342\351\20556wZ\rJ8004\262hh\256\374@\210+P*P\224\010P<\243\301%T\252\257\242\375C\217\001u\236\363\253\322\224D\314\027\212\353\221v\035\253\261#\373k\357\263\017\331}gdq\306\260v\311\344Yv\211r\235\034\214\r\006\345\265T\031r>E\216\311\005\227\031C\006>W\346\211\034\364\355\327\251\251>\033P\327\333l\275\300\372\354C\320\331\231\373E\254\261\013\302&\0058?\013\335\337\204\356M\031\231#05\315\003\233\314s6&\223\306\323eX\320\320\325p\344\003\305\3438\273\013v\017\016P\327\3201\021\266r\n\300Y\036\002\344.\017\202\305\205\253\332\305op\263\216\330B\345(\207{\255\253f\314F9E\331\312\332m\327\2538\035\014\320vf""}\312\0323\204\246\341\307a\276_\3202\277\216`\343;\277\243\272-\275\325\247fHT\251\252\220\r\355(d\204\2761\300_\035\005\206\256\255z\260\347;\303k\242E\260\024\027\216\354\300\367\367\313\212\014\375\326f\257Z\310]3MP\320\013ga\nd\316s\300\004\355r-\371\234\001\000.\270\343\n\307\250\032\347\270\027\266\227\326\004\266\010\201\275Gv\352'\013\236\000\372\357\"B\263g\273\244\336_\222\347W84\3655\245\025b3D\001@\327.\2134ug\t\001\267\026l\221\016\260\346\222\004\304db\255P\276\340\230&\322\353`O\373\217\270\355\013ds\013\313\345\313\245m\220\251\253\230\204\272`\212]\234\331\262\027ab)\010\256\r5\331\275\254d\303 \214\303\210J\365\304^r-\332\336-W\221\r\356\277\205\261\335q\241A\225\002\340\022\002(\251\220l1b\025\201#N\")\320Z\200\247\205\203\20052BQdJ\235\2641\006\014eeUI\033\342\016Nc\350H\320\360\365s\325\0300\302\222\311\344Izp\002\231\202\027r\006\027\313\364~\255\337h\377\2704\354{\0149\274\r\016o\220\341M\302\217\343\321\2600\"R\226;^'\315\003\024\300e0\010K\236I)$\206\177>@\020\224\030&a\320\036\360\016\231\034l \310iN\355\201\021\004_\2128\320\rv\223\314X\004\343'\2743$\306\350\024\037\006\310\036\264Dq\344D\010\030X\352\317\316\020\361\364`\"\036B\2033\007\023\000HL\014!\001\0072p(\244l\001\221\354\030\000\377\332\005\311\007w\234u5\305<\35579\344\354w\231B\217\270\243W\026\261D\001\361\027R\352\274\340\314bf=\237\r\025\321Bc]\314T\024\354\275\341l\261GR>zF\032k\305\324\266\246Jwwrx\025\301[\017D\273\226\315\321\267\343\303\376[M\006\035\037J\031F`yo\365I*%Ef<m\304\253\224\245\025\025\032\212]>\004k\252\306\267\"\246\222T\355\034\214c*#X\017\\\214\035\001Lj\232t\216\3200vzi\036\244Sle\273*>0\221\201\273\324\204\241.X\302\364zXoh\273,\244IuZ\355\215\271\026\206\306\263`\212,\023\316\260O\243\264\246\317\221\014\234\324\010\037f%~\370\\\273W\234 \344\016\377\027\337\307\032\372v\307X\326&F\373\032\3656\033\000\320\240\020\200=I\275ZT\035\211\022u\007\025\026z@\234\232\277\370\273\222)\302\204\200\013{\266\300";
+    PyObject *data = __Pyx_DecompressString(cstring, 1374, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1258 bytes) */
-const char* const cstring = "x\332\255TKS\333V\024\026\306\214\241\245I0\0206\235\006\014M\332N\207\301\262\033\246\335t,3\r\355\204Nd\313v\307\223\341F/\033MlI\226\256\010\332\261\364RK-\265\324RK-\265\364RK/\371\t\374\204\036=\014\330<\362\2300\326}|\234{\236\3379\273UU\301\242\214%\266\267\253\232g\177^_\217Z\344Q\033~*y\204I\204\336\230g\360\035H<F\377\212g\270&v\030\206o\3565\231&>\021\265>\253\2332/)\273\274\242)\006\226dQ\347IN\304,\337\2033\222d\2045\226\0279\226\177/\220MF`\310xSO$\201\021J\021P\022\300`\014\200\325tW\323\003N\366\346^\262\201\264\220>\356\237\304\377\002C\360kv$\261' \3241d\036\241nQ\037tI\370\250\327H\322\321\225c\022\026\373z\357\360\020\241>\013~!P\001\213\"\030=\021v\343P\037\310-\271-\267U\204d\266\017\230\254\312F\037q\212\256\310HP:\321\245\003\021KWW\325TY\rD\261\250\351\340\214\252\250\252\311\360\252\231d@5'KS5#\247`%\343\225z\255\232\340\210j\306VUSn\301\327\216?Xn\332L\2567\254\252\246&\312\212\326\257\363lO\254\303\333S\204\240|\210gU):\231Q\311\006\006\333KB\230\022FH\027q\032\033\234\004\261\303\032=\254\0174\014\231\201\250\261\250c\204NO\331\236!\352\240HP\014\256'n\376\224\356\274\"\353x\363\327\315\231\253$\343\315\304\007\375\275\244\"A\322U\026\363'?\023\311\337=J\036z\325d\210\204[DJ\031\342\2323DJ\032\"f\003\221\322\201h\356\021)K\210\t5\210h\377|\343\377p{\300Z\250\250\252\364X,\n\000\024g\001r\026(M\001_b\2653k\2653k\2653k\265s\227U\242\253cV;\237\273\310\256[\307\016\351\320c8\304K\315\322\354\225qv\315\252\214\263\271\363\323am8\030/~7d\254\274EZu{\336&\355\232\2559\253\016\025>\177\351\261\036\366\213\376\253\200\014\230\321\312xqyH\r\005k\313\332\267\267c\251<\250\256\273\231\360\227?\374-\277\354\017\202\\\240\215\326F\364\265\344K;\017\032\353N\306)8UGs\363.\351\326\275LHR\301VP\016\006\243\334H\013\351\332\345\367\304\322\243\257\351\004\204\370\355\220\204\350t\253`U!\346U\233\262\271\330\r\312\021\334\202[u5o\325\243<\336\317\373\244_\363\265 \017\006j\301\340\201\244\255\203o\031{+\315\336\322pmX\2672\261~\335.\200~\301)\204;e\257""\3421\376\212\377\002\024B\200\343\354\342p>\366D\203\350J\026gg\355\212\335\232\215\214\276\314\023\013\313Sr\223,D\3611q\342j\256\356\025\274\252\247M\371L\237\317\215\177x6\3764\247gJ\376{\354K\325\031\270\031\310\t\345\n^!,\037\004\225(\323\243\347\341\033:\244\033a\2439]\317\"<\272U\236\277\240\236\305\313\265I\031?AqmR\242/\010\370\343%z0\354\222\305\307\274|\210dU\240\316v\2546\222d\300\2532D\223s\265\260X\tV\202\235\200\r>\214\270\360\r\0232\215\273\370\276\035\221\362v\354/B\272\036\326[a\353\277\317~\304\\\356L\322\3735\003\240o\266\nuG\035J.\347e\356!^\374\224\036v\301\316\251M\333]\347\n\274\3267w\033\212L\334\220\304\320\366-h 6\201\312@\211\215\250z\327\32750\360\001\032x>*\3725\274\016\272r\340\352\312\004\322\255\037!\340\247\000m@\"S\005\277A\227F\360F\234\341\2323H\340\375\324\231,X\356\002\254C\342+\t\267nN\311\244\317\347c\212f&}\356\374\355\322n\327\253\205\373\257`\210eG\225Q+d\232a\263u\371M\324\307\373\361|*\330\323\352n\317\217Z\370\370\231=p\262N\305iD\326\243\327O'\314^\032\256\002A\270x\304P\026\233R}\032\345\022\205\223\354&\365^MRy\271L,,\236\343\250@\t\037\006\326\\t8H\337v\"\261\213\305\307q\372A\344\211\225\005\224\2771\261)\207s\2630*\r\030\224\035\237\362\331\213\245'\326\334\264\346\334#\340p\001\002\312%\212\352i\222\2704\331FL\346m\230\211y\277\344\263\276\021P\301D\3178\273a\031 +B\300-\220\343\275\274W\274\027\304v)\006\351\344\022\221\324\000\027E\030\024\r\240'\345q\376\002\22032 \216J\243n\330\2006k\207\355\267\341\333\343\360\370]\370\216\235\220a\353\177Y7[m";
-    PyObject *data = __Pyx_DecompressString(cstring, 1258, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1243 bytes) */
+const char* const cstring = "x\332\275TKO\343V\0246\301\014\3202\0172a\350b\244B\350\210i\205\0201CQ\253JU\002mi5\214\232\304$C\320\314\225\237\301\232\304v\354k\212w,\275\364\322\313,\275\364\322K/\275\3642K~\002?\241\307\217@\222\002\242\035\251Q|\037\307\307\347\373\3169\337\275\233{\252\202\005\031KLgS5\317\177\276\331\0366\251\303\026\374U\352\020S\010\375i\236\303\263/q\030\275\023\316qM\020i\232kl5\350\006>\025\264.\243\2332')\233\234\242)\006\226dA\347(V\300\014\327\2015\222d\2045\206\023X\206\373\304S\r\232\247\251dRO%\236\346\267c\3036\017\200\211\001P\263Y\315\0268\235\033[\351\004\336|\366q\3674y\005@\360o\210\222\320\341\021\022\r\231C\250]\322{m\n\236\312[$\351\350\232\230\204\205\256\33698@\250\313\000/\004!`Px\243#\300l\034\350=\271)\267\344\226\212\220\314t\301&\253\262\321E\254\242+2\342\0251\336\210\220\261t\275UM\225\321\300\025\013\232\016dTEUM\232S\315\264\002\2529\034\032\252\031\223\202\221J\306\312[\325\004\"\252\231\240\252\246\334\204\247\225<0\214b\246\333\021T\325\324\004Y\321\272u\216\351\010u\370\366\014!h\037\342\030U\212Wf\334\262\236\301t\322\024\306\234\021\322\005\234\345\006+^\020\031\243\203\241*\2201\026t\214\320\331\031\3231\004\035\202\360\212\301v\204\225\327\331\314)\262\216W6V&\266\222\214WR|\375\223\244\"^\322U\006s\247\337\022\351\357\216 \367}\325\240\211TWD&\027\342F/D&\030\"Q\002\221I\201hl\021\231B\210\241,\210x\376\367\340\177\260[\240X\350\246\252t\030,\360`(M\032\250I\303\366\230\341\277\240\212\223\250\342$\2528\211*\336\206J\264u\314h\027S\227\344\222\375\261O\365\253\003X$C\315\326\234\305\001Y\260\313\003r\366\342\314\252Y\275\301\334c\213\266\3636\005/u\247\030\275\334p\313.\355-z\353~\336\177\343\303\373\005\253b\361\366\252\275\353\024\235\212\303F+[\336\224W\360\252^\333\257\3718(\305\036{\026\266K\366\257\211\007\327\317\003\350\221[\2146~\362\313>\035,\006\353a>,]\275$\346\237|\016Vo@\306\357Y{\032\"\324\235\234\263\346\324\034-A\253\365\261K\271u/\347\255y5O\367\213~\305g\203\\P\014*\001\033>\n\271\250Z\217\352G\321\321\373\350}+j""\235\334S\234\245$\364jV\245y\253\000U\322\200\364\266\315F_\275v\247\334\202[u\333\200\202\375\322\200\234\263rV\361\206\364xJ\245\253<1\3638\241\234\263\213\366\036\000<\217\323\352\347\372\305~\245\317\273E\267\342\262\336\264Gyu?7FZ\014\367B-!\335\210\032@\372\370\301\214'\372\372\203Sv\232\000\306\272\271\350\273\037\375\325\270\316\301\243\200\tp8\326\271Ug{\264\336\"t\256zU\030v\354\316(\327=\371_\022\2747Sh\020\274\274]U{\226\236\361+8U\247\335\257E\353\273^\317'!\313&\220\341\303\325\033\355}\357\344\035\312\251'9\354\217\346;\033ha!\254>\320s\361\352\233a\365>\203\0313\252\371\332-\365\335s5/\377\260\372\016\310/-\312\252Zm\010t\226\200U\207\306Z\302\242\002<\247\376i\232\206$G<10i\002\013&5\275\201\323\261\034w\345f[\000\200\277\200\345t\334\314\033\363\022\304\232\205\003\27384\351\366+\310\350\005\230\226\335\234\233\005\330\001)\305\346eHr\r\016v/5\357fdH@\206*\365u\310\275\234jf\364V\213\317k\035\212\225\225\034\234y(\325\357\351\221\215v\177\013z!\031\226\303fDCY\232W_\0203\013\020:\275p\306\303\335r\017DO\277vz}\262_\216o7\267\034\177\375b\250\330y\353\371\3659\250\330L&\341q+\233\006\034Vw\355\272\241P\312\253\005bf\356\002\307\rJe\321\263\247\342\305~\366\255\030\273]\316=M\312\017.\317l\022\254\334\210\002\343\323I\202\036\014\257\002\307\267\3423\227\363\317\354\251\361\310\263O@\270EHh6\rT\317\212\304f\3056\340\274\362p\207\322 \320m\237\361\215X\202Y\234\001\271l\033\340+@\302M\360\343@w\245;\215\030\356\023!-M\274\241\034\032.\352\035h\363\253L\260G \327_\202|\260\023N\207\273Q\215\216\350f\324<\216\216O\242\223\017\321\207\217C)\254\376\r\234r29";
+    PyObject *data = __Pyx_DecompressString(cstring, 1243, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (2807 bytes) */
-const char* const bytes = ".Cpotential.pyx?CpotentialMW2MZ2MZp2Mt2__Pyx_PyDict_NextRefTTcV0VTVthermasyncio.coroutinesc2betacline_in_tracebackd2VTdT2d2VTdphidTd3VTdT3dMW2dphidMZ2dphidMZp2dphidMt2dphidV0dphidVTdTdVTdphidmh2dphietaetaVfield__func__g1sqg2sqgBL_is_coroutineitemslHH__main__mh2__module__muHsqnWnZnZp__name__npnum_boson_dofnum_fermion_dofnumpyparametersphipoppyTcpyc2betapyetapyetaVpyg1sqpyg2sqpygBLpylHHpymuHsqpynWpynZpynZppynum_boson_dofpynum_fermion_dofpyrenormScaleSqpyv__pyx_capi__pyyt2__qualname__renormScaleSq__set_name__setdefaultsqrttemp__test__vvaluesyt2double (double const , double const , int __pyx_skip_dispatch)\000\000\000\000\000\000\000double (double const , int __pyx_skip_dispatch)\000\000\000\000VT\000Vtherm\000d2VTdT2\000d2VTdphidT\000d3VTdT3\000dVTdT\000dVTdphi\000V0\000dV0dphi\000dmh2dphi\000mh2double (double const , int __pyx_skip_dispatch)\000\000\000\000Jb0_interpolated\000Jb1_interpolated\000Jb2_interpolated\000Jb3_interpolateddouble (double const , int __pyx_skip_dispatch)\000\000\000\000Jf0_interpolated\000Jf1_interpolated\000Jf2_interpolated\000Jf3_interpolateddouble\000gstar\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2202\220S\230\003\2302\230R\230r\240\023\240B\320&6\260a\260t\2701\270G\3002\300T\310\021\330\010\014\210B\210d\220!\2207\230#\230R\230r\240\022\2402\240S\250\002\320*:\270!\2704\270q\300\007\300r\310\024\310Q\330\010\014\210B\210d\220!\2206\230\022\2302\230S\240\002\240\"\240C\240r\250\022\2502\250S\260\002\3202B\300!\3004\300q\310\007\310r\320QR\360\034\000\t\016\210T\220\022\2202\220S\230\003\2302\230R\230r\240\023\240B\320&6\260a\260t\2701\270G\3002\300T\310\021\330\010\014\210B\210d\220!\2207\230#\230R\230r\240\022\2402\240S\250\002\320*:\270!\2704\270q\300\007\300r\310\021\330\004\013\2102\210R\210s\220\"\220C\220r\230\023\230B\230b\240\002\240\"\240B\240d\250\"\250C\250r\260\023\260B\260c\270\022\2702\270R\270r\300\022\3002\300R\300q""\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\t\210\024\210S\220\002\220\"\220C\220s\230\"\230B\230d\240\"\320$4\260A\260T\270\021\270'\300\022\3004\300q\330\004\010\210\003\2102\210R\210r\220\022\2203\220b\230\004\230A\230W\240B\320&6\260a\260t\2701\270G\3002\300Q\360\022\000\005\014\2102\210R\210r\220\022\2203\220b\230\003\2302\230R\230r\240\022\2402\240T\250\022\2502\250R\250s\260\"\260C\260r\270\022\2702\270R\270r\300\022\3002\300Q\200\001\330\036\037\330\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2209\230A\230W\240C\240q\250\002\250\"\250B\250d\260\"\3204D\300A\300T\310\021\310&\320PQ\320QU\320UV\330\010\014\210B\210d\220!\2206\230\022\2301\230A\230R\230r\240\023\240B\320&6\260a\260t\2701\270F\300!\3001\360\024\000\t\016\210T\220\022\2209\230A\230W\240C\240q\250\002\250\"\250B\250d\260\"\3204D\300A\300T\310\021\310&\320PQ\320QR\330\004\013\2102\210R\210r\220\022\2203\220b\230\003\2302\230R\230r\240\022\2402\240T\250\022\2502\250R\250s\260\"\260C\260r\270\022\2702\270R\270r\300\022\3002\300Q\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2203\220c\230\022\2302\230R\230r\240\023\240B\320&6\260a\260t\2701\270G\3002\300T\310\021\330\010\014\210C\210s\220#\220R\220r\230\022\2302\230T\240\022\2404\240q\250\007\250r\3201A\300\021\300$\300a\300w\310b\320PT\320TU\330\010\014\210B\210d\220!\2206\230\022\2302\230S\240\002\240#\240S\250\002\250\"\250B\250d\260\"\3204D\300A\300T\310\021\310'\320QS\320SW\320WX\330\010\014\210B\210d\220!\2206\230\022\2302\230S\240\002\240#\240S\250\002\250\"\250B\250d\260\"\3204D\300A\300T\310\021\310'\320QS\320ST\360$\000\t\016\210T\220\022\2203\220c\230\022\2302\230R""\230r\240\023\240B\320&6\260a\260t\2701\270G\3002\300T\310\021\330\010\014\210C\210s\220#\220R\220r\230\022\2302\230T\240\022\2404\240q\250\007\250r\3201A\300\021\300$\300a\300w\310b\320PQ\330\004\013\2102\210R\210s\220\"\220B\220b\230\003\2302\230R\230r\240\022\2402\240T\250\022\2503\250b\260\002\260\"\260C\260r\270\022\2702\270R\270r\300\022\3002\300Q\200\001\330\004\013\2102\210Q\210g\220R\220v\230Q\230g\240Q\200\001\330\004\013\2102\210R\210s\220\"\220B\220b\230\001\200\001\330\004\013\2102\210R\210s\220\"\220B\220b\230\003\2302\230Q\200\001\330\004\013\2102\210R\210t\2202\220W\230B\230a\200\001\330\004\013\2104\210r\220\027\230\002\230!\200\001\330\004\013\2104\210r\220\024\220R\220w\230b\240\003\2402\240Q\200\001\330\004\013\2104\210r\220\025\220b\230\007\230r\240\021\200\001\330\004\013\2104\210s\220%\220r\230\026\230r\240\027\250\002\250!\200\001\330\004\013\2105\220\002\220%\220r\230\027\240\002\240#\240R\240q\200\001\330\004\013\2107\220\"\220B\220b\230\004\230B\230g\240R\240s\250\"\250A\200\001\340\004\025\220R\220r\230\021\330\004\024\220A\330\004\t\210\024\210S\220\003\2203\220b\230\002\230\"\230B\230d\240\"\240I\250Q\250g\260R\3207G\300q\310\004\310A\310W\320TV\320VW\360\n\000\005\014\2107\220!\2207\230\"\230A\200\001\340\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\t\210\024\210R\320\017\037\230q\240\004\240A\240U\250\"\250A\360\n\000\005\026\220^\2402\240Q\330\004\t\210\023\210B\210b\220\002\220\"\220B\220a\330\004\025\220Q\330\004\t\210\023\210B\210b\220\002\220\"\220B\220b\230\002\230!\330\004\013\2102\210R\210s\220#\220R\220r\230\023\230B\230a\200\001\360\014\000\005\010\200t\2102\210Q\330\010\014\210C\210q\220\001\330\010\014\210D\220\002\220\"\220B\220f\230B\230a\340\010\017\210t\2202\220Q\330\010\020\220\004\220B\220c\230\022\2302\230S\240\002\240\"\240B\240b\250\004\250C\250u\260B\260f\270B\270a\340\t\020\220\001\200\001\360\014\000\005\010\200t\2102\210Q\330\007\016\210d\220\"\220A\330\007\017\210t\2202""\220S\230\002\230\"\230B\230b\240\002\240#\240R\240u\250B\250d\260#\260T\270\022\2703\270a\270u\300B\300a\340\t\020\220\001\200\001\330\004\027\220u\230B\230e\2402\240W\250B\250c\260\022\2601\330\004\027\220u\230B\230e\2402\240W\250B\250c\260\022\2601\330\004\027\220t\2303\230e\2402\240Q\330\004\027\220t\2302\230R\230u\240B\240e\2502\250U\260\"\260B\260b\270\005\270R\270u\300B\300e\3103\310g\320UW\320WZ\320Z\\\320\\^\320^`\320`a\330\004\013\2105\220\002\220!";
+    #else /* compression: none (2721 bytes) */
+const char* const bytes = ".Cpotential.pyx?CpotentialMW2MZ2MZp2Mt2__Pyx_PyDict_NextRefTTcV0VTVthermasyncio.coroutinesc2betacline_in_tracebackd2VTdT2d2VTdphidTd3VTdT3dMW2dphidMZ2dphidMZp2dphidMt2dphidV0dphidVTdTdVTdphidmh2dphietaetaVfield__func__g1sqg2sqgBL_is_coroutineitemslHH__main__mh2__module__muHsqnWnZnZp__name__npnum_boson_dofnum_fermion_dofnumpyparametersphipoppyTcpyc2betapyetapyetaVpyg1sqpyg2sqpygBLpylHHpymuHsqpynWpynZpynZppynum_boson_dofpynum_fermion_dofpyrenormScaleSqpyv__pyx_capi__pyyt2__qualname__renormScaleSq__set_name__setdefaulttemp__test__vvaluesyt2double (double const , double const , int __pyx_skip_dispatch)\000\000\000\000\000\000\000double (double const , int __pyx_skip_dispatch)\000\000\000\000VT\000Vtherm\000d2VTdT2\000d2VTdphidT\000d3VTdT3\000dVTdT\000dVTdphi\000V0\000dV0dphi\000dmh2dphi\000mh2double (double const , int __pyx_skip_dispatch)\000\000\000\000Jb0_interpolated\000Jb1_interpolated\000Jb2_interpolated\000Jb3_interpolateddouble (double const , int __pyx_skip_dispatch)\000\000\000\000Jf0_interpolated\000Jf1_interpolated\000Jf2_interpolated\000Jf3_interpolateddouble\000gstar\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2202\220R\220s\230\"\320\034,\250A\250T\260\021\260'\270\022\2704\270q\330\010\014\210B\210d\220!\2207\230\"\230B\230b\320 0\260\001\260\024\260Q\260g\270R\270t\3001\330\010\014\210C\210t\2201\220F\230\"\230B\230c\240\022\2402\240U\250\"\320,<\270A\270T\300\021\300'\310\022\3101\360\034\000\t\016\210T\220\022\2202\220R\220s\230\"\320\034,\250A\250T\260\021\260'\270\022\2704\270q\330\010\014\210B\210d\220!\2207\230\"\230B\230b\320 0\260\001\260\024\260Q\260g\270R\270q\330\004\014\210B\210b\220\003\2202\220S\230\002\230#\230R\230r\240\022\2402\240R\240t\2502\250S\260\002\260#\260R\260s\270\"\270B\270b\300\002\300\"\300B\300b\310\006\310c\320QS\320SU\320UX\320XZ\320Z[\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021""\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\t\210\024\210R\210r\220\022\2203\220b\320\030(\250\001\250\024\250Q\250g\260R\260t\2701\330\004\010\210\002\210\"\210B\210d\220!\2207\230\"\320\034,\250A\250T\260\021\260'\270\022\2701\360\022\000\005\r\210B\210b\220\002\220\"\220C\220r\230\023\230B\230b\240\002\240\"\240B\240d\250\"\250B\250b\260\003\2602\260S\270\002\270\"\270B\270b\300\002\300\"\300B\300f\310C\310r\320QS\320SV\320VX\320XY\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2209\230A\230W\240B\240b\250\002\320*:\270!\2704\270q\300\006\300a\300t\3101\330\010\014\210C\210t\2201\220F\230!\2303\230b\320 0\260\001\260\024\260Q\260f\270A\270Q\360\024\000\t\016\210T\220\022\2209\230A\230W\240B\240b\250\002\320*:\270!\2704\270q\300\006\300a\300q\330\004\014\210B\210b\220\002\220\"\220C\220r\230\023\230B\230b\240\002\240\"\240B\240d\250\"\250B\250b\260\003\2602\260S\270\002\270\"\270B\270b\300\002\300\"\300B\300f\310C\310r\320QS\320SV\320VX\320XY\200\001\340\004\025\220^\2402\240Q\330\004\025\220Q\330\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\007\200v\210R\210q\330\010\r\210T\220\022\2203\220b\230\002\230\"\320\034,\250A\250T\260\021\260'\270\022\2704\270q\330\010\014\210C\210s\220\"\220C\220r\230\024\230Q\230g\240R\320'7\260q\270\004\270A\270W\300B\300d\310!\330\010\014\210B\210d\220!\2206\230\022\2302\230S\240\002\240\"\240D\250\002\320*:\270!\2704\270q\300\007\300r\310\024\310Q\330\010\014\210B\210d\220!\2206\230\022\2302\230S\240\002\240\"\240D\250\002\320*:\270!\2704\270q\300\007\300r\310\021\360$\000\t\016\210T\220\022\2203\220b\230\002\230\"\320\034,\250A\250T\260\021\260'\270\022\2704\270q\330\010\014\210C\210s\220\"\220C\220r\230\024\230Q\230g\240R\320'7\260q\270\004\270A\270W\300B\300a\330\004\014\210B\210b\220\003\2202\220R\220r\230\023\230B\230b""\240\002\240\"\240B\240d\250\"\250C\250r\260\022\2602\260S\270\002\270\"\270B\270b\300\002\300\"\300B\300f\310C\310r\320QS\320SV\320VX\320XY\200\001\330\004\013\2102\210Q\210g\220R\220v\230Q\230g\240Q\200\001\330\004\013\2102\210R\210s\220\"\220B\220b\230\001\200\001\330\004\013\2102\210R\210s\220\"\220B\220b\230\003\2302\230Q\200\001\330\004\013\2102\210R\210t\2202\220W\230B\230a\200\001\330\004\013\2104\210r\220\027\230\002\230!\200\001\330\004\013\2104\210r\220\024\220R\220w\230b\240\003\2402\240Q\200\001\330\004\013\2104\210r\220\025\220b\230\007\230r\240\021\200\001\330\004\013\2104\210s\220%\220r\230\026\230r\240\027\250\002\250!\200\001\330\004\013\2105\220\002\220%\220r\230\027\240\002\240#\240R\240q\200\001\330\004\013\2107\220\"\220B\220b\230\004\230B\230g\240R\240s\250\"\250A\200\001\340\004\025\220R\220r\230\021\330\004\024\220A\330\004\t\210\024\210S\220\003\2203\220b\230\002\230\"\230B\230d\240\"\240I\250Q\250g\260R\3207G\300q\310\004\310A\310W\320TV\320VW\360\n\000\005\014\2107\220!\2207\230\"\230A\200\001\340\004\025\220R\220r\230\021\330\004\025\220S\230\002\230!\330\004\024\220A\330\004\t\210\024\210R\320\017\037\230q\240\004\240A\240U\250\"\250A\360\n\000\005\026\220^\2402\240Q\330\004\t\210\023\210B\210b\220\002\220\"\220B\220a\330\004\025\220Q\330\004\t\210\023\210B\210b\220\002\220\"\220B\220b\230\002\230!\330\004\013\2102\210R\210s\220#\220R\220r\230\023\230B\230a\200\001\360\014\000\005\010\200t\2102\210Q\330\010\014\210C\210q\220\001\330\010\014\210D\220\002\220\"\220B\220f\230B\230a\340\010\017\210t\2202\220Q\330\010\020\220\004\220B\220c\230\022\2302\230S\240\002\240\"\240B\240b\250\004\250C\250u\260B\260f\270B\270a\340\t\020\220\001\200\001\360\014\000\005\010\200t\2102\210Q\330\007\016\210d\220\"\220A\330\007\017\210t\2202\220S\230\002\230\"\230B\230b\240\002\240#\240R\240u\250B\250d\260#\260T\270\022\2703\270a\270u\300B\300a\340\t\020\220\001\200\001\330\004\027\220u\230B\230e\2402\240W\250B\250c\260\022\2601\330\004\027\220u\230B\230e""\2402\240W\250B\250c\260\022\2601\330\004\027\220t\2303\230e\2402\240Q\330\004\027\220t\2302\230T\240\022\2405\250\002\250%\250r\260\022\2602\260U\270\"\270E\300\022\3005\310\003\3107\320RT\320TW\320WY\320Y[\320[]\320]^\330\004\013\2105\220\002\220!";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 81; i++) {
+    for (int i = 0; i < 80; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
       if (likely(string) && i >= 3) PyUnicode_InternInPlace(&string);
@@ -8011,7 +7802,7 @@ const char* const bytes = ".Cpotential.pyx?CpotentialMW2MZ2MZp2Mt2__Pyx_PyDict_N
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 81; i < 104; i++) {
+    for (int i = 80; i < 103; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -8022,14 +7813,14 @@ const char* const bytes = ".Cpotential.pyx?CpotentialMW2MZ2MZp2Mt2__Pyx_PyDict_N
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 104; i++) {
+    for (Py_ssize_t i = 0; i < 103; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 81;
+      PyObject **table = stringtab + 80;
       for (Py_ssize_t i=0; i<23; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
@@ -8040,26 +7831,6 @@ const char* const bytes = ".Cpotential.pyx?CpotentialMW2MZ2MZp2Mt2__Pyx_PyDict_N
     }
     #endif
   }
-  {
-    PyObject **numbertab = __pyx_mstate->__pyx_number_tab;
-    double const c_constants[] = {0.5};
-    for (int i = 0; i < 1; i++) {
-      numbertab[i] = PyFloat_FromDouble(c_constants[i]);
-      if (unlikely(!numbertab[i])) __PYX_ERR(0, 1, __pyx_L1_error)
-    }
-  }
-  #if CYTHON_IMMORTAL_CONSTANTS
-  {
-    PyObject **table = __pyx_mstate->__pyx_number_tab;
-    for (Py_ssize_t i=0; i<1; ++i) {
-      #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
-      Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
-      #else
-      Py_SET_REFCNT(table[i], _Py_IMMORTAL_INITIAL_REFCNT);
-      #endif
-    }
-  }
-  #endif
   return 0;
   __pyx_L1_error:;
   return -1;
@@ -8088,99 +7859,99 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 78};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 79};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_V0, __pyx_mstate->__pyx_kp_b_iso88591_t2Q_Cq_D_BfBa_t2Q_Bc_2S_Bb_CuBf, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 94};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 95};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dV0dphi, __pyx_mstate->__pyx_kp_b_iso88591_t2Q_d_A_t2S_Bb_RuBd_T_3auBa, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 107};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 108};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_mh2, __pyx_mstate->__pyx_kp_b_iso88591_7_Bb_BgRs_A, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 110};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 111};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_MW2, __pyx_mstate->__pyx_kp_b_iso88591_5_r_Rq, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 113};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 114};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
-    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_MZ2, __pyx_mstate->__pyx_kp_b_iso88591_uBe2WBc_1_uBe2WBc_1_t3e2Q_t2RuB, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_MZ2, __pyx_mstate->__pyx_kp_b_iso88591_uBe2WBc_1_uBe2WBc_1_t3e2Q_t2T_5, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 120};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 121};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[5] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_MZp2, __pyx_mstate->__pyx_kp_b_iso88591_2Rs_Bb_2Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[5])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 123};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 124};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[6] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_Mt2, __pyx_mstate->__pyx_kp_b_iso88591_4r_Rwb_2Q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[6])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 126};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 127};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[7] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dmh2dphi, __pyx_mstate->__pyx_kp_b_iso88591_2Rt2WBa, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[7])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 129};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 130};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[8] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dMW2dphi, __pyx_mstate->__pyx_kp_b_iso88591_4r_b_r, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[8])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 132};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 133};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[9] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dMZ2dphi, __pyx_mstate->__pyx_kp_b_iso88591_4s_r_r, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[9])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 135};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 136};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[10] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dMZp2dphi, __pyx_mstate->__pyx_kp_b_iso88591_2Rs_Bb, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[10])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 138};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 139};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi};
     __pyx_mstate_global->__pyx_codeobj_tab[11] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dMt2dphi, __pyx_mstate->__pyx_kp_b_iso88591_4r, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[11])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 143};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 144};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_phi, __pyx_mstate->__pyx_n_u_T};
     __pyx_mstate_global->__pyx_codeobj_tab[12] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_Vtherm, __pyx_mstate->__pyx_kp_b_iso88591_Rr_S_A_R_q_AU_A_2Q_Bb_Ba_Q_Bb_B, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[12])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 162};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 163};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_temp};
     __pyx_mstate_global->__pyx_codeobj_tab[13] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_VT, __pyx_mstate->__pyx_kp_b_iso88591_2QgRvQgQ, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[13])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 169};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 170};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_T};
     __pyx_mstate_global->__pyx_codeobj_tab[14] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dVTdphi, __pyx_mstate->__pyx_kp_b_iso88591_Rr_A_S_3b_Bd_IQgR7Gq_AWTVVW_7_7, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[14])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 185};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 186};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_T};
-    __pyx_mstate_global->__pyx_codeobj_tab[15] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dVTdT, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_A_S_Cs_Bd_4AT_4q_2Rr, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[15])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[15] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_dVTdT, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_A_Rr_3b_QgRt1_Bd_7_AT, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[15])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 208};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 209};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_T};
-    __pyx_mstate_global->__pyx_codeobj_tab[16] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d2VTdphidT, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_A_vRq_T_9AWCq_Bd_4DAT, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[16])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[16] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d2VTdphidT, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_A_vRq_T_9AWBb_4q_at1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[16])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 234};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 235};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_T};
-    __pyx_mstate_global->__pyx_codeobj_tab[17] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d2VTdT2, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_A_vRq_T_2S_2Rr_B_6at1G2, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[17])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[17] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d2VTdT2, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_A_vRq_T_2Rs_AT_4q_Bd_7, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[17])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 266};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 2, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 267};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_field, __pyx_mstate->__pyx_n_u_T};
-    __pyx_mstate_global->__pyx_codeobj_tab[18] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d3VTdT3, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_S_A_vRq_T_3c_2Rr_B_6a, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[18])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[18] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cpotential_pyx, __pyx_mstate->__pyx_n_u_d3VTdT3, __pyx_mstate->__pyx_kp_b_iso88591_2Q_Q_Rr_S_S_A_vRq_T_3b_AT_4q_Cs, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[18])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -9393,148 +9164,6 @@ static void __Pyx_RaiseArgtupleInvalid(
                  (num_expected == 1) ? "" : "s", num_found);
 }
 
-/* PyErrExceptionMatches (used by PyObjectGetAttrStrNoError) */
-#if CYTHON_FAST_THREAD_STATE
-static int __Pyx_PyErr_ExceptionMatchesTuple(PyObject *exc_type, PyObject *tuple) {
-    Py_ssize_t i, n;
-    n = PyTuple_GET_SIZE(tuple);
-    for (i=0; i<n; i++) {
-        if (exc_type == PyTuple_GET_ITEM(tuple, i)) return 1;
-    }
-    for (i=0; i<n; i++) {
-        if (__Pyx_PyErr_GivenExceptionMatches(exc_type, PyTuple_GET_ITEM(tuple, i))) return 1;
-    }
-    return 0;
-}
-static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err) {
-    int result;
-    PyObject *exc_type;
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject *current_exception = tstate->current_exception;
-    if (unlikely(!current_exception)) return 0;
-    exc_type = (PyObject*) Py_TYPE(current_exception);
-    if (exc_type == err) return 1;
-#else
-    exc_type = tstate->curexc_type;
-    if (exc_type == err) return 1;
-    if (unlikely(!exc_type)) return 0;
-#endif
-    #if CYTHON_AVOID_BORROWED_REFS
-    Py_INCREF(exc_type);
-    #endif
-    if (unlikely(PyTuple_Check(err))) {
-        result = __Pyx_PyErr_ExceptionMatchesTuple(exc_type, err);
-    } else {
-        result = __Pyx_PyErr_GivenExceptionMatches(exc_type, err);
-    }
-    #if CYTHON_AVOID_BORROWED_REFS
-    Py_DECREF(exc_type);
-    #endif
-    return result;
-}
-#endif
-
-/* PyObjectGetAttrStrNoError (used by GetBuiltinName) */
-#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
-static void __Pyx_PyObject_GetAttrStr_ClearAttributeError(void) {
-    __Pyx_PyThreadState_declare
-    __Pyx_PyThreadState_assign
-    if (likely(__Pyx_PyErr_ExceptionMatches(PyExc_AttributeError)))
-        __Pyx_PyErr_Clear();
-}
-#endif
-static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name) {
-    PyObject *result;
-#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
-    (void) PyObject_GetOptionalAttr(obj, attr_name, &result);
-    return result;
-#else
-#if CYTHON_COMPILING_IN_CPYTHON && CYTHON_USE_TYPE_SLOTS
-    PyTypeObject* tp = Py_TYPE(obj);
-    if (likely(tp->tp_getattro == PyObject_GenericGetAttr)) {
-        return _PyObject_GenericGetAttrWithDict(obj, attr_name, NULL, 1);
-    }
-#endif
-    result = __Pyx_PyObject_GetAttrStr(obj, attr_name);
-    if (unlikely(!result)) {
-        __Pyx_PyObject_GetAttrStr_ClearAttributeError();
-    }
-    return result;
-#endif
-}
-
-/* GetBuiltinName (used by GetModuleGlobalName) */
-static PyObject *__Pyx_GetBuiltinName(PyObject *name) {
-    PyObject* result = __Pyx_PyObject_GetAttrStrNoError(__pyx_mstate_global->__pyx_b, name);
-    if (unlikely(!result) && !PyErr_Occurred()) {
-        PyErr_Format(PyExc_NameError,
-            "name '%U' is not defined", name);
-    }
-    return result;
-}
-
-/* PyDictVersioning (used by GetModuleGlobalName) */
-#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj) {
-    PyObject *dict = Py_TYPE(obj)->tp_dict;
-    return likely(dict) ? __PYX_GET_DICT_VERSION(dict) : 0;
-}
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj) {
-    PyObject **dictptr = NULL;
-    Py_ssize_t offset = Py_TYPE(obj)->tp_dictoffset;
-    if (offset) {
-#if CYTHON_COMPILING_IN_CPYTHON
-        dictptr = (likely(offset > 0)) ? (PyObject **) ((char *)obj + offset) : _PyObject_GetDictPtr(obj);
-#else
-        dictptr = _PyObject_GetDictPtr(obj);
-#endif
-    }
-    return (dictptr && *dictptr) ? __PYX_GET_DICT_VERSION(*dictptr) : 0;
-}
-static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version) {
-    PyObject *dict = Py_TYPE(obj)->tp_dict;
-    if (unlikely(!dict) || unlikely(tp_dict_version != __PYX_GET_DICT_VERSION(dict)))
-        return 0;
-    return obj_dict_version == __Pyx_get_object_dict_version(obj);
-}
-#endif
-
-/* GetModuleGlobalName */
-#if CYTHON_USE_DICT_VERSIONS
-static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value)
-#else
-static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name)
-#endif
-{
-    PyObject *result;
-#if CYTHON_COMPILING_IN_LIMITED_API
-    if (unlikely(!__pyx_m)) {
-        if (!PyErr_Occurred())
-            PyErr_SetNone(PyExc_NameError);
-        return NULL;
-    }
-    result = PyObject_GetAttr(__pyx_m, name);
-    if (likely(result)) {
-        return result;
-    }
-    PyErr_Clear();
-#elif CYTHON_AVOID_BORROWED_REFS || CYTHON_AVOID_THREAD_UNSAFE_BORROWED_REFS
-    if (unlikely(__Pyx_PyDict_GetItemRef(__pyx_mstate_global->__pyx_d, name, &result) == -1)) PyErr_Clear();
-    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
-    if (likely(result)) {
-        return result;
-    }
-#else
-    result = _PyDict_GetItem_KnownHash(__pyx_mstate_global->__pyx_d, name, ((PyASCIIObject *) name)->hash);
-    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
-    if (likely(result)) {
-        return __Pyx_NewRef(result);
-    }
-    PyErr_Clear();
-#endif
-    return __Pyx_GetBuiltinName(name);
-}
-
 /* VoidPtrExport */
 static int __Pyx_ExportVoidPtr(PyObject *api_dict, const char *name, void *p, const char *sig) {
     PyObject *cobj;
@@ -9643,6 +9272,76 @@ static int __Pyx_ImportFunction_3_2_3(PyObject *module, const char *funcname, vo
     return result;
 }
 #endif
+
+/* PyErrExceptionMatches (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+static int __Pyx_PyErr_ExceptionMatchesTuple(PyObject *exc_type, PyObject *tuple) {
+    Py_ssize_t i, n;
+    n = PyTuple_GET_SIZE(tuple);
+    for (i=0; i<n; i++) {
+        if (exc_type == PyTuple_GET_ITEM(tuple, i)) return 1;
+    }
+    for (i=0; i<n; i++) {
+        if (__Pyx_PyErr_GivenExceptionMatches(exc_type, PyTuple_GET_ITEM(tuple, i))) return 1;
+    }
+    return 0;
+}
+static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err) {
+    int result;
+    PyObject *exc_type;
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject *current_exception = tstate->current_exception;
+    if (unlikely(!current_exception)) return 0;
+    exc_type = (PyObject*) Py_TYPE(current_exception);
+    if (exc_type == err) return 1;
+#else
+    exc_type = tstate->curexc_type;
+    if (exc_type == err) return 1;
+    if (unlikely(!exc_type)) return 0;
+#endif
+    #if CYTHON_AVOID_BORROWED_REFS
+    Py_INCREF(exc_type);
+    #endif
+    if (unlikely(PyTuple_Check(err))) {
+        result = __Pyx_PyErr_ExceptionMatchesTuple(exc_type, err);
+    } else {
+        result = __Pyx_PyErr_GivenExceptionMatches(exc_type, err);
+    }
+    #if CYTHON_AVOID_BORROWED_REFS
+    Py_DECREF(exc_type);
+    #endif
+    return result;
+}
+#endif
+
+/* PyObjectGetAttrStrNoError (used by HasAttr) */
+#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
+static void __Pyx_PyObject_GetAttrStr_ClearAttributeError(void) {
+    __Pyx_PyThreadState_declare
+    __Pyx_PyThreadState_assign
+    if (likely(__Pyx_PyErr_ExceptionMatches(PyExc_AttributeError)))
+        __Pyx_PyErr_Clear();
+}
+#endif
+static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name) {
+    PyObject *result;
+#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
+    (void) PyObject_GetOptionalAttr(obj, attr_name, &result);
+    return result;
+#else
+#if CYTHON_COMPILING_IN_CPYTHON && CYTHON_USE_TYPE_SLOTS
+    PyTypeObject* tp = Py_TYPE(obj);
+    if (likely(tp->tp_getattro == PyObject_GenericGetAttr)) {
+        return _PyObject_GenericGetAttrWithDict(obj, attr_name, NULL, 1);
+    }
+#endif
+    result = __Pyx_PyObject_GetAttrStr(obj, attr_name);
+    if (unlikely(!result)) {
+        __Pyx_PyObject_GetAttrStr_ClearAttributeError();
+    }
+    return result;
+#endif
+}
 
 /* HasAttr (used by ImportImpl) */
 #if __PYX_LIMITED_VERSION_HEX < 0x030d0000
@@ -9819,6 +9518,78 @@ static PyObject* __Pyx_ImportFrom(PyObject* module, PyObject* name) {
         PyErr_Format(PyExc_ImportError, "cannot import name %S", name);
     }
     return value;
+}
+
+/* GetBuiltinName (used by GetModuleGlobalName) */
+static PyObject *__Pyx_GetBuiltinName(PyObject *name) {
+    PyObject* result = __Pyx_PyObject_GetAttrStrNoError(__pyx_mstate_global->__pyx_b, name);
+    if (unlikely(!result) && !PyErr_Occurred()) {
+        PyErr_Format(PyExc_NameError,
+            "name '%U' is not defined", name);
+    }
+    return result;
+}
+
+/* PyDictVersioning (used by GetModuleGlobalName) */
+#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj) {
+    PyObject *dict = Py_TYPE(obj)->tp_dict;
+    return likely(dict) ? __PYX_GET_DICT_VERSION(dict) : 0;
+}
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj) {
+    PyObject **dictptr = NULL;
+    Py_ssize_t offset = Py_TYPE(obj)->tp_dictoffset;
+    if (offset) {
+#if CYTHON_COMPILING_IN_CPYTHON
+        dictptr = (likely(offset > 0)) ? (PyObject **) ((char *)obj + offset) : _PyObject_GetDictPtr(obj);
+#else
+        dictptr = _PyObject_GetDictPtr(obj);
+#endif
+    }
+    return (dictptr && *dictptr) ? __PYX_GET_DICT_VERSION(*dictptr) : 0;
+}
+static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version) {
+    PyObject *dict = Py_TYPE(obj)->tp_dict;
+    if (unlikely(!dict) || unlikely(tp_dict_version != __PYX_GET_DICT_VERSION(dict)))
+        return 0;
+    return obj_dict_version == __Pyx_get_object_dict_version(obj);
+}
+#endif
+
+/* GetModuleGlobalName */
+#if CYTHON_USE_DICT_VERSIONS
+static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value)
+#else
+static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name)
+#endif
+{
+    PyObject *result;
+#if CYTHON_COMPILING_IN_LIMITED_API
+    if (unlikely(!__pyx_m)) {
+        if (!PyErr_Occurred())
+            PyErr_SetNone(PyExc_NameError);
+        return NULL;
+    }
+    result = PyObject_GetAttr(__pyx_m, name);
+    if (likely(result)) {
+        return result;
+    }
+    PyErr_Clear();
+#elif CYTHON_AVOID_BORROWED_REFS || CYTHON_AVOID_THREAD_UNSAFE_BORROWED_REFS
+    if (unlikely(__Pyx_PyDict_GetItemRef(__pyx_mstate_global->__pyx_d, name, &result) == -1)) PyErr_Clear();
+    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
+    if (likely(result)) {
+        return result;
+    }
+#else
+    result = _PyDict_GetItem_KnownHash(__pyx_mstate_global->__pyx_d, name, ((PyASCIIObject *) name)->hash);
+    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
+    if (likely(result)) {
+        return __Pyx_NewRef(result);
+    }
+    PyErr_Clear();
+#endif
+    return __Pyx_GetBuiltinName(name);
 }
 
 /* dict_setdefault (used by FetchCommonType) */

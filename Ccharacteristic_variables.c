@@ -3517,10 +3517,10 @@ static CYTHON_INLINE int __pyx_f_7cpython_5array_extend_buffer(arrayobject *, ch
 /* Module declarations from "libc.math" */
 
 /* Module declarations from "Cthermo" */
-static double (*__pyx_f_7Cthermo_w)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_dpdT)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_dwdT)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_gam)(double const ); /*proto*/
+static double (*__pyx_f_7Cthermo_w)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_dpdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_dwdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_gam)(double const , int __pyx_skip_dispatch); /*proto*/
 
 /* Module declarations from "Ccharacteristic_variables" */
 static PyObject *__pyx_collections_abc_Sequence = 0;
@@ -3833,7 +3833,7 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_update __pyx_string_tab[111]
 #define __pyx_n_u_values __pyx_string_tab[112]
 #define __pyx_n_u_x __pyx_string_tab[113]
-#define __pyx_kp_b_double_double_const_double_doubl __pyx_string_tab[114]
+#define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[114]
 #define __pyx_kp_b_void_double_double_double_double __pyx_string_tab[115]
 #define __pyx_n_b_O __pyx_string_tab[116]
 #define __pyx_int_0 __pyx_number_tab[0]
@@ -19521,12 +19521,6 @@ static CYTHON_INLINE void __pyx_f_7cpython_5array_zero(arrayobject *__pyx_v_self
 
 static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudT(double __pyx_v_v, double __pyx_v_field, double __pyx_v_T) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Ccharacteristic_variables.pyx":26
  * 
@@ -19535,10 +19529,7 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudT(double __
  * 
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_gam(__pyx_v_v); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 26, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_dwdT(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 26, __pyx_L1_error)
-  __pyx_t_3 = __pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 26, __pyx_L1_error)
-  __pyx_r = ((pow(__pyx_t_1, 2.0) * __pyx_t_2) - __pyx_t_3);
+  __pyx_r = ((pow(__pyx_f_7Cthermo_gam(__pyx_v_v, 0), 2.0) * __pyx_f_7Cthermo_dwdT(__pyx_v_field, __pyx_v_T, 0)) - __pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T, 0));
   goto __pyx_L0;
 
   /* "Ccharacteristic_variables.pyx":25
@@ -19550,9 +19541,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudT(double __
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Ccharacteristic_variables.dtaudT", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -19567,11 +19555,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudT(double __
 
 static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudv(double __pyx_v_v, double __pyx_v_field, double __pyx_v_T) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Ccharacteristic_variables.pyx":30
  * 
@@ -19580,9 +19563,7 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudv(double __
  * 
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_w(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 30, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_gam(__pyx_v_v); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 30, __pyx_L1_error)
-  __pyx_r = (((2.0 * __pyx_t_1) * __pyx_v_v) * pow(__pyx_t_2, 4.0));
+  __pyx_r = (((2.0 * __pyx_f_7Cthermo_w(__pyx_v_field, __pyx_v_T, 0)) * __pyx_v_v) * pow(__pyx_f_7Cthermo_gam(__pyx_v_v, 0), 4.0));
   goto __pyx_L0;
 
   /* "Ccharacteristic_variables.pyx":29
@@ -19594,9 +19575,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudv(double __
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Ccharacteristic_variables.dtaudv", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -19611,11 +19589,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dtaudv(double __
 
 static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdT(double __pyx_v_v, double __pyx_v_field, double __pyx_v_T) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Ccharacteristic_variables.pyx":34
  * 
@@ -19624,9 +19597,7 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdT(double __py
  * 
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_gam(__pyx_v_v); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 34, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_dwdT(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 34, __pyx_L1_error)
-  __pyx_r = ((__pyx_v_v * pow(__pyx_t_1, 2.0)) * __pyx_t_2);
+  __pyx_r = ((__pyx_v_v * pow(__pyx_f_7Cthermo_gam(__pyx_v_v, 0), 2.0)) * __pyx_f_7Cthermo_dwdT(__pyx_v_field, __pyx_v_T, 0));
   goto __pyx_L0;
 
   /* "Ccharacteristic_variables.pyx":33
@@ -19638,9 +19609,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdT(double __py
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Ccharacteristic_variables.dZdT", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -19655,11 +19623,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdT(double __py
 
 static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdv(double __pyx_v_v, double __pyx_v_field, double __pyx_v_T) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Ccharacteristic_variables.pyx":38
  * 
@@ -19668,9 +19631,7 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdv(double __py
  * 
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_w(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 38, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_gam(__pyx_v_v); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 38, __pyx_L1_error)
-  __pyx_r = ((__pyx_t_1 * (1.0 + pow(__pyx_v_v, 2.0))) * pow(__pyx_t_2, 4.0));
+  __pyx_r = ((__pyx_f_7Cthermo_w(__pyx_v_field, __pyx_v_T, 0) * (1.0 + pow(__pyx_v_v, 2.0))) * pow(__pyx_f_7Cthermo_gam(__pyx_v_v, 0), 4.0));
   goto __pyx_L0;
 
   /* "Ccharacteristic_variables.pyx":37
@@ -19682,9 +19643,6 @@ static CYTHON_INLINE double __pyx_f_25Ccharacteristic_variables_dZdv(double __py
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Ccharacteristic_variables.dZdv", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -19941,8 +19899,6 @@ static void __pyx_f_25Ccharacteristic_variables_T_matrices(double __pyx_v_v, dou
   double __pyx_v_temp;
   double __pyx_t_1;
   double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -19954,8 +19910,7 @@ static void __pyx_f_25Ccharacteristic_variables_T_matrices(double __pyx_v_v, dou
  *         (dpdT(field, T) * dTdtau(v, field, T))
  *     T_mat[0] = -temp # [0][0]
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 72, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_25Ccharacteristic_variables_dTdZ(__pyx_v_v, __pyx_v_field, __pyx_v_T); if (unlikely(__pyx_t_2 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 72, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_25Ccharacteristic_variables_dTdZ(__pyx_v_v, __pyx_v_field, __pyx_v_T); if (unlikely(__pyx_t_1 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 72, __pyx_L1_error)
 
   /* "Ccharacteristic_variables.pyx":73
  *                      double* T_inv):
@@ -19964,8 +19919,7 @@ static void __pyx_f_25Ccharacteristic_variables_T_matrices(double __pyx_v_v, dou
  *     T_mat[0] = -temp # [0][0]
  *     T_mat[1] = 1 # [0][1]
 */
-  __pyx_t_3 = __pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 73, __pyx_L1_error)
-  __pyx_t_4 = __pyx_f_25Ccharacteristic_variables_dTdtau(__pyx_v_v, __pyx_v_field, __pyx_v_T); if (unlikely(__pyx_t_4 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 73, __pyx_L1_error)
+  __pyx_t_2 = __pyx_f_25Ccharacteristic_variables_dTdtau(__pyx_v_v, __pyx_v_field, __pyx_v_T); if (unlikely(__pyx_t_2 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 73, __pyx_L1_error)
 
   /* "Ccharacteristic_variables.pyx":72
  *                      double* T_mat,
@@ -19974,7 +19928,7 @@ static void __pyx_f_25Ccharacteristic_variables_T_matrices(double __pyx_v_v, dou
  *         (dpdT(field, T) * dTdtau(v, field, T))
  *     T_mat[0] = -temp # [0][0]
 */
-  __pyx_v_temp = ((__pyx_t_1 * __pyx_t_2) / (__pyx_t_3 * __pyx_t_4));
+  __pyx_v_temp = ((__pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T, 0) * __pyx_t_1) / (__pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_T, 0) * __pyx_t_2));
 
   /* "Ccharacteristic_variables.pyx":74
  *     cdef double temp = dpdT(field, T) * dTdZ(v, field, T) / \
@@ -21354,12 +21308,12 @@ static int __Pyx_modinit_function_import_code(__pyx_mstatetype *__pyx_mstate) {
   {
     __pyx_t_1 = PyImport_ImportModule("Cthermo"); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 1, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    const char * __pyx_import_signature = __Pyx_PyBytes_AsString(__pyx_mstate_global->__pyx_kp_b_double_double_const_double_doubl);
+    const char * __pyx_import_signature = __Pyx_PyBytes_AsString(__pyx_mstate_global->__pyx_kp_b_double_double_const_double_const);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (unlikely(!__pyx_import_signature)) __PYX_ERR(0, 1, __pyx_L1_error)
     #endif
-    const char * __pyx_import_name = __pyx_import_signature + 63;
-    void (**const __pyx_import_pointers[])(void) = {(void (**)(void))&__pyx_f_7Cthermo_gam, (void (**)(void))&__pyx_f_7Cthermo_dpdT, (void (**)(void))&__pyx_f_7Cthermo_dwdT, (void (**)(void))&__pyx_f_7Cthermo_w, (void (**)(void)) NULL};
+    const char * __pyx_import_name = __pyx_import_signature + 113;
+    void (**const __pyx_import_pointers[])(void) = {(void (**)(void))&__pyx_f_7Cthermo_dpdT, (void (**)(void))&__pyx_f_7Cthermo_dwdT, (void (**)(void))&__pyx_f_7Cthermo_w, (void (**)(void))&__pyx_f_7Cthermo_gam, (void (**)(void)) NULL};
     void (**const *__pyx_import_pointer)(void) = __pyx_import_pointers;
     const char *__pyx_import_current_signature = __pyx_import_signature;
     while (*__pyx_import_pointer) {
@@ -22308,25 +22262,25 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{30},{37},{5},{8},{20},{8},{15},{3},{15},{5},{4},{1},{9},{17},{18},{5},{8},{15},{6},{9},{5},{5},{6},{7},{12},{2},{10},{5},{5},{8},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{3},{12},{14},{11},{10},{19},{14},{12},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{6},{6},{6},{1},{78},{60},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1078 bytes) */
-const char* const cstring = "BZh91AY&SY\336\347\"\243\000\000\201\337\200@\000B\367DW\277#\337\000\277\377\377\360P\004X\330\353\332\356\362z\333\335[\273\311\tD\310\232\0012OM\ny\032\236S\365C#\324\323M\r4\3204\321\031)\372\221\251\247\244\007\250\310\000\320\000\000\r4\024\311\240\210\364&\232\000\001\241\220\323CM\003\021\004\305O\324\203i=@\321\240\000\000\000\tM\"4\320S\323Sh5\032\000\000\000\006\204\023\326u\365;\204_\017a\264i\r\265\266\027\017\351\364\030\035\005c\215\245\231F\253*\371y\3330\266\324I\032\030U\205j(\027R\302N\275\362\260+;\373\326\267\033\220\347\375\345A\230\274\366[\177D\345+\304^\031g\212\340\370\241\225\276\335\215\242\006\352Q\310r\323\264\206\023\306\337\257S\246\321r\315\212\264\nfb\254\300P\030X\255/h\266[\237h\356\001\243\203\242\\\023\232\343y\001\247\005G\362\211,p[\357\233Dq\256]\365\232i\307\311\314q&\277.Z\204\322\024c\347\213\3532\226\270\345\367\257\234\233\254(\266\326\272\331\261[x\263\225\365\334\364\236\025\331\330\264\201\n{X\006\266\010\213\350\311\305k\333\316\2221\265\240\312\017\233\350\316,\354\346\362\301\006\200\271`\202\273\026Iv\240\"\206\262\021D\211)\262f\024\226\213\264\212\255\013\032\375.-<~\233\0145\373\025\035\236\036o\337z\036\035\330\024\240@9\263\205Q\257dV\214q\335\t\0232\321`\252gU\221\316Abz\023T\221MV\316\323Q#\016\360r`\002(\010\001\245e\243\032\250\340g\225\000j\315mLA\324\023\352\240l8ny\204dmr\266b\302\347\0354\t\223\204P;\036\260N:\203@\270s\177\221\361\311G\300U\r1,$\013\231J\tP\250P\215l\273:\0251\004\025q\022\010\325\0338q\017\365\303\253\0043\342\335\"\253\357d\316\207\241\323*;\2148EV\270L\262q\001\350\253Q2y\200\325\255\3057\220\t\020\265\262\316\211\226\006\024\202\322\002\305\224nP\320-hK\207\340(\250o\2138\"\002\026#\327\265H%\360\\*\311\232\203-\306\270-s\266I\321U_\202&JRoSy\352\266\207]\2708\246(\\\025m\211v\227\265\351\306\255B\323\023\267\223$\302\240T\311D\331\2340/\177]\215\224K\331\t\236\311 \224\255Sq\214,\210\330\252\002Rw\t\001h\332\371\254h\202R\220#PL\036\227m\331V\324\316S\350<\2318&\305\265\013\356""\334\300\350\232\225\023E\327,\306J\305(+\253V}p\003\241\242Qr%\026J\036\006lj\271d\200\240X\010\355\203\314\230\233H\271\352\233TRl\220L\371;\300\004\314\224\307\354\206\031\254\\`@\342\233E\334*&\366P\341\006\245\216\352\014\311!!\024\310T\204\306\223\264R5\313\035\271\330K\027\n\224J\312,\271:\031.\371\007\027\253\021\364\205\220\010t\177\310\301&l/\243\204Q+\205\000\213\231\234\312\320HHk3^1\300W\251\255\323\243\276\247\234\251\334\212rX\022\203\303\226\243R\362\234\252\312\353\250\r\377\005\005wUE\014\301\034\210q\200\316/PE(TeBi\251\235\367-\234\207\020\005\242\304\324c\262\303\030\"\025D\2605,T\350\304\230`D\207-z^\005\370\223\036\206F{\002p\344K\251\213\3303\266h\027\223E\263\253\275\220\350\324\245kX``\240\233H\2028\233\202\224\020T\001\272s\227\276Zm5\325D\023Z\251\004\204{(\204\r:\354\307\007G\027\240\305\006k\320\326\331\216X\010&X3\320&\243\222,\221\030\034\233\352\271\377\2448\305\001%\033\270O\344F\363)\337\316\203\201\355.\026\306\336\331TZk\342\263\035n\2615\264\270\356\223\006\024\216\270\234\222Cm\272\031\3011\245\304,\317\254\310\371\242\002\032\347A\351\302\003\2448L\004\037\361w$S\205\t\r\356r*0";
-    PyObject *data = __Pyx_DecompressString(cstring, 1078, 2);
+    const struct { const unsigned int length: 8; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{30},{37},{5},{8},{20},{8},{15},{3},{15},{5},{4},{1},{9},{17},{18},{5},{8},{15},{6},{9},{5},{5},{6},{7},{12},{2},{10},{5},{5},{8},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{3},{12},{14},{11},{10},{19},{14},{12},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{6},{6},{6},{1},{128},{60},{1}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1094 bytes) */
+const char* const cstring = "BZh91AY&SY\361k\010R\000\000\204\337\200@\000B\367DW\277#\337\000\277\377\377\360P\004}\334\3537\2303jX\314\356\301)\251=@\320&&\204\365OeOQ\346\250=F\206\200\r\006\246\021\224a\024\362\232\032\r\000\001\240\001\240\022\232&\223&\246\224\362i\246\215M\251\246\232h4\000\001\240\211\223J\001\211\220\014\002h\321\240\0324\364\000Jj\r\023EO\311\351O&\224\320\000\003@\014\200P\217\022(\3540At\240\026\035\201+M\"`~\010*C\242J\340\234{H=g\305I\243&\213\017\252\251#\214\025\335w3\037\342\362\326\277\216X\036)O\245\337E\243.\235\376V:\025\037\326\226\324\354\326\021\260C|*\030G\t)\247\322\241PDl\234\324\202\222=\010 |S\366Q-\216\323;\334\215\030-\220\215\020\005\004\306\321\\\021\236\223\226\331n\001\237\006\321vb\257Z\302\341\307\246\t\236\007\224\244\370^\267n\246IG$\271g\023m\264\362s\034\303\227_&\"\035\006\331{d\271\215\022\316:<\347\315$\326mZ\245\252\350&\236H\242z\364\255\307\2065s\253\200\367\354\200#Gf_\250nK\035>\213\223:C\302\np\247}\212H\237Wu+d=\r\031\305a>\216\316\222\367 \2525\"S\r\223+:\204\010\315\225\220\231\222\235K_\352\302\303\347\360\340_\217\370\211\277\277\331\355c\277\177M\345,\020\017<d\026\236<\346\267\333mB\206\007~F\370\212\255\005b}DV\307\324\262rI\253\341\367\234\024/\330\021f\220&A \361.{\355e:\2658\300!j-nT\232)Q\347\314{\371\265\267p\216\243\372\346l\306\rn:h.^(\201\330\372\302q\3244\032\016uv\327\215\351]\304\262\2472\2030\304:c7\035\223#\333B\221\267s\234RB|\212\324'9\325\327\310?\332\312(\007\341\312;\245.\330n\031S*6\374\273\r\275r\226\036\306\253L\224\315\336\251eK\004]\364M\342\201\"^\360\366\315\267\311\2739Q\220a\362\237\343\221&\250\226\320\375\211\235\226\271\306\331\221\224#\307\264\020\223\343\014f\337\302&V\230\301UE\2237T\223\363f\311\024\231\2433\370\254\017\036W\270\214\030\264#\312R\335\256\222\346\322;\205L\246\275$j\033!T\t\240\206\341\304.i/\3378\3573H\261S\372\222\022|l\335\343ib\230\345d\016\361\210\220bq\246\2710\327B]\345\2541\332\025\t\316\220\216=\032\251\235\253oIJ\303rn\026q\020r\317\256!6k\246k\256\247\340\213X""\265\214\037\345\323\3470\223+5\241\263g\222)'F\307}\366a0\3625#u2f\226\305Z\033\331\223\3331d\351\t\343\204E\001;\245\221\343R\332\360\320Y\203\262\355Gp\261w\304\270CU\217\204\316I!!\017A8`5 \325'\006\226i\372q\220\372\3101CdOe\255\324\311g0h\361\274}\241\\\002\035_\356H\023\263_t\272\211\310\311(\"\306h\036\025\202BCU\272\341\215\010\361j\370e\270\367\325.\244h\2536GE\002x<:``\251\242h\327m\263\206}\220\311\335&A\304\023qbB\203\022\310\214^\354\246\267f\277\235\342:q\271\210(3\313\263fs\355s`\211w2\334\252\363Z4$\246\004du\337\302\222k\3626\3160\321L\r\315\316\332I[\225\246\006v\331\006\205\020\370W\261\221\004p\251\223b\\\310\274$\233\230\202{\032\022\221U\0008X'\316\321\265m?\034\230\264\211\250!!\236\260(\304m\356\254V\256\316f\307\\\005m\002\213\324\250\302\002\373\320$\224CQ\\\317\006l\212\355&x\377^\014@D\006Of\247\232\036\343\302\233\273 \322\025\226\013\233g\316\207jW\342&\376P[\316M9^\263\260]\310$:@\1772\216\240\230\336\002\026\220\340\350v\316\"#gc\355\340\007j8\027(\277\342\356H\247\n\022\036-a\n@";
+    PyObject *data = __Pyx_DecompressString(cstring, 1094, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (960 bytes) */
-const char* const cstring = "x\332}UKo\0337\020\326O\231K \273\260\0279\344P\024\256\213\324q\001\035\352\030M\332+A\221#\2115\227\334\360\241G~}\277\341\256,\331\016z\320\356,9\317o\276\031\375B\037\275'\353z\016\331\305\220iHl\330\272\260>\035\322;K}\315\205\226L.X\336\263%\035,\205X({\007\365\337\353j\305\211\266\216wd#\347v\305\373!f\246\\\222\263\234\357t\240\030\374\201Lb]\2304-G\243\262\321\205\\&\023Cq\353\032kF\020\352\271\217\351\320\301J\\\351\234\335:P\211\004c{\335\374\214\032\022rR\232\034\357\222+z\351yR\030\223Z\245\330\377\237m+\213v\256l\250\034\006\246\371t^\222\016\271\225q2\031\325`\341\000U9\303\356\3239`n\004aT\272\357\207r\240\274\321p]\352\200\344V1\2219\224M\014\235NI\037\026-\201X\013\305\025-c\r6\323\205\336\303\313;{\271x\033k\004\277\016CL\205\355\"l\265w\350R\264|%\300C\031M\232\2339!\316\034\301\244\220\371\025\255auT\036\323\001\326-\314\315\237\255\300\177\244@\244\360\020\001ek\315]\313R\352\261\354\335\222\023@\006\204\322V\004i\375\013\364x\377x\375\341\347\017\215\026\211\377E\370\214\354\226\306\243s\240\203\324T\235/\010&\360\346\216\026+:\304J\201\221&\332:@\357\334\240l8P\346\"\002\315[/tA\335\n\346\340\346|\302\325mY\254\377\320>s\367\371\005xHy\"\2306\206\363\021\315/\205\007\352\365\241\341\007>\177\347\024O@\377\035\032s\340\022l\334r\0021\n\367\362\035\227RTw;\277\374M[\253\202\300#\305\022\020z\2777\321{I\007\215\351\364\322\334\234qY\224\306do_\037\037)tk]\226\270\334\242\257\r]H\233\326\215=R\201\014#\357\013\207\322F\3434\227.\217&V\262\314\356;\323\315\257\364\376\r\267BD\353V\272\372BJ%\266\325\260Rdk+4\304p\215Vn\235\366\2705.\270\242T\250\375p\350LL\334\3650s\315\r\255\264\363c\273\\/\274;\323\252\275\306L\274V\230P\273\315\354W]\320=\037\247\342!\006\276\031\027\203}\201\320\3333!\3603P/\356\237O\353s\327\264\367\321\264\355\322\022\266\272\350\356\007\267#\363\305\307\264\234\272\217_\356\026\213{\357\335\220]V\352\361\260\307\357\023\010\256\036\200\374_\274\372\302\337*\007\3032\037\335iT\320\354\243W5\322\255E^\352\314\006h\n\233\225:""\nk.\322(\371t\201\225\003\233\2236\274\324\346\311\200\264\300\335JDeeF\024\362\030\341CX\2145\003\3556{\234RL+\257\327\031}\006\354\323p+q\237\213$\242\234\305\257u\000oY,#?&\222(\325k\304V\330h\262\316dg\340#\332\352\361\226.=?\3014<y\207\307\320\232\215\204\006d;\304A\251\001\030\031=8\251\257\311\0336O\271\366\343\327\224\211\210\255\232&\32508\363\2040\367\341\250\267m\273Z||\253\332\217qO$}\226F:\237\035\360^\304\265\313XAJaSL9C\232\270\336\344)\2153\371\350\251q@\340\300q\302\035\017\271D\374R\225\026\024\034+\311\027\325\326\001<b\354\314\312yoc\0256]LoL4\376\027/g?<\276\242WZ\263\331Z\3673;\330\2573\273\303c\267\215\330\303\223\321Q\373\365\233~:I\227\263\257h\236l^\316\237\377\003\"\256\3524";
-    PyObject *data = __Pyx_DecompressString(cstring, 960, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (976 bytes) */
+const char* const cstring = "x\332}UKo\0337\020\366O\231K \273\260\0279\344P\024\256\213\324q\001\035\352\030u\322+A\221#\2115\227\334\360\241G~}\277\341\256,\331nz\320\356\220;\317o\276\031\375B\037\275'\353z\016\331\305\220iHl\330\272\260:^\322;K}\315\205\026L.X\336\261%\035,\205X({\007\365\337\353r\311\2116\216\267d#\347\366\211wC\314L\271$g9\337\352@1\370=\231\304\2720iZ\214Fe\255\013\271L&\206\342V5\326\214 \324s\037\323\276\203\225\270\3229\273U\240\022\t\306\366\252\371\0315$\344\24449\336&W\364\302\363\2440&\265L\261\377?\333V\026m]YS\331\017L\263\351\276$\035r+\343h2\252\301\302\001\252r\202\335\247S\300\334\010\302\250t\327\017eOy\255\341\272\324\001\311-c\"\263/\353\030:\235\222\336\317[\002\261\026\212KZ\304\032l\246s\275\203\227w\366b\3766\326\010~\035\206\230\n\333y\330h\357\320\245h\371R\200\2072\232433B\234\031\202I!\263KZ\301\352\240<\246\003\254[\230\353?[\201\177K\201H\341>\002\312\326\232\333\226\245\324c\331\273\005'\200\014\010\245\255\010\322\372\027\350\341\356\341\352\303\317\037\032-\022\377\203\360\031\331-\214G\347@\007\251\251:_\020L\340\315\035\315\227\264\217\225\002#M\264u\200\336\251AYs\240\314E\004\232\265^\350\202\272\025\314\301\315\331\204\253\333\260X\377\241}\346\356\363\013\360\220\362D0m\014\347\003\232\217\205\007\352\365\276\341\007>\177\347\024\217@\177\r\2159p\t6n8\201\030\205{9\307\205\024\325\335\314.~\323\326\252 \360H\261\004\204\336\357L\364^\322Ac:\2750\327'\\\026\2451\331\233\327\327\007\n\335X\227%.\267\350+C\347\322\246Uc\217T \303\310\273\302\241\264\3218\316\245\313\243\211\225,\263\373\316t\375+\275\177\303\255\020\321\272\245\256\276\220R\211m5\254\024\331\332\n\r1\\\241\225\033\247=\276\032\027\\Q*\324~\330w&&\356z\230\271\346\206\226\332\371\261]\256\027\336\235h\325^c&^+L\250\335d\366\313.\350\236\017Sq\037\003_\217\213\301\276@\350\355\235\020\370\031\250\027\337\237o\353s\327\264\367\321\264\355\322\022\266\272\350\356?\276\216\314\027\037\323r\352>>\336\316\347w\336\273!\273\254\324\303~\207\337'\020\\\335\003\371\277x\371\310\337*""\007\3032\037\335qT\320\354\203W5\322\255E^\350\314\006h\n\233\225:\010+.\322(9\272\300\312\201\315I\033^h\363d@Z\340n%\242\2622#\ny\214\360!,\306\232\201v\233=N)\246\245\327\253\214>\003\366i\270\225\270\317E\022Q\316\342\327:\200\267,\226\221\037\023I\224\3525b+l4Yg\2623p\210\266z\274\245K\317O0\rO\336\3421\264f#\241\001\331\016qPj\000FF\017N\352k\362\232\315S\256\375x\2322\021\261U\323\244\032\006g\236\020\346.\034\3646mW\213\217oU\3731\356\221\244\317\322H\347\223\013\336\211\270r\031+H)l\212)gH\023\327\233<\245q\"\037<5\016\010\034\270N\370\306C.\021\277T\245\005\005\327J\362E\265u\000\217\030;\263r\336\331X\205M\347\323\033\023\215\377\305KzutAF\255\341\360\344\006\2645\017\272\230\365\305\331\331\331\017\034\374\320\302\016\366\313\231\335\342\261=[\351~\023\261\271'\343C\330\327o\372\351(]\234}A\273eWs\376\374/\267r\375j";
+    PyObject *data = __Pyx_DecompressString(cstring, 976, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (1979 bytes) */
-const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIIEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferarraybasec__class____class_getitem__cline_in_tracebackcount__dict__dtype_is_objectencodeenumerateerrorflagsformatfortran__getstate__id__import__indexitemsitemsize__main__memviewmode__module__name__name__ndim__new__npnumpyobjpackpop__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__unpackupdatevaluesxdouble (double const )\000double (double const , double const )\000\000\000gam\000dpdT\000dwdT\000wvoid (double, double, double, double *, double *)\000T_matric""esO";
+    #else /* compression: none (2029 bytes) */
+const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIIEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferarraybasec__class____class_getitem__cline_in_tracebackcount__dict__dtype_is_objectencodeenumerateerrorflagsformatfortran__getstate__id__import__indexitemsitemsize__main__memviewmode__module__name__name__ndim__new__npnumpyobjpackpop__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__unpackupdatevaluesxdouble (double const , double const , int __pyx_skip_dispatch)\000\000\000double (double const , int __pyx_skip_dispatch)\000dpdT\000dwdT\000w\000gamvoid (doubl""e, double, double, double *, double *)\000T_matricesO";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif

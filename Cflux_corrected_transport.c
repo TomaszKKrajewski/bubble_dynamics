@@ -3,7 +3,22 @@
 /* BEGIN: Cython Metadata
 {
     "distutils": {
-        "depends": [],
+        "depends": [
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include/numpy/arrayobject.h",
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include/numpy/arrayscalars.h",
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include/numpy/ndarrayobject.h",
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include/numpy/ndarraytypes.h",
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include/numpy/ufuncobject.h"
+        ],
+        "extra_compile_args": [
+            "-fopenmp"
+        ],
+        "extra_link_args": [
+            "-fopenmp"
+        ],
+        "include_dirs": [
+            "/home/Tomek/.local/spyder-6/envs/spyder-runtime/lib/python3.12/site-packages/numpy/core/include"
+        ],
         "name": "Cflux_corrected_transport",
         "sources": [
             "/home/Tomek/repositories/FCT_bak/Cflux_corrected_transport.pyx"
@@ -1130,8 +1145,10 @@ static int __Pyx_init_co_variables(void) {
 #define __PYX_HAVE__Cflux_corrected_transport
 #define __PYX_HAVE_API__Cflux_corrected_transport
 /* Early includes */
+#include <omp.h>
 #include <math.h>
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
 
     #if __PYX_LIMITED_VERSION_HEX < 0x030d0000
@@ -1280,7 +1297,6 @@ static int __Pyx_init_co_variables(void) {
 #include "numpy/ndarraytypes.h"
 #include "numpy/arrayscalars.h"
 #include "numpy/ufuncobject.h"
-#include <stdlib.h>
 #ifdef _OPENMP
 #include <omp.h>
 #endif /* _OPENMP */
@@ -1949,7 +1965,7 @@ typedef npy_double __pyx_t_5numpy_double_t;
 */
 typedef npy_longdouble __pyx_t_5numpy_longdouble_t;
 
-/* "Cflux_corrected_transport.pyx":52
+/* "Cflux_corrected_transport.pyx":55
  * # %% Fixing a datatype for numpy arrays.
  * DTYPE = np.double
  * ctypedef np.double_t DTYPE_t             # <<<<<<<<<<<<<<
@@ -2896,7 +2912,18 @@ static CYTHON_INLINE void __Pyx_SafeReleaseBuffer(Py_buffer* info);
 static Py_ssize_t __Pyx_minusones[] = { -1, -1, -1, -1, -1, -1, -1, -1 };
 static Py_ssize_t __Pyx_zeros[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
+#define __Pyx_BufPtrStrided2d(type, buf, i0, s0, i1, s1) (type)((char*)buf + i0 * s0 + i1 * s1)
+/* RaiseUnboundLocalErrorNogil.proto */
+static void __Pyx_RaiseUnboundLocalErrorNogil(const char *varname);
+
 #define __Pyx_BufPtrStrided1d(type, buf, i0, s0) (type)((char*)buf + i0 * s0)
+/* SharedInFreeThreading.proto */
+#if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+#define __Pyx_shared_in_cpython_freethreading(x) shared(x)
+#else
+#define __Pyx_shared_in_cpython_freethreading(x)
+#endif
+
 /* PyLongBinop.proto */
 #if !CYTHON_COMPILING_IN_PYPY
 static CYTHON_INLINE PyObject* __Pyx_PyLong_SubtractObjC(PyObject *op1, PyObject *op2, long intval, int inplace, int zerodivision_check);
@@ -2904,6 +2931,20 @@ static CYTHON_INLINE PyObject* __Pyx_PyLong_SubtractObjC(PyObject *op1, PyObject
 #define __Pyx_PyLong_SubtractObjC(op1, op2, intval, inplace, zerodivision_check)\
     (inplace ? PyNumber_InPlaceSubtract(op1, op2) : PyNumber_Subtract(op1, op2))
 #endif
+
+/* ReleaseUnknownGil.proto */
+#if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+typedef struct {
+  PyThreadState* ts;
+  PyGILState_STATE gil_state;
+} __Pyx_UnknownThreadState;
+#else
+#define __Pyx_UnknownThreadState PyThreadState*
+#endif
+static __Pyx_UnknownThreadState __Pyx_SaveUnknownThread(void);
+static void __Pyx_RestoreUnknownThread(__Pyx_UnknownThreadState state);
+static CYTHON_INLINE int __Pyx_UnknownThreadStateDefinitelyHadGil(__Pyx_UnknownThreadState state);
+static CYTHON_INLINE int __Pyx_UnknownThreadStateMayHaveHadGil(__Pyx_UnknownThreadState state);
 
 /* AllocateExtensionType.proto */
 static PyObject *__Pyx_AllocateExtensionType(PyTypeObject *t, int is_final);
@@ -3352,10 +3393,10 @@ static int __Pyx_ValidateAndInit_memviewslice(
                 PyObject *original_obj);
 
 /* ObjectToMemviewSlice.proto */
-static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(PyObject *, int writable_flag);
+static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_dc_double(PyObject *, int writable_flag);
 
 /* ObjectToMemviewSlice.proto */
-static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_dc_double(PyObject *, int writable_flag);
+static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(PyObject *, int writable_flag);
 
 /* ObjectToMemviewSlice.proto */
 static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_ds_double(PyObject *, int writable_flag);
@@ -3465,14 +3506,17 @@ __pyx_memoryview_copy_new_contig(const __Pyx_memviewslice *from_mvs,
                                  size_t sizeof_dtype, int contig_flag,
                                  int dtype_is_object);
 
+/* CIntToPy.proto */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value);
+
 /* CIntFromPy.proto */
 static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
 
 /* CIntToPy.proto */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value);
-
-/* CIntToPy.proto */
 static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
+
+/* CIntFromPy.proto */
+static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *);
 
 /* PyObjectCall2Args.proto (used by PyObjectCallMethod1) */
 static CYTHON_INLINE PyObject* __Pyx_PyObject_Call2Args(PyObject* function, PyObject* arg1, PyObject* arg2);
@@ -3485,9 +3529,6 @@ static int __Pyx_UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t 
 
 /* CheckUnpickleChecksum.proto */
 static CYTHON_INLINE int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members);
-
-/* CIntFromPy.proto */
-static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *);
 
 /* CIntFromPy.proto */
 static CYTHON_INLINE char __Pyx_PyLong_As_char(PyObject *);
@@ -3606,15 +3647,19 @@ static CYTHON_INLINE char *__pyx_f_5numpy_7ndarray_4data_data(PyArrayObject *__p
 
 /* Module declarations from "cpython.mem" */
 
+/* Module declarations from "openmp" */
+
 /* Module declarations from "libc.math" */
+
+/* Module declarations from "libc.string" */
+
+/* Module declarations from "libc.stdlib" */
 
 /* Module declarations from "cpython.version" */
 
 /* Module declarations from "__builtin__" */
 
 /* Module declarations from "cpython.type" */
-
-/* Module declarations from "libc.string" */
 
 /* Module declarations from "libc.stdio" */
 
@@ -3700,7 +3745,8 @@ static void (*__pyx_f_7Cscaled_tauZphi2Tpv_mod)(double const , double const , do
 static void (*__pyx_f_25Ccharacteristic_variables_T_matrices)(double, double, double, double *, double *); /*proto*/
 
 /* Module declarations from "Cflux_corrected_transport" */
-static int __pyx_v_25Cflux_corrected_transport_n_N;
+static Py_ssize_t __pyx_v_25Cflux_corrected_transport_n_N;
+static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_r_num = { 0, 0, { 0 }, { 0 }, { 0 } };
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_advection_num = { 0, 0, { 0 }, { 0 }, { 0 } };
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_maxima_num = { 0, 0, { 0 }, { 0 }, { 0 } };
 static arrayobject *__pyx_v_25Cflux_corrected_transport_P1_plus_array = 0;
@@ -3719,10 +3765,6 @@ static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_R1_plus = { 0, 0, 
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_R1_minus = { 0, 0, { 0 }, { 0 }, { 0 } };
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_R2_plus = { 0, 0, { 0 }, { 0 }, { 0 } };
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_R2_minus = { 0, 0, { 0 }, { 0 }, { 0 } };
-static arrayobject *__pyx_v_25Cflux_corrected_transport_tau_prim_array = 0;
-static arrayobject *__pyx_v_25Cflux_corrected_transport_Z_prim_array = 0;
-static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_tau_prim = { 0, 0, { 0 }, { 0 }, { 0 } };
-static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_Z_prim = { 0, 0, { 0 }, { 0 }, { 0 } };
 static arrayobject *__pyx_v_25Cflux_corrected_transport_tau_old_array = 0;
 static arrayobject *__pyx_v_25Cflux_corrected_transport_Z_old_array = 0;
 static __Pyx_memviewslice __pyx_v_25Cflux_corrected_transport_tau_old = { 0, 0, { 0 }, { 0 }, { 0 } };
@@ -3736,8 +3778,8 @@ static PyObject *indirect_contiguous = 0;
 static int __pyx_memoryview_thread_locks_used;
 static PyThread_type_lock __pyx_memoryview_thread_locks[8];
 static CYTHON_INLINE void __pyx_f_25Cflux_corrected_transport_P_vectors(PyArrayObject *, __Pyx_memviewslice, __Pyx_memviewslice); /*proto*/
-static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__Pyx_memviewslice, __Pyx_memviewslice, int const , double const , double const , double const ); /*proto*/
-static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(__Pyx_memviewslice, __Pyx_memviewslice, int const , double const , double const , double const ); /*proto*/
+static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(double const *, double const *, int const , double const , double const , double const ); /*proto*/
+static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(double const *, double const *, int const , double const , double const , double const ); /*proto*/
 static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double const , double const ); /*proto*/
 static int __pyx_array_allocate_buffer(struct __pyx_array_obj *); /*proto*/
 static struct __pyx_array_obj *__pyx_array_new(PyObject *, Py_ssize_t, char *, char const *, char *); /*proto*/
@@ -3839,6 +3881,9 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHO
 static PyObject *__pyx_pf_25Cflux_corrected_transport_2prelimiting(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_A, PyArrayObject *__pyx_v_u); /* proto */
 static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matrix(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_A1, PyArrayObject *__pyx_v_A2, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_phi, PyArrayObject *__pyx_v_AT1, PyArrayObject *__pyx_v_AT2); /* proto */
 static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_A1_prim, PyArrayObject *__pyx_v_A2_prim, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, CYTHON_UNUSED PyArrayObject *__pyx_v_phi, PyArrayObject *__pyx_v_v, PyArrayObject *__pyx_v_tau_L, PyArrayObject *__pyx_v_Z_L, CYTHON_UNUSED PyArrayObject *__pyx_v_phi_L, PyArrayObject *__pyx_v_alpha_limiter1, PyArrayObject *__pyx_v_alpha_limiter2, PyArrayObject *__pyx_v_limited_flux_tau, PyArrayObject *__pyx_v_limited_flux_Z, double __pyx_v_dr, double __pyx_v_dt); /* proto */
+static PyObject *__pyx_pf_25Cflux_corrected_transport_8apply_sources(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_Gtau, PyArrayObject *__pyx_v_GZ, PyArrayObject *__pyx_v_mass, double __pyx_v_dt); /* proto */
+static PyObject *__pyx_pf_25Cflux_corrected_transport_10apply_fluxes(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_Ftau, PyArrayObject *__pyx_v_FZ, PyArrayObject *__pyx_v_mass); /* proto */
+static PyObject *__pyx_pf_25Cflux_corrected_transport_12check(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_antidiffusive_flux_tau, PyArrayObject *__pyx_v_antidiffusive_flux_Z, PyArrayObject *__pyx_v_limited_flux_tau, PyArrayObject *__pyx_v_limited_flux_Z, PyArrayObject *__pyx_v_mass, double __pyx_v_precision); /* proto */
 static PyObject *__pyx_tp_new_array(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
 static PyObject *__pyx_tp_new_Enum(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
 static PyObject *__pyx_tp_new_memoryview(PyTypeObject *t, PyObject *a, PyObject *k); /*proto*/
@@ -3895,9 +3940,9 @@ typedef struct {
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_values;
   PyObject *__pyx_slice[1];
   PyObject *__pyx_tuple[3];
-  PyObject *__pyx_codeobj_tab[4];
-  PyObject *__pyx_string_tab[179];
-  PyObject *__pyx_number_tab[8];
+  PyObject *__pyx_codeobj_tab[7];
+  PyObject *__pyx_string_tab[207];
+  PyObject *__pyx_number_tab[5];
 /* #### Code section: module_state_contents ### */
 /* CommonTypesMetaclass.module_state_decls */
 PyTypeObject *__pyx_CommonTypesMetaclassType;
@@ -3999,132 +4044,157 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_Ellipsis __pyx_string_tab[58]
 #define __pyx_n_u_FH __pyx_string_tab[59]
 #define __pyx_n_u_FL __pyx_string_tab[60]
-#define __pyx_n_u_KL __pyx_string_tab[61]
-#define __pyx_n_u_N __pyx_string_tab[62]
-#define __pyx_n_u_P __pyx_string_tab[63]
-#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[64]
-#define __pyx_n_u_Q1_minus __pyx_string_tab[65]
-#define __pyx_n_u_Q1_plus __pyx_string_tab[66]
-#define __pyx_n_u_Q2_minus __pyx_string_tab[67]
-#define __pyx_n_u_Q2_plus __pyx_string_tab[68]
-#define __pyx_n_u_Sequence __pyx_string_tab[69]
-#define __pyx_n_u_T __pyx_string_tab[70]
-#define __pyx_n_u_T_inv __pyx_string_tab[71]
-#define __pyx_n_u_T_mat __pyx_string_tab[72]
-#define __pyx_n_u_View_MemoryView __pyx_string_tab[73]
-#define __pyx_n_u_Z __pyx_string_tab[74]
-#define __pyx_n_u_Z_L __pyx_string_tab[75]
-#define __pyx_n_u_abc __pyx_string_tab[76]
-#define __pyx_n_u_advection_matrix __pyx_string_tab[77]
-#define __pyx_n_u_advection_num_np __pyx_string_tab[78]
-#define __pyx_n_u_allocate_buffer __pyx_string_tab[79]
-#define __pyx_n_u_alpha_limiter1 __pyx_string_tab[80]
-#define __pyx_n_u_alpha_limiter2 __pyx_string_tab[81]
-#define __pyx_n_u_antidiffusive_matrix __pyx_string_tab[82]
-#define __pyx_n_u_array __pyx_string_tab[83]
-#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[84]
-#define __pyx_n_u_base __pyx_string_tab[85]
-#define __pyx_n_u_c __pyx_string_tab[86]
-#define __pyx_n_u_class __pyx_string_tab[87]
-#define __pyx_n_u_class_getitem __pyx_string_tab[88]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[89]
-#define __pyx_n_u_count __pyx_string_tab[90]
-#define __pyx_n_u_d __pyx_string_tab[91]
-#define __pyx_n_u_dict __pyx_string_tab[92]
-#define __pyx_n_u_double __pyx_string_tab[93]
-#define __pyx_n_u_dr __pyx_string_tab[94]
-#define __pyx_n_u_dt __pyx_string_tab[95]
-#define __pyx_n_u_dtype __pyx_string_tab[96]
-#define __pyx_n_u_dtype_is_object __pyx_string_tab[97]
-#define __pyx_n_u_encode __pyx_string_tab[98]
-#define __pyx_n_u_enumerate __pyx_string_tab[99]
-#define __pyx_n_u_error __pyx_string_tab[100]
-#define __pyx_n_u_flags __pyx_string_tab[101]
-#define __pyx_n_u_flux_corrected_transport __pyx_string_tab[102]
-#define __pyx_n_u_format __pyx_string_tab[103]
-#define __pyx_n_u_fortran __pyx_string_tab[104]
-#define __pyx_n_u_func __pyx_string_tab[105]
-#define __pyx_n_u_getstate __pyx_string_tab[106]
-#define __pyx_n_u_i __pyx_string_tab[107]
-#define __pyx_n_u_id __pyx_string_tab[108]
-#define __pyx_n_u_import __pyx_string_tab[109]
-#define __pyx_n_u_index __pyx_string_tab[110]
-#define __pyx_n_u_indexes __pyx_string_tab[111]
-#define __pyx_n_u_is_coroutine __pyx_string_tab[112]
-#define __pyx_n_u_items __pyx_string_tab[113]
-#define __pyx_n_u_itemsize __pyx_string_tab[114]
-#define __pyx_n_u_j __pyx_string_tab[115]
-#define __pyx_n_u_k __pyx_string_tab[116]
-#define __pyx_n_u_lattice __pyx_string_tab[117]
-#define __pyx_n_u_limit_fluxes __pyx_string_tab[118]
-#define __pyx_n_u_limited_flux_Z __pyx_string_tab[119]
-#define __pyx_n_u_limited_flux_tau __pyx_string_tab[120]
-#define __pyx_n_u_main __pyx_string_tab[121]
-#define __pyx_n_u_matrices_high_order __pyx_string_tab[122]
-#define __pyx_n_u_maxima_matrix __pyx_string_tab[123]
-#define __pyx_n_u_maxima_num_np __pyx_string_tab[124]
-#define __pyx_n_u_memview __pyx_string_tab[125]
-#define __pyx_n_u_mode __pyx_string_tab[126]
-#define __pyx_n_u_module __pyx_string_tab[127]
-#define __pyx_n_u_name __pyx_string_tab[128]
-#define __pyx_n_u_name_2 __pyx_string_tab[129]
-#define __pyx_n_u_ndim __pyx_string_tab[130]
-#define __pyx_n_u_neighbours __pyx_string_tab[131]
-#define __pyx_n_u_new __pyx_string_tab[132]
-#define __pyx_n_u_np __pyx_string_tab[133]
-#define __pyx_n_u_numpy __pyx_string_tab[134]
-#define __pyx_n_u_obj __pyx_string_tab[135]
-#define __pyx_n_u_pack __pyx_string_tab[136]
-#define __pyx_n_u_phi __pyx_string_tab[137]
-#define __pyx_n_u_phi_L __pyx_string_tab[138]
-#define __pyx_n_u_pop __pyx_string_tab[139]
-#define __pyx_n_u_prelimiting __pyx_string_tab[140]
-#define __pyx_n_u_pyx_checksum __pyx_string_tab[141]
-#define __pyx_n_u_pyx_state __pyx_string_tab[142]
-#define __pyx_n_u_pyx_type __pyx_string_tab[143]
-#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[144]
-#define __pyx_n_u_pyx_vtable __pyx_string_tab[145]
-#define __pyx_n_u_qualname __pyx_string_tab[146]
-#define __pyx_n_u_r __pyx_string_tab[147]
-#define __pyx_n_u_reduce __pyx_string_tab[148]
-#define __pyx_n_u_reduce_cython __pyx_string_tab[149]
-#define __pyx_n_u_reduce_ex __pyx_string_tab[150]
-#define __pyx_n_u_register __pyx_string_tab[151]
-#define __pyx_n_u_set_name __pyx_string_tab[152]
-#define __pyx_n_u_setdefault __pyx_string_tab[153]
-#define __pyx_n_u_setstate __pyx_string_tab[154]
-#define __pyx_n_u_setstate_cython __pyx_string_tab[155]
-#define __pyx_n_u_shape __pyx_string_tab[156]
-#define __pyx_n_u_size __pyx_string_tab[157]
-#define __pyx_n_u_start __pyx_string_tab[158]
-#define __pyx_n_u_step __pyx_string_tab[159]
-#define __pyx_n_u_stop __pyx_string_tab[160]
-#define __pyx_n_u_struct __pyx_string_tab[161]
-#define __pyx_n_u_tau __pyx_string_tab[162]
-#define __pyx_n_u_tau_L __pyx_string_tab[163]
-#define __pyx_n_u_test __pyx_string_tab[164]
-#define __pyx_n_u_trans_antidiffusive_matrix __pyx_string_tab[165]
-#define __pyx_n_u_u __pyx_string_tab[166]
-#define __pyx_n_u_unpack __pyx_string_tab[167]
-#define __pyx_n_u_update __pyx_string_tab[168]
-#define __pyx_n_u_v __pyx_string_tab[169]
-#define __pyx_n_u_values __pyx_string_tab[170]
-#define __pyx_n_u_x __pyx_string_tab[171]
-#define __pyx_kp_b_iso88591_Qb_a_Qb_a_Qb_as_2Qc_2Qc_2Qc_2Qc __pyx_string_tab[172]
-#define __pyx_kp_b_iso88591_Qiy_Qiy_U_3d_A_2S_as_Q_2S_as_S __pyx_string_tab[173]
-#define __pyx_kp_b_iso88591_q_1Cs_1Cr_4r_AU_U_3c_1ARr_Cq_Ba __pyx_string_tab[174]
-#define __pyx_kp_b_iso88591_q_A_q_A_1Cq_4q_1D_1Bat1Cq_1A_as __pyx_string_tab[175]
-#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[176]
-#define __pyx_kp_b_void_double_double_double_double __pyx_string_tab[177]
-#define __pyx_n_b_O __pyx_string_tab[178]
-#define __pyx_float_0_ __pyx_number_tab[0]
-#define __pyx_float_1_ __pyx_number_tab[1]
-#define __pyx_int_0 __pyx_number_tab[2]
-#define __pyx_int_neg_1 __pyx_number_tab[3]
-#define __pyx_int_1 __pyx_number_tab[4]
-#define __pyx_int_neg_2 __pyx_number_tab[5]
-#define __pyx_int_2 __pyx_number_tab[6]
-#define __pyx_int_136983863 __pyx_number_tab[7]
+#define __pyx_n_u_FZ __pyx_string_tab[61]
+#define __pyx_n_u_Ftau __pyx_string_tab[62]
+#define __pyx_n_u_GZ __pyx_string_tab[63]
+#define __pyx_n_u_Gtau __pyx_string_tab[64]
+#define __pyx_n_u_KL __pyx_string_tab[65]
+#define __pyx_n_u_N __pyx_string_tab[66]
+#define __pyx_n_u_P __pyx_string_tab[67]
+#define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[68]
+#define __pyx_n_u_Q1_minus __pyx_string_tab[69]
+#define __pyx_n_u_Q1_plus __pyx_string_tab[70]
+#define __pyx_n_u_Q2_minus __pyx_string_tab[71]
+#define __pyx_n_u_Q2_plus __pyx_string_tab[72]
+#define __pyx_n_u_Sequence __pyx_string_tab[73]
+#define __pyx_n_u_T __pyx_string_tab[74]
+#define __pyx_n_u_T_inv __pyx_string_tab[75]
+#define __pyx_n_u_T_mat __pyx_string_tab[76]
+#define __pyx_n_u_View_MemoryView __pyx_string_tab[77]
+#define __pyx_n_u_Z __pyx_string_tab[78]
+#define __pyx_n_u_Z_L __pyx_string_tab[79]
+#define __pyx_n_u_Z_old __pyx_string_tab[80]
+#define __pyx_n_u_Z_old_buf __pyx_string_tab[81]
+#define __pyx_n_u_Z_prim __pyx_string_tab[82]
+#define __pyx_n_u_Z_prim_buf __pyx_string_tab[83]
+#define __pyx_n_u_abc __pyx_string_tab[84]
+#define __pyx_n_u_advection_matrix __pyx_string_tab[85]
+#define __pyx_n_u_advection_num_np __pyx_string_tab[86]
+#define __pyx_n_u_allocate_buffer __pyx_string_tab[87]
+#define __pyx_n_u_alpha_limiter1 __pyx_string_tab[88]
+#define __pyx_n_u_alpha_limiter2 __pyx_string_tab[89]
+#define __pyx_n_u_antidiffusive_flux_Z __pyx_string_tab[90]
+#define __pyx_n_u_antidiffusive_flux_tau __pyx_string_tab[91]
+#define __pyx_n_u_antidiffusive_matrix __pyx_string_tab[92]
+#define __pyx_n_u_apply_fluxes __pyx_string_tab[93]
+#define __pyx_n_u_apply_sources __pyx_string_tab[94]
+#define __pyx_n_u_array __pyx_string_tab[95]
+#define __pyx_n_u_asyncio_coroutines __pyx_string_tab[96]
+#define __pyx_n_u_bad __pyx_string_tab[97]
+#define __pyx_n_u_base __pyx_string_tab[98]
+#define __pyx_n_u_c __pyx_string_tab[99]
+#define __pyx_n_u_check __pyx_string_tab[100]
+#define __pyx_n_u_class __pyx_string_tab[101]
+#define __pyx_n_u_class_getitem __pyx_string_tab[102]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[103]
+#define __pyx_n_u_count __pyx_string_tab[104]
+#define __pyx_n_u_d __pyx_string_tab[105]
+#define __pyx_n_u_dict __pyx_string_tab[106]
+#define __pyx_n_u_double __pyx_string_tab[107]
+#define __pyx_n_u_dr __pyx_string_tab[108]
+#define __pyx_n_u_dt __pyx_string_tab[109]
+#define __pyx_n_u_dtype __pyx_string_tab[110]
+#define __pyx_n_u_dtype_is_object __pyx_string_tab[111]
+#define __pyx_n_u_encode __pyx_string_tab[112]
+#define __pyx_n_u_enumerate __pyx_string_tab[113]
+#define __pyx_n_u_error __pyx_string_tab[114]
+#define __pyx_n_u_flags __pyx_string_tab[115]
+#define __pyx_n_u_flux_corrected_transport __pyx_string_tab[116]
+#define __pyx_n_u_format __pyx_string_tab[117]
+#define __pyx_n_u_fortran __pyx_string_tab[118]
+#define __pyx_n_u_func __pyx_string_tab[119]
+#define __pyx_n_u_getstate __pyx_string_tab[120]
+#define __pyx_n_u_i __pyx_string_tab[121]
+#define __pyx_n_u_id __pyx_string_tab[122]
+#define __pyx_n_u_import __pyx_string_tab[123]
+#define __pyx_n_u_index __pyx_string_tab[124]
+#define __pyx_n_u_is_coroutine __pyx_string_tab[125]
+#define __pyx_n_u_items __pyx_string_tab[126]
+#define __pyx_n_u_itemsize __pyx_string_tab[127]
+#define __pyx_n_u_j __pyx_string_tab[128]
+#define __pyx_n_u_j_start __pyx_string_tab[129]
+#define __pyx_n_u_j_stop __pyx_string_tab[130]
+#define __pyx_n_u_k __pyx_string_tab[131]
+#define __pyx_n_u_k_start __pyx_string_tab[132]
+#define __pyx_n_u_k_stop __pyx_string_tab[133]
+#define __pyx_n_u_lattice __pyx_string_tab[134]
+#define __pyx_n_u_limit_fluxes __pyx_string_tab[135]
+#define __pyx_n_u_limited_flux_Z __pyx_string_tab[136]
+#define __pyx_n_u_limited_flux_tau __pyx_string_tab[137]
+#define __pyx_n_u_main __pyx_string_tab[138]
+#define __pyx_n_u_mass __pyx_string_tab[139]
+#define __pyx_n_u_matrices_high_order __pyx_string_tab[140]
+#define __pyx_n_u_maxima_matrix __pyx_string_tab[141]
+#define __pyx_n_u_maxima_num_np __pyx_string_tab[142]
+#define __pyx_n_u_memview __pyx_string_tab[143]
+#define __pyx_n_u_mode __pyx_string_tab[144]
+#define __pyx_n_u_module __pyx_string_tab[145]
+#define __pyx_n_u_n_threads __pyx_string_tab[146]
+#define __pyx_n_u_name __pyx_string_tab[147]
+#define __pyx_n_u_name_2 __pyx_string_tab[148]
+#define __pyx_n_u_ndim __pyx_string_tab[149]
+#define __pyx_n_u_new __pyx_string_tab[150]
+#define __pyx_n_u_np __pyx_string_tab[151]
+#define __pyx_n_u_numpy __pyx_string_tab[152]
+#define __pyx_n_u_obj __pyx_string_tab[153]
+#define __pyx_n_u_pack __pyx_string_tab[154]
+#define __pyx_n_u_phi __pyx_string_tab[155]
+#define __pyx_n_u_phi_L __pyx_string_tab[156]
+#define __pyx_n_u_pop __pyx_string_tab[157]
+#define __pyx_n_u_precision __pyx_string_tab[158]
+#define __pyx_n_u_prelimiting __pyx_string_tab[159]
+#define __pyx_n_u_pyx_checksum __pyx_string_tab[160]
+#define __pyx_n_u_pyx_state __pyx_string_tab[161]
+#define __pyx_n_u_pyx_type __pyx_string_tab[162]
+#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[163]
+#define __pyx_n_u_pyx_vtable __pyx_string_tab[164]
+#define __pyx_n_u_qualname __pyx_string_tab[165]
+#define __pyx_n_u_r __pyx_string_tab[166]
+#define __pyx_n_u_r_num_np __pyx_string_tab[167]
+#define __pyx_n_u_reduce __pyx_string_tab[168]
+#define __pyx_n_u_reduce_cython __pyx_string_tab[169]
+#define __pyx_n_u_reduce_ex __pyx_string_tab[170]
+#define __pyx_n_u_register __pyx_string_tab[171]
+#define __pyx_n_u_set_name __pyx_string_tab[172]
+#define __pyx_n_u_setdefault __pyx_string_tab[173]
+#define __pyx_n_u_setstate __pyx_string_tab[174]
+#define __pyx_n_u_setstate_cython __pyx_string_tab[175]
+#define __pyx_n_u_shape __pyx_string_tab[176]
+#define __pyx_n_u_size __pyx_string_tab[177]
+#define __pyx_n_u_start __pyx_string_tab[178]
+#define __pyx_n_u_step __pyx_string_tab[179]
+#define __pyx_n_u_stop __pyx_string_tab[180]
+#define __pyx_n_u_struct __pyx_string_tab[181]
+#define __pyx_n_u_tau __pyx_string_tab[182]
+#define __pyx_n_u_tau_L __pyx_string_tab[183]
+#define __pyx_n_u_tau_old __pyx_string_tab[184]
+#define __pyx_n_u_tau_old_buf __pyx_string_tab[185]
+#define __pyx_n_u_tau_prim __pyx_string_tab[186]
+#define __pyx_n_u_tau_prim_buf __pyx_string_tab[187]
+#define __pyx_n_u_test __pyx_string_tab[188]
+#define __pyx_n_u_tid __pyx_string_tab[189]
+#define __pyx_n_u_trans_antidiffusive_matrix __pyx_string_tab[190]
+#define __pyx_n_u_u __pyx_string_tab[191]
+#define __pyx_n_u_unpack __pyx_string_tab[192]
+#define __pyx_n_u_update __pyx_string_tab[193]
+#define __pyx_n_u_v __pyx_string_tab[194]
+#define __pyx_n_u_values __pyx_string_tab[195]
+#define __pyx_n_u_x __pyx_string_tab[196]
+#define __pyx_kp_b_iso88591_1AS_3aq_2Qat2Q_Qc_a_q_4r_q_S_1A __pyx_string_tab[197]
+#define __pyx_kp_b_iso88591_1A_1F_Rt1Cr_Qa_2Rq_2T __pyx_string_tab[198]
+#define __pyx_kp_b_iso88591_1D_E_b_1_t1_3c_4q_Bj_asRSST_D_S __pyx_string_tab[199]
+#define __pyx_kp_b_iso88591_Qiy_Qiy_A_6_Bb_6_Bb_6_Bb_6_Bb_q __pyx_string_tab[200]
+#define __pyx_kp_b_iso88591_U_U_U_3c_as_Rr_Q_as_Rr_Q_1Cs_Ba __pyx_string_tab[201]
+#define __pyx_kp_b_iso88591_q_A_q_A_1Cq_4q_1D_1Bat1Cq_1A_as __pyx_string_tab[202]
+#define __pyx_kp_b_iso88591_q_t1Cs_D_D_aq_QgRq_3b_3d_D_1Ct2 __pyx_string_tab[203]
+#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[204]
+#define __pyx_kp_b_void_double_double_double_double __pyx_string_tab[205]
+#define __pyx_n_b_O __pyx_string_tab[206]
+#define __pyx_int_0 __pyx_number_tab[0]
+#define __pyx_int_neg_1 __pyx_number_tab[1]
+#define __pyx_int_1 __pyx_number_tab[2]
+#define __pyx_int_2 __pyx_number_tab[3]
+#define __pyx_int_136983863 __pyx_number_tab[4]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -4168,9 +4238,9 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_type___pyx_memoryviewslice);
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
   for (int i=0; i<3; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<179; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<8; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<7; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<207; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<5; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
 Py_CLEAR(clear_module_state->__pyx_CommonTypesMetaclassType);
@@ -4222,9 +4292,9 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   Py_VISIT(traverse_module_state->__pyx_type___pyx_memoryviewslice);
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
   for (int i=0; i<3; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
-  for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<179; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<8; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<7; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<207; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<5; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
 Py_VISIT(traverse_module_state->__pyx_CommonTypesMetaclassType);
@@ -19810,7 +19880,7 @@ static CYTHON_INLINE NPY_DATETIMEUNIT __pyx_f_5numpy_get_datetime64_unit(PyObjec
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":64
+/* "Cflux_corrected_transport.pyx":70
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
@@ -19861,60 +19931,60 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_KL,&__pyx_mstate_global->__pyx_n_u_FH,&__pyx_mstate_global->__pyx_n_u_FL,&__pyx_mstate_global->__pyx_n_u_dt,&__pyx_mstate_global->__pyx_n_u_A,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 64, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 70, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 64, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 70, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 64, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 70, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 64, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 70, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 64, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 70, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 64, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 70, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "antidiffusive_matrix", 0) < (0)) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "antidiffusive_matrix", 0) < (0)) __PYX_ERR(0, 70, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 5; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("antidiffusive_matrix", 1, 5, 5, i); __PYX_ERR(0, 64, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("antidiffusive_matrix", 1, 5, 5, i); __PYX_ERR(0, 70, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 5)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 70, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 70, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 70, __pyx_L3_error)
       values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 70, __pyx_L3_error)
       values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 64, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 70, __pyx_L3_error)
     }
     __pyx_v_KL = ((PyArrayObject *)values[0]);
     __pyx_v_FH = ((PyArrayObject *)values[1]);
     __pyx_v_FL = ((PyArrayObject *)values[2]);
-    __pyx_v_dt = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_dt == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 69, __pyx_L3_error)
+    __pyx_v_dt = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_dt == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 75, __pyx_L3_error)
     __pyx_v_A = ((PyArrayObject *)values[4]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("antidiffusive_matrix", 1, 5, 5, __pyx_nargs); __PYX_ERR(0, 64, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("antidiffusive_matrix", 1, 5, 5, __pyx_nargs); __PYX_ERR(0, 70, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -19925,10 +19995,10 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_KL), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "KL", 0))) __PYX_ERR(0, 66, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_FH), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "FH", 0))) __PYX_ERR(0, 67, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_FL), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "FL", 0))) __PYX_ERR(0, 68, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A", 0))) __PYX_ERR(0, 70, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_KL), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "KL", 0))) __PYX_ERR(0, 72, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_FH), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "FH", 0))) __PYX_ERR(0, 73, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_FL), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "FL", 0))) __PYX_ERR(0, 74, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A", 0))) __PYX_ERR(0, 76, __pyx_L1_error)
   __pyx_r = __pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(__pyx_self, __pyx_v_KL, __pyx_v_FH, __pyx_v_FL, __pyx_v_dt, __pyx_v_A);
 
   /* function exit code */
@@ -19949,7 +20019,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 }
 
 static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_KL, PyArrayObject *__pyx_v_FH, PyArrayObject *__pyx_v_FL, double __pyx_v_dt, PyArrayObject *__pyx_v_A) {
-  int __pyx_v_j;
+  Py_ssize_t __pyx_v_j;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_A;
   __Pyx_Buffer __pyx_pybuffer_A;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_FH;
@@ -19960,21 +20030,23 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHO
   __Pyx_Buffer __pyx_pybuffer_KL;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
+  Py_ssize_t __pyx_t_1;
   Py_ssize_t __pyx_t_2;
   Py_ssize_t __pyx_t_3;
   Py_ssize_t __pyx_t_4;
   Py_ssize_t __pyx_t_5;
   Py_ssize_t __pyx_t_6;
   Py_ssize_t __pyx_t_7;
-  PyObject *__pyx_t_8 = NULL;
-  PyObject *__pyx_t_9 = NULL;
-  PyObject *__pyx_t_10 = NULL;
-  PyObject *__pyx_t_11 = NULL;
-  long __pyx_t_12;
-  long __pyx_t_13;
-  int __pyx_t_14;
-  long __pyx_t_15;
+  Py_ssize_t __pyx_t_8;
+  Py_ssize_t __pyx_t_9;
+  Py_ssize_t __pyx_t_10;
+  Py_ssize_t __pyx_t_11;
+  Py_ssize_t __pyx_t_12;
+  Py_ssize_t __pyx_t_13;
+  Py_ssize_t __pyx_t_14;
+  Py_ssize_t __pyx_t_15;
+  Py_ssize_t __pyx_t_16;
+  Py_ssize_t __pyx_t_17;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -19997,574 +20069,457 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHO
   __pyx_pybuffernd_A.rcbuffer = &__pyx_pybuffer_A;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_KL.rcbuffer->pybuffer, (PyObject*)__pyx_v_KL, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 64, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_KL.rcbuffer->pybuffer, (PyObject*)__pyx_v_KL, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 70, __pyx_L1_error)
   }
   __pyx_pybuffernd_KL.diminfo[0].strides = __pyx_pybuffernd_KL.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_KL.diminfo[0].shape = __pyx_pybuffernd_KL.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_KL.diminfo[1].strides = __pyx_pybuffernd_KL.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_KL.diminfo[1].shape = __pyx_pybuffernd_KL.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_FH.rcbuffer->pybuffer, (PyObject*)__pyx_v_FH, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 64, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_FH.rcbuffer->pybuffer, (PyObject*)__pyx_v_FH, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 70, __pyx_L1_error)
   }
   __pyx_pybuffernd_FH.diminfo[0].strides = __pyx_pybuffernd_FH.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_FH.diminfo[0].shape = __pyx_pybuffernd_FH.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_FL.rcbuffer->pybuffer, (PyObject*)__pyx_v_FL, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 64, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_FL.rcbuffer->pybuffer, (PyObject*)__pyx_v_FL, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 70, __pyx_L1_error)
   }
   __pyx_pybuffernd_FL.diminfo[0].strides = __pyx_pybuffernd_FL.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_FL.diminfo[0].shape = __pyx_pybuffernd_FL.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 64, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 70, __pyx_L1_error)
   }
   __pyx_pybuffernd_A.diminfo[0].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A.diminfo[0].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A.diminfo[1].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A.diminfo[1].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[1];
 
-  /* "Cflux_corrected_transport.pyx":71
- *                          const double dt,
- *                          np.ndarray[DTYPE_t, ndim=2] A):
- *     A[0][2] = 0.  # index -1 = 2             # <<<<<<<<<<<<<<
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
-*/
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 71, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 2, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 71, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "Cflux_corrected_transport.pyx":72
- *                          np.ndarray[DTYPE_t, ndim=2] A):
- *     A[0][2] = 0.  # index -1 = 2
- *     A[0][0] = 0.             # <<<<<<<<<<<<<<
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
-*/
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 72, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 0, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 72, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-  /* "Cflux_corrected_transport.pyx":73
- *     A[0][2] = 0.  # index -1 = 2
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -             # <<<<<<<<<<<<<<
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +
-*/
-  __pyx_t_1 = PyFloat_FromDouble((-__pyx_v_dt)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 73, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 73, __pyx_L1_error) }
-  __pyx_t_2 = 0;
-  __pyx_t_3 = 1;
-  __pyx_t_4 = 1;
-
-  /* "Cflux_corrected_transport.pyx":74
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
- *                      advection_num[1][2] * FH[0] - # index -1 = 2             # <<<<<<<<<<<<<<
- *                      KL[0][1] * FL[1] +
- *                      KL[1][2] * FL[0]) # index -1 = 2
-*/
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 74, __pyx_L1_error) }
-  __pyx_t_5 = 1;
-  __pyx_t_6 = 2;
-  __pyx_t_7 = 0;
-
-  /* "Cflux_corrected_transport.pyx":73
- *     A[0][2] = 0.  # index -1 = 2
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -             # <<<<<<<<<<<<<<
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +
-*/
-  __pyx_t_8 = PyFloat_FromDouble((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_2 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_3)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_5 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_6)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FH.diminfo[0].strides))))); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 73, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-
-  /* "Cflux_corrected_transport.pyx":75
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +             # <<<<<<<<<<<<<<
- *                      KL[1][2] * FL[0]) # index -1 = 2
- *     cdef int j
-*/
-  __pyx_t_9 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 75, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_10 = __Pyx_GetItemInt(__pyx_t_9, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 75, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_7 = 1;
-  __pyx_t_9 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 75, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_11 = PyNumber_Multiply(__pyx_t_10, __pyx_t_9); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 75, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-
-  /* "Cflux_corrected_transport.pyx":74
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
- *                      advection_num[1][2] * FH[0] - # index -1 = 2             # <<<<<<<<<<<<<<
- *                      KL[0][1] * FL[1] +
- *                      KL[1][2] * FL[0]) # index -1 = 2
-*/
-  __pyx_t_9 = PyNumber_Subtract(__pyx_t_8, __pyx_t_11); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 74, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-
-  /* "Cflux_corrected_transport.pyx":76
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +
- *                      KL[1][2] * FL[0]) # index -1 = 2             # <<<<<<<<<<<<<<
- *     cdef int j
- *     for j in range(1, n_N-1):
-*/
-  __pyx_t_11 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 76, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __pyx_t_8 = __Pyx_GetItemInt(__pyx_t_11, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 76, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __pyx_t_7 = 0;
-  __pyx_t_11 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 76, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __pyx_t_10 = PyNumber_Multiply(__pyx_t_8, __pyx_t_11); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 76, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-
-  /* "Cflux_corrected_transport.pyx":75
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +             # <<<<<<<<<<<<<<
- *                      KL[1][2] * FL[0]) # index -1 = 2
- *     cdef int j
-*/
-  __pyx_t_11 = PyNumber_Add(__pyx_t_9, __pyx_t_10); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 75, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-
-  /* "Cflux_corrected_transport.pyx":73
- *     A[0][2] = 0.  # index -1 = 2
- *     A[0][0] = 0.
- *     A[0][1] = -dt * (advection_num[0][1] * FH[1] -             # <<<<<<<<<<<<<<
- *                      advection_num[1][2] * FH[0] - # index -1 = 2
- *                      KL[0][1] * FL[1] +
-*/
-  __pyx_t_10 = PyNumber_Multiply(__pyx_t_1, __pyx_t_11); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 73, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __pyx_t_11 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 73, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_11, 1, __pyx_t_10, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 73, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-
   /* "Cflux_corrected_transport.pyx":78
- *                      KL[1][2] * FL[0]) # index -1 = 2
- *     cdef int j
- *     for j in range(1, n_N-1):             # <<<<<<<<<<<<<<
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2
- *                          advection_num[j - 1][1] * FH[j] -
+ *                          np.ndarray[DTYPE_t, ndim=2] A):
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         A[0, 2] = 0.  # index -1 = 2
+ *         A[0, 0] = 0.
 */
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_13 = __pyx_t_12;
-  for (__pyx_t_14 = 1; __pyx_t_14 < __pyx_t_13; __pyx_t_14+=1) {
-    __pyx_v_j = __pyx_t_14;
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
 
-    /* "Cflux_corrected_transport.pyx":79
- *     cdef int j
- *     for j in range(1, n_N-1):
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2             # <<<<<<<<<<<<<<
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":79
+ *     cdef Py_ssize_t j
+ *     with nogil:
+ *         A[0, 2] = 0.  # index -1 = 2             # <<<<<<<<<<<<<<
+ *         A[0, 0] = 0.
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -
 */
-    __pyx_t_10 = PyFloat_FromDouble((-__pyx_v_dt)); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 79, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 79, __pyx_L1_error) }
-    __pyx_t_7 = __pyx_v_j;
-    __pyx_t_6 = 2;
-    __pyx_t_5 = (__pyx_v_j - 1);
+        __pyx_t_1 = 0;
+        __pyx_t_2 = 2;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
 
-    /* "Cflux_corrected_transport.pyx":80
- *     for j in range(1, n_N-1):
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2
- *                          advection_num[j - 1][1] * FH[j] -             # <<<<<<<<<<<<<<
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
- *                          KL[j - 1][1] * FL[j])
+        /* "Cflux_corrected_transport.pyx":80
+ *     with nogil:
+ *         A[0, 2] = 0.  # index -1 = 2
+ *         A[0, 0] = 0.             # <<<<<<<<<<<<<<
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2
 */
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 80, __pyx_L1_error) }
-    __pyx_t_4 = (__pyx_v_j - 1);
-    __pyx_t_3 = 1;
-    __pyx_t_2 = __pyx_v_j;
+        __pyx_t_2 = 0;
+        __pyx_t_1 = 0;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
 
-    /* "Cflux_corrected_transport.pyx":79
- *     cdef int j
- *     for j in range(1, n_N-1):
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2             # <<<<<<<<<<<<<<
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":81
+ *         A[0, 2] = 0.  # index -1 = 2
+ *         A[0, 0] = 0.
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -             # <<<<<<<<<<<<<<
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2
+ *                          KL[0, 1] * FL[1] +
 */
-    __pyx_t_11 = PyFloat_FromDouble((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_7 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_6)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_4 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_3)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FH.diminfo[0].strides))))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 79, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
+        if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 81, __pyx_L4_error) }
+        __pyx_t_1 = 0;
+        __pyx_t_2 = 1;
+        __pyx_t_3 = 1;
 
-    /* "Cflux_corrected_transport.pyx":81
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2             # <<<<<<<<<<<<<<
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.
+        /* "Cflux_corrected_transport.pyx":82
+ *         A[0, 0] = 0.
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2             # <<<<<<<<<<<<<<
+ *                          KL[0, 1] * FL[1] +
+ *                          KL[1, 2] * FL[0]) # index -1 = 2
 */
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 81, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_9 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 81, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_2 = (__pyx_v_j - 1);
-    __pyx_t_1 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 81, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_8 = PyNumber_Multiply(__pyx_t_9, __pyx_t_1); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 81, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+        if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 82, __pyx_L4_error) }
+        __pyx_t_4 = 1;
+        __pyx_t_5 = 2;
+        __pyx_t_6 = 0;
 
-    /* "Cflux_corrected_transport.pyx":80
- *     for j in range(1, n_N-1):
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2
- *                          advection_num[j - 1][1] * FH[j] -             # <<<<<<<<<<<<<<
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
- *                          KL[j - 1][1] * FL[j])
+        /* "Cflux_corrected_transport.pyx":83
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2
+ *                          KL[0, 1] * FL[1] +             # <<<<<<<<<<<<<<
+ *                          KL[1, 2] * FL[0]) # index -1 = 2
+ *         for j in prange(1, n_N - 1, schedule='static'):
 */
-    __pyx_t_1 = PyNumber_Subtract(__pyx_t_11, __pyx_t_8); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 80, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+        __pyx_t_7 = 0;
+        __pyx_t_8 = 1;
+        __pyx_t_9 = 1;
 
-    /* "Cflux_corrected_transport.pyx":82
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
- *                          KL[j - 1][1] * FL[j])             # <<<<<<<<<<<<<<
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
+        /* "Cflux_corrected_transport.pyx":84
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2
+ *                          KL[0, 1] * FL[1] +
+ *                          KL[1, 2] * FL[0]) # index -1 = 2             # <<<<<<<<<<<<<<
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2
 */
-    __pyx_t_15 = (__pyx_v_j - 1);
-    __pyx_t_8 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_t_15, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 82, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_8, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 82, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __pyx_t_2 = __pyx_v_j;
-    __pyx_t_8 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 82, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __pyx_t_9 = PyNumber_Multiply(__pyx_t_11, __pyx_t_8); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 82, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+        __pyx_t_10 = 1;
+        __pyx_t_11 = 2;
+        __pyx_t_12 = 0;
 
-    /* "Cflux_corrected_transport.pyx":81
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2             # <<<<<<<<<<<<<<
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.
+        /* "Cflux_corrected_transport.pyx":81
+ *         A[0, 2] = 0.  # index -1 = 2
+ *         A[0, 0] = 0.
+ *         A[0, 1] = -dt * (advection_num[0, 1] * FH[1] -             # <<<<<<<<<<<<<<
+ *                          advection_num[1, 2] * FH[0] - # index -1 = 2
+ *                          KL[0, 1] * FL[1] +
 */
-    __pyx_t_8 = PyNumber_Add(__pyx_t_1, __pyx_t_9); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 81, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+        __pyx_t_13 = 0;
+        __pyx_t_14 = 1;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_13, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_14, __pyx_pybuffernd_A.diminfo[1].strides) = ((-__pyx_v_dt) * (((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_1 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_2)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_4 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_5)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_FH.diminfo[0].strides)))) - ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_FL.diminfo[0].strides)))) + ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_12, __pyx_pybuffernd_FL.diminfo[0].strides)))));
 
-    /* "Cflux_corrected_transport.pyx":79
- *     cdef int j
- *     for j in range(1, n_N-1):
- *         A[j][2] = -dt * (advection_num[j][2] * FH[j - 1] - # index -1 = 2             # <<<<<<<<<<<<<<
- *                          advection_num[j - 1][1] * FH[j] -
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":85
+ *                          KL[0, 1] * FL[1] +
+ *                          KL[1, 2] * FL[0]) # index -1 = 2
+ *         for j in prange(1, n_N - 1, schedule='static'):             # <<<<<<<<<<<<<<
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2
+ *                              advection_num[j - 1, 1] * FH[j] -
 */
-    __pyx_t_9 = PyNumber_Multiply(__pyx_t_10, __pyx_t_8); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 79, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __pyx_t_8 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 79, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    if (unlikely((__Pyx_SetItemInt(__pyx_t_8, 2, __pyx_t_9, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 79, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+        __pyx_t_15 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        {
+            const char *__pyx_parallel_filename = NULL; int __pyx_parallel_lineno = 0, __pyx_parallel_clineno = 0;
+            PyObject *__pyx_parallel_exc_type = NULL, *__pyx_parallel_exc_value = NULL, *__pyx_parallel_exc_tb = NULL;
+            #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+            PyMutex __pyx_parallel_freethreading_mutex = {0};
+            #endif
+            int __pyx_parallel_why;
+            __pyx_parallel_why = 0;
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_17 = (__pyx_t_15 - 1 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_17 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_1, __pyx_t_10, __pyx_t_11, __pyx_t_12, __pyx_t_13, __pyx_t_14, __pyx_t_2, __pyx_t_3, __pyx_t_4, __pyx_t_5, __pyx_t_6, __pyx_t_7, __pyx_t_8, __pyx_t_9) __Pyx_shared_in_cpython_freethreading(__pyx_parallel_freethreading_mutex) private(__pyx_filename, __pyx_lineno, __pyx_clineno) shared(__pyx_parallel_why, __pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    Py_BEGIN_ALLOW_THREADS
+                    #endif /* _OPENMP */
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_j) lastprivate(__pyx_v_j) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_16 = 0; __pyx_t_16 < __pyx_t_17; __pyx_t_16++){
+                        if (__pyx_parallel_why < 2)
+                        {
+                            __pyx_v_j = (Py_ssize_t)(1 + 1 * __pyx_t_16);
 
-    /* "Cflux_corrected_transport.pyx":83
- *                          KL[j][2] * FL[j - 1] + # index -1 = 2
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.             # <<<<<<<<<<<<<<
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":86
+ *                          KL[1, 2] * FL[0]) # index -1 = 2
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2             # <<<<<<<<<<<<<<
+ *                              advection_num[j - 1, 1] * FH[j] -
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2
 */
-    __pyx_t_9 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 83, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    if (unlikely((__Pyx_SetItemInt(__pyx_t_9, 0, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 83, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 86, __pyx_L8_error) }
+                            __pyx_t_12 = __pyx_v_j;
+                            __pyx_t_11 = 2;
+                            __pyx_t_10 = (__pyx_v_j - 1);
 
-    /* "Cflux_corrected_transport.pyx":84
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -             # <<<<<<<<<<<<<<
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +
+                            /* "Cflux_corrected_transport.pyx":87
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2
+ *                              advection_num[j - 1, 1] * FH[j] -             # <<<<<<<<<<<<<<
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2
+ *                              KL[j - 1, 1] * FL[j])
 */
-    __pyx_t_9 = PyFloat_FromDouble((-__pyx_v_dt)); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 84, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_9);
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 84, __pyx_L1_error) }
-    __pyx_t_2 = __pyx_v_j;
-    __pyx_t_3 = 1;
-    __pyx_t_4 = (__pyx_v_j + 1);
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 87, __pyx_L8_error) }
+                            __pyx_t_9 = (__pyx_v_j - 1);
+                            __pyx_t_8 = 1;
+                            __pyx_t_7 = __pyx_v_j;
 
-    /* "Cflux_corrected_transport.pyx":85
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2             # <<<<<<<<<<<<<<
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":88
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2
+ *                              advection_num[j - 1, 1] * FH[j] -
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2             # <<<<<<<<<<<<<<
+ *                              KL[j - 1, 1] * FL[j])
+ *             A[j, 0] = 0.
 */
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 85, __pyx_L1_error) }
-    __pyx_t_5 = (__pyx_v_j + 1);
-    __pyx_t_6 = 2;
-    __pyx_t_7 = __pyx_v_j;
+                            __pyx_t_6 = __pyx_v_j;
+                            __pyx_t_5 = 2;
+                            __pyx_t_4 = (__pyx_v_j - 1);
 
-    /* "Cflux_corrected_transport.pyx":84
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -             # <<<<<<<<<<<<<<
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +
+                            /* "Cflux_corrected_transport.pyx":89
+ *                              advection_num[j - 1, 1] * FH[j] -
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2
+ *                              KL[j - 1, 1] * FL[j])             # <<<<<<<<<<<<<<
+ *             A[j, 0] = 0.
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -
 */
-    __pyx_t_8 = PyFloat_FromDouble((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_2 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_3)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_5 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_6)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FH.diminfo[0].strides))))); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 84, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
+                            __pyx_t_3 = (__pyx_v_j - 1);
+                            __pyx_t_2 = 1;
+                            __pyx_t_1 = __pyx_v_j;
 
-    /* "Cflux_corrected_transport.pyx":86
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +             # <<<<<<<<<<<<<<
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":86
+ *                          KL[1, 2] * FL[0]) # index -1 = 2
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             A[j, 2] = -dt * (advection_num[j, 2] * FH[j - 1] - # index -1 = 2             # <<<<<<<<<<<<<<
+ *                              advection_num[j - 1, 1] * FH[j] -
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2
 */
-    __pyx_t_10 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_10, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-    __pyx_t_7 = (__pyx_v_j + 1);
-    __pyx_t_10 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    __pyx_t_11 = PyNumber_Multiply(__pyx_t_1, __pyx_t_10); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+                            __pyx_t_14 = __pyx_v_j;
+                            __pyx_t_13 = 2;
+                            *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_14, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_13, __pyx_pybuffernd_A.diminfo[1].strides) = ((-__pyx_v_dt) * (((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_12 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_11)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_8)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FH.diminfo[0].strides)))) - ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_5, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_FL.diminfo[0].strides)))) + ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_FL.diminfo[0].strides)))));
 
-    /* "Cflux_corrected_transport.pyx":85
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2             # <<<<<<<<<<<<<<
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":90
+ *                              KL[j, 2] * FL[j - 1] + # index -1 = 2
+ *                              KL[j - 1, 1] * FL[j])
+ *             A[j, 0] = 0.             # <<<<<<<<<<<<<<
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2
 */
-    __pyx_t_10 = PyNumber_Subtract(__pyx_t_8, __pyx_t_11); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 85, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_10);
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+                            __pyx_t_1 = __pyx_v_j;
+                            __pyx_t_2 = 0;
+                            *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
 
-    /* "Cflux_corrected_transport.pyx":87
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2             # <<<<<<<<<<<<<<
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
+                            /* "Cflux_corrected_transport.pyx":91
+ *                              KL[j - 1, 1] * FL[j])
+ *             A[j, 0] = 0.
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -             # <<<<<<<<<<<<<<
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2
+ *                             KL[j, 1] * FL[j + 1] +
 */
-    __pyx_t_15 = (__pyx_v_j + 1);
-    __pyx_t_11 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_t_15, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 87, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    __pyx_t_8 = __Pyx_GetItemInt(__pyx_t_11, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 87, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __pyx_t_7 = __pyx_v_j;
-    __pyx_t_11 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 87, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    __pyx_t_1 = PyNumber_Multiply(__pyx_t_8, __pyx_t_11); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 87, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 91, __pyx_L8_error) }
+                            __pyx_t_2 = __pyx_v_j;
+                            __pyx_t_1 = 1;
+                            __pyx_t_3 = (__pyx_v_j + 1);
 
-    /* "Cflux_corrected_transport.pyx":86
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +             # <<<<<<<<<<<<<<
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":92
+ *             A[j, 0] = 0.
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2             # <<<<<<<<<<<<<<
+ *                             KL[j, 1] * FL[j + 1] +
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2
 */
-    __pyx_t_11 = PyNumber_Add(__pyx_t_10, __pyx_t_1); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 92, __pyx_L8_error) }
+                            __pyx_t_4 = (__pyx_v_j + 1);
+                            __pyx_t_5 = 2;
+                            __pyx_t_6 = __pyx_v_j;
 
-    /* "Cflux_corrected_transport.pyx":84
- *                          KL[j - 1][1] * FL[j])
- *         A[j][0] = 0.
- *         A[j][1] = -dt * (advection_num[j][1] * FH[j + 1] -             # <<<<<<<<<<<<<<
- *                          advection_num[j + 1][2] * FH[j] -  # index -1 = 2
- *                         KL[j][1] * FL[j + 1] +
+                            /* "Cflux_corrected_transport.pyx":93
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2
+ *                             KL[j, 1] * FL[j + 1] +             # <<<<<<<<<<<<<<
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2
 */
-    __pyx_t_1 = PyNumber_Multiply(__pyx_t_9, __pyx_t_11); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 84, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __pyx_t_11 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 84, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_11);
-    if (unlikely((__Pyx_SetItemInt(__pyx_t_11, 1, __pyx_t_1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 84, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  }
+                            __pyx_t_7 = __pyx_v_j;
+                            __pyx_t_8 = 1;
+                            __pyx_t_9 = (__pyx_v_j + 1);
 
-  /* "Cflux_corrected_transport.pyx":88
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2             # <<<<<<<<<<<<<<
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":94
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2
+ *                             KL[j, 1] * FL[j + 1] +
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2             # <<<<<<<<<<<<<<
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -
 */
-  __pyx_t_1 = PyFloat_FromDouble((-__pyx_v_dt)); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 88, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 88, __pyx_L1_error) }
-  __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_6 = 2;
-  __pyx_t_5 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
+                            __pyx_t_10 = (__pyx_v_j + 1);
+                            __pyx_t_11 = 2;
+                            __pyx_t_12 = __pyx_v_j;
 
-  /* "Cflux_corrected_transport.pyx":89
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -             # <<<<<<<<<<<<<<
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
- *                       KL[n_N - 2][1] * FL[n_N-1])
+                            /* "Cflux_corrected_transport.pyx":91
+ *                              KL[j - 1, 1] * FL[j])
+ *             A[j, 0] = 0.
+ *             A[j, 1] = -dt * (advection_num[j, 1] * FH[j + 1] -             # <<<<<<<<<<<<<<
+ *                              advection_num[j + 1, 2] * FH[j] -  # index -1 = 2
+ *                             KL[j, 1] * FL[j + 1] +
 */
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalError("advection_num"); __PYX_ERR(0, 89, __pyx_L1_error) }
-  __pyx_t_4 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
-  __pyx_t_3 = 1;
-  __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+                            __pyx_t_13 = __pyx_v_j;
+                            __pyx_t_14 = 1;
+                            *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_13, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_14, __pyx_pybuffernd_A.diminfo[1].strides) = ((-__pyx_v_dt) * (((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_2 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_1)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_4 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_5)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_FH.diminfo[0].strides)))) - ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_FL.diminfo[0].strides)))) + ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_12, __pyx_pybuffernd_FL.diminfo[0].strides)))));
+                            goto __pyx_L11;
+                            __pyx_L8_error:;
+                            {
+                                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                #ifdef _OPENMP
+                                #pragma omp flush(__pyx_parallel_exc_type)
+                                #endif /* _OPENMP */
+                                if (!__pyx_parallel_exc_type) {
+                                  __Pyx_ErrFetchWithState(&__pyx_parallel_exc_type, &__pyx_parallel_exc_value, &__pyx_parallel_exc_tb);
+                                  __pyx_parallel_filename = __pyx_filename; __pyx_parallel_lineno = __pyx_lineno; __pyx_parallel_clineno = __pyx_clineno;
+                                  __Pyx_GOTREF(__pyx_parallel_exc_type);
+                                }
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                            }
+                            __pyx_parallel_why = 4;
+                            goto __pyx_L11;
+                            __pyx_L11:;
+                            #ifdef _OPENMP
+                            #pragma omp flush(__pyx_parallel_why)
+                            #endif /* _OPENMP */
+                        }
+                    }
+                    #ifdef _OPENMP
+                    Py_END_ALLOW_THREADS
+                    #else
+{
+PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #endif /* _OPENMP */
+                    /* Clean up any temporaries */
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                    #ifndef _OPENMP
+}
+#endif /* _OPENMP */
+                }
+            }
+            if (__pyx_parallel_exc_type) {
+              /* This may have been overridden by a continue, break or return in another thread. Prefer the error. */
+              __pyx_parallel_why = 4;
+            }
+            if (__pyx_parallel_why) {
+              switch (__pyx_parallel_why) {
+                    case 4:
+                {
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_GIVEREF(__pyx_parallel_exc_type);
+                    __Pyx_ErrRestoreWithState(__pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb);
+                    __pyx_filename = __pyx_parallel_filename; __pyx_lineno = __pyx_parallel_lineno; __pyx_clineno = __pyx_parallel_clineno;
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                }
+                goto __pyx_L4_error;
+              }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
 
-  /* "Cflux_corrected_transport.pyx":88
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2             # <<<<<<<<<<<<<<
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":95
+ *                             KL[j, 1] * FL[j + 1] +
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2             # <<<<<<<<<<<<<<
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2
 */
-  __pyx_t_11 = PyFloat_FromDouble((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_7 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_6)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_4 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_3)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FH.diminfo[0].strides))))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 88, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
+        if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 95, __pyx_L4_error) }
+        __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_11 = 2;
+        __pyx_t_10 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
 
-  /* "Cflux_corrected_transport.pyx":90
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2             # <<<<<<<<<<<<<<
- *                       KL[n_N - 2][1] * FL[n_N-1])
- *     A[n_N-1][0] = 0.
+        /* "Cflux_corrected_transport.pyx":96
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -             # <<<<<<<<<<<<<<
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2
+ *                           KL[n_N - 2, 1] * FL[n_N-1])
 */
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_9 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_t_12, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 90, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_10 = __Pyx_GetItemInt(__pyx_t_9, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 90, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
-  __pyx_t_9 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 90, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __pyx_t_8 = PyNumber_Multiply(__pyx_t_10, __pyx_t_9); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 90, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+        if (unlikely(!__pyx_v_25Cflux_corrected_transport_advection_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("advection_num"); __PYX_ERR(0, 96, __pyx_L4_error) }
+        __pyx_t_9 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
+        __pyx_t_8 = 1;
+        __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
 
-  /* "Cflux_corrected_transport.pyx":89
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -             # <<<<<<<<<<<<<<
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
- *                       KL[n_N - 2][1] * FL[n_N-1])
+        /* "Cflux_corrected_transport.pyx":97
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2             # <<<<<<<<<<<<<<
+ *                           KL[n_N - 2, 1] * FL[n_N-1])
+ *         A[n_N-1, 0] = 0.
 */
-  __pyx_t_9 = PyNumber_Subtract(__pyx_t_11, __pyx_t_8); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 89, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_9);
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+        __pyx_t_6 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_5 = 2;
+        __pyx_t_4 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
 
-  /* "Cflux_corrected_transport.pyx":91
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
- *                       KL[n_N - 2][1] * FL[n_N-1])             # <<<<<<<<<<<<<<
- *     A[n_N-1][0] = 0.
- *     A[n_N-1][1] = 0.
+        /* "Cflux_corrected_transport.pyx":98
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2
+ *                           KL[n_N - 2, 1] * FL[n_N-1])             # <<<<<<<<<<<<<<
+ *         A[n_N-1, 0] = 0.
+ *         A[n_N-1, 1] = 0.
 */
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
-  __pyx_t_8 = __Pyx_GetItemInt(((PyObject *)__pyx_v_KL), __pyx_t_12, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 91, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_8, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 91, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_8 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FL.diminfo[0].strides))); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 91, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __pyx_t_10 = PyNumber_Multiply(__pyx_t_11, __pyx_t_8); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 91, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+        __pyx_t_3 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
+        __pyx_t_1 = 1;
+        __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
 
-  /* "Cflux_corrected_transport.pyx":90
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2             # <<<<<<<<<<<<<<
- *                       KL[n_N - 2][1] * FL[n_N-1])
- *     A[n_N-1][0] = 0.
+        /* "Cflux_corrected_transport.pyx":95
+ *                             KL[j, 1] * FL[j + 1] +
+ *                             KL[j + 1, 2] * FL[j]) # index -1 = 2
+ *         A[n_N-1, 2] =  -dt * (advection_num[n_N-1, 2] * FH[n_N - 2] -  # index -1 = 2             # <<<<<<<<<<<<<<
+ *                             advection_num[n_N - 2, 1] * FH[n_N-1] -
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2
 */
-  __pyx_t_8 = PyNumber_Add(__pyx_t_9, __pyx_t_10); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 90, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+        __pyx_t_14 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_13 = 2;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_14, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_13, __pyx_pybuffernd_A.diminfo[1].strides) = ((-__pyx_v_dt) * (((((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_12 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_11)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_FH.diminfo[0].strides))) - ((*((double *) ( /* dim=1 */ ((char *) (((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_advection_num.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_advection_num.strides[0]) )) + __pyx_t_8)) ))) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FH.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_FH.diminfo[0].strides)))) - ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_5, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_FL.diminfo[0].strides)))) + ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_KL.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_KL.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_KL.diminfo[1].strides)) * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FL.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_FL.diminfo[0].strides)))));
 
-  /* "Cflux_corrected_transport.pyx":88
- *                         KL[j][1] * FL[j + 1] +
- *                         KL[j + 1][2] * FL[j]) # index -1 = 2
- *     A[n_N-1][2] =  -dt * (advection_num[n_N-1][2] * FH[n_N - 2] -  # index -1 = 2             # <<<<<<<<<<<<<<
- *                         advection_num[n_N - 2][1] * FH[n_N-1] -
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
-*/
-  __pyx_t_10 = PyNumber_Multiply(__pyx_t_1, __pyx_t_8); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 88, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_8 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_t_12, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 88, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_8);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_8, 2, __pyx_t_10, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 88, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
-
-  /* "Cflux_corrected_transport.pyx":92
- *                       KL[n_N-1][2] * FL[n_N - 2] + # index -1 = 2
- *                       KL[n_N - 2][1] * FL[n_N-1])
- *     A[n_N-1][0] = 0.             # <<<<<<<<<<<<<<
- *     A[n_N-1][1] = 0.
+        /* "Cflux_corrected_transport.pyx":99
+ *                           KL[n_N-1, 2] * FL[n_N - 2] + # index -1 = 2
+ *                           KL[n_N - 2, 1] * FL[n_N-1])
+ *         A[n_N-1, 0] = 0.             # <<<<<<<<<<<<<<
+ *         A[n_N-1, 1] = 0.
  * 
 */
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_10 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_t_12, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 92, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_10, 0, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 92, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+        __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_1 = 0;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
 
-  /* "Cflux_corrected_transport.pyx":93
- *                       KL[n_N - 2][1] * FL[n_N-1])
- *     A[n_N-1][0] = 0.
- *     A[n_N-1][1] = 0.             # <<<<<<<<<<<<<<
+        /* "Cflux_corrected_transport.pyx":100
+ *                           KL[n_N - 2, 1] * FL[n_N-1])
+ *         A[n_N-1, 0] = 0.
+ *         A[n_N-1, 1] = 0.             # <<<<<<<<<<<<<<
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking
 */
-  __pyx_t_12 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_10 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_t_12, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 93, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_10);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_10, 1, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 93, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+        __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_2 = 1;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
+      }
 
-  /* "Cflux_corrected_transport.pyx":64
+      /* "Cflux_corrected_transport.pyx":78
+ *                          np.ndarray[DTYPE_t, ndim=2] A):
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         A[0, 2] = 0.  # index -1 = 2
+ *         A[0, 0] = 0.
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L4_error: {
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L1_error;
+        }
+        __pyx_L5:;
+      }
+  }
+
+  /* "Cflux_corrected_transport.pyx":70
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
@@ -20576,11 +20531,6 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHO
   __pyx_r = Py_None; __Pyx_INCREF(Py_None);
   goto __pyx_L0;
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_8);
-  __Pyx_XDECREF(__pyx_t_9);
-  __Pyx_XDECREF(__pyx_t_10);
-  __Pyx_XDECREF(__pyx_t_11);
   { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
     __Pyx_PyThreadState_declare
     __Pyx_PyThreadState_assign
@@ -20604,8 +20554,8 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_antidiffusive_matrix(CYTHO
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":95
- *     A[n_N-1][1] = 0.
+/* "Cflux_corrected_transport.pyx":102
+ *         A[n_N-1, 1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * def prelimiting(np.ndarray[DTYPE_t, ndim=2] A,
@@ -20652,39 +20602,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_A,&__pyx_mstate_global->__pyx_n_u_u,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 95, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 102, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 95, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 102, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 95, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 102, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "prelimiting", 0) < (0)) __PYX_ERR(0, 95, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "prelimiting", 0) < (0)) __PYX_ERR(0, 102, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("prelimiting", 1, 2, 2, i); __PYX_ERR(0, 95, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("prelimiting", 1, 2, 2, i); __PYX_ERR(0, 102, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 95, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 102, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 95, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 102, __pyx_L3_error)
     }
     __pyx_v_A = ((PyArrayObject *)values[0]);
     __pyx_v_u = ((PyArrayObject *)values[1]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("prelimiting", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 95, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("prelimiting", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 102, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -20695,8 +20645,8 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A", 0))) __PYX_ERR(0, 96, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_u), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "u", 0))) __PYX_ERR(0, 97, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A", 0))) __PYX_ERR(0, 103, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_u), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "u", 0))) __PYX_ERR(0, 104, __pyx_L1_error)
   __pyx_r = __pyx_pf_25Cflux_corrected_transport_2prelimiting(__pyx_self, __pyx_v_A, __pyx_v_u);
 
   /* function exit code */
@@ -20717,22 +20667,21 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 }
 
 static PyObject *__pyx_pf_25Cflux_corrected_transport_2prelimiting(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_A, PyArrayObject *__pyx_v_u) {
-  int __pyx_v_j;
+  Py_ssize_t __pyx_v_j;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_A;
   __Pyx_Buffer __pyx_pybuffer_A;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_u;
   __Pyx_Buffer __pyx_pybuffer_u;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  PyObject *__pyx_t_2 = NULL;
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
   Py_ssize_t __pyx_t_3;
   Py_ssize_t __pyx_t_4;
-  PyObject *__pyx_t_5 = NULL;
-  int __pyx_t_6;
-  long __pyx_t_7;
-  long __pyx_t_8;
-  int __pyx_t_9;
+  int __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  Py_ssize_t __pyx_t_7;
+  Py_ssize_t __pyx_t_8;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -20747,228 +20696,248 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_2prelimiting(CYTHON_UNUSED
   __pyx_pybuffernd_u.rcbuffer = &__pyx_pybuffer_u;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 95, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 102, __pyx_L1_error)
   }
   __pyx_pybuffernd_A.diminfo[0].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A.diminfo[0].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A.diminfo[1].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A.diminfo[1].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_u.rcbuffer->pybuffer, (PyObject*)__pyx_v_u, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 95, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_u.rcbuffer->pybuffer, (PyObject*)__pyx_v_u, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 102, __pyx_L1_error)
   }
   __pyx_pybuffernd_u.diminfo[0].strides = __pyx_pybuffernd_u.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_u.diminfo[0].shape = __pyx_pybuffernd_u.rcbuffer->pybuffer.shape[0];
 
-  /* "Cflux_corrected_transport.pyx":98
- * def prelimiting(np.ndarray[DTYPE_t, ndim=2] A,
- *                 np.ndarray[DTYPE_t, ndim=1] u):
- *     if A[0][1] * (u[0] - u[1]) < 0.:             # <<<<<<<<<<<<<<
- *         A[0][1] = 0.
- *     cdef int j
-*/
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = 0;
-  if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
-  __pyx_t_4 = 1;
-  if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
-  __pyx_t_1 = PyFloat_FromDouble(((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)))); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_5 = PyNumber_Multiply(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyObject_RichCompare(__pyx_t_5, __pyx_mstate_global->__pyx_float_0_, Py_LT); __Pyx_XGOTREF(__pyx_t_1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_t_6 = __Pyx_PyObject_IsTrue(__pyx_t_1); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 98, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (__pyx_t_6) {
-
-    /* "Cflux_corrected_transport.pyx":99
- *                 np.ndarray[DTYPE_t, ndim=1] u):
- *     if A[0][1] * (u[0] - u[1]) < 0.:
- *         A[0][1] = 0.             # <<<<<<<<<<<<<<
- *     cdef int j
- *     for j in range(1, n_N-1):
-*/
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 99, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 1, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 99, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-    /* "Cflux_corrected_transport.pyx":98
- * def prelimiting(np.ndarray[DTYPE_t, ndim=2] A,
- *                 np.ndarray[DTYPE_t, ndim=1] u):
- *     if A[0][1] * (u[0] - u[1]) < 0.:             # <<<<<<<<<<<<<<
- *         A[0][1] = 0.
- *     cdef int j
-*/
-  }
-
-  /* "Cflux_corrected_transport.pyx":101
- *         A[0][1] = 0.
- *     cdef int j
- *     for j in range(1, n_N-1):             # <<<<<<<<<<<<<<
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:
- *             A[j][-1] = 0.
-*/
-  __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_8 = __pyx_t_7;
-  for (__pyx_t_9 = 1; __pyx_t_9 < __pyx_t_8; __pyx_t_9+=1) {
-    __pyx_v_j = __pyx_t_9;
-
-    /* "Cflux_corrected_transport.pyx":102
- *     cdef int j
- *     for j in range(1, n_N-1):
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:             # <<<<<<<<<<<<<<
- *             A[j][-1] = 0.
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
-*/
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_5 = __Pyx_GetItemInt(__pyx_t_1, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_4 = __pyx_v_j;
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
-    __pyx_t_3 = (__pyx_v_j - 1);
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
-    __pyx_t_1 = PyFloat_FromDouble(((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)))); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_2 = PyNumber_Multiply(__pyx_t_5, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_1 = PyObject_RichCompare(__pyx_t_2, __pyx_mstate_global->__pyx_float_0_, Py_LT); __Pyx_XGOTREF(__pyx_t_1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_6 = __Pyx_PyObject_IsTrue(__pyx_t_1); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (__pyx_t_6) {
-
-      /* "Cflux_corrected_transport.pyx":103
- *     for j in range(1, n_N-1):
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:
- *             A[j][-1] = 0.             # <<<<<<<<<<<<<<
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
- *             A[j][1] = 0.
-*/
-      __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 103, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_1, -1L, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 103, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-      /* "Cflux_corrected_transport.pyx":102
- *     cdef int j
- *     for j in range(1, n_N-1):
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:             # <<<<<<<<<<<<<<
- *             A[j][-1] = 0.
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
-*/
-    }
-
-    /* "Cflux_corrected_transport.pyx":104
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:
- *             A[j][-1] = 0.
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:             # <<<<<<<<<<<<<<
- *             A[j][1] = 0.
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:
-*/
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_3 = __pyx_v_j;
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
-    __pyx_t_4 = (__pyx_v_j + 1);
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
-    __pyx_t_1 = PyFloat_FromDouble(((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)))); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_5 = PyNumber_Multiply(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_1 = PyObject_RichCompare(__pyx_t_5, __pyx_mstate_global->__pyx_float_0_, Py_LT); __Pyx_XGOTREF(__pyx_t_1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_6 = __Pyx_PyObject_IsTrue(__pyx_t_1); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 104, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    if (__pyx_t_6) {
-
-      /* "Cflux_corrected_transport.pyx":105
- *             A[j][-1] = 0.
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
- *             A[j][1] = 0.             # <<<<<<<<<<<<<<
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:
- *         A[n_N-1][-1] = 0.
-*/
-      __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 105, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 1, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 105, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-
-      /* "Cflux_corrected_transport.pyx":104
- *         if A[j][-1] * (u[j] - u[j - 1]) < 0.:
- *             A[j][-1] = 0.
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:             # <<<<<<<<<<<<<<
- *             A[j][1] = 0.
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:
-*/
-    }
-  }
-
   /* "Cflux_corrected_transport.pyx":106
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
- *             A[j][1] = 0.
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:             # <<<<<<<<<<<<<<
- *         A[n_N-1][-1] = 0.
+ *                 np.ndarray[DTYPE_t, ndim=1] u):
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:
+ *             A[0, 1] = 0.
+*/
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
+
+        /* "Cflux_corrected_transport.pyx":107
+ *     cdef Py_ssize_t j
+ *     with nogil:
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:             # <<<<<<<<<<<<<<
+ *             A[0, 1] = 0.
+ *         for j in prange(1, n_N - 1, schedule='static'):
+*/
+        __pyx_t_1 = 0;
+        __pyx_t_2 = 1;
+        if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_A.diminfo[0].shape;
+        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_A.diminfo[1].shape;
+        __pyx_t_3 = 0;
+        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
+        __pyx_t_4 = 1;
+        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
+        __pyx_t_5 = (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides)) * ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)))) < 0.);
+        if (__pyx_t_5) {
+
+          /* "Cflux_corrected_transport.pyx":108
+ *     with nogil:
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:
+ *             A[0, 1] = 0.             # <<<<<<<<<<<<<<
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:
+*/
+          __pyx_t_4 = 0;
+          __pyx_t_3 = 1;
+          if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_A.diminfo[0].shape;
+          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_A.diminfo[1].shape;
+          *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_3, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
+
+          /* "Cflux_corrected_transport.pyx":107
+ *     cdef Py_ssize_t j
+ *     with nogil:
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:             # <<<<<<<<<<<<<<
+ *             A[0, 1] = 0.
+ *         for j in prange(1, n_N - 1, schedule='static'):
+*/
+        }
+
+        /* "Cflux_corrected_transport.pyx":109
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:
+ *             A[0, 1] = 0.
+ *         for j in prange(1, n_N - 1, schedule='static'):             # <<<<<<<<<<<<<<
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:
+ *                 A[j, -1] = 0.
+*/
+        __pyx_t_6 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        {
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_8 = (__pyx_t_6 - 1 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_8 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_1, __pyx_t_2, __pyx_t_3, __pyx_t_4, __pyx_t_5)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_j) lastprivate(__pyx_v_j) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_7 = 0; __pyx_t_7 < __pyx_t_8; __pyx_t_7++){
+                        {
+                            __pyx_v_j = (Py_ssize_t)(1 + 1 * __pyx_t_7);
+
+                            /* "Cflux_corrected_transport.pyx":110
+ *             A[0, 1] = 0.
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:             # <<<<<<<<<<<<<<
+ *                 A[j, -1] = 0.
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+*/
+                            __pyx_t_3 = __pyx_v_j;
+                            __pyx_t_4 = -1L;
+                            if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_A.diminfo[0].shape;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_A.diminfo[1].shape;
+                            __pyx_t_2 = __pyx_v_j;
+                            if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_u.diminfo[0].shape;
+                            __pyx_t_1 = (__pyx_v_j - 1);
+                            if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_u.diminfo[0].shape;
+                            __pyx_t_5 = (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_A.diminfo[1].strides)) * ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_u.diminfo[0].strides)))) < 0.);
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":111
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:
+ *                 A[j, -1] = 0.             # <<<<<<<<<<<<<<
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+ *                 A[j, 1] = 0.
+*/
+                              __pyx_t_1 = __pyx_v_j;
+                              __pyx_t_2 = -1L;
+                              if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_A.diminfo[0].shape;
+                              if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_A.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
+
+                              /* "Cflux_corrected_transport.pyx":110
+ *             A[0, 1] = 0.
+ *         for j in prange(1, n_N - 1, schedule='static'):
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:             # <<<<<<<<<<<<<<
+ *                 A[j, -1] = 0.
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+*/
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":112
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:
+ *                 A[j, -1] = 0.
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:             # <<<<<<<<<<<<<<
+ *                 A[j, 1] = 0.
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:
+*/
+                            __pyx_t_2 = __pyx_v_j;
+                            __pyx_t_1 = 1;
+                            if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_A.diminfo[0].shape;
+                            if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_A.diminfo[1].shape;
+                            __pyx_t_4 = __pyx_v_j;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
+                            __pyx_t_3 = (__pyx_v_j + 1);
+                            if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
+                            __pyx_t_5 = (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides)) * ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)))) < 0.);
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":113
+ *                 A[j, -1] = 0.
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+ *                 A[j, 1] = 0.             # <<<<<<<<<<<<<<
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:
+ *             A[n_N-1, -1] = 0.
+*/
+                              __pyx_t_3 = __pyx_v_j;
+                              __pyx_t_4 = 1;
+                              if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_A.diminfo[0].shape;
+                              if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_A.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
+
+                              /* "Cflux_corrected_transport.pyx":112
+ *             if A[j, -1] * (u[j] - u[j - 1]) < 0.:
+ *                 A[j, -1] = 0.
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:             # <<<<<<<<<<<<<<
+ *                 A[j, 1] = 0.
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:
+*/
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
+
+        /* "Cflux_corrected_transport.pyx":114
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+ *                 A[j, 1] = 0.
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:             # <<<<<<<<<<<<<<
+ *             A[n_N-1, -1] = 0.
  * 
 */
-  __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_5 = __Pyx_GetItemInt(__pyx_t_1, -1L, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_5);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_4 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-  if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_u.diminfo[0].shape;
-  __pyx_t_3 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
-  if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_u.diminfo[0].shape;
-  __pyx_t_1 = PyFloat_FromDouble(((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_u.diminfo[0].strides)))); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = PyNumber_Multiply(__pyx_t_5, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyObject_RichCompare(__pyx_t_2, __pyx_mstate_global->__pyx_float_0_, Py_LT); __Pyx_XGOTREF(__pyx_t_1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_6 = __Pyx_PyObject_IsTrue(__pyx_t_1); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 106, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (__pyx_t_6) {
+        __pyx_t_4 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        __pyx_t_3 = -1L;
+        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_A.diminfo[0].shape;
+        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_A.diminfo[1].shape;
+        __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_u.diminfo[0].shape;
+        __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 2);
+        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_u.diminfo[0].shape;
+        __pyx_t_5 = (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_3, __pyx_pybuffernd_A.diminfo[1].strides)) * ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_u.diminfo[0].strides)) - (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_u.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_u.diminfo[0].strides)))) < 0.);
+        if (__pyx_t_5) {
 
-    /* "Cflux_corrected_transport.pyx":107
- *             A[j][1] = 0.
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:
- *         A[n_N-1][-1] = 0.             # <<<<<<<<<<<<<<
+          /* "Cflux_corrected_transport.pyx":115
+ *                 A[j, 1] = 0.
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:
+ *             A[n_N-1, -1] = 0.             # <<<<<<<<<<<<<<
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking
 */
-    __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 107, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    if (unlikely((__Pyx_SetItemInt(__pyx_t_1, -1L, __pyx_mstate_global->__pyx_float_0_, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 107, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+          __pyx_t_2 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+          __pyx_t_1 = -1L;
+          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_A.diminfo[0].shape;
+          if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_A.diminfo[1].shape;
+          *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides) = 0.;
 
-    /* "Cflux_corrected_transport.pyx":106
- *         if A[j][1] * (u[j] - u[j + 1]) < 0.:
- *             A[j][1] = 0.
- *     if A[n_N-1][-1] * (u[n_N-1] - u[n_N-2]) < 0.:             # <<<<<<<<<<<<<<
- *         A[n_N-1][-1] = 0.
+          /* "Cflux_corrected_transport.pyx":114
+ *             if A[j, 1] * (u[j] - u[j + 1]) < 0.:
+ *                 A[j, 1] = 0.
+ *         if A[n_N-1, -1] * (u[n_N-1] - u[n_N-2]) < 0.:             # <<<<<<<<<<<<<<
+ *             A[n_N-1, -1] = 0.
  * 
 */
+        }
+      }
+
+      /* "Cflux_corrected_transport.pyx":106
+ *                 np.ndarray[DTYPE_t, ndim=1] u):
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if A[0, 1] * (u[0] - u[1]) < 0.:
+ *             A[0, 1] = 0.
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L5:;
+      }
   }
 
-  /* "Cflux_corrected_transport.pyx":95
- *     A[n_N-1][1] = 0.
+  /* "Cflux_corrected_transport.pyx":102
+ *         A[n_N-1, 1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * def prelimiting(np.ndarray[DTYPE_t, ndim=2] A,
@@ -20979,9 +20948,6 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_2prelimiting(CYTHON_UNUSED
   __pyx_r = Py_None; __Pyx_INCREF(Py_None);
   goto __pyx_L0;
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_2);
-  __Pyx_XDECREF(__pyx_t_5);
   { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
     __Pyx_PyThreadState_declare
     __Pyx_PyThreadState_assign
@@ -21001,8 +20967,8 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_2prelimiting(CYTHON_UNUSED
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":109
- *         A[n_N-1][-1] = 0.
+/* "Cflux_corrected_transport.pyx":117
+ *             A[n_N-1, -1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * @cython.wraparound(False)   # Deactivate negative indexing.
@@ -21054,62 +21020,62 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_A1,&__pyx_mstate_global->__pyx_n_u_A2,&__pyx_mstate_global->__pyx_n_u_tau,&__pyx_mstate_global->__pyx_n_u_Z,&__pyx_mstate_global->__pyx_n_u_phi,&__pyx_mstate_global->__pyx_n_u_AT1,&__pyx_mstate_global->__pyx_n_u_AT2,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 109, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 117, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  7:
         values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 109, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 117, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "trans_antidiffusive_matrix", 0) < (0)) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "trans_antidiffusive_matrix", 0) < (0)) __PYX_ERR(0, 117, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 7; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("trans_antidiffusive_matrix", 1, 7, 7, i); __PYX_ERR(0, 109, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("trans_antidiffusive_matrix", 1, 7, 7, i); __PYX_ERR(0, 117, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 7)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 117, __pyx_L3_error)
       values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 109, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 117, __pyx_L3_error)
     }
     __pyx_v_A1 = ((PyArrayObject *)values[0]);
     __pyx_v_A2 = ((PyArrayObject *)values[1]);
@@ -21121,7 +21087,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("trans_antidiffusive_matrix", 1, 7, 7, __pyx_nargs); __PYX_ERR(0, 109, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("trans_antidiffusive_matrix", 1, 7, 7, __pyx_nargs); __PYX_ERR(0, 117, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -21132,13 +21098,13 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A1", 0))) __PYX_ERR(0, 111, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A2", 0))) __PYX_ERR(0, 112, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 113, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 114, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi", 0))) __PYX_ERR(0, 115, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_AT1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "AT1", 0))) __PYX_ERR(0, 116, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_AT2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "AT2", 0))) __PYX_ERR(0, 117, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A1", 0))) __PYX_ERR(0, 119, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A2", 0))) __PYX_ERR(0, 120, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 121, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 122, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi", 0))) __PYX_ERR(0, 123, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_AT1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "AT1", 0))) __PYX_ERR(0, 124, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_AT2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "AT2", 0))) __PYX_ERR(0, 125, __pyx_L1_error)
   __pyx_r = __pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matrix(__pyx_self, __pyx_v_A1, __pyx_v_A2, __pyx_v_tau, __pyx_v_Z, __pyx_v_phi, __pyx_v_AT1, __pyx_v_AT2);
 
   /* function exit code */
@@ -21189,8 +21155,8 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
   double __pyx_t_5;
   PyObject *__pyx_t_6 = NULL;
   PyObject *__pyx_t_7 = NULL;
-  long __pyx_t_8;
-  long __pyx_t_9;
+  Py_ssize_t __pyx_t_8;
+  Py_ssize_t __pyx_t_9;
   int __pyx_t_10;
   Py_ssize_t __pyx_t_11;
   int __pyx_t_12;
@@ -21229,41 +21195,41 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
   __pyx_pybuffernd_AT2.rcbuffer = &__pyx_pybuffer_AT2;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A1.rcbuffer->pybuffer, (PyObject*)__pyx_v_A1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A1.rcbuffer->pybuffer, (PyObject*)__pyx_v_A1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_A1.diminfo[0].strides = __pyx_pybuffernd_A1.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A1.diminfo[0].shape = __pyx_pybuffernd_A1.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A1.diminfo[1].strides = __pyx_pybuffernd_A1.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A1.diminfo[1].shape = __pyx_pybuffernd_A1.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A2.rcbuffer->pybuffer, (PyObject*)__pyx_v_A2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A2.rcbuffer->pybuffer, (PyObject*)__pyx_v_A2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_A2.diminfo[0].strides = __pyx_pybuffernd_A2.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A2.diminfo[0].shape = __pyx_pybuffernd_A2.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A2.diminfo[1].strides = __pyx_pybuffernd_A2.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A2.diminfo[1].shape = __pyx_pybuffernd_A2.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_tau.diminfo[0].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau.diminfo[0].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_tau.diminfo[1].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_tau.diminfo[1].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_Z.diminfo[1].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_Z.diminfo[1].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_phi.diminfo[0].strides = __pyx_pybuffernd_phi.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_phi.diminfo[0].shape = __pyx_pybuffernd_phi.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_phi.diminfo[1].strides = __pyx_pybuffernd_phi.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_phi.diminfo[1].shape = __pyx_pybuffernd_phi.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_AT1.rcbuffer->pybuffer, (PyObject*)__pyx_v_AT1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_AT1.rcbuffer->pybuffer, (PyObject*)__pyx_v_AT1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_AT1.diminfo[0].strides = __pyx_pybuffernd_AT1.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_AT1.diminfo[0].shape = __pyx_pybuffernd_AT1.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_AT1.diminfo[1].strides = __pyx_pybuffernd_AT1.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_AT1.diminfo[1].shape = __pyx_pybuffernd_AT1.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_AT2.rcbuffer->pybuffer, (PyObject*)__pyx_v_AT2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 109, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_AT2.rcbuffer->pybuffer, (PyObject*)__pyx_v_AT2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 117, __pyx_L1_error)
   }
   __pyx_pybuffernd_AT2.diminfo[0].strides = __pyx_pybuffernd_AT2.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_AT2.diminfo[0].shape = __pyx_pybuffernd_AT2.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_AT2.diminfo[1].strides = __pyx_pybuffernd_AT2.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_AT2.diminfo[1].shape = __pyx_pybuffernd_AT2.rcbuffer->pybuffer.shape[1];
 
-  /* "Cflux_corrected_transport.pyx":121
+  /* "Cflux_corrected_transport.pyx":129
  *     cdef double P
  *     cdef double v
  *     cdef double *T_mat = <double*> PyMem_Malloc(4 * sizeof(double))             # <<<<<<<<<<<<<<
@@ -21272,7 +21238,7 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
 */
   __pyx_v_T_mat = ((double *)PyMem_Malloc((4 * (sizeof(double)))));
 
-  /* "Cflux_corrected_transport.pyx":122
+  /* "Cflux_corrected_transport.pyx":130
  *     cdef double v
  *     cdef double *T_mat = <double*> PyMem_Malloc(4 * sizeof(double))
  *     cdef double *T_inv = <double*> PyMem_Malloc(4 * sizeof(double))             # <<<<<<<<<<<<<<
@@ -21281,255 +21247,255 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
 */
   __pyx_v_T_inv = ((double *)PyMem_Malloc((4 * (sizeof(double)))));
 
-  /* "Cflux_corrected_transport.pyx":123
+  /* "Cflux_corrected_transport.pyx":131
  *     cdef double *T_mat = <double*> PyMem_Malloc(4 * sizeof(double))
  *     cdef double *T_inv = <double*> PyMem_Malloc(4 * sizeof(double))
  *     tauZphi2Tpv_mod(tau[0][0], Z[0][0], phi[0][0], &T, &P, &v)             # <<<<<<<<<<<<<<
  *     T_matrices(v, phi[0][0], T, T_mat, T_inv)
  *     AT1[0][0] = T_inv[0] * A1[0][0] + T_inv[1] * A2[0][0]
 */
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 131, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 123, __pyx_L1_error)
+  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v));
 
-  /* "Cflux_corrected_transport.pyx":124
+  /* "Cflux_corrected_transport.pyx":132
  *     cdef double *T_inv = <double*> PyMem_Malloc(4 * sizeof(double))
  *     tauZphi2Tpv_mod(tau[0][0], Z[0][0], phi[0][0], &T, &P, &v)
  *     T_matrices(v, phi[0][0], T, T_mat, T_inv)             # <<<<<<<<<<<<<<
  *     AT1[0][0] = T_inv[0] * A1[0][0] + T_inv[1] * A2[0][0]
  *     AT2[0][0] = T_inv[2] * A1[0][0] + T_inv[3] * A2[0][0]
 */
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 124, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 132, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 124, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 132, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 124, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 132, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 124, __pyx_L1_error)
+  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 132, __pyx_L1_error)
 
-  /* "Cflux_corrected_transport.pyx":125
+  /* "Cflux_corrected_transport.pyx":133
  *     tauZphi2Tpv_mod(tau[0][0], Z[0][0], phi[0][0], &T, &P, &v)
  *     T_matrices(v, phi[0][0], T, T_mat, T_inv)
  *     AT1[0][0] = T_inv[0] * A1[0][0] + T_inv[1] * A2[0][0]             # <<<<<<<<<<<<<<
  *     AT2[0][0] = T_inv[2] * A1[0][0] + T_inv[3] * A2[0][0]
  *     tauZphi2Tpv_mod(tau[0][1], Z[0][1], phi[0][1], &T, &P, &v)
 */
-  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Multiply(__pyx_t_1, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Multiply(__pyx_t_1, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Multiply(__pyx_t_6, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Multiply(__pyx_t_6, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 125, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 0, __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 125, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 0, __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 133, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
 
-  /* "Cflux_corrected_transport.pyx":126
+  /* "Cflux_corrected_transport.pyx":134
  *     T_matrices(v, phi[0][0], T, T_mat, T_inv)
  *     AT1[0][0] = T_inv[0] * A1[0][0] + T_inv[1] * A2[0][0]
  *     AT2[0][0] = T_inv[2] * A1[0][0] + T_inv[3] * A2[0][0]             # <<<<<<<<<<<<<<
  *     tauZphi2Tpv_mod(tau[0][1], Z[0][1], phi[0][1], &T, &P, &v)
  *     T_matrices(v, phi[0][1], T, T_mat, T_inv)
 */
-  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Multiply(__pyx_t_7, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Multiply(__pyx_t_7, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Multiply(__pyx_t_2, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Multiply(__pyx_t_2, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = PyNumber_Add(__pyx_t_1, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_6 = PyNumber_Add(__pyx_t_1, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 126, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_7, 0, __pyx_t_6, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 126, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_7, 0, __pyx_t_6, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 134, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
 
-  /* "Cflux_corrected_transport.pyx":127
+  /* "Cflux_corrected_transport.pyx":135
  *     AT1[0][0] = T_inv[0] * A1[0][0] + T_inv[1] * A2[0][0]
  *     AT2[0][0] = T_inv[2] * A1[0][0] + T_inv[3] * A2[0][0]
  *     tauZphi2Tpv_mod(tau[0][1], Z[0][1], phi[0][1], &T, &P, &v)             # <<<<<<<<<<<<<<
  *     T_matrices(v, phi[0][1], T, T_mat, T_inv)
  *     AT1[0][1] = T_inv[0] * A1[0][1] + T_inv[1] * A2[0][1]
 */
-  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_5, __pyx_t_4, __pyx_t_3, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 127, __pyx_L1_error)
+  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_5, __pyx_t_4, __pyx_t_3, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v));
 
-  /* "Cflux_corrected_transport.pyx":128
+  /* "Cflux_corrected_transport.pyx":136
  *     AT2[0][0] = T_inv[2] * A1[0][0] + T_inv[3] * A2[0][0]
  *     tauZphi2Tpv_mod(tau[0][1], Z[0][1], phi[0][1], &T, &P, &v)
  *     T_matrices(v, phi[0][1], T, T_mat, T_inv)             # <<<<<<<<<<<<<<
  *     AT1[0][1] = T_inv[0] * A1[0][1] + T_inv[1] * A2[0][1]
  *     AT2[0][1] = T_inv[2] * A1[0][1] + T_inv[3] * A2[0][1]
 */
-  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 128, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 128, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 128, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_3, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 128, __pyx_L1_error)
+  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_3, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L1_error)
 
-  /* "Cflux_corrected_transport.pyx":129
+  /* "Cflux_corrected_transport.pyx":137
  *     tauZphi2Tpv_mod(tau[0][1], Z[0][1], phi[0][1], &T, &P, &v)
  *     T_matrices(v, phi[0][1], T, T_mat, T_inv)
  *     AT1[0][1] = T_inv[0] * A1[0][1] + T_inv[1] * A2[0][1]             # <<<<<<<<<<<<<<
  *     AT2[0][1] = T_inv[2] * A1[0][1] + T_inv[3] * A2[0][1]
  *     cdef int i
 */
-  __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Multiply(__pyx_t_6, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Multiply(__pyx_t_6, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = PyNumber_Multiply(__pyx_t_1, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_6 = PyNumber_Multiply(__pyx_t_1, __pyx_t_2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Add(__pyx_t_7, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Add(__pyx_t_7, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 129, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_6, 1, __pyx_t_2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 129, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_6, 1, __pyx_t_2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cflux_corrected_transport.pyx":130
+  /* "Cflux_corrected_transport.pyx":138
  *     T_matrices(v, phi[0][1], T, T_mat, T_inv)
  *     AT1[0][1] = T_inv[0] * A1[0][1] + T_inv[1] * A2[0][1]
  *     AT2[0][1] = T_inv[2] * A1[0][1] + T_inv[3] * A2[0][1]             # <<<<<<<<<<<<<<
  *     cdef int i
  *     cdef int j
 */
-  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_6 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Add(__pyx_t_6, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Add(__pyx_t_6, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 130, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_2, 1, __pyx_t_1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 130, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_2, 1, __pyx_t_1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "Cflux_corrected_transport.pyx":133
+  /* "Cflux_corrected_transport.pyx":141
  *     cdef int i
  *     cdef int j
  *     for i in range(1, n_N-1):             # <<<<<<<<<<<<<<
@@ -21541,7 +21507,7 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
   for (__pyx_t_10 = 1; __pyx_t_10 < __pyx_t_9; __pyx_t_10+=1) {
     __pyx_v_i = __pyx_t_10;
 
-    /* "Cflux_corrected_transport.pyx":134
+    /* "Cflux_corrected_transport.pyx":142
  *     cdef int j
  *     for i in range(1, n_N-1):
  *         for j in [-1, 0, 1]:             # <<<<<<<<<<<<<<
@@ -21558,137 +21524,137 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
       __pyx_t_2 = __Pyx_PySequence_ITEM(__pyx_t_1, __pyx_t_11);
       #endif
       ++__pyx_t_11;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 134, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 134, __pyx_L1_error)
+      __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_2); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 142, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __pyx_v_j = __pyx_t_12;
 
-      /* "Cflux_corrected_transport.pyx":135
+      /* "Cflux_corrected_transport.pyx":143
  *     for i in range(1, n_N-1):
  *         for j in [-1, 0, 1]:
  *             tauZphi2Tpv_mod(tau[i][j], Z[i][j], phi[i][j], &T, &P, &v)             # <<<<<<<<<<<<<<
  *             T_matrices(v, phi[i][j], T, T_mat, T_inv)
  *             AT1[i][j] = T_inv[0] * A1[i][j] + T_inv[1] * A2[i][j]
 */
-      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_tau), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_Z), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 135, __pyx_L1_error)
+      __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v));
 
-      /* "Cflux_corrected_transport.pyx":136
+      /* "Cflux_corrected_transport.pyx":144
  *         for j in [-1, 0, 1]:
  *             tauZphi2Tpv_mod(tau[i][j], Z[i][j], phi[i][j], &T, &P, &v)
  *             T_matrices(v, phi[i][j], T, T_mat, T_inv)             # <<<<<<<<<<<<<<
  *             AT1[i][j] = T_inv[0] * A1[i][j] + T_inv[1] * A2[i][j]
  *             AT2[i][j] = T_inv[2] * A1[i][j] + T_inv[3] * A2[i][j]
 */
-      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 136, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_phi), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 144, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 136, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L1_error)
+      __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
 
-      /* "Cflux_corrected_transport.pyx":137
+      /* "Cflux_corrected_transport.pyx":145
  *             tauZphi2Tpv_mod(tau[i][j], Z[i][j], phi[i][j], &T, &P, &v)
  *             T_matrices(v, phi[i][j], T, T_mat, T_inv)
  *             AT1[i][j] = T_inv[0] * A1[i][j] + T_inv[1] * A2[i][j]             # <<<<<<<<<<<<<<
  *             AT2[i][j] = T_inv[2] * A1[i][j] + T_inv[3] * A2[i][j]
  *     tauZphi2Tpv_mod(tau[N-1][2], Z[N-1][2], phi[N-1][2], &T, &P, &v)  # index -1 = 2
 */
-      __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_6, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_6 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_6 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
-      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-      __pyx_t_13 = PyNumber_Add(__pyx_t_6, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_13 = PyNumber_Add(__pyx_t_6, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 137, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_2, __pyx_v_j, __pyx_t_13, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 137, __pyx_L1_error)
+      if (unlikely((__Pyx_SetItemInt(__pyx_t_2, __pyx_v_j, __pyx_t_13, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 145, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-      /* "Cflux_corrected_transport.pyx":138
+      /* "Cflux_corrected_transport.pyx":146
  *             T_matrices(v, phi[i][j], T, T_mat, T_inv)
  *             AT1[i][j] = T_inv[0] * A1[i][j] + T_inv[1] * A2[i][j]
  *             AT2[i][j] = T_inv[2] * A1[i][j] + T_inv[3] * A2[i][j]             # <<<<<<<<<<<<<<
  *     tauZphi2Tpv_mod(tau[N-1][2], Z[N-1][2], phi[N-1][2], &T, &P, &v)  # index -1 = 2
  *     T_matrices(v, phi[N-1][2], T, T_mat, T_inv)  # index -1 = 2
 */
-      __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
-      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_2, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      __pyx_t_2 = PyNumber_Multiply(__pyx_t_13, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_2 = PyNumber_Multiply(__pyx_t_13, __pyx_t_6); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_6 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_13 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_13 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
-      __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_13, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_13, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-      __pyx_t_13 = PyNumber_Multiply(__pyx_t_6, __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_13 = PyNumber_Multiply(__pyx_t_6, __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-      __pyx_t_13 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 138, __pyx_L1_error)
+      __pyx_t_13 = __Pyx_GetItemInt(((PyObject *)__pyx_v_AT2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_13);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_13, __pyx_v_j, __pyx_t_7, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 138, __pyx_L1_error)
+      if (unlikely((__Pyx_SetItemInt(__pyx_t_13, __pyx_v_j, __pyx_t_7, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 146, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
 
-      /* "Cflux_corrected_transport.pyx":134
+      /* "Cflux_corrected_transport.pyx":142
  *     cdef int j
  *     for i in range(1, n_N-1):
  *         for j in [-1, 0, 1]:             # <<<<<<<<<<<<<<
@@ -21699,375 +21665,375 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   }
 
-  /* "Cflux_corrected_transport.pyx":139
+  /* "Cflux_corrected_transport.pyx":147
  *             AT1[i][j] = T_inv[0] * A1[i][j] + T_inv[1] * A2[i][j]
  *             AT2[i][j] = T_inv[2] * A1[i][j] + T_inv[3] * A2[i][j]
  *     tauZphi2Tpv_mod(tau[N-1][2], Z[N-1][2], phi[N-1][2], &T, &P, &v)  # index -1 = 2             # <<<<<<<<<<<<<<
  *     T_matrices(v, phi[N-1][2], T, T_mat, T_inv)  # index -1 = 2
  *     AT1[N-2][2] = T_inv[0] * A1[N-1][2] + T_inv[1] * A2[N-1][2]  # index -1 = 2
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_tau), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_tau), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Z), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Z), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 147, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_5, __pyx_t_4, __pyx_t_3, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 139, __pyx_L1_error)
+  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_5, __pyx_t_4, __pyx_t_3, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v));
 
-  /* "Cflux_corrected_transport.pyx":140
+  /* "Cflux_corrected_transport.pyx":148
  *             AT2[i][j] = T_inv[2] * A1[i][j] + T_inv[3] * A2[i][j]
  *     tauZphi2Tpv_mod(tau[N-1][2], Z[N-1][2], phi[N-1][2], &T, &P, &v)  # index -1 = 2
  *     T_matrices(v, phi[N-1][2], T, T_mat, T_inv)  # index -1 = 2             # <<<<<<<<<<<<<<
  *     AT1[N-2][2] = T_inv[0] * A1[N-1][2] + T_inv[1] * A2[N-1][2]  # index -1 = 2
  *     AT2[N-2][2] = T_inv[2] * A1[N-1][2] + T_inv[3] * A2[N-1][2]  # index -1 = 2
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 140, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 148, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 140, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 148, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 140, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 148, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 140, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 148, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 140, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 148, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_3, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 140, __pyx_L1_error)
+  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_3, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 148, __pyx_L1_error)
 
-  /* "Cflux_corrected_transport.pyx":141
+  /* "Cflux_corrected_transport.pyx":149
  *     tauZphi2Tpv_mod(tau[N-1][2], Z[N-1][2], phi[N-1][2], &T, &P, &v)  # index -1 = 2
  *     T_matrices(v, phi[N-1][2], T, T_mat, T_inv)  # index -1 = 2
  *     AT1[N-2][2] = T_inv[0] * A1[N-1][2] + T_inv[1] * A2[N-1][2]  # index -1 = 2             # <<<<<<<<<<<<<<
  *     AT2[N-2][2] = T_inv[2] * A1[N-1][2] + T_inv[3] * A2[N-1][2]  # index -1 = 2
  *     tauZphi2Tpv_mod(tau[N-1][0], Z[N-1][0], phi[N-1][0], &T, &P, &v)
 */
-  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_7, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Multiply(__pyx_t_1, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Multiply(__pyx_t_1, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Multiply(__pyx_t_13, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Multiply(__pyx_t_13, __pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Add(__pyx_t_7, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Add(__pyx_t_7, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_2, 2, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_2, 2, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT1), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 141, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT1), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 2, __pyx_t_2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 141, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_1, 2, __pyx_t_2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 149, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "Cflux_corrected_transport.pyx":142
+  /* "Cflux_corrected_transport.pyx":150
  *     T_matrices(v, phi[N-1][2], T, T_mat, T_inv)  # index -1 = 2
  *     AT1[N-2][2] = T_inv[0] * A1[N-1][2] + T_inv[1] * A2[N-1][2]  # index -1 = 2
  *     AT2[N-2][2] = T_inv[2] * A1[N-1][2] + T_inv[3] * A2[N-1][2]  # index -1 = 2             # <<<<<<<<<<<<<<
  *     tauZphi2Tpv_mod(tau[N-1][0], Z[N-1][0], phi[N-1][0], &T, &P, &v)
  *     T_matrices(v, phi[N-1][0], T, T_mat, T_inv)
 */
-  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Multiply(__pyx_t_2, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Multiply(__pyx_t_7, __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = PyNumber_Add(__pyx_t_1, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_13 = PyNumber_Add(__pyx_t_1, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_2, 2, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_2, 2, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT2), __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 142, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT2), __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_2, 2, __pyx_t_13, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 142, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_2, 2, __pyx_t_13, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 150, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
-  /* "Cflux_corrected_transport.pyx":143
+  /* "Cflux_corrected_transport.pyx":151
  *     AT1[N-2][2] = T_inv[0] * A1[N-1][2] + T_inv[1] * A2[N-1][2]  # index -1 = 2
  *     AT2[N-2][2] = T_inv[2] * A1[N-1][2] + T_inv[3] * A2[N-1][2]  # index -1 = 2
  *     tauZphi2Tpv_mod(tau[N-1][0], Z[N-1][0], phi[N-1][0], &T, &P, &v)             # <<<<<<<<<<<<<<
  *     T_matrices(v, phi[N-1][0], T, T_mat, T_inv)
  *     AT1[N-1][0] = T_inv[0] * A1[N-1][0] + T_inv[1] * A2[N-1][0]
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_tau), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_tau), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Z), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Z), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_13); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyFloat_AsDouble(__pyx_t_13); if (unlikely((__pyx_t_4 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 151, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_f_7Cscaled_tauZphi2Tpv_mod(__pyx_t_3, __pyx_t_4, __pyx_t_5, (&__pyx_v_T), (&__pyx_v_P), (&__pyx_v_v));
 
-  /* "Cflux_corrected_transport.pyx":144
+  /* "Cflux_corrected_transport.pyx":152
  *     AT2[N-2][2] = T_inv[2] * A1[N-1][2] + T_inv[3] * A2[N-1][2]  # index -1 = 2
  *     tauZphi2Tpv_mod(tau[N-1][0], Z[N-1][0], phi[N-1][0], &T, &P, &v)
  *     T_matrices(v, phi[N-1][0], T, T_mat, T_inv)             # <<<<<<<<<<<<<<
  *     AT1[N-1][0] = T_inv[0] * A1[N-1][0] + T_inv[1] * A2[N-1][0]
  *     AT2[N-1][0] = T_inv[2] * A1[N-1][0] + T_inv[3] * A2[N-1][0]
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_phi), __pyx_t_13); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_13); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyFloat_AsDouble(__pyx_t_13); if (unlikely((__pyx_t_5 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_f_25Ccharacteristic_variables_T_matrices(__pyx_v_v, __pyx_t_5, __pyx_v_T, __pyx_v_T_mat, __pyx_v_T_inv); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 152, __pyx_L1_error)
 
-  /* "Cflux_corrected_transport.pyx":145
+  /* "Cflux_corrected_transport.pyx":153
  *     tauZphi2Tpv_mod(tau[N-1][0], Z[N-1][0], phi[N-1][0], &T, &P, &v)
  *     T_matrices(v, phi[N-1][0], T, T_mat, T_inv)
  *     AT1[N-1][0] = T_inv[0] * A1[N-1][0] + T_inv[1] * A2[N-1][0]             # <<<<<<<<<<<<<<
  *     AT2[N-1][0] = T_inv[2] * A1[N-1][0] + T_inv[3] * A2[N-1][0]
  * 
 */
-  __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_13 = PyFloat_FromDouble((__pyx_v_T_inv[0])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_2, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyNumber_Multiply(__pyx_t_13, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_2 = PyNumber_Multiply(__pyx_t_13, __pyx_t_1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_1 = PyFloat_FromDouble((__pyx_v_T_inv[1])); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = PyNumber_Multiply(__pyx_t_1, __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_13 = PyNumber_Multiply(__pyx_t_1, __pyx_t_7); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Add(__pyx_t_2, __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT1), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT1), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_13, 0, __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 145, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_13, 0, __pyx_t_7, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 153, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
 
-  /* "Cflux_corrected_transport.pyx":146
+  /* "Cflux_corrected_transport.pyx":154
  *     T_matrices(v, phi[N-1][0], T, T_mat, T_inv)
  *     AT1[N-1][0] = T_inv[0] * A1[N-1][0] + T_inv[1] * A2[N-1][0]
  *     AT2[N-1][0] = T_inv[2] * A1[N-1][0] + T_inv[3] * A2[N-1][0]             # <<<<<<<<<<<<<<
  * 
  *     PyMem_Free(T_mat)
 */
-  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_7 = PyFloat_FromDouble((__pyx_v_T_inv[2])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A1), __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_13, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = PyNumber_Multiply(__pyx_t_7, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_13 = PyNumber_Multiply(__pyx_t_7, __pyx_t_2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_2 = PyFloat_FromDouble((__pyx_v_T_inv[3])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_A2), __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_7, 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = PyNumber_Multiply(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_7 = PyNumber_Multiply(__pyx_t_2, __pyx_t_1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = PyNumber_Add(__pyx_t_13, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Add(__pyx_t_13, __pyx_t_7); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_7, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT2), __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_AT2), __pyx_t_13); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  if (unlikely((__Pyx_SetItemInt(__pyx_t_7, 0, __pyx_t_1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 146, __pyx_L1_error)
+  if (unlikely((__Pyx_SetItemInt(__pyx_t_7, 0, __pyx_t_1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "Cflux_corrected_transport.pyx":148
+  /* "Cflux_corrected_transport.pyx":156
  *     AT2[N-1][0] = T_inv[2] * A1[N-1][0] + T_inv[3] * A2[N-1][0]
  * 
  *     PyMem_Free(T_mat)             # <<<<<<<<<<<<<<
@@ -22076,7 +22042,7 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
 */
   PyMem_Free(__pyx_v_T_mat);
 
-  /* "Cflux_corrected_transport.pyx":149
+  /* "Cflux_corrected_transport.pyx":157
  * 
  *     PyMem_Free(T_mat)
  *     PyMem_Free(T_inv)             # <<<<<<<<<<<<<<
@@ -22085,8 +22051,8 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
 */
   PyMem_Free(__pyx_v_T_inv);
 
-  /* "Cflux_corrected_transport.pyx":109
- *         A[n_N-1][-1] = 0.
+  /* "Cflux_corrected_transport.pyx":117
+ *             A[n_N-1, -1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * @cython.wraparound(False)   # Deactivate negative indexing.
@@ -22131,7 +22097,7 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_4trans_antidiffusive_matri
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":188
+/* "Cflux_corrected_transport.pyx":196
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
@@ -22192,110 +22158,110 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_A1_prim,&__pyx_mstate_global->__pyx_n_u_A2_prim,&__pyx_mstate_global->__pyx_n_u_tau,&__pyx_mstate_global->__pyx_n_u_Z,&__pyx_mstate_global->__pyx_n_u_phi,&__pyx_mstate_global->__pyx_n_u_v,&__pyx_mstate_global->__pyx_n_u_tau_L,&__pyx_mstate_global->__pyx_n_u_Z_L,&__pyx_mstate_global->__pyx_n_u_phi_L,&__pyx_mstate_global->__pyx_n_u_alpha_limiter1,&__pyx_mstate_global->__pyx_n_u_alpha_limiter2,&__pyx_mstate_global->__pyx_n_u_limited_flux_tau,&__pyx_mstate_global->__pyx_n_u_limited_flux_Z,&__pyx_mstate_global->__pyx_n_u_dr,&__pyx_mstate_global->__pyx_n_u_dt,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 188, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 196, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case 15:
         values[14] = __Pyx_ArgRef_FASTCALL(__pyx_args, 14);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[14])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[14])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case 14:
         values[13] = __Pyx_ArgRef_FASTCALL(__pyx_args, 13);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[13])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[13])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case 13:
         values[12] = __Pyx_ArgRef_FASTCALL(__pyx_args, 12);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[12])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[12])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case 12:
         values[11] = __Pyx_ArgRef_FASTCALL(__pyx_args, 11);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[11])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[11])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case 11:
         values[10] = __Pyx_ArgRef_FASTCALL(__pyx_args, 10);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[10])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[10])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case 10:
         values[9] = __Pyx_ArgRef_FASTCALL(__pyx_args, 9);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[9])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[9])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  9:
         values[8] = __Pyx_ArgRef_FASTCALL(__pyx_args, 8);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[8])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[8])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  8:
         values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  7:
         values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 188, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 196, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "limit_fluxes", 0) < (0)) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "limit_fluxes", 0) < (0)) __PYX_ERR(0, 196, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 15; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("limit_fluxes", 1, 15, 15, i); __PYX_ERR(0, 188, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("limit_fluxes", 1, 15, 15, i); __PYX_ERR(0, 196, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 15)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[8] = __Pyx_ArgRef_FASTCALL(__pyx_args, 8);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[8])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[8])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[9] = __Pyx_ArgRef_FASTCALL(__pyx_args, 9);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[9])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[9])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[10] = __Pyx_ArgRef_FASTCALL(__pyx_args, 10);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[10])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[10])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[11] = __Pyx_ArgRef_FASTCALL(__pyx_args, 11);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[11])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[11])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[12] = __Pyx_ArgRef_FASTCALL(__pyx_args, 12);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[12])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[12])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[13] = __Pyx_ArgRef_FASTCALL(__pyx_args, 13);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[13])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[13])) __PYX_ERR(0, 196, __pyx_L3_error)
       values[14] = __Pyx_ArgRef_FASTCALL(__pyx_args, 14);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[14])) __PYX_ERR(0, 188, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[14])) __PYX_ERR(0, 196, __pyx_L3_error)
     }
     __pyx_v_A1_prim = ((PyArrayObject *)values[0]);
     __pyx_v_A2_prim = ((PyArrayObject *)values[1]);
@@ -22310,12 +22276,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     __pyx_v_alpha_limiter2 = ((PyArrayObject *)values[10]);
     __pyx_v_limited_flux_tau = ((PyArrayObject *)values[11]);
     __pyx_v_limited_flux_Z = ((PyArrayObject *)values[12]);
-    __pyx_v_dr = __Pyx_PyFloat_AsDouble(values[13]); if (unlikely((__pyx_v_dr == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 206, __pyx_L3_error)
-    __pyx_v_dt = __Pyx_PyFloat_AsDouble(values[14]); if (unlikely((__pyx_v_dt == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 206, __pyx_L3_error)
+    __pyx_v_dr = __Pyx_PyFloat_AsDouble(values[13]); if (unlikely((__pyx_v_dr == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 214, __pyx_L3_error)
+    __pyx_v_dt = __Pyx_PyFloat_AsDouble(values[14]); if (unlikely((__pyx_v_dt == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 214, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("limit_fluxes", 1, 15, 15, __pyx_nargs); __PYX_ERR(0, 188, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("limit_fluxes", 1, 15, 15, __pyx_nargs); __PYX_ERR(0, 196, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -22326,19 +22292,19 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A1_prim), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A1_prim", 0))) __PYX_ERR(0, 190, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A2_prim), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A2_prim", 0))) __PYX_ERR(0, 191, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 192, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 193, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi", 0))) __PYX_ERR(0, 194, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_v), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "v", 0))) __PYX_ERR(0, 195, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau_L", 0))) __PYX_ERR(0, 196, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z_L", 0))) __PYX_ERR(0, 197, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi_L", 0))) __PYX_ERR(0, 198, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_alpha_limiter1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "alpha_limiter1", 0))) __PYX_ERR(0, 202, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_alpha_limiter2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "alpha_limiter2", 0))) __PYX_ERR(0, 203, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_tau", 0))) __PYX_ERR(0, 204, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_Z", 0))) __PYX_ERR(0, 205, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A1_prim), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A1_prim", 0))) __PYX_ERR(0, 198, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_A2_prim), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "A2_prim", 0))) __PYX_ERR(0, 199, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 200, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 201, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi", 0))) __PYX_ERR(0, 202, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_v), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "v", 0))) __PYX_ERR(0, 203, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau_L", 0))) __PYX_ERR(0, 204, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z_L", 0))) __PYX_ERR(0, 205, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_phi_L), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "phi_L", 0))) __PYX_ERR(0, 206, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_alpha_limiter1), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "alpha_limiter1", 0))) __PYX_ERR(0, 210, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_alpha_limiter2), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "alpha_limiter2", 0))) __PYX_ERR(0, 211, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_tau", 0))) __PYX_ERR(0, 212, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_Z", 0))) __PYX_ERR(0, 213, __pyx_L1_error)
   __pyx_r = __pyx_pf_25Cflux_corrected_transport_6limit_fluxes(__pyx_self, __pyx_v_A1_prim, __pyx_v_A2_prim, __pyx_v_tau, __pyx_v_Z, __pyx_v_phi, __pyx_v_v, __pyx_v_tau_L, __pyx_v_Z_L, __pyx_v_phi_L, __pyx_v_alpha_limiter1, __pyx_v_alpha_limiter2, __pyx_v_limited_flux_tau, __pyx_v_limited_flux_Z, __pyx_v_dr, __pyx_v_dt);
 
   /* function exit code */
@@ -22359,15 +22325,27 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 }
 
 static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_A1_prim, PyArrayObject *__pyx_v_A2_prim, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, CYTHON_UNUSED PyArrayObject *__pyx_v_phi, PyArrayObject *__pyx_v_v, PyArrayObject *__pyx_v_tau_L, PyArrayObject *__pyx_v_Z_L, CYTHON_UNUSED PyArrayObject *__pyx_v_phi_L, PyArrayObject *__pyx_v_alpha_limiter1, PyArrayObject *__pyx_v_alpha_limiter2, PyArrayObject *__pyx_v_limited_flux_tau, PyArrayObject *__pyx_v_limited_flux_Z, double __pyx_v_dr, double __pyx_v_dt) {
-  int __pyx_v_i;
+  int __pyx_v_n_threads;
+  int __pyx_v_tid;
+  double *__pyx_v_tau_prim;
+  double *__pyx_v_tau_old;
+  double *__pyx_v_Z_prim;
+  double *__pyx_v_Z_old;
+  double *__pyx_v__tau_prim_buf;
+  double *__pyx_v__tau_old_buf;
+  double *__pyx_v__Z_prim_buf;
+  double *__pyx_v__Z_old_buf;
+  Py_ssize_t __pyx_v_i;
   int __pyx_v_j;
   int __pyx_v_k;
+  int __pyx_v_j_start;
+  int __pyx_v_j_stop;
+  int __pyx_v_k_start;
+  int __pyx_v_k_stop;
   double __pyx_v_Q1_plus;
   double __pyx_v_Q1_minus;
   double __pyx_v_Q2_plus;
   double __pyx_v_Q2_minus;
-  PyObject *__pyx_v_indexes = NULL;
-  PyObject *__pyx_v_neighbours = NULL;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_A1_prim;
   __Pyx_Buffer __pyx_pybuffer_A1_prim;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_A2_prim;
@@ -22396,18 +22374,18 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSE
   __Pyx_Buffer __pyx_pybuffer_v;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
-  long __pyx_t_1;
-  long __pyx_t_2;
-  int __pyx_t_3;
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
   int __pyx_t_4;
-  PyObject *__pyx_t_5 = NULL;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
+  int __pyx_t_5;
+  int __pyx_t_6;
+  int __pyx_t_7;
   Py_ssize_t __pyx_t_8;
-  int __pyx_t_9;
+  Py_ssize_t __pyx_t_9;
   Py_ssize_t __pyx_t_10;
-  PyObject *__pyx_t_11 = NULL;
-  double __pyx_t_12;
+  Py_ssize_t __pyx_t_11;
+  Py_ssize_t __pyx_t_12;
   Py_ssize_t __pyx_t_13;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
@@ -22467,1212 +22445,1351 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSE
   __pyx_pybuffernd_limited_flux_Z.rcbuffer = &__pyx_pybuffer_limited_flux_Z;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A1_prim.rcbuffer->pybuffer, (PyObject*)__pyx_v_A1_prim, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A1_prim.rcbuffer->pybuffer, (PyObject*)__pyx_v_A1_prim, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_A1_prim.diminfo[0].strides = __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A1_prim.diminfo[0].shape = __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A1_prim.diminfo[1].strides = __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A1_prim.diminfo[1].shape = __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A2_prim.rcbuffer->pybuffer, (PyObject*)__pyx_v_A2_prim, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A2_prim.rcbuffer->pybuffer, (PyObject*)__pyx_v_A2_prim, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_A2_prim.diminfo[0].strides = __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A2_prim.diminfo[0].shape = __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A2_prim.diminfo[1].strides = __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A2_prim.diminfo[1].shape = __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_tau.diminfo[0].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau.diminfo[0].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_phi.diminfo[0].strides = __pyx_pybuffernd_phi.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_phi.diminfo[0].shape = __pyx_pybuffernd_phi.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_v.rcbuffer->pybuffer, (PyObject*)__pyx_v_v, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_v.rcbuffer->pybuffer, (PyObject*)__pyx_v_v, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_v.diminfo[0].strides = __pyx_pybuffernd_v.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_v.diminfo[0].shape = __pyx_pybuffernd_v.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_tau_L.diminfo[0].strides = __pyx_pybuffernd_tau_L.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau_L.diminfo[0].shape = __pyx_pybuffernd_tau_L.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_Z_L.diminfo[0].strides = __pyx_pybuffernd_Z_L.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z_L.diminfo[0].shape = __pyx_pybuffernd_Z_L.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_phi_L.rcbuffer->pybuffer, (PyObject*)__pyx_v_phi_L, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_phi_L.diminfo[0].strides = __pyx_pybuffernd_phi_L.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_phi_L.diminfo[0].shape = __pyx_pybuffernd_phi_L.rcbuffer->pybuffer.shape[0];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer, (PyObject*)__pyx_v_alpha_limiter1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer, (PyObject*)__pyx_v_alpha_limiter1, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides = __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape = __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides = __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape = __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer, (PyObject*)__pyx_v_alpha_limiter2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer, (PyObject*)__pyx_v_alpha_limiter2, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides = __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape = __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides = __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape = __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_limited_flux_tau.diminfo[0].strides = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_limited_flux_tau.diminfo[0].shape = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_limited_flux_tau.diminfo[1].strides = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_limited_flux_tau.diminfo[1].shape = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 188, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 196, __pyx_L1_error)
   }
   __pyx_pybuffernd_limited_flux_Z.diminfo[0].strides = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_limited_flux_Z.diminfo[0].shape = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_limited_flux_Z.diminfo[1].strides = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_limited_flux_Z.diminfo[1].shape = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.shape[1];
 
-  /* "Cflux_corrected_transport.pyx":207
+  /* "Cflux_corrected_transport.pyx":215
  *                  np.ndarray[DTYPE_t, ndim=2] limited_flux_Z,
  *                  const double dr, const double dt):
  *     P_vectors(A1_prim, P1_plus, P1_minus)             # <<<<<<<<<<<<<<
  *     P_vectors(A2_prim, P2_plus, P2_minus)
  * 
 */
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_plus.memview)) { __Pyx_RaiseUnboundLocalError("P1_plus"); __PYX_ERR(0, 207, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_minus.memview)) { __Pyx_RaiseUnboundLocalError("P1_minus"); __PYX_ERR(0, 207, __pyx_L1_error) }
-  __pyx_f_25Cflux_corrected_transport_P_vectors(((PyArrayObject *)__pyx_v_A1_prim), __pyx_v_25Cflux_corrected_transport_P1_plus, __pyx_v_25Cflux_corrected_transport_P1_minus); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 207, __pyx_L1_error)
+  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_plus.memview)) { __Pyx_RaiseUnboundLocalError("P1_plus"); __PYX_ERR(0, 215, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_minus.memview)) { __Pyx_RaiseUnboundLocalError("P1_minus"); __PYX_ERR(0, 215, __pyx_L1_error) }
+  __pyx_f_25Cflux_corrected_transport_P_vectors(((PyArrayObject *)__pyx_v_A1_prim), __pyx_v_25Cflux_corrected_transport_P1_plus, __pyx_v_25Cflux_corrected_transport_P1_minus);
 
-  /* "Cflux_corrected_transport.pyx":208
+  /* "Cflux_corrected_transport.pyx":216
  *                  const double dr, const double dt):
  *     P_vectors(A1_prim, P1_plus, P1_minus)
  *     P_vectors(A2_prim, P2_plus, P2_minus)             # <<<<<<<<<<<<<<
  * 
  *     # cdef double *T_mat = <double*> PyMem_Malloc(4 * sizeof(double))
 */
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_plus.memview)) { __Pyx_RaiseUnboundLocalError("P2_plus"); __PYX_ERR(0, 208, __pyx_L1_error) }
-  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_minus.memview)) { __Pyx_RaiseUnboundLocalError("P2_minus"); __PYX_ERR(0, 208, __pyx_L1_error) }
-  __pyx_f_25Cflux_corrected_transport_P_vectors(((PyArrayObject *)__pyx_v_A2_prim), __pyx_v_25Cflux_corrected_transport_P2_plus, __pyx_v_25Cflux_corrected_transport_P2_minus); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 208, __pyx_L1_error)
+  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_plus.memview)) { __Pyx_RaiseUnboundLocalError("P2_plus"); __PYX_ERR(0, 216, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_minus.memview)) { __Pyx_RaiseUnboundLocalError("P2_minus"); __PYX_ERR(0, 216, __pyx_L1_error) }
+  __pyx_f_25Cflux_corrected_transport_P_vectors(((PyArrayObject *)__pyx_v_A2_prim), __pyx_v_25Cflux_corrected_transport_P2_plus, __pyx_v_25Cflux_corrected_transport_P2_minus);
 
-  /* "Cflux_corrected_transport.pyx":222
+  /* "Cflux_corrected_transport.pyx":221
+ *     # cdef double *T_inv = <double*> PyMem_Malloc(4 * sizeof(double))
+ * 
+ *     cdef int n_threads = omp_get_max_threads()             # <<<<<<<<<<<<<<
+ *     cdef int tid
+ *     cdef double* tau_prim
+*/
+  __pyx_v_n_threads = omp_get_max_threads();
+
+  /* "Cflux_corrected_transport.pyx":228
+ *     cdef double* Z_old
+ * 
+ *     cdef double* _tau_prim_buf = <double*> malloc(n_threads * 5 * sizeof(double))             # <<<<<<<<<<<<<<
+ *     cdef double* _tau_old_buf  = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _Z_prim_buf   = <double*> malloc(n_threads * 5 * sizeof(double))
+*/
+  __pyx_v__tau_prim_buf = ((double *)malloc(((__pyx_v_n_threads * 5) * (sizeof(double)))));
+
+  /* "Cflux_corrected_transport.pyx":229
+ * 
+ *     cdef double* _tau_prim_buf = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _tau_old_buf  = <double*> malloc(n_threads * 5 * sizeof(double))             # <<<<<<<<<<<<<<
+ *     cdef double* _Z_prim_buf   = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _Z_old_buf    = <double*> malloc(n_threads * 5 * sizeof(double))
+*/
+  __pyx_v__tau_old_buf = ((double *)malloc(((__pyx_v_n_threads * 5) * (sizeof(double)))));
+
+  /* "Cflux_corrected_transport.pyx":230
+ *     cdef double* _tau_prim_buf = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _tau_old_buf  = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _Z_prim_buf   = <double*> malloc(n_threads * 5 * sizeof(double))             # <<<<<<<<<<<<<<
+ *     cdef double* _Z_old_buf    = <double*> malloc(n_threads * 5 * sizeof(double))
+ * 
+*/
+  __pyx_v__Z_prim_buf = ((double *)malloc(((__pyx_v_n_threads * 5) * (sizeof(double)))));
+
+  /* "Cflux_corrected_transport.pyx":231
+ *     cdef double* _tau_old_buf  = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _Z_prim_buf   = <double*> malloc(n_threads * 5 * sizeof(double))
+ *     cdef double* _Z_old_buf    = <double*> malloc(n_threads * 5 * sizeof(double))             # <<<<<<<<<<<<<<
+ * 
+ *     cdef Py_ssize_t i
+*/
+  __pyx_v__Z_old_buf = ((double *)malloc(((__pyx_v_n_threads * 5) * (sizeof(double)))));
+
+  /* "Cflux_corrected_transport.pyx":247
  *     cdef double Q2_plus
  *     cdef double Q2_minus
- *     for i in range(1, n_N + 1):             # <<<<<<<<<<<<<<
- *         if i == 0:
- *             indexes = [0, 1]
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         # for i in range(1, n_N + 1):
+ *         for i in prange(1, n_N + 1, schedule='static'):
 */
-  __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N + 1);
-  __pyx_t_2 = __pyx_t_1;
-  for (__pyx_t_3 = 1; __pyx_t_3 < __pyx_t_2; __pyx_t_3+=1) {
-    __pyx_v_i = __pyx_t_3;
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
 
-    /* "Cflux_corrected_transport.pyx":223
- *     cdef double Q2_minus
- *     for i in range(1, n_N + 1):
- *         if i == 0:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *             neighbours = [0, 1]
+        /* "Cflux_corrected_transport.pyx":249
+ *     with nogil:
+ *         # for i in range(1, n_N + 1):
+ *         for i in prange(1, n_N + 1, schedule='static'):             # <<<<<<<<<<<<<<
+ *             tid      = threadid()
+ *             tau_prim = _tau_prim_buf + tid * 5 + 2
 */
-    __pyx_t_4 = (__pyx_v_i == 0);
-    if (__pyx_t_4) {
+        __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N + 1);
+        {
+            const char *__pyx_parallel_filename = NULL; int __pyx_parallel_lineno = 0, __pyx_parallel_clineno = 0;
+            PyObject *__pyx_parallel_exc_type = NULL, *__pyx_parallel_exc_value = NULL, *__pyx_parallel_exc_tb = NULL;
+            #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+            PyMutex __pyx_parallel_freethreading_mutex = {0};
+            #endif
+            int __pyx_parallel_why;
+            __pyx_parallel_why = 0;
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_3 = (__pyx_t_1 - 1 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_3 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_4, __pyx_t_5, __pyx_t_6, __pyx_t_7, __pyx_t_8, __pyx_t_9) __Pyx_shared_in_cpython_freethreading(__pyx_parallel_freethreading_mutex) private(__pyx_filename, __pyx_lineno, __pyx_clineno) shared(__pyx_parallel_why, __pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    Py_BEGIN_ALLOW_THREADS
+                    #endif /* _OPENMP */
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_Q1_minus) lastprivate(__pyx_v_Q1_minus) firstprivate(__pyx_v_Q1_plus) lastprivate(__pyx_v_Q1_plus) firstprivate(__pyx_v_Q2_minus) lastprivate(__pyx_v_Q2_minus) firstprivate(__pyx_v_Q2_plus) lastprivate(__pyx_v_Q2_plus) firstprivate(__pyx_v_Z_old) lastprivate(__pyx_v_Z_old) firstprivate(__pyx_v_Z_prim) lastprivate(__pyx_v_Z_prim) firstprivate(__pyx_v_i) lastprivate(__pyx_v_i) firstprivate(__pyx_v_j_start) lastprivate(__pyx_v_j_start) firstprivate(__pyx_v_j_stop) lastprivate(__pyx_v_j_stop) firstprivate(__pyx_v_k) lastprivate(__pyx_v_k) firstprivate(__pyx_v_k_start) lastprivate(__pyx_v_k_start) firstprivate(__pyx_v_k_stop) lastprivate(__pyx_v_k_stop) firstprivate(__pyx_v_tau_old) lastprivate(__pyx_v_tau_old) firstprivate(__pyx_v_tau_prim) lastprivate(__pyx_v_tau_prim) firstprivate(__pyx_v_tid) lastprivate(__pyx_v_tid) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_2 = 0; __pyx_t_2 < __pyx_t_3; __pyx_t_2++){
+                        if (__pyx_parallel_why < 2)
+                        {
+                            __pyx_v_i = (Py_ssize_t)(1 + 1 * __pyx_t_2);
 
-      /* "Cflux_corrected_transport.pyx":224
- *     for i in range(1, n_N + 1):
- *         if i == 0:
- *             indexes = [0, 1]             # <<<<<<<<<<<<<<
- *             neighbours = [0, 1]
- *         if i == 1:
+                            /* "Cflux_corrected_transport.pyx":250
+ *         # for i in range(1, n_N + 1):
+ *         for i in prange(1, n_N + 1, schedule='static'):
+ *             tid      = threadid()             # <<<<<<<<<<<<<<
+ *             tau_prim = _tau_prim_buf + tid * 5 + 2
+ *             tau_old  = _tau_old_buf  + tid * 5 + 2
 */
-      __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 224, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 224, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 224, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_5));
-      __pyx_t_5 = 0;
+                            #ifdef _OPENMP
+                            __pyx_t_4 = omp_get_thread_num();
+                            #else
+                            __pyx_t_4 = 0;
+                            #endif
+                            __pyx_v_tid = __pyx_t_4;
 
-      /* "Cflux_corrected_transport.pyx":225
- *         if i == 0:
- *             indexes = [0, 1]
- *             neighbours = [0, 1]             # <<<<<<<<<<<<<<
- *         if i == 1:
- *             indexes = [0, 1]
+                            /* "Cflux_corrected_transport.pyx":251
+ *         for i in prange(1, n_N + 1, schedule='static'):
+ *             tid      = threadid()
+ *             tau_prim = _tau_prim_buf + tid * 5 + 2             # <<<<<<<<<<<<<<
+ *             tau_old  = _tau_old_buf  + tid * 5 + 2
+ *             Z_prim   = _Z_prim_buf   + tid * 5 + 2
 */
-      __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 225, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 225, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 225, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_neighbours, ((PyObject*)__pyx_t_5));
-      __pyx_t_5 = 0;
+                            __pyx_v_tau_prim = ((__pyx_v__tau_prim_buf + (__pyx_v_tid * 5)) + 2);
 
-      /* "Cflux_corrected_transport.pyx":223
- *     cdef double Q2_minus
- *     for i in range(1, n_N + 1):
- *         if i == 0:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *             neighbours = [0, 1]
+                            /* "Cflux_corrected_transport.pyx":252
+ *             tid      = threadid()
+ *             tau_prim = _tau_prim_buf + tid * 5 + 2
+ *             tau_old  = _tau_old_buf  + tid * 5 + 2             # <<<<<<<<<<<<<<
+ *             Z_prim   = _Z_prim_buf   + tid * 5 + 2
+ *             Z_old    = _Z_old_buf    + tid * 5 + 2
 */
-    }
+                            __pyx_v_tau_old = ((__pyx_v__tau_old_buf + (__pyx_v_tid * 5)) + 2);
 
-    /* "Cflux_corrected_transport.pyx":226
- *             indexes = [0, 1]
- *             neighbours = [0, 1]
- *         if i == 1:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *             neighbours = [0, 1, 2]
+                            /* "Cflux_corrected_transport.pyx":253
+ *             tau_prim = _tau_prim_buf + tid * 5 + 2
+ *             tau_old  = _tau_old_buf  + tid * 5 + 2
+ *             Z_prim   = _Z_prim_buf   + tid * 5 + 2             # <<<<<<<<<<<<<<
+ *             Z_old    = _Z_old_buf    + tid * 5 + 2
+ * 
 */
-    __pyx_t_4 = (__pyx_v_i == 1);
-    if (__pyx_t_4) {
+                            __pyx_v_Z_prim = ((__pyx_v__Z_prim_buf + (__pyx_v_tid * 5)) + 2);
 
-      /* "Cflux_corrected_transport.pyx":227
- *             neighbours = [0, 1]
- *         if i == 1:
- *             indexes = [0, 1]             # <<<<<<<<<<<<<<
- *             neighbours = [0, 1, 2]
- *         elif i == N:
+                            /* "Cflux_corrected_transport.pyx":254
+ *             tau_old  = _tau_old_buf  + tid * 5 + 2
+ *             Z_prim   = _Z_prim_buf   + tid * 5 + 2
+ *             Z_old    = _Z_old_buf    + tid * 5 + 2             # <<<<<<<<<<<<<<
+ * 
+ *             if i == 0:
 */
-      __pyx_t_5 = PyList_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 227, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 227, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 227, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_5));
-      __pyx_t_5 = 0;
+                            __pyx_v_Z_old = ((__pyx_v__Z_old_buf + (__pyx_v_tid * 5)) + 2);
 
-      /* "Cflux_corrected_transport.pyx":228
- *         if i == 1:
- *             indexes = [0, 1]
- *             neighbours = [0, 1, 2]             # <<<<<<<<<<<<<<
- *         elif i == N:
- *             indexes = [-1, 0]
+                            /* "Cflux_corrected_transport.pyx":256
+ *             Z_old    = _Z_old_buf    + tid * 5 + 2
+ * 
+ *             if i == 0:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
 */
-      __pyx_t_5 = PyList_New(3); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 228, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 0, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 228, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 228, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_5, 2, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 228, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_neighbours, ((PyObject*)__pyx_t_5));
-      __pyx_t_5 = 0;
+                            __pyx_t_5 = (__pyx_v_i == 0);
+                            if (__pyx_t_5) {
 
-      /* "Cflux_corrected_transport.pyx":226
- *             indexes = [0, 1]
- *             neighbours = [0, 1]
- *         if i == 1:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *             neighbours = [0, 1, 2]
+                              /* "Cflux_corrected_transport.pyx":258
+ *             if i == 0:
+ *                 # indexes = [0, 1]
+ *                 j_start = 0             # <<<<<<<<<<<<<<
+ *                 j_stop = 2
+ *                 # neighbours = [0, 1]
 */
-      goto __pyx_L6;
-    }
+                              __pyx_v_j_start = 0;
 
-    /* "Cflux_corrected_transport.pyx":229
- *             indexes = [0, 1]
- *             neighbours = [0, 1, 2]
- *         elif i == N:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *             neighbours = [-1, 0]
+                              /* "Cflux_corrected_transport.pyx":259
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
+ *                 j_stop = 2             # <<<<<<<<<<<<<<
+ *                 # neighbours = [0, 1]
+ *                 k_start = 0
 */
-    __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_i); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 229, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 229, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = PyObject_RichCompare(__pyx_t_5, __pyx_t_6, Py_EQ); __Pyx_XGOTREF(__pyx_t_7); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 229, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_4 = __Pyx_PyObject_IsTrue(__pyx_t_7); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 229, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (__pyx_t_4) {
+                              __pyx_v_j_stop = 2;
 
-      /* "Cflux_corrected_transport.pyx":230
- *             neighbours = [0, 1, 2]
- *         elif i == N:
- *             indexes = [-1, 0]             # <<<<<<<<<<<<<<
- *             neighbours = [-1, 0]
- *         elif i == N - 1:
+                              /* "Cflux_corrected_transport.pyx":261
+ *                 j_stop = 2
+ *                 # neighbours = [0, 1]
+ *                 k_start = 0             # <<<<<<<<<<<<<<
+ *                 k_stop = 2
+ *             if i == 1:
 */
-      __pyx_t_7 = PyList_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 230, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 230, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 230, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_7));
-      __pyx_t_7 = 0;
+                              __pyx_v_k_start = 0;
 
-      /* "Cflux_corrected_transport.pyx":231
- *         elif i == N:
- *             indexes = [-1, 0]
- *             neighbours = [-1, 0]             # <<<<<<<<<<<<<<
- *         elif i == N - 1:
- *             indexes = [-1, 0]
+                              /* "Cflux_corrected_transport.pyx":262
+ *                 # neighbours = [0, 1]
+ *                 k_start = 0
+ *                 k_stop = 2             # <<<<<<<<<<<<<<
+ *             if i == 1:
+ *                 # indexes = [0, 1]
 */
-      __pyx_t_7 = PyList_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 231, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 231, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 231, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_neighbours, ((PyObject*)__pyx_t_7));
-      __pyx_t_7 = 0;
+                              __pyx_v_k_stop = 2;
 
-      /* "Cflux_corrected_transport.pyx":229
- *             indexes = [0, 1]
- *             neighbours = [0, 1, 2]
- *         elif i == N:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *             neighbours = [-1, 0]
+                              /* "Cflux_corrected_transport.pyx":256
+ *             Z_old    = _Z_old_buf    + tid * 5 + 2
+ * 
+ *             if i == 0:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
 */
-      goto __pyx_L6;
-    }
+                            }
 
-    /* "Cflux_corrected_transport.pyx":232
- *             indexes = [-1, 0]
- *             neighbours = [-1, 0]
- *         elif i == N - 1:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *             neighbours = [-2, -1, 0]
+                            /* "Cflux_corrected_transport.pyx":263
+ *                 k_start = 0
+ *                 k_stop = 2
+ *             if i == 1:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
 */
-    __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_i); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 232, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 232, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_5 = __Pyx_PyLong_SubtractObjC(__pyx_t_6, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 232, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_6 = PyObject_RichCompare(__pyx_t_7, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 232, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_4 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 232, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (__pyx_t_4) {
+                            __pyx_t_5 = (__pyx_v_i == 1);
+                            if (__pyx_t_5) {
 
-      /* "Cflux_corrected_transport.pyx":233
- *             neighbours = [-1, 0]
- *         elif i == N - 1:
- *             indexes = [-1, 0]             # <<<<<<<<<<<<<<
- *             neighbours = [-2, -1, 0]
- *         else:
+                              /* "Cflux_corrected_transport.pyx":265
+ *             if i == 1:
+ *                 # indexes = [0, 1]
+ *                 j_start = 0             # <<<<<<<<<<<<<<
+ *                 j_stop = 2
+ *                 # neighbours = [0, 1, 2]
 */
-      __pyx_t_6 = PyList_New(2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 233, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 233, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 233, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_6));
-      __pyx_t_6 = 0;
+                              __pyx_v_j_start = 0;
 
-      /* "Cflux_corrected_transport.pyx":234
- *         elif i == N - 1:
- *             indexes = [-1, 0]
- *             neighbours = [-2, -1, 0]             # <<<<<<<<<<<<<<
- *         else:
- *             indexes = [-1, 0, 1]
+                              /* "Cflux_corrected_transport.pyx":266
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
+ *                 j_stop = 2             # <<<<<<<<<<<<<<
+ *                 # neighbours = [0, 1, 2]
+ *                 k_start = 0
 */
-      __pyx_t_6 = PyList_New(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 234, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_2);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_2);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_neg_2) != (0)) __PYX_ERR(0, 234, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 234, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 2, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 234, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_neighbours, ((PyObject*)__pyx_t_6));
-      __pyx_t_6 = 0;
+                              __pyx_v_j_stop = 2;
 
-      /* "Cflux_corrected_transport.pyx":232
- *             indexes = [-1, 0]
- *             neighbours = [-1, 0]
- *         elif i == N - 1:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *             neighbours = [-2, -1, 0]
+                              /* "Cflux_corrected_transport.pyx":268
+ *                 j_stop = 2
+ *                 # neighbours = [0, 1, 2]
+ *                 k_start = 0             # <<<<<<<<<<<<<<
+ *                 k_stop = 3
+ *             elif i == n_N:
 */
-      goto __pyx_L6;
-    }
+                              __pyx_v_k_start = 0;
 
-    /* "Cflux_corrected_transport.pyx":236
- *             neighbours = [-2, -1, 0]
- *         else:
- *             indexes = [-1, 0, 1]             # <<<<<<<<<<<<<<
- *             neighbours = [-2, -1, 0, 1, 2]
- *         # for j in indexes:
+                              /* "Cflux_corrected_transport.pyx":269
+ *                 # neighbours = [0, 1, 2]
+ *                 k_start = 0
+ *                 k_stop = 3             # <<<<<<<<<<<<<<
+ *             elif i == n_N:
+ *                 # indexes = [-1, 0]
 */
-    /*else*/ {
-      __pyx_t_6 = PyList_New(3); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 236, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 236, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 236, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 2, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 236, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_6));
-      __pyx_t_6 = 0;
+                              __pyx_v_k_stop = 3;
 
-      /* "Cflux_corrected_transport.pyx":237
- *         else:
- *             indexes = [-1, 0, 1]
- *             neighbours = [-2, -1, 0, 1, 2]             # <<<<<<<<<<<<<<
- *         # for j in indexes:
- *         #     tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
+                              /* "Cflux_corrected_transport.pyx":263
+ *                 k_start = 0
+ *                 k_stop = 2
+ *             if i == 1:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
 */
-      __pyx_t_6 = PyList_New(5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 237, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_2);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_2);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_neg_2) != (0)) __PYX_ERR(0, 237, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 237, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 2, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 237, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 3, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 237, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_2);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_2);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 4, __pyx_mstate_global->__pyx_int_2) != (0)) __PYX_ERR(0, 237, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_neighbours, ((PyObject*)__pyx_t_6));
-      __pyx_t_6 = 0;
-    }
-    __pyx_L6:;
+                              goto __pyx_L11;
+                            }
 
-    /* "Cflux_corrected_transport.pyx":242
- *         #                     &T, &P, &v)
- *         #     T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *         for k in neighbours:             # <<<<<<<<<<<<<<
- *             tau_prim[k] = tau_L[i + k] * r[i + k]**2
- *             tau_old[k] = tau[i + k] * r[i + k]**2
+                            /* "Cflux_corrected_transport.pyx":270
+ *                 k_start = 0
+ *                 k_stop = 3
+ *             elif i == n_N:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
 */
-    __pyx_t_6 = __pyx_v_neighbours; __Pyx_INCREF(__pyx_t_6);
-    __pyx_t_8 = 0;
-    for (;;) {
-      {
-        Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_6);
-        #if !CYTHON_ASSUME_SAFE_SIZE
-        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 242, __pyx_L1_error)
+                            __pyx_t_5 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":272
+ *             elif i == n_N:
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1             # <<<<<<<<<<<<<<
+ *                 j_stop = 1
+ *                 # neighbours = [-1, 0]
+*/
+                              __pyx_v_j_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":273
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+ *                 j_stop = 1             # <<<<<<<<<<<<<<
+ *                 # neighbours = [-1, 0]
+ *                 k_start = -1
+*/
+                              __pyx_v_j_stop = 1;
+
+                              /* "Cflux_corrected_transport.pyx":275
+ *                 j_stop = 1
+ *                 # neighbours = [-1, 0]
+ *                 k_start = -1             # <<<<<<<<<<<<<<
+ *                 k_stop = 1
+ *             elif i == n_N - 1:
+*/
+                              __pyx_v_k_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":276
+ *                 # neighbours = [-1, 0]
+ *                 k_start = -1
+ *                 k_stop = 1             # <<<<<<<<<<<<<<
+ *             elif i == n_N - 1:
+ *                 # indexes = [-1, 0]
+*/
+                              __pyx_v_k_stop = 1;
+
+                              /* "Cflux_corrected_transport.pyx":270
+ *                 k_start = 0
+ *                 k_stop = 3
+ *             elif i == n_N:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+*/
+                              goto __pyx_L11;
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":277
+ *                 k_start = -1
+ *                 k_stop = 1
+ *             elif i == n_N - 1:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+*/
+                            __pyx_t_5 = (__pyx_v_i == (__pyx_v_25Cflux_corrected_transport_n_N - 1));
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":279
+ *             elif i == n_N - 1:
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1             # <<<<<<<<<<<<<<
+ *                 j_stop = 1
+ *                 # neighbours = [-2, -1, 0]
+*/
+                              __pyx_v_j_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":280
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+ *                 j_stop = 1             # <<<<<<<<<<<<<<
+ *                 # neighbours = [-2, -1, 0]
+ *                 k_start = -2
+*/
+                              __pyx_v_j_stop = 1;
+
+                              /* "Cflux_corrected_transport.pyx":282
+ *                 j_stop = 1
+ *                 # neighbours = [-2, -1, 0]
+ *                 k_start = -2             # <<<<<<<<<<<<<<
+ *                 k_stop = 1
+ *             else:
+*/
+                              __pyx_v_k_start = -2;
+
+                              /* "Cflux_corrected_transport.pyx":283
+ *                 # neighbours = [-2, -1, 0]
+ *                 k_start = -2
+ *                 k_stop = 1             # <<<<<<<<<<<<<<
+ *             else:
+ *                 # indexes = [-1, 0, 1]
+*/
+                              __pyx_v_k_stop = 1;
+
+                              /* "Cflux_corrected_transport.pyx":277
+ *                 k_start = -1
+ *                 k_stop = 1
+ *             elif i == n_N - 1:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+*/
+                              goto __pyx_L11;
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":286
+ *             else:
+ *                 # indexes = [-1, 0, 1]
+ *                 j_start = -1             # <<<<<<<<<<<<<<
+ *                 j_stop = 2
+ *                 # neighbours = [-2, -1, 0, 1, 2]
+*/
+                            /*else*/ {
+                              __pyx_v_j_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":287
+ *                 # indexes = [-1, 0, 1]
+ *                 j_start = -1
+ *                 j_stop = 2             # <<<<<<<<<<<<<<
+ *                 # neighbours = [-2, -1, 0, 1, 2]
+ *                 k_start = -2
+*/
+                              __pyx_v_j_stop = 2;
+
+                              /* "Cflux_corrected_transport.pyx":289
+ *                 j_stop = 2
+ *                 # neighbours = [-2, -1, 0, 1, 2]
+ *                 k_start = -2             # <<<<<<<<<<<<<<
+ *                 k_stop = 3
+ *             # for j in indexes:
+*/
+                              __pyx_v_k_start = -2;
+
+                              /* "Cflux_corrected_transport.pyx":290
+ *                 # neighbours = [-2, -1, 0, 1, 2]
+ *                 k_start = -2
+ *                 k_stop = 3             # <<<<<<<<<<<<<<
+ *             # for j in indexes:
+ *             #     tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
+*/
+                              __pyx_v_k_stop = 3;
+                            }
+                            __pyx_L11:;
+
+                            /* "Cflux_corrected_transport.pyx":296
+ *             #     T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
+ *             # for k in neighbours:
+ *             for k in range(k_start, k_stop):             # <<<<<<<<<<<<<<
+ *                 tau_prim[k] = tau_L[i + k] * r_num[i + k]**2
+ *                 tau_old[k] = tau[i + k] * r_num[i + k]**2
+*/
+                            __pyx_t_4 = __pyx_v_k_stop;
+                            __pyx_t_6 = __pyx_t_4;
+                            for (__pyx_t_7 = __pyx_v_k_start; __pyx_t_7 < __pyx_t_6; __pyx_t_7+=1) {
+                              __pyx_v_k = __pyx_t_7;
+
+                              /* "Cflux_corrected_transport.pyx":297
+ *             # for k in neighbours:
+ *             for k in range(k_start, k_stop):
+ *                 tau_prim[k] = tau_L[i + k] * r_num[i + k]**2             # <<<<<<<<<<<<<<
+ *                 tau_old[k] = tau[i + k] * r_num[i + k]**2
+ *                 Z_prim[k] = Z_L[i + k] * r_num[i + k]**2
+*/
+                              __pyx_t_8 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_tau_L.diminfo[0].shape;
+                              if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 297, __pyx_L8_error) }
+                              __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                              (__pyx_v_tau_prim[__pyx_v_k]) = ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau_L.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_tau_L.diminfo[0].strides)) * pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_9)) ))), 2.0));
+
+                              /* "Cflux_corrected_transport.pyx":298
+ *             for k in range(k_start, k_stop):
+ *                 tau_prim[k] = tau_L[i + k] * r_num[i + k]**2
+ *                 tau_old[k] = tau[i + k] * r_num[i + k]**2             # <<<<<<<<<<<<<<
+ *                 Z_prim[k] = Z_L[i + k] * r_num[i + k]**2
+ *                 Z_old[k] = Z[i + k] *  r_num[i + k]**2
+*/
+                              __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_tau.diminfo[0].shape;
+                              if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 298, __pyx_L8_error) }
+                              __pyx_t_8 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                              (__pyx_v_tau_old[__pyx_v_k]) = ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_tau.diminfo[0].strides)) * pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_8)) ))), 2.0));
+
+                              /* "Cflux_corrected_transport.pyx":299
+ *                 tau_prim[k] = tau_L[i + k] * r_num[i + k]**2
+ *                 tau_old[k] = tau[i + k] * r_num[i + k]**2
+ *                 Z_prim[k] = Z_L[i + k] * r_num[i + k]**2             # <<<<<<<<<<<<<<
+ *                 Z_old[k] = Z[i + k] *  r_num[i + k]**2
+ *                 # print("tau_prim =", tau_prim[k], "i =", i, "k =", k)
+*/
+                              __pyx_t_8 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_Z_L.diminfo[0].shape;
+                              if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 299, __pyx_L8_error) }
+                              __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                              (__pyx_v_Z_prim[__pyx_v_k]) = ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z_L.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_Z_L.diminfo[0].strides)) * pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_9)) ))), 2.0));
+
+                              /* "Cflux_corrected_transport.pyx":300
+ *                 tau_old[k] = tau[i + k] * r_num[i + k]**2
+ *                 Z_prim[k] = Z_L[i + k] * r_num[i + k]**2
+ *                 Z_old[k] = Z[i + k] *  r_num[i + k]**2             # <<<<<<<<<<<<<<
+ *                 # print("tau_prim =", tau_prim[k], "i =", i, "k =", k)
+ *                 # print("tau_old =", tau_old[k], "i =", i, "k =", k)
+*/
+                              __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_Z.diminfo[0].shape;
+                              if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 300, __pyx_L8_error) }
+                              __pyx_t_8 = (__pyx_v_i + __pyx_v_k);
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                              (__pyx_v_Z_old[__pyx_v_k]) = ((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_Z.diminfo[0].strides)) * pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_8)) ))), 2.0));
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":305
+ *                 # print("Z_prim =", Z_prim[k], "i =", i, "k =", k)
+ *                 # print("Z_old =", Z_old[k], "i =", i, "k =", k)
+ *             Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i], dr, dt) / r_num[i]**2             # <<<<<<<<<<<<<<
+ *                            #Q_values_plus(tau_old, i)) / maxima_num[i]
+ *             Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r_num[i]**2
+*/
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_v.diminfo[0].shape;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 305, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                            __pyx_v_Q1_plus = ((__pyx_v_dr * __pyx_f_25Cflux_corrected_transport_Q_values_plus(__pyx_v_tau_old, __pyx_v_tau_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt)) / pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_9)) ))), 2.0));
+
+                            /* "Cflux_corrected_transport.pyx":307
+ *             Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i], dr, dt) / r_num[i]**2
+ *                            #Q_values_plus(tau_old, i)) / maxima_num[i]
+ *             Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r_num[i]**2             # <<<<<<<<<<<<<<
+ *                             #Q_values_minus(tau_old, i)) / maxima_num[i]
+ *             Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2
+*/
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_v.diminfo[0].shape;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 307, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                            __pyx_v_Q1_minus = ((__pyx_v_dr * __pyx_f_25Cflux_corrected_transport_Q_values_minus(__pyx_v_tau_old, __pyx_v_tau_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt)) / pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_8)) ))), 2.0));
+
+                            /* "Cflux_corrected_transport.pyx":309
+ *             Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r_num[i]**2
+ *                             #Q_values_minus(tau_old, i)) / maxima_num[i]
+ *             Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2             # <<<<<<<<<<<<<<
+ *                            #Q_values_plus(Z_old, i)) / maxima_num[i]
+ *             Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2
+*/
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_v.diminfo[0].shape;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 309, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                            __pyx_v_Q2_plus = ((__pyx_v_dr * __pyx_f_25Cflux_corrected_transport_Q_values_plus(__pyx_v_Z_old, __pyx_v_Z_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt)) / pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_9)) ))), 2.0));
+
+                            /* "Cflux_corrected_transport.pyx":311
+ *             Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2
+ *                            #Q_values_plus(Z_old, i)) / maxima_num[i]
+ *             Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2             # <<<<<<<<<<<<<<
+ *                             #Q_values_minus(Z_old, i)) / maxima_num[i]
+ *             R1_plus[i] = R_values(Q1_plus, P1_plus[i])
+*/
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_v.diminfo[0].shape;
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_r_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("r_num"); __PYX_ERR(0, 311, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_r_num.shape[0];
+                            __pyx_v_Q2_minus = ((__pyx_v_dr * __pyx_f_25Cflux_corrected_transport_Q_values_minus(__pyx_v_Z_old, __pyx_v_Z_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt)) / pow((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_25Cflux_corrected_transport_r_num.data) + __pyx_t_8)) ))), 2.0));
+
+                            /* "Cflux_corrected_transport.pyx":313
+ *             Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r_num[i]**2
+ *                             #Q_values_minus(Z_old, i)) / maxima_num[i]
+ *             R1_plus[i] = R_values(Q1_plus, P1_plus[i])             # <<<<<<<<<<<<<<
+ *             R1_minus[i] = R_values(Q1_minus, P1_minus[i])
+ *             R2_plus[i] = R_values(Q2_plus, P2_plus[i])
+*/
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("P1_plus"); __PYX_ERR(0, 313, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_P1_plus.shape[0];
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_plus"); __PYX_ERR(0, 313, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
+                            *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) )) = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q1_plus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P1_plus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_P1_plus.strides[0]) ))));
+
+                            /* "Cflux_corrected_transport.pyx":314
+ *                             #Q_values_minus(Z_old, i)) / maxima_num[i]
+ *             R1_plus[i] = R_values(Q1_plus, P1_plus[i])
+ *             R1_minus[i] = R_values(Q1_minus, P1_minus[i])             # <<<<<<<<<<<<<<
+ *             R2_plus[i] = R_values(Q2_plus, P2_plus[i])
+ *             R2_minus[i] = R_values(Q2_minus, P2_minus[i])
+*/
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("P1_minus"); __PYX_ERR(0, 314, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_P1_minus.shape[0];
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_minus"); __PYX_ERR(0, 314, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
+                            *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) )) = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q1_minus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P1_minus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_P1_minus.strides[0]) ))));
+
+                            /* "Cflux_corrected_transport.pyx":315
+ *             R1_plus[i] = R_values(Q1_plus, P1_plus[i])
+ *             R1_minus[i] = R_values(Q1_minus, P1_minus[i])
+ *             R2_plus[i] = R_values(Q2_plus, P2_plus[i])             # <<<<<<<<<<<<<<
+ *             R2_minus[i] = R_values(Q2_minus, P2_minus[i])
+ *             # print("Q1_plus =", Q1_plus, "i =", i)
+*/
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("P2_plus"); __PYX_ERR(0, 315, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_P2_plus.shape[0];
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_plus"); __PYX_ERR(0, 315, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
+                            *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) )) = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q2_plus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P2_plus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_P2_plus.strides[0]) ))));
+
+                            /* "Cflux_corrected_transport.pyx":316
+ *             R1_minus[i] = R_values(Q1_minus, P1_minus[i])
+ *             R2_plus[i] = R_values(Q2_plus, P2_plus[i])
+ *             R2_minus[i] = R_values(Q2_minus, P2_minus[i])             # <<<<<<<<<<<<<<
+ *             # print("Q1_plus =", Q1_plus, "i =", i)
+ *             # print("Q1_minus =", Q1_minus, "i =", i)
+*/
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("P2_minus"); __PYX_ERR(0, 316, __pyx_L8_error) }
+                            __pyx_t_8 = __pyx_v_i;
+                            if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_P2_minus.shape[0];
+                            if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_minus"); __PYX_ERR(0, 316, __pyx_L8_error) }
+                            __pyx_t_9 = __pyx_v_i;
+                            if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
+                            *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) )) = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q2_minus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P2_minus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_P2_minus.strides[0]) ))));
+                            goto __pyx_L15;
+                            __pyx_L8_error:;
+                            {
+                                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                #ifdef _OPENMP
+                                #pragma omp flush(__pyx_parallel_exc_type)
+                                #endif /* _OPENMP */
+                                if (!__pyx_parallel_exc_type) {
+                                  __Pyx_ErrFetchWithState(&__pyx_parallel_exc_type, &__pyx_parallel_exc_value, &__pyx_parallel_exc_tb);
+                                  __pyx_parallel_filename = __pyx_filename; __pyx_parallel_lineno = __pyx_lineno; __pyx_parallel_clineno = __pyx_clineno;
+                                  __Pyx_GOTREF(__pyx_parallel_exc_type);
+                                }
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                            }
+                            __pyx_parallel_why = 4;
+                            goto __pyx_L15;
+                            __pyx_L15:;
+                            #ifdef _OPENMP
+                            #pragma omp flush(__pyx_parallel_why)
+                            #endif /* _OPENMP */
+                        }
+                    }
+                    #ifdef _OPENMP
+                    Py_END_ALLOW_THREADS
+                    #else
+{
+PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #endif /* _OPENMP */
+                    /* Clean up any temporaries */
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                    #ifndef _OPENMP
+}
+#endif /* _OPENMP */
+                }
+            }
+            if (__pyx_parallel_exc_type) {
+              /* This may have been overridden by a continue, break or return in another thread. Prefer the error. */
+              __pyx_parallel_why = 4;
+            }
+            if (__pyx_parallel_why) {
+              switch (__pyx_parallel_why) {
+                    case 4:
+                {
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_GIVEREF(__pyx_parallel_exc_type);
+                    __Pyx_ErrRestoreWithState(__pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb);
+                    __pyx_filename = __pyx_parallel_filename; __pyx_lineno = __pyx_parallel_lineno; __pyx_clineno = __pyx_parallel_clineno;
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                }
+                goto __pyx_L4_error;
+              }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
         #endif
-        if (__pyx_t_8 >= __pyx_temp) break;
+
+        /* "Cflux_corrected_transport.pyx":331
+ * 
+ * 
+ *         alpha_limiter1[0, 0] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter1[0, 1] = 1.
+ *         alpha_limiter2[0, 0] = 1.
+*/
+        __pyx_t_8 = 0;
+        __pyx_t_9 = 0;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":332
+ * 
+ *         alpha_limiter1[0, 0] = 1.
+ *         alpha_limiter1[0, 1] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter2[0, 0] = 1.
+ *         alpha_limiter2[0, 1] = 1.
+*/
+        __pyx_t_9 = 0;
+        __pyx_t_8 = 1;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":333
+ *         alpha_limiter1[0, 0] = 1.
+ *         alpha_limiter1[0, 1] = 1.
+ *         alpha_limiter2[0, 0] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter2[0, 1] = 1.
+ *         alpha_limiter1[n_N, 0] = 1.
+*/
+        __pyx_t_8 = 0;
+        __pyx_t_9 = 0;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":334
+ *         alpha_limiter1[0, 1] = 1.
+ *         alpha_limiter2[0, 0] = 1.
+ *         alpha_limiter2[0, 1] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter1[n_N, 0] = 1.
+ *         alpha_limiter1[n_N, -1] = 1.
+*/
+        __pyx_t_9 = 0;
+        __pyx_t_8 = 1;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":335
+ *         alpha_limiter2[0, 0] = 1.
+ *         alpha_limiter2[0, 1] = 1.
+ *         alpha_limiter1[n_N, 0] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter1[n_N, -1] = 1.
+ *         alpha_limiter2[n_N, 0] = 1.
+*/
+        __pyx_t_8 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_9 = 0;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":336
+ *         alpha_limiter2[0, 1] = 1.
+ *         alpha_limiter1[n_N, 0] = 1.
+ *         alpha_limiter1[n_N, -1] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter2[n_N, 0] = 1.
+ *         alpha_limiter2[n_N, -1] = 1.
+*/
+        __pyx_t_9 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_8 = -1L;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":337
+ *         alpha_limiter1[n_N, 0] = 1.
+ *         alpha_limiter1[n_N, -1] = 1.
+ *         alpha_limiter2[n_N, 0] = 1.             # <<<<<<<<<<<<<<
+ *         alpha_limiter2[n_N, -1] = 1.
+ *         # for i in range(0, n_N + 1):
+*/
+        __pyx_t_8 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_9 = 0;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":338
+ *         alpha_limiter1[n_N, -1] = 1.
+ *         alpha_limiter2[n_N, 0] = 1.
+ *         alpha_limiter2[n_N, -1] = 1.             # <<<<<<<<<<<<<<
+ *         # for i in range(0, n_N + 1):
+ *         for i in prange(0, n_N + 1, schedule='static'):
+*/
+        __pyx_t_9 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_8 = -1L;
+        if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+        if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+        *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = 1.;
+
+        /* "Cflux_corrected_transport.pyx":340
+ *         alpha_limiter2[n_N, -1] = 1.
+ *         # for i in range(0, n_N + 1):
+ *         for i in prange(0, n_N + 1, schedule='static'):             # <<<<<<<<<<<<<<
+ *             if i == 0:
+ *                 # indexes = [0, 1]
+*/
+        __pyx_t_3 = (__pyx_v_25Cflux_corrected_transport_n_N + 1);
+        {
+            const char *__pyx_parallel_filename = NULL; int __pyx_parallel_lineno = 0, __pyx_parallel_clineno = 0;
+            PyObject *__pyx_parallel_exc_type = NULL, *__pyx_parallel_exc_value = NULL, *__pyx_parallel_exc_tb = NULL;
+            #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+            PyMutex __pyx_parallel_freethreading_mutex = {0};
+            #endif
+            int __pyx_parallel_why;
+            __pyx_parallel_why = 0;
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_1 = (__pyx_t_3 - 0 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_1 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_10, __pyx_t_11, __pyx_t_12, __pyx_t_13, __pyx_t_4, __pyx_t_5, __pyx_t_6, __pyx_t_7, __pyx_t_8, __pyx_t_9) __Pyx_shared_in_cpython_freethreading(__pyx_parallel_freethreading_mutex) private(__pyx_filename, __pyx_lineno, __pyx_clineno) shared(__pyx_parallel_why, __pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    Py_BEGIN_ALLOW_THREADS
+                    #endif /* _OPENMP */
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_i) lastprivate(__pyx_v_i) firstprivate(__pyx_v_j) lastprivate(__pyx_v_j) firstprivate(__pyx_v_j_start) lastprivate(__pyx_v_j_start) firstprivate(__pyx_v_j_stop) lastprivate(__pyx_v_j_stop) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_2 = 0; __pyx_t_2 < __pyx_t_1; __pyx_t_2++){
+                        if (__pyx_parallel_why < 2)
+                        {
+                            __pyx_v_i = (Py_ssize_t)(0 + 1 * __pyx_t_2);
+
+                            /* "Cflux_corrected_transport.pyx":341
+ *         # for i in range(0, n_N + 1):
+ *         for i in prange(0, n_N + 1, schedule='static'):
+ *             if i == 0:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
+*/
+                            __pyx_t_5 = (__pyx_v_i == 0);
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":343
+ *             if i == 0:
+ *                 # indexes = [0, 1]
+ *                 j_start = 0             # <<<<<<<<<<<<<<
+ *                 j_stop = 2
+ *             elif i == n_N:
+*/
+                              __pyx_v_j_start = 0;
+
+                              /* "Cflux_corrected_transport.pyx":344
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
+ *                 j_stop = 2             # <<<<<<<<<<<<<<
+ *             elif i == n_N:
+ *                 # indexes = [-1, 0]
+*/
+                              __pyx_v_j_stop = 2;
+
+                              /* "Cflux_corrected_transport.pyx":341
+ *         # for i in range(0, n_N + 1):
+ *         for i in prange(0, n_N + 1, schedule='static'):
+ *             if i == 0:             # <<<<<<<<<<<<<<
+ *                 # indexes = [0, 1]
+ *                 j_start = 0
+*/
+                              goto __pyx_L20;
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":345
+ *                 j_start = 0
+ *                 j_stop = 2
+ *             elif i == n_N:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+*/
+                            __pyx_t_5 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
+                            if (__pyx_t_5) {
+
+                              /* "Cflux_corrected_transport.pyx":347
+ *             elif i == n_N:
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1             # <<<<<<<<<<<<<<
+ *                 j_stop = 1
+ *             else:
+*/
+                              __pyx_v_j_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":348
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+ *                 j_stop = 1             # <<<<<<<<<<<<<<
+ *             else:
+ *                 # indexes = [-1, 0, 1]
+*/
+                              __pyx_v_j_stop = 1;
+
+                              /* "Cflux_corrected_transport.pyx":345
+ *                 j_start = 0
+ *                 j_stop = 2
+ *             elif i == n_N:             # <<<<<<<<<<<<<<
+ *                 # indexes = [-1, 0]
+ *                 j_start = -1
+*/
+                              goto __pyx_L20;
+                            }
+
+                            /* "Cflux_corrected_transport.pyx":351
+ *             else:
+ *                 # indexes = [-1, 0, 1]
+ *                 j_start = -1             # <<<<<<<<<<<<<<
+ *                 j_stop = 2
+ *             # for j in indexes:
+*/
+                            /*else*/ {
+                              __pyx_v_j_start = -1;
+
+                              /* "Cflux_corrected_transport.pyx":352
+ *                 # indexes = [-1, 0, 1]
+ *                 j_start = -1
+ *                 j_stop = 2             # <<<<<<<<<<<<<<
+ *             # for j in indexes:
+ *             for j in range(j_start, j_stop):
+*/
+                              __pyx_v_j_stop = 2;
+                            }
+                            __pyx_L20:;
+
+                            /* "Cflux_corrected_transport.pyx":354
+ *                 j_stop = 2
+ *             # for j in indexes:
+ *             for j in range(j_start, j_stop):             # <<<<<<<<<<<<<<
+ *                 # tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
+ *                 #                 &T, &P, &v)
+*/
+                            __pyx_t_4 = __pyx_v_j_stop;
+                            __pyx_t_6 = __pyx_t_4;
+                            for (__pyx_t_7 = __pyx_v_j_start; __pyx_t_7 < __pyx_t_6; __pyx_t_7+=1) {
+                              __pyx_v_j = __pyx_t_7;
+
+                              /* "Cflux_corrected_transport.pyx":358
+ *                 #                 &T, &P, &v)
+ *                 # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
+ *                 if A1_prim[i, j] >= 0:             # <<<<<<<<<<<<<<
+ *                     alpha_limiter1[i, j] = fmin(R1_plus[i], R1_minus[i + j])
+ *                 else:
+*/
+                              __pyx_t_8 = __pyx_v_i;
+                              __pyx_t_9 = __pyx_v_j;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_A1_prim.diminfo[0].shape;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_A1_prim.diminfo[1].shape;
+                              __pyx_t_5 = ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_A1_prim.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_A1_prim.diminfo[1].strides)) >= 0.0);
+                              if (__pyx_t_5) {
+
+                                /* "Cflux_corrected_transport.pyx":359
+ *                 # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
+ *                 if A1_prim[i, j] >= 0:
+ *                     alpha_limiter1[i, j] = fmin(R1_plus[i], R1_minus[i + j])             # <<<<<<<<<<<<<<
+ *                 else:
+ *                     alpha_limiter1[i, j] = fmin(R1_minus[i], R1_plus[i + j])
+*/
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_plus"); __PYX_ERR(0, 359, __pyx_L18_error) }
+                                __pyx_t_9 = __pyx_v_i;
+                                if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_minus"); __PYX_ERR(0, 359, __pyx_L18_error) }
+                                __pyx_t_8 = (__pyx_v_i + __pyx_v_j);
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
+                                __pyx_t_10 = __pyx_v_i;
+                                __pyx_t_11 = __pyx_v_j;
+                                if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+                                if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+                                *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) ))));
+
+                                /* "Cflux_corrected_transport.pyx":358
+ *                 #                 &T, &P, &v)
+ *                 # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
+ *                 if A1_prim[i, j] >= 0:             # <<<<<<<<<<<<<<
+ *                     alpha_limiter1[i, j] = fmin(R1_plus[i], R1_minus[i + j])
+ *                 else:
+*/
+                                goto __pyx_L23;
+                              }
+
+                              /* "Cflux_corrected_transport.pyx":361
+ *                     alpha_limiter1[i, j] = fmin(R1_plus[i], R1_minus[i + j])
+ *                 else:
+ *                     alpha_limiter1[i, j] = fmin(R1_minus[i], R1_plus[i + j])             # <<<<<<<<<<<<<<
+ *                 if A2_prim[i, j] >= 0:
+ *                     alpha_limiter2[i, j] = fmin(R2_plus[i], R2_minus[i + j])
+*/
+                              /*else*/ {
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_minus"); __PYX_ERR(0, 361, __pyx_L18_error) }
+                                __pyx_t_8 = __pyx_v_i;
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R1_plus"); __PYX_ERR(0, 361, __pyx_L18_error) }
+                                __pyx_t_9 = (__pyx_v_i + __pyx_v_j);
+                                if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
+                                __pyx_t_11 = __pyx_v_i;
+                                __pyx_t_10 = __pyx_v_j;
+                                if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+                                if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+                                *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_10, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides) = fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) ))));
+                              }
+                              __pyx_L23:;
+
+                              /* "Cflux_corrected_transport.pyx":362
+ *                 else:
+ *                     alpha_limiter1[i, j] = fmin(R1_minus[i], R1_plus[i + j])
+ *                 if A2_prim[i, j] >= 0:             # <<<<<<<<<<<<<<
+ *                     alpha_limiter2[i, j] = fmin(R2_plus[i], R2_minus[i + j])
+ *                 else:
+*/
+                              __pyx_t_9 = __pyx_v_i;
+                              __pyx_t_8 = __pyx_v_j;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_A2_prim.diminfo[0].shape;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_A2_prim.diminfo[1].shape;
+                              __pyx_t_5 = ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_A2_prim.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_A2_prim.diminfo[1].strides)) >= 0.0);
+                              if (__pyx_t_5) {
+
+                                /* "Cflux_corrected_transport.pyx":363
+ *                     alpha_limiter1[i, j] = fmin(R1_minus[i], R1_plus[i + j])
+ *                 if A2_prim[i, j] >= 0:
+ *                     alpha_limiter2[i, j] = fmin(R2_plus[i], R2_minus[i + j])             # <<<<<<<<<<<<<<
+ *                 else:
+ *                     alpha_limiter2[i, j] = fmin(R2_minus[i], R2_plus[i + j])
+*/
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_plus"); __PYX_ERR(0, 363, __pyx_L18_error) }
+                                __pyx_t_8 = __pyx_v_i;
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_minus"); __PYX_ERR(0, 363, __pyx_L18_error) }
+                                __pyx_t_9 = (__pyx_v_i + __pyx_v_j);
+                                if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
+                                __pyx_t_10 = __pyx_v_i;
+                                __pyx_t_11 = __pyx_v_j;
+                                if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+                                if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+                                *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) ))));
+
+                                /* "Cflux_corrected_transport.pyx":362
+ *                 else:
+ *                     alpha_limiter1[i, j] = fmin(R1_minus[i], R1_plus[i + j])
+ *                 if A2_prim[i, j] >= 0:             # <<<<<<<<<<<<<<
+ *                     alpha_limiter2[i, j] = fmin(R2_plus[i], R2_minus[i + j])
+ *                 else:
+*/
+                                goto __pyx_L24;
+                              }
+
+                              /* "Cflux_corrected_transport.pyx":365
+ *                     alpha_limiter2[i, j] = fmin(R2_plus[i], R2_minus[i + j])
+ *                 else:
+ *                     alpha_limiter2[i, j] = fmin(R2_minus[i], R2_plus[i + j])             # <<<<<<<<<<<<<<
+ *                 limited_flux_tau[i, j] = A1_prim[i, j] * alpha_limiter1[i, j]
+ *                 limited_flux_Z[i, j] = A2_prim[i, j] * alpha_limiter2[i, j]
+*/
+                              /*else*/ {
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_minus"); __PYX_ERR(0, 365, __pyx_L18_error) }
+                                __pyx_t_9 = __pyx_v_i;
+                                if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
+                                if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("R2_plus"); __PYX_ERR(0, 365, __pyx_L18_error) }
+                                __pyx_t_8 = (__pyx_v_i + __pyx_v_j);
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
+                                __pyx_t_11 = __pyx_v_i;
+                                __pyx_t_10 = __pyx_v_j;
+                                if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+                                if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+                                *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_10, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides) = fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_9 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_8 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) ))));
+                              }
+                              __pyx_L24:;
+
+                              /* "Cflux_corrected_transport.pyx":366
+ *                 else:
+ *                     alpha_limiter2[i, j] = fmin(R2_minus[i], R2_plus[i + j])
+ *                 limited_flux_tau[i, j] = A1_prim[i, j] * alpha_limiter1[i, j]             # <<<<<<<<<<<<<<
+ *                 limited_flux_Z[i, j] = A2_prim[i, j] * alpha_limiter2[i, j]
+ *                 A1_prim[i, j] -= limited_flux_tau[i, j]
+*/
+                              __pyx_t_8 = __pyx_v_i;
+                              __pyx_t_9 = __pyx_v_j;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_A1_prim.diminfo[0].shape;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_A1_prim.diminfo[1].shape;
+                              __pyx_t_10 = __pyx_v_i;
+                              __pyx_t_11 = __pyx_v_j;
+                              if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_alpha_limiter1.diminfo[0].shape;
+                              if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_alpha_limiter1.diminfo[1].shape;
+                              __pyx_t_12 = __pyx_v_i;
+                              __pyx_t_13 = __pyx_v_j;
+                              if (__pyx_t_12 < 0) __pyx_t_12 += __pyx_pybuffernd_limited_flux_tau.diminfo[0].shape;
+                              if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_pybuffernd_limited_flux_tau.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.buf, __pyx_t_12, __pyx_pybuffernd_limited_flux_tau.diminfo[0].strides, __pyx_t_13, __pyx_pybuffernd_limited_flux_tau.diminfo[1].strides) = ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_A1_prim.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_A1_prim.diminfo[1].strides)) * (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter1.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_alpha_limiter1.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_alpha_limiter1.diminfo[1].strides)));
+
+                              /* "Cflux_corrected_transport.pyx":367
+ *                     alpha_limiter2[i, j] = fmin(R2_minus[i], R2_plus[i + j])
+ *                 limited_flux_tau[i, j] = A1_prim[i, j] * alpha_limiter1[i, j]
+ *                 limited_flux_Z[i, j] = A2_prim[i, j] * alpha_limiter2[i, j]             # <<<<<<<<<<<<<<
+ *                 A1_prim[i, j] -= limited_flux_tau[i, j]
+ *                 A2_prim[i, j] -= limited_flux_Z[i, j]
+*/
+                              __pyx_t_11 = __pyx_v_i;
+                              __pyx_t_10 = __pyx_v_j;
+                              if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_A2_prim.diminfo[0].shape;
+                              if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_A2_prim.diminfo[1].shape;
+                              __pyx_t_9 = __pyx_v_i;
+                              __pyx_t_8 = __pyx_v_j;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_alpha_limiter2.diminfo[0].shape;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_alpha_limiter2.diminfo[1].shape;
+                              __pyx_t_13 = __pyx_v_i;
+                              __pyx_t_12 = __pyx_v_j;
+                              if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_pybuffernd_limited_flux_Z.diminfo[0].shape;
+                              if (__pyx_t_12 < 0) __pyx_t_12 += __pyx_pybuffernd_limited_flux_Z.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.buf, __pyx_t_13, __pyx_pybuffernd_limited_flux_Z.diminfo[0].strides, __pyx_t_12, __pyx_pybuffernd_limited_flux_Z.diminfo[1].strides) = ((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_A2_prim.diminfo[0].strides, __pyx_t_10, __pyx_pybuffernd_A2_prim.diminfo[1].strides)) * (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_alpha_limiter2.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_alpha_limiter2.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_alpha_limiter2.diminfo[1].strides)));
+
+                              /* "Cflux_corrected_transport.pyx":368
+ *                 limited_flux_tau[i, j] = A1_prim[i, j] * alpha_limiter1[i, j]
+ *                 limited_flux_Z[i, j] = A2_prim[i, j] * alpha_limiter2[i, j]
+ *                 A1_prim[i, j] -= limited_flux_tau[i, j]             # <<<<<<<<<<<<<<
+ *                 A2_prim[i, j] -= limited_flux_Z[i, j]
+ *     free(_tau_prim_buf)
+*/
+                              __pyx_t_8 = __pyx_v_i;
+                              __pyx_t_9 = __pyx_v_j;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_limited_flux_tau.diminfo[0].shape;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_limited_flux_tau.diminfo[1].shape;
+                              __pyx_t_10 = __pyx_v_i;
+                              __pyx_t_11 = __pyx_v_j;
+                              if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_A1_prim.diminfo[0].shape;
+                              if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_A1_prim.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A1_prim.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_A1_prim.diminfo[0].strides, __pyx_t_11, __pyx_pybuffernd_A1_prim.diminfo[1].strides) -= (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_limited_flux_tau.diminfo[0].strides, __pyx_t_9, __pyx_pybuffernd_limited_flux_tau.diminfo[1].strides));
+
+                              /* "Cflux_corrected_transport.pyx":369
+ *                 limited_flux_Z[i, j] = A2_prim[i, j] * alpha_limiter2[i, j]
+ *                 A1_prim[i, j] -= limited_flux_tau[i, j]
+ *                 A2_prim[i, j] -= limited_flux_Z[i, j]             # <<<<<<<<<<<<<<
+ *     free(_tau_prim_buf)
+ *     free(_tau_old_buf)
+*/
+                              __pyx_t_9 = __pyx_v_i;
+                              __pyx_t_8 = __pyx_v_j;
+                              if (__pyx_t_9 < 0) __pyx_t_9 += __pyx_pybuffernd_limited_flux_Z.diminfo[0].shape;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_limited_flux_Z.diminfo[1].shape;
+                              __pyx_t_11 = __pyx_v_i;
+                              __pyx_t_10 = __pyx_v_j;
+                              if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_A2_prim.diminfo[0].shape;
+                              if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_A2_prim.diminfo[1].shape;
+                              *__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A2_prim.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_A2_prim.diminfo[0].strides, __pyx_t_10, __pyx_pybuffernd_A2_prim.diminfo[1].strides) -= (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.buf, __pyx_t_9, __pyx_pybuffernd_limited_flux_Z.diminfo[0].strides, __pyx_t_8, __pyx_pybuffernd_limited_flux_Z.diminfo[1].strides));
+                            }
+                            goto __pyx_L26;
+                            __pyx_L18_error:;
+                            {
+                                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                #ifdef _OPENMP
+                                #pragma omp flush(__pyx_parallel_exc_type)
+                                #endif /* _OPENMP */
+                                if (!__pyx_parallel_exc_type) {
+                                  __Pyx_ErrFetchWithState(&__pyx_parallel_exc_type, &__pyx_parallel_exc_value, &__pyx_parallel_exc_tb);
+                                  __pyx_parallel_filename = __pyx_filename; __pyx_parallel_lineno = __pyx_lineno; __pyx_parallel_clineno = __pyx_clineno;
+                                  __Pyx_GOTREF(__pyx_parallel_exc_type);
+                                }
+                                #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                                PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                                #endif
+                                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                            }
+                            __pyx_parallel_why = 4;
+                            goto __pyx_L26;
+                            __pyx_L26:;
+                            #ifdef _OPENMP
+                            #pragma omp flush(__pyx_parallel_why)
+                            #endif /* _OPENMP */
+                        }
+                    }
+                    #ifdef _OPENMP
+                    Py_END_ALLOW_THREADS
+                    #else
+{
+PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #endif /* _OPENMP */
+                    /* Clean up any temporaries */
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                    #ifndef _OPENMP
+}
+#endif /* _OPENMP */
+                }
+            }
+            if (__pyx_parallel_exc_type) {
+              /* This may have been overridden by a continue, break or return in another thread. Prefer the error. */
+              __pyx_parallel_why = 4;
+            }
+            if (__pyx_parallel_why) {
+              switch (__pyx_parallel_why) {
+                    case 4:
+                {
+                    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Lock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_GIVEREF(__pyx_parallel_exc_type);
+                    __Pyx_ErrRestoreWithState(__pyx_parallel_exc_type, __pyx_parallel_exc_value, __pyx_parallel_exc_tb);
+                    __pyx_filename = __pyx_parallel_filename; __pyx_lineno = __pyx_parallel_lineno; __pyx_clineno = __pyx_parallel_clineno;
+                    #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+                    PyMutex_Unlock(&__pyx_parallel_freethreading_mutex);
+                    #endif
+                    __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                }
+                goto __pyx_L4_error;
+              }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
       }
-      __pyx_t_5 = __Pyx_PyList_GetItemRefFast(__pyx_t_6, __pyx_t_8, __Pyx_ReferenceSharing_OwnStrongReference);
-      ++__pyx_t_8;
-      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 242, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_9 = __Pyx_PyLong_As_int(__pyx_t_5); if (unlikely((__pyx_t_9 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 242, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_v_k = __pyx_t_9;
 
-      /* "Cflux_corrected_transport.pyx":243
- *         #     T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *         for k in neighbours:
- *             tau_prim[k] = tau_L[i + k] * r[i + k]**2             # <<<<<<<<<<<<<<
- *             tau_old[k] = tau[i + k] * r[i + k]**2
- *             Z_prim[k] = Z_L[i + k] * r[i + k]**2
+      /* "Cflux_corrected_transport.pyx":247
+ *     cdef double Q2_plus
+ *     cdef double Q2_minus
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         # for i in range(1, n_N + 1):
+ *         for i in prange(1, n_N + 1, schedule='static'):
 */
-      __pyx_t_10 = (__pyx_v_i + __pyx_v_k);
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_tau_L.diminfo[0].shape;
-      __pyx_t_5 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau_L.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_tau_L.diminfo[0].strides))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
-      __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_7, __pyx_t_9, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyNumber_Power(__pyx_t_11, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __pyx_t_11 = PyNumber_Multiply(__pyx_t_5, __pyx_t_7); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_11); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 243, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_prim.memview)) { __Pyx_RaiseUnboundLocalError("tau_prim"); __PYX_ERR(0, 243, __pyx_L1_error) }
-      __pyx_t_10 = __pyx_v_k;
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_tau_prim.shape[0];
-      *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_tau_prim.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_tau_prim.strides[0]) )) = __pyx_t_12;
-
-      /* "Cflux_corrected_transport.pyx":244
- *         for k in neighbours:
- *             tau_prim[k] = tau_L[i + k] * r[i + k]**2
- *             tau_old[k] = tau[i + k] * r[i + k]**2             # <<<<<<<<<<<<<<
- *             Z_prim[k] = Z_L[i + k] * r[i + k]**2
- *             Z_old[k] = Z[i + k] *  r[i + k]**2
-*/
-      __pyx_t_10 = (__pyx_v_i + __pyx_v_k);
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_tau.diminfo[0].shape;
-      __pyx_t_11 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_tau.diminfo[0].strides))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
-      __pyx_t_5 = __Pyx_GetItemInt(__pyx_t_7, __pyx_t_9, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyNumber_Power(__pyx_t_5, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyNumber_Multiply(__pyx_t_11, __pyx_t_7); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_5); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 244, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_old.memview)) { __Pyx_RaiseUnboundLocalError("tau_old"); __PYX_ERR(0, 244, __pyx_L1_error) }
-      __pyx_t_10 = __pyx_v_k;
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_tau_old.shape[0];
-      *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_tau_old.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_tau_old.strides[0]) )) = __pyx_t_12;
-
-      /* "Cflux_corrected_transport.pyx":245
- *             tau_prim[k] = tau_L[i + k] * r[i + k]**2
- *             tau_old[k] = tau[i + k] * r[i + k]**2
- *             Z_prim[k] = Z_L[i + k] * r[i + k]**2             # <<<<<<<<<<<<<<
- *             Z_old[k] = Z[i + k] *  r[i + k]**2
- *             # print("tau_prim =", tau_prim[k], "i =", i, "k =", k)
-*/
-      __pyx_t_10 = (__pyx_v_i + __pyx_v_k);
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_Z_L.diminfo[0].shape;
-      __pyx_t_5 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z_L.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_Z_L.diminfo[0].strides))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
-      __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_7, __pyx_t_9, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyNumber_Power(__pyx_t_11, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __pyx_t_11 = PyNumber_Multiply(__pyx_t_5, __pyx_t_7); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_11); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 245, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_prim.memview)) { __Pyx_RaiseUnboundLocalError("Z_prim"); __PYX_ERR(0, 245, __pyx_L1_error) }
-      __pyx_t_10 = __pyx_v_k;
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_Z_prim.shape[0];
-      *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_Z_prim.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_Z_prim.strides[0]) )) = __pyx_t_12;
-
-      /* "Cflux_corrected_transport.pyx":246
- *             tau_old[k] = tau[i + k] * r[i + k]**2
- *             Z_prim[k] = Z_L[i + k] * r[i + k]**2
- *             Z_old[k] = Z[i + k] *  r[i + k]**2             # <<<<<<<<<<<<<<
- *             # print("tau_prim =", tau_prim[k], "i =", i, "k =", k)
- *             # print("tau_old =", tau_old[k], "i =", i, "k =", k)
-*/
-      __pyx_t_10 = (__pyx_v_i + __pyx_v_k);
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_Z.diminfo[0].shape;
-      __pyx_t_11 = PyFloat_FromDouble((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_Z.diminfo[0].strides))); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __pyx_t_9 = (__pyx_v_i + __pyx_v_k);
-      __pyx_t_5 = __Pyx_GetItemInt(__pyx_t_7, __pyx_t_9, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_7 = PyNumber_Power(__pyx_t_5, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyNumber_Multiply(__pyx_t_11, __pyx_t_7); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_5); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 246, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_old.memview)) { __Pyx_RaiseUnboundLocalError("Z_old"); __PYX_ERR(0, 246, __pyx_L1_error) }
-      __pyx_t_10 = __pyx_v_k;
-      if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_Z_old.shape[0];
-      *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_Z_old.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_Z_old.strides[0]) )) = __pyx_t_12;
-
-      /* "Cflux_corrected_transport.pyx":242
- *         #                     &T, &P, &v)
- *         #     T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *         for k in neighbours:             # <<<<<<<<<<<<<<
- *             tau_prim[k] = tau_L[i + k] * r[i + k]**2
- *             tau_old[k] = tau[i + k] * r[i + k]**2
-*/
-    }
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-
-    /* "Cflux_corrected_transport.pyx":251
- *             # print("Z_prim =", Z_prim[k], "i =", i, "k =", k)
- *             # print("Z_old =", Z_old[k], "i =", i, "k =", k)
- *         Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2             # <<<<<<<<<<<<<<
- *                        #Q_values_plus(tau_old, i)) / maxima_num[i]
- *         Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_old.memview)) { __Pyx_RaiseUnboundLocalError("tau_old"); __PYX_ERR(0, 251, __pyx_L1_error) }
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_prim.memview)) { __Pyx_RaiseUnboundLocalError("tau_prim"); __PYX_ERR(0, 251, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_v.diminfo[0].shape;
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_Q_values_plus(__pyx_v_25Cflux_corrected_transport_tau_old, __pyx_v_25Cflux_corrected_transport_tau_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 251, __pyx_L1_error)
-    __pyx_t_6 = PyFloat_FromDouble((__pyx_v_dr * __pyx_t_12)); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyNumber_Power(__pyx_t_7, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_t_7 = __Pyx_PyNumber_Divide(__pyx_t_6, __pyx_t_5); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 251, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_v_Q1_plus = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":253
- *         Q1_plus = dr * Q_values_plus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2
- *                        #Q_values_plus(tau_old, i)) / maxima_num[i]
- *         Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2             # <<<<<<<<<<<<<<
- *                         #Q_values_minus(tau_old, i)) / maxima_num[i]
- *         Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_old.memview)) { __Pyx_RaiseUnboundLocalError("tau_old"); __PYX_ERR(0, 253, __pyx_L1_error) }
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_tau_prim.memview)) { __Pyx_RaiseUnboundLocalError("tau_prim"); __PYX_ERR(0, 253, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_v.diminfo[0].shape;
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_Q_values_minus(__pyx_v_25Cflux_corrected_transport_tau_old, __pyx_v_25Cflux_corrected_transport_tau_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 253, __pyx_L1_error)
-    __pyx_t_7 = PyFloat_FromDouble((__pyx_v_dr * __pyx_t_12)); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyNumber_Power(__pyx_t_6, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_6 = __Pyx_PyNumber_Divide(__pyx_t_7, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 253, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_v_Q1_minus = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":255
- *         Q1_minus = dr * Q_values_minus(tau_old, tau_prim, i, v[i], dr, dt) / r[i]**2
- *                         #Q_values_minus(tau_old, i)) / maxima_num[i]
- *         Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2             # <<<<<<<<<<<<<<
- *                        #Q_values_plus(Z_old, i)) / maxima_num[i]
- *         Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_old.memview)) { __Pyx_RaiseUnboundLocalError("Z_old"); __PYX_ERR(0, 255, __pyx_L1_error) }
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_prim.memview)) { __Pyx_RaiseUnboundLocalError("Z_prim"); __PYX_ERR(0, 255, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_v.diminfo[0].shape;
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_Q_values_plus(__pyx_v_25Cflux_corrected_transport_Z_old, __pyx_v_25Cflux_corrected_transport_Z_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 255, __pyx_L1_error)
-    __pyx_t_6 = PyFloat_FromDouble((__pyx_v_dr * __pyx_t_12)); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_7 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyNumber_Power(__pyx_t_7, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_t_7 = __Pyx_PyNumber_Divide(__pyx_t_6, __pyx_t_5); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_7); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 255, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_v_Q2_plus = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":257
- *         Q2_plus = dr * Q_values_plus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
- *                        #Q_values_plus(Z_old, i)) / maxima_num[i]
- *         Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2             # <<<<<<<<<<<<<<
- *                         #Q_values_minus(Z_old, i)) / maxima_num[i]
- *         R1_plus[i] = R_values(Q1_plus, P1_plus[i])
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_old.memview)) { __Pyx_RaiseUnboundLocalError("Z_old"); __PYX_ERR(0, 257, __pyx_L1_error) }
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_Z_prim.memview)) { __Pyx_RaiseUnboundLocalError("Z_prim"); __PYX_ERR(0, 257, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_v.diminfo[0].shape;
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_Q_values_minus(__pyx_v_25Cflux_corrected_transport_Z_old, __pyx_v_25Cflux_corrected_transport_Z_prim, __pyx_v_i, (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_v.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_v.diminfo[0].strides)), __pyx_v_dr, __pyx_v_dt); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 257, __pyx_L1_error)
-    __pyx_t_7 = PyFloat_FromDouble((__pyx_v_dr * __pyx_t_12)); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyNumber_Power(__pyx_t_6, __pyx_mstate_global->__pyx_int_2, Py_None); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_6 = __Pyx_PyNumber_Divide(__pyx_t_7, __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_12 = __Pyx_PyFloat_AsDouble(__pyx_t_6); if (unlikely((__pyx_t_12 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 257, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_v_Q2_minus = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":259
- *         Q2_minus = dr * Q_values_minus(Z_old, Z_prim, i, v[i], dr, dt) / r[i]**2
- *                         #Q_values_minus(Z_old, i)) / maxima_num[i]
- *         R1_plus[i] = R_values(Q1_plus, P1_plus[i])             # <<<<<<<<<<<<<<
- *         R1_minus[i] = R_values(Q1_minus, P1_minus[i])
- *         R2_plus[i] = R_values(Q2_plus, P2_plus[i])
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_plus.memview)) { __Pyx_RaiseUnboundLocalError("P1_plus"); __PYX_ERR(0, 259, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_P1_plus.shape[0];
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q1_plus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P1_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_P1_plus.strides[0]) )))); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 259, __pyx_L1_error)
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalError("R1_plus"); __PYX_ERR(0, 259, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
-    *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) )) = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":260
- *                         #Q_values_minus(Z_old, i)) / maxima_num[i]
- *         R1_plus[i] = R_values(Q1_plus, P1_plus[i])
- *         R1_minus[i] = R_values(Q1_minus, P1_minus[i])             # <<<<<<<<<<<<<<
- *         R2_plus[i] = R_values(Q2_plus, P2_plus[i])
- *         R2_minus[i] = R_values(Q2_minus, P2_minus[i])
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_P1_minus.memview)) { __Pyx_RaiseUnboundLocalError("P1_minus"); __PYX_ERR(0, 260, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_P1_minus.shape[0];
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q1_minus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P1_minus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_P1_minus.strides[0]) )))); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 260, __pyx_L1_error)
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalError("R1_minus"); __PYX_ERR(0, 260, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
-    *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) )) = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":261
- *         R1_plus[i] = R_values(Q1_plus, P1_plus[i])
- *         R1_minus[i] = R_values(Q1_minus, P1_minus[i])
- *         R2_plus[i] = R_values(Q2_plus, P2_plus[i])             # <<<<<<<<<<<<<<
- *         R2_minus[i] = R_values(Q2_minus, P2_minus[i])
- *         # print("Q1_plus =", Q1_plus, "i =", i)
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_plus.memview)) { __Pyx_RaiseUnboundLocalError("P2_plus"); __PYX_ERR(0, 261, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_P2_plus.shape[0];
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q2_plus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P2_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_P2_plus.strides[0]) )))); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 261, __pyx_L1_error)
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalError("R2_plus"); __PYX_ERR(0, 261, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
-    *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) )) = __pyx_t_12;
-
-    /* "Cflux_corrected_transport.pyx":262
- *         R1_minus[i] = R_values(Q1_minus, P1_minus[i])
- *         R2_plus[i] = R_values(Q2_plus, P2_plus[i])
- *         R2_minus[i] = R_values(Q2_minus, P2_minus[i])             # <<<<<<<<<<<<<<
- *         # print("Q1_plus =", Q1_plus, "i =", i)
- *         # print("Q1_minus =", Q1_minus, "i =", i)
-*/
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_P2_minus.memview)) { __Pyx_RaiseUnboundLocalError("P2_minus"); __PYX_ERR(0, 262, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_P2_minus.shape[0];
-    __pyx_t_12 = __pyx_f_25Cflux_corrected_transport_R_values(__pyx_v_Q2_minus, (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_P2_minus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_P2_minus.strides[0]) )))); if (unlikely(__pyx_t_12 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 262, __pyx_L1_error)
-    if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalError("R2_minus"); __PYX_ERR(0, 262, __pyx_L1_error) }
-    __pyx_t_10 = __pyx_v_i;
-    if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
-    *((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) )) = __pyx_t_12;
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L4_error: {
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L1_error;
+        }
+        __pyx_L5:;
+      }
   }
 
-  /* "Cflux_corrected_transport.pyx":276
- *         # print("R2_minus =", R2_minus[i], "i =", i)
- * 
- *     for i in range(0, n_N + 1):             # <<<<<<<<<<<<<<
- *         if i == 0:
- *             indexes = [0, 1]
+  /* "Cflux_corrected_transport.pyx":370
+ *                 A1_prim[i, j] -= limited_flux_tau[i, j]
+ *                 A2_prim[i, j] -= limited_flux_Z[i, j]
+ *     free(_tau_prim_buf)             # <<<<<<<<<<<<<<
+ *     free(_tau_old_buf)
+ *     free(_Z_prim_buf)
 */
-  __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N + 1);
-  __pyx_t_2 = __pyx_t_1;
-  for (__pyx_t_3 = 0; __pyx_t_3 < __pyx_t_2; __pyx_t_3+=1) {
-    __pyx_v_i = __pyx_t_3;
+  free(__pyx_v__tau_prim_buf);
 
-    /* "Cflux_corrected_transport.pyx":277
- * 
- *     for i in range(0, n_N + 1):
- *         if i == 0:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *         elif i == N:
+  /* "Cflux_corrected_transport.pyx":371
+ *                 A2_prim[i, j] -= limited_flux_Z[i, j]
+ *     free(_tau_prim_buf)
+ *     free(_tau_old_buf)             # <<<<<<<<<<<<<<
+ *     free(_Z_prim_buf)
+ *     free(_Z_old_buf)
 */
-    __pyx_t_4 = (__pyx_v_i == 0);
-    if (__pyx_t_4) {
+  free(__pyx_v__tau_old_buf);
 
-      /* "Cflux_corrected_transport.pyx":278
- *     for i in range(0, n_N + 1):
- *         if i == 0:
- *             indexes = [0, 1]             # <<<<<<<<<<<<<<
- *         elif i == N:
- *             indexes = [-1, 0]
-*/
-      __pyx_t_6 = PyList_New(2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 278, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 0, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 278, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_6, 1, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 278, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_6));
-      __pyx_t_6 = 0;
-
-      /* "Cflux_corrected_transport.pyx":277
- * 
- *     for i in range(0, n_N + 1):
- *         if i == 0:             # <<<<<<<<<<<<<<
- *             indexes = [0, 1]
- *         elif i == N:
-*/
-      goto __pyx_L12;
-    }
-
-    /* "Cflux_corrected_transport.pyx":279
- *         if i == 0:
- *             indexes = [0, 1]
- *         elif i == N:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *         else:
-*/
-    __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_i); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 279, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 279, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_7 = PyObject_RichCompare(__pyx_t_6, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_7); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 279, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_4 = __Pyx_PyObject_IsTrue(__pyx_t_7); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 279, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (__pyx_t_4) {
-
-      /* "Cflux_corrected_transport.pyx":280
- *             indexes = [0, 1]
- *         elif i == N:
- *             indexes = [-1, 0]             # <<<<<<<<<<<<<<
- *         else:
- *             indexes = [-1, 0, 1]
-*/
-      __pyx_t_7 = PyList_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 280, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 280, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 280, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_7));
-      __pyx_t_7 = 0;
-
-      /* "Cflux_corrected_transport.pyx":279
- *         if i == 0:
- *             indexes = [0, 1]
- *         elif i == N:             # <<<<<<<<<<<<<<
- *             indexes = [-1, 0]
- *         else:
-*/
-      goto __pyx_L12;
-    }
-
-    /* "Cflux_corrected_transport.pyx":282
- *             indexes = [-1, 0]
- *         else:
- *             indexes = [-1, 0, 1]             # <<<<<<<<<<<<<<
- *         for j in indexes:
- *             # tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
-*/
-    /*else*/ {
-      __pyx_t_7 = PyList_New(3); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 282, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 0, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 282, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 282, __pyx_L1_error);
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_int_1);
-      __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_1);
-      if (__Pyx_PyList_SET_ITEM(__pyx_t_7, 2, __pyx_mstate_global->__pyx_int_1) != (0)) __PYX_ERR(0, 282, __pyx_L1_error);
-      __Pyx_XDECREF_SET(__pyx_v_indexes, ((PyObject*)__pyx_t_7));
-      __pyx_t_7 = 0;
-    }
-    __pyx_L12:;
-
-    /* "Cflux_corrected_transport.pyx":283
- *         else:
- *             indexes = [-1, 0, 1]
- *         for j in indexes:             # <<<<<<<<<<<<<<
- *             # tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
- *             #                 &T, &P, &v)
-*/
-    __pyx_t_7 = __pyx_v_indexes; __Pyx_INCREF(__pyx_t_7);
-    __pyx_t_8 = 0;
-    for (;;) {
-      {
-        Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_7);
-        #if !CYTHON_ASSUME_SAFE_SIZE
-        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 283, __pyx_L1_error)
-        #endif
-        if (__pyx_t_8 >= __pyx_temp) break;
-      }
-      __pyx_t_5 = __Pyx_PyList_GetItemRefFast(__pyx_t_7, __pyx_t_8, __Pyx_ReferenceSharing_OwnStrongReference);
-      ++__pyx_t_8;
-      if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 283, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_9 = __Pyx_PyLong_As_int(__pyx_t_5); if (unlikely((__pyx_t_9 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 283, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_v_j = __pyx_t_9;
-
-      /* "Cflux_corrected_transport.pyx":287
- *             #                 &T, &P, &v)
- *             # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *             if A1_prim[i][j] >= 0:             # <<<<<<<<<<<<<<
- *                 alpha_limiter1[i][j] = fmin(R1_plus[i], R1_minus[i + j])
- *             else:
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1_prim), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 287, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 287, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyObject_RichCompare(__pyx_t_6, __pyx_mstate_global->__pyx_int_0, Py_GE); __Pyx_XGOTREF(__pyx_t_5); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 287, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_4 = __Pyx_PyObject_IsTrue(__pyx_t_5); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 287, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (__pyx_t_4) {
-
-        /* "Cflux_corrected_transport.pyx":288
- *             # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *             if A1_prim[i][j] >= 0:
- *                 alpha_limiter1[i][j] = fmin(R1_plus[i], R1_minus[i + j])             # <<<<<<<<<<<<<<
- *             else:
- *                 alpha_limiter1[i][j] = fmin(R1_minus[i], R1_plus[i + j])
-*/
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalError("R1_plus"); __PYX_ERR(0, 288, __pyx_L1_error) }
-        __pyx_t_10 = __pyx_v_i;
-        if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalError("R1_minus"); __PYX_ERR(0, 288, __pyx_L1_error) }
-        __pyx_t_13 = (__pyx_v_i + __pyx_v_j);
-        if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
-        __pyx_t_5 = PyFloat_FromDouble(fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_13 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) ))))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 288, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_5);
-        __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 288, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_6);
-        if (unlikely((__Pyx_SetItemInt(__pyx_t_6, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 288, __pyx_L1_error)
-        __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-        /* "Cflux_corrected_transport.pyx":287
- *             #                 &T, &P, &v)
- *             # T_matrices(v, phi_bar[i][j], T, T_mat, T_inv)
- *             if A1_prim[i][j] >= 0:             # <<<<<<<<<<<<<<
- *                 alpha_limiter1[i][j] = fmin(R1_plus[i], R1_minus[i + j])
- *             else:
-*/
-        goto __pyx_L15;
-      }
-
-      /* "Cflux_corrected_transport.pyx":290
- *                 alpha_limiter1[i][j] = fmin(R1_plus[i], R1_minus[i + j])
- *             else:
- *                 alpha_limiter1[i][j] = fmin(R1_minus[i], R1_plus[i + j])             # <<<<<<<<<<<<<<
- *             if A2_prim[i][j] >= 0:
- *                 alpha_limiter2[i][j] = fmin(R2_plus[i], R2_minus[i + j])
-*/
-      /*else*/ {
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_minus.memview)) { __Pyx_RaiseUnboundLocalError("R1_minus"); __PYX_ERR(0, 290, __pyx_L1_error) }
-        __pyx_t_13 = __pyx_v_i;
-        if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_v_25Cflux_corrected_transport_R1_minus.shape[0];
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R1_plus.memview)) { __Pyx_RaiseUnboundLocalError("R1_plus"); __PYX_ERR(0, 290, __pyx_L1_error) }
-        __pyx_t_10 = (__pyx_v_i + __pyx_v_j);
-        if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R1_plus.shape[0];
-        __pyx_t_5 = PyFloat_FromDouble(fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_minus.data + __pyx_t_13 * __pyx_v_25Cflux_corrected_transport_R1_minus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R1_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R1_plus.strides[0]) ))))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 290, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_5);
-        __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 290, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_6);
-        if (unlikely((__Pyx_SetItemInt(__pyx_t_6, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 290, __pyx_L1_error)
-        __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      }
-      __pyx_L15:;
-
-      /* "Cflux_corrected_transport.pyx":291
- *             else:
- *                 alpha_limiter1[i][j] = fmin(R1_minus[i], R1_plus[i + j])
- *             if A2_prim[i][j] >= 0:             # <<<<<<<<<<<<<<
- *                 alpha_limiter2[i][j] = fmin(R2_plus[i], R2_minus[i + j])
- *             else:
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2_prim), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 291, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 291, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyObject_RichCompare(__pyx_t_6, __pyx_mstate_global->__pyx_int_0, Py_GE); __Pyx_XGOTREF(__pyx_t_5); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 291, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_4 = __Pyx_PyObject_IsTrue(__pyx_t_5); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 291, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (__pyx_t_4) {
-
-        /* "Cflux_corrected_transport.pyx":292
- *                 alpha_limiter1[i][j] = fmin(R1_minus[i], R1_plus[i + j])
- *             if A2_prim[i][j] >= 0:
- *                 alpha_limiter2[i][j] = fmin(R2_plus[i], R2_minus[i + j])             # <<<<<<<<<<<<<<
- *             else:
- *                 alpha_limiter2[i][j] = fmin(R2_minus[i], R2_plus[i + j])
-*/
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalError("R2_plus"); __PYX_ERR(0, 292, __pyx_L1_error) }
-        __pyx_t_10 = __pyx_v_i;
-        if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalError("R2_minus"); __PYX_ERR(0, 292, __pyx_L1_error) }
-        __pyx_t_13 = (__pyx_v_i + __pyx_v_j);
-        if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
-        __pyx_t_5 = PyFloat_FromDouble(fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_13 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) ))))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 292, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_5);
-        __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 292, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_6);
-        if (unlikely((__Pyx_SetItemInt(__pyx_t_6, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 292, __pyx_L1_error)
-        __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-        /* "Cflux_corrected_transport.pyx":291
- *             else:
- *                 alpha_limiter1[i][j] = fmin(R1_minus[i], R1_plus[i + j])
- *             if A2_prim[i][j] >= 0:             # <<<<<<<<<<<<<<
- *                 alpha_limiter2[i][j] = fmin(R2_plus[i], R2_minus[i + j])
- *             else:
-*/
-        goto __pyx_L16;
-      }
-
-      /* "Cflux_corrected_transport.pyx":294
- *                 alpha_limiter2[i][j] = fmin(R2_plus[i], R2_minus[i + j])
- *             else:
- *                 alpha_limiter2[i][j] = fmin(R2_minus[i], R2_plus[i + j])             # <<<<<<<<<<<<<<
- *             alpha_limiter1[0][0] = 1.
- *             alpha_limiter1[0][1] = 1.
-*/
-      /*else*/ {
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_minus.memview)) { __Pyx_RaiseUnboundLocalError("R2_minus"); __PYX_ERR(0, 294, __pyx_L1_error) }
-        __pyx_t_13 = __pyx_v_i;
-        if (__pyx_t_13 < 0) __pyx_t_13 += __pyx_v_25Cflux_corrected_transport_R2_minus.shape[0];
-        if (unlikely(!__pyx_v_25Cflux_corrected_transport_R2_plus.memview)) { __Pyx_RaiseUnboundLocalError("R2_plus"); __PYX_ERR(0, 294, __pyx_L1_error) }
-        __pyx_t_10 = (__pyx_v_i + __pyx_v_j);
-        if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_v_25Cflux_corrected_transport_R2_plus.shape[0];
-        __pyx_t_5 = PyFloat_FromDouble(fmin((*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_minus.data + __pyx_t_13 * __pyx_v_25Cflux_corrected_transport_R2_minus.strides[0]) ))), (*((double *) ( /* dim=0 */ (__pyx_v_25Cflux_corrected_transport_R2_plus.data + __pyx_t_10 * __pyx_v_25Cflux_corrected_transport_R2_plus.strides[0]) ))))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 294, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_5);
-        __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 294, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_6);
-        if (unlikely((__Pyx_SetItemInt(__pyx_t_6, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 294, __pyx_L1_error)
-        __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-        __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      }
-      __pyx_L16:;
-
-      /* "Cflux_corrected_transport.pyx":295
- *             else:
- *                 alpha_limiter2[i][j] = fmin(R2_minus[i], R2_plus[i + j])
- *             alpha_limiter1[0][0] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter1[0][1] = 1.
- *             alpha_limiter2[0][0] = 1.
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 295, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, 0, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 295, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":296
- *                 alpha_limiter2[i][j] = fmin(R2_minus[i], R2_plus[i + j])
- *             alpha_limiter1[0][0] = 1.
- *             alpha_limiter1[0][1] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter2[0][0] = 1.
- *             alpha_limiter2[0][1] = 1.
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter1), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 296, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, 1, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 296, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":297
- *             alpha_limiter1[0][0] = 1.
- *             alpha_limiter1[0][1] = 1.
- *             alpha_limiter2[0][0] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter2[0][1] = 1.
- *             alpha_limiter1[N][0] = 1.
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 297, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, 0, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 297, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":298
- *             alpha_limiter1[0][1] = 1.
- *             alpha_limiter2[0][0] = 1.
- *             alpha_limiter2[0][1] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter1[N][0] = 1.
- *             alpha_limiter1[N][-1] = 1.
-*/
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter2), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 298, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, 1, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 298, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":299
- *             alpha_limiter2[0][0] = 1.
- *             alpha_limiter2[0][1] = 1.
- *             alpha_limiter1[N][0] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter1[N][-1] = 1.
- *             alpha_limiter2[N][0] = 1.
-*/
-      __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 299, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_alpha_limiter1), __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 299, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_6, 0, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 299, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-
-      /* "Cflux_corrected_transport.pyx":300
- *             alpha_limiter2[0][1] = 1.
- *             alpha_limiter1[N][0] = 1.
- *             alpha_limiter1[N][-1] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter2[N][0] = 1.
- *             alpha_limiter2[N][-1] = 1.
-*/
-      __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 300, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_5 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_alpha_limiter1), __pyx_t_6); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 300, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, -1L, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 300, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":301
- *             alpha_limiter1[N][0] = 1.
- *             alpha_limiter1[N][-1] = 1.
- *             alpha_limiter2[N][0] = 1.             # <<<<<<<<<<<<<<
- *             alpha_limiter2[N][-1] = 1.
- *             limited_flux_tau[i][j] = A1_prim[i][j] * alpha_limiter1[i][j]
-*/
-      __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 301, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_alpha_limiter2), __pyx_t_5); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 301, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_6, 0, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 301, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-
-      /* "Cflux_corrected_transport.pyx":302
- *             alpha_limiter1[N][-1] = 1.
- *             alpha_limiter2[N][0] = 1.
- *             alpha_limiter2[N][-1] = 1.             # <<<<<<<<<<<<<<
- *             limited_flux_tau[i][j] = A1_prim[i][j] * alpha_limiter1[i][j]
- *             limited_flux_Z[i][j] = A2_prim[i][j] * alpha_limiter2[i][j]
-*/
-      __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 302, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __pyx_t_5 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_alpha_limiter2), __pyx_t_6); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 302, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_5, -1L, __pyx_mstate_global->__pyx_float_1_, long, 1, __Pyx_PyLong_From_long, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 302, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-
-      /* "Cflux_corrected_transport.pyx":303
- *             alpha_limiter2[N][0] = 1.
- *             alpha_limiter2[N][-1] = 1.
- *             limited_flux_tau[i][j] = A1_prim[i][j] * alpha_limiter1[i][j]             # <<<<<<<<<<<<<<
- *             limited_flux_Z[i][j] = A2_prim[i][j] * alpha_limiter2[i][j]
+  /* "Cflux_corrected_transport.pyx":372
+ *     free(_tau_prim_buf)
+ *     free(_tau_old_buf)
+ *     free(_Z_prim_buf)             # <<<<<<<<<<<<<<
+ *     free(_Z_old_buf)
  *     # PyMem_Free(T_mat)
 */
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A1_prim), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter1), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyNumber_Multiply(__pyx_t_6, __pyx_t_11); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __pyx_t_11 = __Pyx_GetItemInt(((PyObject *)__pyx_v_limited_flux_tau), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_11, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 303, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+  free(__pyx_v__Z_prim_buf);
 
-      /* "Cflux_corrected_transport.pyx":304
- *             alpha_limiter2[N][-1] = 1.
- *             limited_flux_tau[i][j] = A1_prim[i][j] * alpha_limiter1[i][j]
- *             limited_flux_Z[i][j] = A2_prim[i][j] * alpha_limiter2[i][j]             # <<<<<<<<<<<<<<
+  /* "Cflux_corrected_transport.pyx":373
+ *     free(_tau_old_buf)
+ *     free(_Z_prim_buf)
+ *     free(_Z_old_buf)             # <<<<<<<<<<<<<<
  *     # PyMem_Free(T_mat)
  *     # PyMem_Free(T_inv)
 */
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A2_prim), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_11 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_11);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = __Pyx_GetItemInt(((PyObject *)__pyx_v_alpha_limiter2), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __pyx_t_6 = __Pyx_GetItemInt(__pyx_t_5, __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-      __pyx_t_5 = PyNumber_Multiply(__pyx_t_11, __pyx_t_6); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_5);
-      __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __pyx_t_6 = __Pyx_GetItemInt(((PyObject *)__pyx_v_limited_flux_Z), __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_6);
-      if (unlikely((__Pyx_SetItemInt(__pyx_t_6, __pyx_v_j, __pyx_t_5, int, 1, __Pyx_PyLong_From_int, 0, 1, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference) < 0))) __PYX_ERR(0, 304, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+  free(__pyx_v__Z_old_buf);
 
-      /* "Cflux_corrected_transport.pyx":283
- *         else:
- *             indexes = [-1, 0, 1]
- *         for j in indexes:             # <<<<<<<<<<<<<<
- *             # tauZphi2Tpv_mod(tau_bar[i][j], Z_bar[i][j], phi_bar[i][j],
- *             #                 &T, &P, &v)
-*/
-    }
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  }
-
-  /* "Cflux_corrected_transport.pyx":188
+  /* "Cflux_corrected_transport.pyx":196
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
@@ -23684,10 +23801,6 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSE
   __pyx_r = Py_None; __Pyx_INCREF(Py_None);
   goto __pyx_L0;
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_5);
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_XDECREF(__pyx_t_11);
   { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
     __Pyx_PyThreadState_declare
     __Pyx_PyThreadState_assign
@@ -23724,14 +23837,12 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSE
   __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau_L.rcbuffer->pybuffer);
   __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_v.rcbuffer->pybuffer);
   __pyx_L2:;
-  __Pyx_XDECREF(__pyx_v_indexes);
-  __Pyx_XDECREF(__pyx_v_neighbours);
   __Pyx_XGIVEREF(__pyx_r);
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":309
+/* "Cflux_corrected_transport.pyx":378
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
@@ -23740,162 +23851,178 @@ static PyObject *__pyx_pf_25Cflux_corrected_transport_6limit_fluxes(CYTHON_UNUSE
 */
 
 static CYTHON_INLINE void __pyx_f_25Cflux_corrected_transport_P_vectors(PyArrayObject *__pyx_v_A, __Pyx_memviewslice __pyx_v_P_plus, __Pyx_memviewslice __pyx_v_P_minus) {
-  int __pyx_v_j;
+  Py_ssize_t __pyx_v_j;
   __Pyx_LocalBuf_ND __pyx_pybuffernd_A;
   __Pyx_Buffer __pyx_pybuffer_A;
-  __Pyx_RefNannyDeclarations
-  PyObject *__pyx_t_1 = NULL;
-  PyObject *__pyx_t_2 = NULL;
-  double __pyx_t_3;
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
   Py_ssize_t __pyx_t_4;
-  int __pyx_t_5;
-  int __pyx_t_6;
-  int __pyx_t_7;
-  double __pyx_t_8;
+  Py_ssize_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  Py_ssize_t __pyx_t_7;
+  Py_ssize_t __pyx_t_8;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("P_vectors", 0);
   __pyx_pybuffer_A.pybuffer.buf = NULL;
   __pyx_pybuffer_A.refcount = 0;
   __pyx_pybuffernd_A.data = NULL;
   __pyx_pybuffernd_A.rcbuffer = &__pyx_pybuffer_A;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 309, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_A.rcbuffer->pybuffer, (PyObject*)__pyx_v_A, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 378, __pyx_L1_error)
   }
   __pyx_pybuffernd_A.diminfo[0].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_A.diminfo[0].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_A.diminfo[1].strides = __pyx_pybuffernd_A.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_A.diminfo[1].shape = __pyx_pybuffernd_A.rcbuffer->pybuffer.shape[1];
 
-  /* "Cflux_corrected_transport.pyx":314
- *                            double[:] P_plus,
- *                            double[:] P_minus):
- *     P_plus[0] =  fmax(0., A[0][1])             # <<<<<<<<<<<<<<
- *     P_minus[0] = fmin(0., A[0][1])
- *     cdef int j
+  /* "Cflux_corrected_transport.pyx":384
+ *                            double[:] P_minus) noexcept:
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         P_plus[0] =  fmax(0., A[0, 1])
+ *         P_minus[0] = fmin(0., A[0, 1])
 */
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 314, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 314, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 314, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_4 = 0;
-  *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_4 * __pyx_v_P_plus.strides[0]) )) = fmax(0., __pyx_t_3);
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
 
-  /* "Cflux_corrected_transport.pyx":315
- *                            double[:] P_minus):
- *     P_plus[0] =  fmax(0., A[0][1])
- *     P_minus[0] = fmin(0., A[0][1])             # <<<<<<<<<<<<<<
- *     cdef int j
- *     for j in range(1, n_N):
+        /* "Cflux_corrected_transport.pyx":385
+ *     cdef Py_ssize_t j
+ *     with nogil:
+ *         P_plus[0] =  fmax(0., A[0, 1])             # <<<<<<<<<<<<<<
+ *         P_minus[0] = fmin(0., A[0, 1])
+ *         for j in prange(1, n_N, schedule='static'):
 */
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), 0, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 315, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 315, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 315, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_4 = 0;
-  *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_4 * __pyx_v_P_minus.strides[0]) )) = fmin(0., __pyx_t_3);
+        __pyx_t_1 = 0;
+        __pyx_t_2 = 1;
+        __pyx_t_3 = 0;
+        *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_3 * __pyx_v_P_plus.strides[0]) )) = fmax(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides)));
 
-  /* "Cflux_corrected_transport.pyx":317
- *     P_minus[0] = fmin(0., A[0][1])
- *     cdef int j
- *     for j in range(1, n_N):             # <<<<<<<<<<<<<<
- *         P_plus[j] = fmax(0., A[j][2]) + fmax(0., A[j][1]) # index -1 = 2
- *         P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":386
+ *     with nogil:
+ *         P_plus[0] =  fmax(0., A[0, 1])
+ *         P_minus[0] = fmin(0., A[0, 1])             # <<<<<<<<<<<<<<
+ *         for j in prange(1, n_N, schedule='static'):
+ *             P_plus[j] = fmax(0., A[j, 2]) + fmax(0., A[j, 1]) # index -1 = 2
 */
-  __pyx_t_5 = __pyx_v_25Cflux_corrected_transport_n_N;
-  __pyx_t_6 = __pyx_t_5;
-  for (__pyx_t_7 = 1; __pyx_t_7 < __pyx_t_6; __pyx_t_7+=1) {
-    __pyx_v_j = __pyx_t_7;
+        __pyx_t_2 = 0;
+        __pyx_t_1 = 1;
+        __pyx_t_3 = 0;
+        *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_3 * __pyx_v_P_minus.strides[0]) )) = fmin(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides)));
 
-    /* "Cflux_corrected_transport.pyx":318
- *     cdef int j
- *     for j in range(1, n_N):
- *         P_plus[j] = fmax(0., A[j][2]) + fmax(0., A[j][1]) # index -1 = 2             # <<<<<<<<<<<<<<
- *         P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2
- *     P_plus[n_N] = fmax(0., A[n_N][2]) # index -1 = 2
+        /* "Cflux_corrected_transport.pyx":387
+ *         P_plus[0] =  fmax(0., A[0, 1])
+ *         P_minus[0] = fmin(0., A[0, 1])
+ *         for j in prange(1, n_N, schedule='static'):             # <<<<<<<<<<<<<<
+ *             P_plus[j] = fmax(0., A[j, 2]) + fmax(0., A[j, 1]) # index -1 = 2
+ *             P_minus[j] = fmin(0., A[j, 1]) + fmin(0., A[j, 2]) # index -1 = 2
 */
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_8 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_8 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 318, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_4 = __pyx_v_j;
-    *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_4 * __pyx_v_P_plus.strides[0]) )) = (fmax(0., __pyx_t_3) + fmax(0., __pyx_t_8));
+        __pyx_t_4 = __pyx_v_25Cflux_corrected_transport_n_N;
+        {
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_6 = (__pyx_t_4 - 1 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_6 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_1, __pyx_t_2, __pyx_t_3, __pyx_t_7, __pyx_t_8)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_j) lastprivate(__pyx_v_j) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_5 = 0; __pyx_t_5 < __pyx_t_6; __pyx_t_5++){
+                        {
+                            __pyx_v_j = (Py_ssize_t)(1 + 1 * __pyx_t_5);
 
-    /* "Cflux_corrected_transport.pyx":319
- *     for j in range(1, n_N):
- *         P_plus[j] = fmax(0., A[j][2]) + fmax(0., A[j][1]) # index -1 = 2
- *         P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2             # <<<<<<<<<<<<<<
- *     P_plus[n_N] = fmax(0., A[n_N][2]) # index -1 = 2
- *     P_minus[n_N] = fmin(0., A[n_N][2]) # index -1 = 2
+                            /* "Cflux_corrected_transport.pyx":388
+ *         P_minus[0] = fmin(0., A[0, 1])
+ *         for j in prange(1, n_N, schedule='static'):
+ *             P_plus[j] = fmax(0., A[j, 2]) + fmax(0., A[j, 1]) # index -1 = 2             # <<<<<<<<<<<<<<
+ *             P_minus[j] = fmin(0., A[j, 1]) + fmin(0., A[j, 2]) # index -1 = 2
+ *         P_plus[n_N] = fmax(0., A[n_N, 2]) # index -1 = 2
 */
-    __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 1, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_8 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_8 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_j, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 319, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __pyx_t_4 = __pyx_v_j;
-    *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_4 * __pyx_v_P_minus.strides[0]) )) = (fmin(0., __pyx_t_8) + fmin(0., __pyx_t_3));
+                            __pyx_t_1 = __pyx_v_j;
+                            __pyx_t_2 = 2;
+                            __pyx_t_3 = __pyx_v_j;
+                            __pyx_t_7 = 1;
+                            __pyx_t_8 = __pyx_v_j;
+                            *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_8 * __pyx_v_P_plus.strides[0]) )) = (fmax(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides))) + fmax(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_7, __pyx_pybuffernd_A.diminfo[1].strides))));
+
+                            /* "Cflux_corrected_transport.pyx":389
+ *         for j in prange(1, n_N, schedule='static'):
+ *             P_plus[j] = fmax(0., A[j, 2]) + fmax(0., A[j, 1]) # index -1 = 2
+ *             P_minus[j] = fmin(0., A[j, 1]) + fmin(0., A[j, 2]) # index -1 = 2             # <<<<<<<<<<<<<<
+ *         P_plus[n_N] = fmax(0., A[n_N, 2]) # index -1 = 2
+ *         P_minus[n_N] = fmin(0., A[n_N, 2]) # index -1 = 2
+*/
+                            __pyx_t_7 = __pyx_v_j;
+                            __pyx_t_3 = 1;
+                            __pyx_t_2 = __pyx_v_j;
+                            __pyx_t_1 = 2;
+                            __pyx_t_8 = __pyx_v_j;
+                            *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_8 * __pyx_v_P_minus.strides[0]) )) = (fmin(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_3, __pyx_pybuffernd_A.diminfo[1].strides))) + fmin(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides))));
+                        }
+                    }
+                }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
+
+        /* "Cflux_corrected_transport.pyx":390
+ *             P_plus[j] = fmax(0., A[j, 2]) + fmax(0., A[j, 1]) # index -1 = 2
+ *             P_minus[j] = fmin(0., A[j, 1]) + fmin(0., A[j, 2]) # index -1 = 2
+ *         P_plus[n_N] = fmax(0., A[n_N, 2]) # index -1 = 2             # <<<<<<<<<<<<<<
+ *         P_minus[n_N] = fmin(0., A[n_N, 2]) # index -1 = 2
+ * 
+*/
+        __pyx_t_1 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_2 = 2;
+        __pyx_t_3 = __pyx_v_25Cflux_corrected_transport_n_N;
+        *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_3 * __pyx_v_P_plus.strides[0]) )) = fmax(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_A.diminfo[1].strides)));
+
+        /* "Cflux_corrected_transport.pyx":391
+ *             P_minus[j] = fmin(0., A[j, 1]) + fmin(0., A[j, 2]) # index -1 = 2
+ *         P_plus[n_N] = fmax(0., A[n_N, 2]) # index -1 = 2
+ *         P_minus[n_N] = fmin(0., A[n_N, 2]) # index -1 = 2             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+        __pyx_t_2 = __pyx_v_25Cflux_corrected_transport_n_N;
+        __pyx_t_1 = 2;
+        __pyx_t_3 = __pyx_v_25Cflux_corrected_transport_n_N;
+        *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_3 * __pyx_v_P_minus.strides[0]) )) = fmin(0., (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_A.rcbuffer->pybuffer.buf, __pyx_t_2, __pyx_pybuffernd_A.diminfo[0].strides, __pyx_t_1, __pyx_pybuffernd_A.diminfo[1].strides)));
+      }
+
+      /* "Cflux_corrected_transport.pyx":384
+ *                            double[:] P_minus) noexcept:
+ *     cdef Py_ssize_t j
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         P_plus[0] =  fmax(0., A[0, 1])
+ *         P_minus[0] = fmin(0., A[0, 1])
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L5:;
+      }
   }
 
-  /* "Cflux_corrected_transport.pyx":320
- *         P_plus[j] = fmax(0., A[j][2]) + fmax(0., A[j][1]) # index -1 = 2
- *         P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2
- *     P_plus[n_N] = fmax(0., A[n_N][2]) # index -1 = 2             # <<<<<<<<<<<<<<
- *     P_minus[n_N] = fmin(0., A[n_N][2]) # index -1 = 2
- * 
-*/
-  __pyx_t_1 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_25Cflux_corrected_transport_n_N, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 320, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt(__pyx_t_1, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 320, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_2); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 320, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_4 = __pyx_v_25Cflux_corrected_transport_n_N;
-  *((double *) ( /* dim=0 */ (__pyx_v_P_plus.data + __pyx_t_4 * __pyx_v_P_plus.strides[0]) )) = fmax(0., __pyx_t_3);
-
-  /* "Cflux_corrected_transport.pyx":321
- *         P_minus[j] = fmin(0., A[j][1]) + fmin(0., A[j][2]) # index -1 = 2
- *     P_plus[n_N] = fmax(0., A[n_N][2]) # index -1 = 2
- *     P_minus[n_N] = fmin(0., A[n_N][2]) # index -1 = 2             # <<<<<<<<<<<<<<
- * 
- * 
-*/
-  __pyx_t_2 = __Pyx_GetItemInt(((PyObject *)__pyx_v_A), __pyx_v_25Cflux_corrected_transport_n_N, int, 1, __Pyx_PyLong_From_int, 0, 0, 0, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 321, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_1 = __Pyx_GetItemInt(__pyx_t_2, 2, long, 1, __Pyx_PyLong_From_long, 0, 0, 0, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 321, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_3 = __Pyx_PyFloat_AsDouble(__pyx_t_1); if (unlikely((__pyx_t_3 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 321, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_4 = __pyx_v_25Cflux_corrected_transport_n_N;
-  *((double *) ( /* dim=0 */ (__pyx_v_P_minus.data + __pyx_t_4 * __pyx_v_P_minus.strides[0]) )) = fmin(0., __pyx_t_3);
-
-  /* "Cflux_corrected_transport.pyx":309
+  /* "Cflux_corrected_transport.pyx":378
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
@@ -23906,31 +24033,28 @@ static CYTHON_INLINE void __pyx_f_25Cflux_corrected_transport_P_vectors(PyArrayO
   /* function exit code */
   goto __pyx_L0;
   __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_XDECREF(__pyx_t_2);
   { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
     __Pyx_PyThreadState_declare
     __Pyx_PyThreadState_assign
     __Pyx_ErrFetch(&__pyx_type, &__pyx_value, &__pyx_tb);
     __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_A.rcbuffer->pybuffer);
   __Pyx_ErrRestore(__pyx_type, __pyx_value, __pyx_tb);}
-  __Pyx_AddTraceback("Cflux_corrected_transport.P_vectors", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_WriteUnraisable("Cflux_corrected_transport.P_vectors", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   goto __pyx_L2;
   __pyx_L0:;
   __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_A.rcbuffer->pybuffer);
   __pyx_L2:;
-  __Pyx_RefNannyFinishContext();
 }
 
-/* "Cflux_corrected_transport.pyx":324
+/* "Cflux_corrected_transport.pyx":394
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * #@cython.wraparound(False)   # Deactivate negative indexing.
- * cdef inline double Q_values_plus(const double[:] U, const double[:] U_d,
+ * cdef inline double Q_values_plus(const double* U, const double* U_d,
 */
 
-static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__Pyx_memviewslice __pyx_v_U, __Pyx_memviewslice __pyx_v_U_d, int const __pyx_v_i, double const __pyx_v_v, double const __pyx_v_dr, double const __pyx_v_dt) {
+static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(double const *__pyx_v_U, double const *__pyx_v_U_d, int const __pyx_v_i, double const __pyx_v_v, double const __pyx_v_dr, double const __pyx_v_dt) {
   double __pyx_v_U_peak_m;
   CYTHON_UNUSED double __pyx_v_q_min_plus;
   CYTHON_UNUSED double __pyx_v_q_min_minus;
@@ -23943,28 +24067,25 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__
   double __pyx_v_q_max_plus;
   double __pyx_r;
   int __pyx_t_1;
-  Py_ssize_t __pyx_t_2;
-  Py_ssize_t __pyx_t_3;
-  Py_ssize_t __pyx_t_4;
-  double __pyx_t_5;
-  int __pyx_t_6;
-  Py_ssize_t __pyx_t_7;
-  double __pyx_t_8;
+  double __pyx_t_2;
+  int __pyx_t_3;
+  double __pyx_t_4;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
-  /* "Cflux_corrected_transport.pyx":329
+  /* "Cflux_corrected_transport.pyx":399
  *                                  const int i, const double v,
- *                                  const double dr, const double dt):
+ *                                  const double dr, const double dt) noexcept nogil:
  *     cdef double U_peak_m = 0.             # <<<<<<<<<<<<<<
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.
 */
   __pyx_v_U_peak_m = 0.;
 
-  /* "Cflux_corrected_transport.pyx":330
- *                                  const double dr, const double dt):
+  /* "Cflux_corrected_transport.pyx":400
+ *                                  const double dr, const double dt) noexcept nogil:
  *     cdef double U_peak_m = 0.
  *     cdef double q_min_plus = 0.             # <<<<<<<<<<<<<<
  *     cdef double q_min_minus = 0.
@@ -23972,7 +24093,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__
 */
   __pyx_v_q_min_plus = 0.;
 
-  /* "Cflux_corrected_transport.pyx":331
+  /* "Cflux_corrected_transport.pyx":401
  *     cdef double U_peak_m = 0.
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.             # <<<<<<<<<<<<<<
@@ -23981,7 +24102,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__
 */
   __pyx_v_q_min_minus = 0.;
 
-  /* "Cflux_corrected_transport.pyx":332
+  /* "Cflux_corrected_transport.pyx":402
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.
  *     cdef double delta_r = 0.             # <<<<<<<<<<<<<<
@@ -23990,7 +24111,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__
 */
   __pyx_v_delta_r = 0.;
 
-  /* "Cflux_corrected_transport.pyx":333
+  /* "Cflux_corrected_transport.pyx":403
  *     cdef double q_min_minus = 0.
  *     cdef double delta_r = 0.
  *     cdef double denom = 1.             # <<<<<<<<<<<<<<
@@ -23999,705 +24120,626 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_plus(__
 */
   __pyx_v_denom = 1.;
 
-  /* "Cflux_corrected_transport.pyx":334
+  /* "Cflux_corrected_transport.pyx":404
  *     cdef double delta_r = 0.
  *     cdef double denom = 1.
  *     cdef double s_rise = 0.             # <<<<<<<<<<<<<<
  *     cdef double s_fall = 0.
- *     if i == 0:
+ *     with nogil:
 */
   __pyx_v_s_rise = 0.;
 
-  /* "Cflux_corrected_transport.pyx":335
+  /* "Cflux_corrected_transport.pyx":405
  *     cdef double denom = 1.
  *     cdef double s_rise = 0.
  *     cdef double s_fall = 0.             # <<<<<<<<<<<<<<
- *     if i == 0:
- *         return fmax(U_d[0], U[0]) - U_d[0]
+ *     with nogil:
+ *         if i == 0:
 */
   __pyx_v_s_fall = 0.;
 
-  /* "Cflux_corrected_transport.pyx":336
+  /* "Cflux_corrected_transport.pyx":406
  *     cdef double s_rise = 0.
  *     cdef double s_fall = 0.
- *     if i == 0:             # <<<<<<<<<<<<<<
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if i == 0:
+ *             return fmax(U_d[0], U[0]) - U_d[0]
 */
-  __pyx_t_1 = (__pyx_v_i == 0);
-  if (__pyx_t_1) {
+  {
+      __Pyx_UnknownThreadState _save;
+      _save = __Pyx_SaveUnknownThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
 
-    /* "Cflux_corrected_transport.pyx":337
+        /* "Cflux_corrected_transport.pyx":407
  *     cdef double s_fall = 0.
- *     if i == 0:
- *         return fmax(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
- *     elif i == n_N:
- *         return fmax(U_d[0], U[0]) - U_d[0]
+ *     with nogil:
+ *         if i == 0:             # <<<<<<<<<<<<<<
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
 */
-    __pyx_t_2 = 0;
-    if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-    __pyx_t_3 = 0;
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-    __pyx_t_4 = 0;
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U_d.shape[0];
-    __pyx_r = (fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_4 * __pyx_v_U_d.strides[0]) ))));
-    goto __pyx_L0;
-
-    /* "Cflux_corrected_transport.pyx":336
- *     cdef double s_rise = 0.
- *     cdef double s_fall = 0.
- *     if i == 0:             # <<<<<<<<<<<<<<
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
-*/
-  }
-
-  /* "Cflux_corrected_transport.pyx":338
- *     if i == 0:
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:             # <<<<<<<<<<<<<<
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     else:
-*/
-  __pyx_t_1 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
-  if (__pyx_t_1) {
-
-    /* "Cflux_corrected_transport.pyx":339
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
- *         return fmax(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
- *     else:
- *         if v > 0:
-*/
-    __pyx_t_4 = 0;
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U_d.shape[0];
-    __pyx_t_3 = 0;
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-    __pyx_t_2 = 0;
-    if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-    __pyx_r = (fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_4 * __pyx_v_U_d.strides[0]) ))), (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))));
-    goto __pyx_L0;
-
-    /* "Cflux_corrected_transport.pyx":338
- *     if i == 0:
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:             # <<<<<<<<<<<<<<
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     else:
-*/
-  }
-
-  /* "Cflux_corrected_transport.pyx":341
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     else:
- *         if v > 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[-1] - U[-2]) / dr
- *             s_fall = (U[1] - U[0]) / dr
-*/
-  /*else*/ {
-    __pyx_t_1 = (__pyx_v_v > 0.0);
-    if (__pyx_t_1) {
-
-      /* "Cflux_corrected_transport.pyx":342
- *     else:
- *         if v > 0:
- *             s_rise = (U[-1] - U[-2]) / dr             # <<<<<<<<<<<<<<
- *             s_fall = (U[1] - U[0]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
-*/
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -2L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_5 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 342, __pyx_L1_error)
-      }
-      __pyx_v_s_rise = (__pyx_t_5 / ((double)__pyx_v_dr));
-
-      /* "Cflux_corrected_transport.pyx":343
- *         if v > 0:
- *             s_rise = (U[-1] - U[-2]) / dr
- *             s_fall = (U[1] - U[0]) / dr             # <<<<<<<<<<<<<<
- *             if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
- *                 denom = s_rise - s_fall
-*/
-      __pyx_t_3 = 1;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_5 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 343, __pyx_L1_error)
-      }
-      __pyx_v_s_fall = (__pyx_t_5 / ((double)__pyx_v_dr));
-
-      /* "Cflux_corrected_transport.pyx":344
- *             s_rise = (U[-1] - U[-2]) / dr
- *             s_fall = (U[1] - U[0]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:             # <<<<<<<<<<<<<<
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
-*/
-      __pyx_t_6 = (__pyx_v_s_rise > 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_6 = (__pyx_v_s_fall < 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -2L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = -1L;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) > ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))));
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) < ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))));
-      __pyx_t_1 = __pyx_t_6;
-      __pyx_L6_bool_binop_done:;
-      if (__pyx_t_1) {
-
-        /* "Cflux_corrected_transport.pyx":345
- *             s_fall = (U[1] - U[0]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
- *                 denom = s_rise - s_fall             # <<<<<<<<<<<<<<
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_fall * dr) / denom
-*/
-        __pyx_v_denom = (__pyx_v_s_rise - __pyx_v_s_fall);
-
-        /* "Cflux_corrected_transport.pyx":347
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_fall * dr) / denom             # <<<<<<<<<<<<<<
- *                 if delta_r > dt:
- *                     U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
-*/
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_3 = -1L;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (__pyx_v_s_fall * __pyx_v_dr));
-        if (unlikely(__pyx_v_denom == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 347, __pyx_L1_error)
-        }
-        __pyx_v_delta_r = (__pyx_t_5 / __pyx_v_denom);
-
-        /* "Cflux_corrected_transport.pyx":348
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_fall * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
- *                 else:
-*/
-        __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+        __pyx_t_1 = (__pyx_v_i == 0);
         if (__pyx_t_1) {
 
-          /* "Cflux_corrected_transport.pyx":349
- *                 delta_r = (U[0] - U[-1] - s_fall * dr) / denom
- *                 if delta_r > dt:
- *                     U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- *                 else:
- *                     #U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+          /* "Cflux_corrected_transport.pyx":408
+ *     with nogil:
+ *         if i == 0:
+ *             return fmax(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
+ *         elif i == n_N:
+ *             return fmax(U_d[0], U[0]) - U_d[0]
 */
-          __pyx_t_3 = -1L;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_2 = -1L;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_4 = -2L;
-          if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-          __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 349, __pyx_L1_error)
-          }
-          __pyx_t_4 = 0;
-          if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-          __pyx_t_2 = -1L;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 349, __pyx_L1_error)
-          }
-          __pyx_v_U_peak_m = fmax(fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), (__pyx_t_5 / ((double)__pyx_v_dr))), (__pyx_t_8 / ((double)__pyx_v_dr)));
+          __pyx_r = (fmax((__pyx_v_U_d[0]), (__pyx_v_U[0])) - (__pyx_v_U_d[0]));
+          goto __pyx_L3_return;
 
-          /* "Cflux_corrected_transport.pyx":348
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_fall * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
- *                 else:
+          /* "Cflux_corrected_transport.pyx":407
+ *     cdef double s_fall = 0.
+ *     with nogil:
+ *         if i == 0:             # <<<<<<<<<<<<<<
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
 */
-          goto __pyx_L10;
         }
 
-        /* "Cflux_corrected_transport.pyx":352
- *                 else:
- *                     #U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
- *                     U_peak_m = U[-1] + s_rise * delta_r             # <<<<<<<<<<<<<<
- *             else:
- *                 U_peak_m = fmax(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
+        /* "Cflux_corrected_transport.pyx":409
+ *         if i == 0:
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:             # <<<<<<<<<<<<<<
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         else:
+*/
+        __pyx_t_1 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
+        if (__pyx_t_1) {
+
+          /* "Cflux_corrected_transport.pyx":410
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
+ *             return fmax(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
+ *         else:
+ *             if v > 0:
+*/
+          __pyx_r = (fmax((__pyx_v_U_d[0]), (__pyx_v_U[0])) - (__pyx_v_U_d[0]));
+          goto __pyx_L3_return;
+
+          /* "Cflux_corrected_transport.pyx":409
+ *         if i == 0:
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:             # <<<<<<<<<<<<<<
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         else:
+*/
+        }
+
+        /* "Cflux_corrected_transport.pyx":412
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         else:
+ *             if v > 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[-1] - U[-2]) / dr
+ *                 s_fall = (U[1] - U[0]) / dr
 */
         /*else*/ {
-          __pyx_t_3 = -1L;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_v_U_peak_m = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_v_s_rise * __pyx_v_delta_r));
-        }
-        __pyx_L10:;
+          __pyx_t_1 = (__pyx_v_v > 0.0);
+          if (__pyx_t_1) {
 
-        /* "Cflux_corrected_transport.pyx":344
- *             s_rise = (U[-1] - U[-2]) / dr
- *             s_fall = (U[1] - U[0]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:             # <<<<<<<<<<<<<<
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+            /* "Cflux_corrected_transport.pyx":413
+ *         else:
+ *             if v > 0:
+ *                 s_rise = (U[-1] - U[-2]) / dr             # <<<<<<<<<<<<<<
+ *                 s_fall = (U[1] - U[0]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
 */
-        goto __pyx_L5;
-      }
+            __pyx_t_2 = ((__pyx_v_U[-1L]) - (__pyx_v_U[-2L]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 413, __pyx_L4_error)
+            }
+            __pyx_v_s_rise = (__pyx_t_2 / ((double)__pyx_v_dr));
 
-      /* "Cflux_corrected_transport.pyx":354
- *                     U_peak_m = U[-1] + s_rise * delta_r
- *             else:
- *                 U_peak_m = fmax(U[0], U[0] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- * 
- * 
+            /* "Cflux_corrected_transport.pyx":414
+ *             if v > 0:
+ *                 s_rise = (U[-1] - U[-2]) / dr
+ *                 s_fall = (U[1] - U[0]) / dr             # <<<<<<<<<<<<<<
+ *                 if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
+ *                     denom = s_rise - s_fall
 */
-      /*else*/ {
-        __pyx_t_3 = 0;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_4 = 0;
-        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-        __pyx_t_7 = -1L;
-        if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-        __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-        if (unlikely(__pyx_v_dr == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 354, __pyx_L1_error)
-        }
-        __pyx_v_U_peak_m = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_t_8 / ((double)__pyx_v_dr))));
-      }
-      __pyx_L5:;
+            __pyx_t_2 = ((__pyx_v_U[1]) - (__pyx_v_U[0]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 414, __pyx_L4_error)
+            }
+            __pyx_v_s_fall = (__pyx_t_2 / ((double)__pyx_v_dr));
 
-      /* "Cflux_corrected_transport.pyx":357
- * 
- * 
- *             q_max_minus = fmax(U[0], U_peak_m)             # <<<<<<<<<<<<<<
- *             return fmax(U_d[0], q_max_minus) - U_d[0]
- * 
+            /* "Cflux_corrected_transport.pyx":415
+ *                 s_rise = (U[-1] - U[-2]) / dr
+ *                 s_fall = (U[1] - U[0]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:             # <<<<<<<<<<<<<<
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
 */
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_v_q_max_minus = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_m);
+            __pyx_t_3 = (__pyx_v_s_rise > 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (__pyx_v_s_fall < 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[-1L]) - (__pyx_v_U[-2L])) > ((__pyx_v_U[0]) - (__pyx_v_U[-1L])));
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) < ((__pyx_v_U[0]) - (__pyx_v_U[-1L])));
+            __pyx_t_1 = __pyx_t_3;
+            __pyx_L9_bool_binop_done:;
+            if (__pyx_t_1) {
 
-      /* "Cflux_corrected_transport.pyx":358
- * 
- *             q_max_minus = fmax(U[0], U_peak_m)
- *             return fmax(U_d[0], q_max_minus) - U_d[0]             # <<<<<<<<<<<<<<
- * 
- *         elif v < 0:
+              /* "Cflux_corrected_transport.pyx":416
+ *                 s_fall = (U[1] - U[0]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:
+ *                     denom = s_rise - s_fall             # <<<<<<<<<<<<<<
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_fall * dr) / denom
 */
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_max_minus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
+              __pyx_v_denom = (__pyx_v_s_rise - __pyx_v_s_fall);
 
-      /* "Cflux_corrected_transport.pyx":341
- *         return fmax(U_d[0], U[0]) - U_d[0]
- *     else:
- *         if v > 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[-1] - U[-2]) / dr
- *             s_fall = (U[1] - U[0]) / dr
+              /* "Cflux_corrected_transport.pyx":418
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_fall * dr) / denom             # <<<<<<<<<<<<<<
+ *                     if delta_r > dt:
+ *                         U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
 */
-    }
+              __pyx_t_2 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) - (__pyx_v_s_fall * __pyx_v_dr));
+              if (unlikely(__pyx_v_denom == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 418, __pyx_L4_error)
+              }
+              __pyx_v_delta_r = (__pyx_t_2 / __pyx_v_denom);
 
-    /* "Cflux_corrected_transport.pyx":360
- *             return fmax(U_d[0], q_max_minus) - U_d[0]
- * 
- *         elif v < 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[0] - U[-1]) / dr
- *             s_fall = (U[2] - U[1]) / dr
+              /* "Cflux_corrected_transport.pyx":419
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_fall * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
+ *                     else:
 */
-    __pyx_t_1 = (__pyx_v_v < 0.0);
-    if (__pyx_t_1) {
+              __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+              if (__pyx_t_1) {
 
-      /* "Cflux_corrected_transport.pyx":361
- * 
- *         elif v < 0:
- *             s_rise = (U[0] - U[-1]) / dr             # <<<<<<<<<<<<<<
- *             s_fall = (U[2] - U[1]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
+                /* "Cflux_corrected_transport.pyx":420
+ *                     delta_r = (U[0] - U[-1] - s_fall * dr) / denom
+ *                     if delta_r > dt:
+ *                         U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                     else:
+ *                         #U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
 */
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_8 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 361, __pyx_L1_error)
-      }
-      __pyx_v_s_rise = (__pyx_t_8 / ((double)__pyx_v_dr));
+                __pyx_t_2 = (((__pyx_v_U[-1L]) - (__pyx_v_U[-2L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 420, __pyx_L4_error)
+                }
+                __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 420, __pyx_L4_error)
+                }
+                __pyx_v_U_peak_m = fmax(fmax((__pyx_v_U[-1L]), (__pyx_t_2 / ((double)__pyx_v_dr))), (__pyx_t_4 / ((double)__pyx_v_dr)));
 
-      /* "Cflux_corrected_transport.pyx":362
- *         elif v < 0:
- *             s_rise = (U[0] - U[-1]) / dr
- *             s_fall = (U[2] - U[1]) / dr             # <<<<<<<<<<<<<<
- *             if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
- *                 denom = s_rise - s_fall
+                /* "Cflux_corrected_transport.pyx":419
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_fall * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_m = fmax(fmax(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
+ *                     else:
 */
-      __pyx_t_2 = 2;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 1;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_8 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 362, __pyx_L1_error)
-      }
-      __pyx_v_s_fall = (__pyx_t_8 / ((double)__pyx_v_dr));
+                goto __pyx_L13;
+              }
 
-      /* "Cflux_corrected_transport.pyx":363
- *             s_rise = (U[0] - U[-1]) / dr
- *             s_fall = (U[2] - U[1]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:             # <<<<<<<<<<<<<<
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
-*/
-      __pyx_t_6 = (__pyx_v_s_rise > 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_6 = (__pyx_v_s_fall < 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) > ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))));
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_4 = 2;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 1;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) < ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))));
-      __pyx_t_1 = __pyx_t_6;
-      __pyx_L12_bool_binop_done:;
-      if (__pyx_t_1) {
-
-        /* "Cflux_corrected_transport.pyx":364
- *             s_fall = (U[2] - U[1]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
- *                 denom = s_rise - s_fall             # <<<<<<<<<<<<<<
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_fall * dr) / denom
-*/
-        __pyx_v_denom = (__pyx_v_s_rise - __pyx_v_s_fall);
-
-        /* "Cflux_corrected_transport.pyx":366
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_fall * dr) / denom             # <<<<<<<<<<<<<<
- *                 if delta_r > dt:
- *                     U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
-*/
-        __pyx_t_3 = 1;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) - (__pyx_v_s_fall * __pyx_v_dr));
-        if (unlikely(__pyx_v_denom == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 366, __pyx_L1_error)
-        }
-        __pyx_v_delta_r = (__pyx_t_8 / __pyx_v_denom);
-
-        /* "Cflux_corrected_transport.pyx":367
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_fall * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+              /* "Cflux_corrected_transport.pyx":423
+ *                     else:
+ *                         #U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+ *                         U_peak_m = U[-1] + s_rise * delta_r             # <<<<<<<<<<<<<<
  *                 else:
+ *                     U_peak_m = fmax(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
 */
-        __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
-        if (__pyx_t_1) {
+              /*else*/ {
+                __pyx_v_U_peak_m = ((__pyx_v_U[-1L]) + (__pyx_v_s_rise * __pyx_v_delta_r));
+              }
+              __pyx_L13:;
 
-          /* "Cflux_corrected_transport.pyx":368
- *                 delta_r = (U[1] - U[0] - s_fall * dr) / denom
- *                 if delta_r > dt:
- *                     U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- *                 else:
- *                     #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+              /* "Cflux_corrected_transport.pyx":415
+ *                 s_rise = (U[-1] - U[-2]) / dr
+ *                 s_fall = (U[1] - U[0]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[-1] - U[-2] > U[0] - U[-1] and U[1] - U[0] < U[0] - U[-1]:             # <<<<<<<<<<<<<<
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
 */
-          __pyx_t_2 = 0;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_3 = 0;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_7 = -1L;
-          if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-          __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 368, __pyx_L1_error)
+              goto __pyx_L8;
+            }
+
+            /* "Cflux_corrected_transport.pyx":425
+ *                         U_peak_m = U[-1] + s_rise * delta_r
+ *                 else:
+ *                     U_peak_m = fmax(U[0], U[0] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+            /*else*/ {
+              __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+              if (unlikely(__pyx_v_dr == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 425, __pyx_L4_error)
+              }
+              __pyx_v_U_peak_m = fmax((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_4 / ((double)__pyx_v_dr))));
+            }
+            __pyx_L8:;
+
+            /* "Cflux_corrected_transport.pyx":428
+ * 
+ * 
+ *                 q_max_minus = fmax(U[0], U_peak_m)             # <<<<<<<<<<<<<<
+ *                 return fmax(U_d[0], q_max_minus) - U_d[0]
+ * 
+*/
+            __pyx_v_q_max_minus = fmax((__pyx_v_U[0]), __pyx_v_U_peak_m);
+
+            /* "Cflux_corrected_transport.pyx":429
+ * 
+ *                 q_max_minus = fmax(U[0], U_peak_m)
+ *                 return fmax(U_d[0], q_max_minus) - U_d[0]             # <<<<<<<<<<<<<<
+ * 
+ *             elif v < 0:
+*/
+            __pyx_r = (fmax((__pyx_v_U_d[0]), __pyx_v_q_max_minus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+
+            /* "Cflux_corrected_transport.pyx":412
+ *             return fmax(U_d[0], U[0]) - U_d[0]
+ *         else:
+ *             if v > 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[-1] - U[-2]) / dr
+ *                 s_fall = (U[1] - U[0]) / dr
+*/
           }
-          __pyx_t_7 = 1;
-          if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-          __pyx_t_3 = 0;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 368, __pyx_L1_error)
-          }
-          __pyx_v_U_peak_p = fmax(fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), (__pyx_t_8 / ((double)__pyx_v_dr))), (__pyx_t_5 / ((double)__pyx_v_dr)));
 
-          /* "Cflux_corrected_transport.pyx":367
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_fall * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
- *                 else:
+          /* "Cflux_corrected_transport.pyx":431
+ *                 return fmax(U_d[0], q_max_minus) - U_d[0]
+ * 
+ *             elif v < 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[0] - U[-1]) / dr
+ *                 s_fall = (U[2] - U[1]) / dr
 */
-          goto __pyx_L16;
-        }
+          __pyx_t_1 = (__pyx_v_v < 0.0);
+          if (__pyx_t_1) {
 
-        /* "Cflux_corrected_transport.pyx":371
+            /* "Cflux_corrected_transport.pyx":432
+ * 
+ *             elif v < 0:
+ *                 s_rise = (U[0] - U[-1]) / dr             # <<<<<<<<<<<<<<
+ *                 s_fall = (U[2] - U[1]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
+*/
+            __pyx_t_4 = ((__pyx_v_U[0]) - (__pyx_v_U[-1L]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 432, __pyx_L4_error)
+            }
+            __pyx_v_s_rise = (__pyx_t_4 / ((double)__pyx_v_dr));
+
+            /* "Cflux_corrected_transport.pyx":433
+ *             elif v < 0:
+ *                 s_rise = (U[0] - U[-1]) / dr
+ *                 s_fall = (U[2] - U[1]) / dr             # <<<<<<<<<<<<<<
+ *                 if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
+ *                     denom = s_rise - s_fall
+*/
+            __pyx_t_4 = ((__pyx_v_U[2]) - (__pyx_v_U[1]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 433, __pyx_L4_error)
+            }
+            __pyx_v_s_fall = (__pyx_t_4 / ((double)__pyx_v_dr));
+
+            /* "Cflux_corrected_transport.pyx":434
+ *                 s_rise = (U[0] - U[-1]) / dr
+ *                 s_fall = (U[2] - U[1]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:             # <<<<<<<<<<<<<<
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+*/
+            __pyx_t_3 = (__pyx_v_s_rise > 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (__pyx_v_s_fall < 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) > ((__pyx_v_U[1]) - (__pyx_v_U[0])));
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[2]) - (__pyx_v_U[1])) < ((__pyx_v_U[1]) - (__pyx_v_U[0])));
+            __pyx_t_1 = __pyx_t_3;
+            __pyx_L15_bool_binop_done:;
+            if (__pyx_t_1) {
+
+              /* "Cflux_corrected_transport.pyx":435
+ *                 s_fall = (U[2] - U[1]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:
+ *                     denom = s_rise - s_fall             # <<<<<<<<<<<<<<
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_fall * dr) / denom
+*/
+              __pyx_v_denom = (__pyx_v_s_rise - __pyx_v_s_fall);
+
+              /* "Cflux_corrected_transport.pyx":437
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_fall * dr) / denom             # <<<<<<<<<<<<<<
+ *                     if delta_r > dt:
+ *                         U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+*/
+              __pyx_t_4 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) - (__pyx_v_s_fall * __pyx_v_dr));
+              if (unlikely(__pyx_v_denom == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 437, __pyx_L4_error)
+              }
+              __pyx_v_delta_r = (__pyx_t_4 / __pyx_v_denom);
+
+              /* "Cflux_corrected_transport.pyx":438
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_fall * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+ *                     else:
+*/
+              __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+              if (__pyx_t_1) {
+
+                /* "Cflux_corrected_transport.pyx":439
+ *                     delta_r = (U[1] - U[0] - s_fall * dr) / denom
+ *                     if delta_r > dt:
+ *                         U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                     else:
+ *                         #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+*/
+                __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 439, __pyx_L4_error)
+                }
+                __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 439, __pyx_L4_error)
+                }
+                __pyx_v_U_peak_p = fmax(fmax((__pyx_v_U[0]), (__pyx_t_4 / ((double)__pyx_v_dr))), (__pyx_t_2 / ((double)__pyx_v_dr)));
+
+                /* "Cflux_corrected_transport.pyx":438
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_fall * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_p = fmax(fmax(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+ *                     else:
+*/
+                goto __pyx_L19;
+              }
+
+              /* "Cflux_corrected_transport.pyx":442
+ *                     else:
+ *                         #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+ *                         U_peak_p = U[0] + s_rise * delta_r             # <<<<<<<<<<<<<<
  *                 else:
- *                     #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
- *                     U_peak_p = U[0] + s_rise * delta_r             # <<<<<<<<<<<<<<
+ *                     U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+*/
+              /*else*/ {
+                __pyx_v_U_peak_p = ((__pyx_v_U[0]) + (__pyx_v_s_rise * __pyx_v_delta_r));
+              }
+              __pyx_L19:;
+
+              /* "Cflux_corrected_transport.pyx":434
+ *                 s_rise = (U[0] - U[-1]) / dr
+ *                 s_fall = (U[2] - U[1]) / dr
+ *                 if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:             # <<<<<<<<<<<<<<
+ *                     denom = s_rise - s_fall
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+*/
+              goto __pyx_L14;
+            }
+
+            /* "Cflux_corrected_transport.pyx":444
+ *                         U_peak_p = U[0] + s_rise * delta_r
+ *                 else:
+ *                     U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
+ * 
+ *                 q_max_plus = fmax(U[0], U_peak_p)
+*/
+            /*else*/ {
+              __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+              if (unlikely(__pyx_v_dr == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 444, __pyx_L4_error)
+              }
+              __pyx_v_U_peak_p = fmax((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
+            }
+            __pyx_L14:;
+
+            /* "Cflux_corrected_transport.pyx":446
+ *                     U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+ * 
+ *                 q_max_plus = fmax(U[0], U_peak_p)             # <<<<<<<<<<<<<<
+ *                 return fmax(U_d[0], q_max_plus) - U_d[0]
  *             else:
+*/
+            __pyx_v_q_max_plus = fmax((__pyx_v_U[0]), __pyx_v_U_peak_p);
+
+            /* "Cflux_corrected_transport.pyx":447
+ * 
+ *                 q_max_plus = fmax(U[0], U_peak_p)
+ *                 return fmax(U_d[0], q_max_plus) - U_d[0]             # <<<<<<<<<<<<<<
+ *             else:
+ *                 U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+*/
+            __pyx_r = (fmax((__pyx_v_U_d[0]), __pyx_v_q_max_plus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+
+            /* "Cflux_corrected_transport.pyx":431
+ *                 return fmax(U_d[0], q_max_minus) - U_d[0]
+ * 
+ *             elif v < 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[0] - U[-1]) / dr
+ *                 s_fall = (U[2] - U[1]) / dr
+*/
+          }
+
+          /* "Cflux_corrected_transport.pyx":449
+ *                 return fmax(U_d[0], q_max_plus) - U_d[0]
+ *             else:
+ *                 U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                 q_max_minus = fmax(U[0], U_peak_m)
  *                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
 */
-        /*else*/ {
-          __pyx_t_2 = 0;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_v_U_peak_p = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_v_s_rise * __pyx_v_delta_r));
-        }
-        __pyx_L16:;
+          /*else*/ {
+            __pyx_t_2 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 449, __pyx_L4_error)
+            }
+            __pyx_v_U_peak_m = fmax((__pyx_v_U[-1L]), ((__pyx_v_U[-1L]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
 
-        /* "Cflux_corrected_transport.pyx":363
- *             s_rise = (U[0] - U[-1]) / dr
- *             s_fall = (U[2] - U[1]) / dr
- *             if s_rise > 0. and s_fall < 0. and U[0] - U[-1] > U[1] - U[0] and U[2] - U[1] < U[1] - U[0]:             # <<<<<<<<<<<<<<
- *                 denom = s_rise - s_fall
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
-*/
-        goto __pyx_L11;
-      }
-
-      /* "Cflux_corrected_transport.pyx":373
- *                     U_peak_p = U[0] + s_rise * delta_r
+            /* "Cflux_corrected_transport.pyx":450
  *             else:
+ *                 U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+ *                 q_max_minus = fmax(U[0], U_peak_m)             # <<<<<<<<<<<<<<
+ *                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_max_plus = fmax(U[0], U_peak_p)
+*/
+            __pyx_v_q_max_minus = fmax((__pyx_v_U[0]), __pyx_v_U_peak_m);
+
+            /* "Cflux_corrected_transport.pyx":451
+ *                 U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+ *                 q_max_minus = fmax(U[0], U_peak_m)
  *                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- * 
- *             q_max_plus = fmax(U[0], U_peak_p)
+ *                 q_max_plus = fmax(U[0], U_peak_p)
+ *                 return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]
 */
-      /*else*/ {
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_3 = 0;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_7 = 1;
-        if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-        __pyx_t_4 = 0;
-        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-        __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-        if (unlikely(__pyx_v_dr == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 373, __pyx_L1_error)
-        }
-        __pyx_v_U_peak_p = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
-      }
-      __pyx_L11:;
+            __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 451, __pyx_L4_error)
+            }
+            __pyx_v_U_peak_p = fmax((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
 
-      /* "Cflux_corrected_transport.pyx":375
+            /* "Cflux_corrected_transport.pyx":452
+ *                 q_max_minus = fmax(U[0], U_peak_m)
  *                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_max_plus = fmax(U[0], U_peak_p)             # <<<<<<<<<<<<<<
+ *                 return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]
  * 
- *             q_max_plus = fmax(U[0], U_peak_p)             # <<<<<<<<<<<<<<
- *             return fmax(U_d[0], q_max_plus) - U_d[0]
- *         else:
 */
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_v_q_max_plus = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_p);
+            __pyx_v_q_max_plus = fmax((__pyx_v_U[0]), __pyx_v_U_peak_p);
 
-      /* "Cflux_corrected_transport.pyx":376
+            /* "Cflux_corrected_transport.pyx":453
+ *                 U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_max_plus = fmax(U[0], U_peak_p)
+ *                 return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]             # <<<<<<<<<<<<<<
  * 
- *             q_max_plus = fmax(U[0], U_peak_p)
- *             return fmax(U_d[0], q_max_plus) - U_d[0]             # <<<<<<<<<<<<<<
- *         else:
- *             U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
-*/
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_max_plus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
-
-      /* "Cflux_corrected_transport.pyx":360
- *             return fmax(U_d[0], q_max_minus) - U_d[0]
  * 
- *         elif v < 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[0] - U[-1]) / dr
- *             s_fall = (U[2] - U[1]) / dr
 */
-    }
-
-    /* "Cflux_corrected_transport.pyx":378
- *             return fmax(U_d[0], q_max_plus) - U_d[0]
- *         else:
- *             U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- *             q_max_minus = fmax(U[0], U_peak_m)
- *             U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
-*/
-    /*else*/ {
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -1L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = -1L;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 378, __pyx_L1_error)
+            __pyx_r = (fmax(fmax((__pyx_v_U_d[0]), __pyx_v_q_max_minus), __pyx_v_q_max_plus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+          }
+        }
       }
-      __pyx_v_U_peak_m = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
 
-      /* "Cflux_corrected_transport.pyx":379
- *         else:
- *             U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
- *             q_max_minus = fmax(U[0], U_peak_m)             # <<<<<<<<<<<<<<
- *             U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
- *             q_max_plus = fmax(U[0], U_peak_p)
+      /* "Cflux_corrected_transport.pyx":406
+ *     cdef double s_rise = 0.
+ *     cdef double s_fall = 0.
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if i == 0:
+ *             return fmax(U_d[0], U[0]) - U_d[0]
 */
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_v_q_max_minus = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_m);
-
-      /* "Cflux_corrected_transport.pyx":380
- *             U_peak_m = fmax(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
- *             q_max_minus = fmax(U[0], U_peak_m)
- *             U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- *             q_max_plus = fmax(U[0], U_peak_p)
- *             return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]
-*/
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 380, __pyx_L1_error)
+      /*finally:*/ {
+        __pyx_L3_return: {
+          __Pyx_FastGIL_Forget();
+          __Pyx_RestoreUnknownThread(_save);
+          goto __pyx_L0;
+        }
+        __pyx_L4_error: {
+          __Pyx_FastGIL_Forget();
+          __Pyx_RestoreUnknownThread(_save);
+          goto __pyx_L1_error;
+        }
       }
-      __pyx_v_U_peak_p = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
-
-      /* "Cflux_corrected_transport.pyx":381
- *             q_max_minus = fmax(U[0], U_peak_m)
- *             U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
- *             q_max_plus = fmax(U[0], U_peak_p)             # <<<<<<<<<<<<<<
- *             return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]
- * 
-*/
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_v_q_max_plus = fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_p);
-
-      /* "Cflux_corrected_transport.pyx":382
- *             U_peak_p = fmax(U[0], U[0] + (U[1] - U[0]) * dt / dr)
- *             q_max_plus = fmax(U[0], U_peak_p)
- *             return fmax(fmax(U_d[0], q_max_minus), q_max_plus) - U_d[0]             # <<<<<<<<<<<<<<
- * 
- * 
-*/
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmax(fmax((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_max_minus), __pyx_v_q_max_plus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
-    }
   }
 
-  /* "Cflux_corrected_transport.pyx":324
+  /* "Cflux_corrected_transport.pyx":394
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * #@cython.wraparound(False)   # Deactivate negative indexing.
- * cdef inline double Q_values_plus(const double[:] U, const double[:] U_d,
+ * cdef inline double Q_values_plus(const double* U, const double* U_d,
 */
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_AddTraceback("Cflux_corrected_transport.Q_values_plus", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+  __Pyx_WriteUnraisable("Cflux_corrected_transport.Q_values_plus", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
+  __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":385
+/* "Cflux_corrected_transport.pyx":456
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * #@cython.wraparound(False)   # Deactivate negative indexing.
- * cdef inline double Q_values_minus(const double[:] U, const double[:] U_d,
+ * cdef inline double Q_values_minus(const double* U, const double* U_d,
 */
 
-static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(__Pyx_memviewslice __pyx_v_U, __Pyx_memviewslice __pyx_v_U_d, int const __pyx_v_i, double const __pyx_v_v, double const __pyx_v_dr, double const __pyx_v_dt) {
+static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(double const *__pyx_v_U, double const *__pyx_v_U_d, int const __pyx_v_i, double const __pyx_v_v, double const __pyx_v_dr, double const __pyx_v_dt) {
   double __pyx_v_U_peak_m;
   double __pyx_v_q_min_plus;
   double __pyx_v_q_min_minus;
@@ -24708,28 +24750,25 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(_
   double __pyx_v_U_peak_p;
   double __pyx_r;
   int __pyx_t_1;
-  Py_ssize_t __pyx_t_2;
-  Py_ssize_t __pyx_t_3;
-  Py_ssize_t __pyx_t_4;
-  double __pyx_t_5;
-  int __pyx_t_6;
-  Py_ssize_t __pyx_t_7;
-  double __pyx_t_8;
+  double __pyx_t_2;
+  int __pyx_t_3;
+  double __pyx_t_4;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
-  /* "Cflux_corrected_transport.pyx":390
+  /* "Cflux_corrected_transport.pyx":461
  *                                   const int i, const double v,
- *                                   const double dr, const double dt):
+ *                                   const double dr, const double dt) noexcept nogil:
  *     cdef double U_peak_m = 0.             # <<<<<<<<<<<<<<
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.
 */
   __pyx_v_U_peak_m = 0.;
 
-  /* "Cflux_corrected_transport.pyx":391
- *                                   const double dr, const double dt):
+  /* "Cflux_corrected_transport.pyx":462
+ *                                   const double dr, const double dt) noexcept nogil:
  *     cdef double U_peak_m = 0.
  *     cdef double q_min_plus = 0.             # <<<<<<<<<<<<<<
  *     cdef double q_min_minus = 0.
@@ -24737,7 +24776,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(_
 */
   __pyx_v_q_min_plus = 0.;
 
-  /* "Cflux_corrected_transport.pyx":392
+  /* "Cflux_corrected_transport.pyx":463
  *     cdef double U_peak_m = 0.
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.             # <<<<<<<<<<<<<<
@@ -24746,7 +24785,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(_
 */
   __pyx_v_q_min_minus = 0.;
 
-  /* "Cflux_corrected_transport.pyx":393
+  /* "Cflux_corrected_transport.pyx":464
  *     cdef double q_min_plus = 0.
  *     cdef double q_min_minus = 0.
  *     cdef double delta_r = 0.             # <<<<<<<<<<<<<<
@@ -24755,7 +24794,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(_
 */
   __pyx_v_delta_r = 0.;
 
-  /* "Cflux_corrected_transport.pyx":394
+  /* "Cflux_corrected_transport.pyx":465
  *     cdef double q_min_minus = 0.
  *     cdef double delta_r = 0.
  *     cdef double denom = 1.             # <<<<<<<<<<<<<<
@@ -24764,701 +24803,622 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_Q_values_minus(_
 */
   __pyx_v_denom = 1.;
 
-  /* "Cflux_corrected_transport.pyx":395
+  /* "Cflux_corrected_transport.pyx":466
  *     cdef double delta_r = 0.
  *     cdef double denom = 1.
  *     cdef double s_rise = 0.             # <<<<<<<<<<<<<<
  *     cdef double s_fall = 0.
- *     if i == 0:
+ *     with nogil:
 */
   __pyx_v_s_rise = 0.;
 
-  /* "Cflux_corrected_transport.pyx":396
+  /* "Cflux_corrected_transport.pyx":467
  *     cdef double denom = 1.
  *     cdef double s_rise = 0.
  *     cdef double s_fall = 0.             # <<<<<<<<<<<<<<
- *     if i == 0:
- *         return fmin(U_d[0], U[0]) - U_d[0]
+ *     with nogil:
+ *         if i == 0:
 */
   __pyx_v_s_fall = 0.;
 
-  /* "Cflux_corrected_transport.pyx":397
+  /* "Cflux_corrected_transport.pyx":468
  *     cdef double s_rise = 0.
  *     cdef double s_fall = 0.
- *     if i == 0:             # <<<<<<<<<<<<<<
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if i == 0:
+ *             return fmin(U_d[0], U[0]) - U_d[0]
 */
-  __pyx_t_1 = (__pyx_v_i == 0);
-  if (__pyx_t_1) {
+  {
+      __Pyx_UnknownThreadState _save;
+      _save = __Pyx_SaveUnknownThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
 
-    /* "Cflux_corrected_transport.pyx":398
+        /* "Cflux_corrected_transport.pyx":469
  *     cdef double s_fall = 0.
- *     if i == 0:
- *         return fmin(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
- *     elif i == n_N:
- *         return fmin(U_d[0], U[0]) - U_d[0]
+ *     with nogil:
+ *         if i == 0:             # <<<<<<<<<<<<<<
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
 */
-    __pyx_t_2 = 0;
-    if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-    __pyx_t_3 = 0;
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-    __pyx_t_4 = 0;
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U_d.shape[0];
-    __pyx_r = (fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_4 * __pyx_v_U_d.strides[0]) ))));
-    goto __pyx_L0;
-
-    /* "Cflux_corrected_transport.pyx":397
- *     cdef double s_rise = 0.
- *     cdef double s_fall = 0.
- *     if i == 0:             # <<<<<<<<<<<<<<
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
-*/
-  }
-
-  /* "Cflux_corrected_transport.pyx":399
- *     if i == 0:
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:             # <<<<<<<<<<<<<<
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     else:
-*/
-  __pyx_t_1 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
-  if (__pyx_t_1) {
-
-    /* "Cflux_corrected_transport.pyx":400
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:
- *         return fmin(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
- *     else:
- *         if v > 0:
-*/
-    __pyx_t_4 = 0;
-    if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U_d.shape[0];
-    __pyx_t_3 = 0;
-    if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-    __pyx_t_2 = 0;
-    if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-    __pyx_r = (fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_4 * __pyx_v_U_d.strides[0]) ))), (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))));
-    goto __pyx_L0;
-
-    /* "Cflux_corrected_transport.pyx":399
- *     if i == 0:
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     elif i == n_N:             # <<<<<<<<<<<<<<
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     else:
-*/
-  }
-
-  /* "Cflux_corrected_transport.pyx":402
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     else:
- *         if v > 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[1] - U[0]) / dr
- *             s_fall = (U[-1] - U[-2]) / dr
-*/
-  /*else*/ {
-    __pyx_t_1 = (__pyx_v_v > 0.0);
-    if (__pyx_t_1) {
-
-      /* "Cflux_corrected_transport.pyx":403
- *     else:
- *         if v > 0:
- *             s_rise = (U[1] - U[0]) / dr             # <<<<<<<<<<<<<<
- *             s_fall = (U[-1] - U[-2]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
-*/
-      __pyx_t_2 = 1;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_5 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 403, __pyx_L1_error)
-      }
-      __pyx_v_s_rise = (__pyx_t_5 / ((double)__pyx_v_dr));
-
-      /* "Cflux_corrected_transport.pyx":404
- *         if v > 0:
- *             s_rise = (U[1] - U[0]) / dr
- *             s_fall = (U[-1] - U[-2]) / dr             # <<<<<<<<<<<<<<
- *             if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
- *                 denom = s_fall - s_rise
-*/
-      __pyx_t_3 = -1L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -2L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_5 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 404, __pyx_L1_error)
-      }
-      __pyx_v_s_fall = (__pyx_t_5 / ((double)__pyx_v_dr));
-
-      /* "Cflux_corrected_transport.pyx":405
- *             s_rise = (U[1] - U[0]) / dr
- *             s_fall = (U[-1] - U[-2]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:             # <<<<<<<<<<<<<<
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
-*/
-      __pyx_t_6 = (__pyx_v_s_fall < 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_6 = (__pyx_v_s_rise > 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -2L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = -1L;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) < ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))));
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L6_bool_binop_done;
-      }
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) > ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))));
-      __pyx_t_1 = __pyx_t_6;
-      __pyx_L6_bool_binop_done:;
-      if (__pyx_t_1) {
-
-        /* "Cflux_corrected_transport.pyx":406
- *             s_fall = (U[-1] - U[-2]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
- *                 denom = s_fall - s_rise             # <<<<<<<<<<<<<<
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_rise * dr) / denom
-*/
-        __pyx_v_denom = (__pyx_v_s_fall - __pyx_v_s_rise);
-
-        /* "Cflux_corrected_transport.pyx":408
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_rise * dr) / denom             # <<<<<<<<<<<<<<
- *                 if delta_r > dt:
- *                     U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
-*/
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_3 = -1L;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) - (__pyx_v_s_rise * __pyx_v_dr));
-        if (unlikely(__pyx_v_denom == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 408, __pyx_L1_error)
-        }
-        __pyx_v_delta_r = (__pyx_t_5 / __pyx_v_denom);
-
-        /* "Cflux_corrected_transport.pyx":409
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_rise * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
- *                 else:
-*/
-        __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+        __pyx_t_1 = (__pyx_v_i == 0);
         if (__pyx_t_1) {
 
-          /* "Cflux_corrected_transport.pyx":410
- *                 delta_r = (U[0] - U[-1] - s_rise * dr) / denom
- *                 if delta_r > dt:
- *                     U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- *                 else:
- *                    # U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+          /* "Cflux_corrected_transport.pyx":470
+ *     with nogil:
+ *         if i == 0:
+ *             return fmin(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
+ *         elif i == n_N:
+ *             return fmin(U_d[0], U[0]) - U_d[0]
 */
-          __pyx_t_3 = -1L;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_2 = -1L;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_4 = -2L;
-          if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-          __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 410, __pyx_L1_error)
-          }
-          __pyx_t_4 = 0;
-          if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-          __pyx_t_2 = -1L;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 410, __pyx_L1_error)
-          }
-          __pyx_v_U_peak_m = fmin(fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), (__pyx_t_5 / ((double)__pyx_v_dr))), (__pyx_t_8 / ((double)__pyx_v_dr)));
+          __pyx_r = (fmin((__pyx_v_U_d[0]), (__pyx_v_U[0])) - (__pyx_v_U_d[0]));
+          goto __pyx_L3_return;
 
-          /* "Cflux_corrected_transport.pyx":409
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
- *                 delta_r = (U[0] - U[-1] - s_rise * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
- *                 else:
+          /* "Cflux_corrected_transport.pyx":469
+ *     cdef double s_fall = 0.
+ *     with nogil:
+ *         if i == 0:             # <<<<<<<<<<<<<<
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
 */
-          goto __pyx_L10;
         }
 
-        /* "Cflux_corrected_transport.pyx":413
- *                 else:
- *                    # U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
- *                     U_peak_m = U[-1] + s_fall * delta_r             # <<<<<<<<<<<<<<
- *             else:
- *                 U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
+        /* "Cflux_corrected_transport.pyx":471
+ *         if i == 0:
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:             # <<<<<<<<<<<<<<
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         else:
+*/
+        __pyx_t_1 = (__pyx_v_i == __pyx_v_25Cflux_corrected_transport_n_N);
+        if (__pyx_t_1) {
+
+          /* "Cflux_corrected_transport.pyx":472
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:
+ *             return fmin(U_d[0], U[0]) - U_d[0]             # <<<<<<<<<<<<<<
+ *         else:
+ *             if v > 0:
+*/
+          __pyx_r = (fmin((__pyx_v_U_d[0]), (__pyx_v_U[0])) - (__pyx_v_U_d[0]));
+          goto __pyx_L3_return;
+
+          /* "Cflux_corrected_transport.pyx":471
+ *         if i == 0:
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         elif i == n_N:             # <<<<<<<<<<<<<<
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         else:
+*/
+        }
+
+        /* "Cflux_corrected_transport.pyx":474
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         else:
+ *             if v > 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[1] - U[0]) / dr
+ *                 s_fall = (U[-1] - U[-2]) / dr
 */
         /*else*/ {
-          __pyx_t_3 = -1L;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_v_U_peak_m = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_v_s_fall * __pyx_v_delta_r));
-        }
-        __pyx_L10:;
+          __pyx_t_1 = (__pyx_v_v > 0.0);
+          if (__pyx_t_1) {
 
-        /* "Cflux_corrected_transport.pyx":405
- *             s_rise = (U[1] - U[0]) / dr
- *             s_fall = (U[-1] - U[-2]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:             # <<<<<<<<<<<<<<
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+            /* "Cflux_corrected_transport.pyx":475
+ *         else:
+ *             if v > 0:
+ *                 s_rise = (U[1] - U[0]) / dr             # <<<<<<<<<<<<<<
+ *                 s_fall = (U[-1] - U[-2]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
 */
-        goto __pyx_L5;
-      }
+            __pyx_t_2 = ((__pyx_v_U[1]) - (__pyx_v_U[0]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 475, __pyx_L4_error)
+            }
+            __pyx_v_s_rise = (__pyx_t_2 / ((double)__pyx_v_dr));
 
-      /* "Cflux_corrected_transport.pyx":415
- *                     U_peak_m = U[-1] + s_fall * delta_r
- *             else:
- *                 U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- * 
- *             q_min_minus = fmin(U[0], U_peak_m)
+            /* "Cflux_corrected_transport.pyx":476
+ *             if v > 0:
+ *                 s_rise = (U[1] - U[0]) / dr
+ *                 s_fall = (U[-1] - U[-2]) / dr             # <<<<<<<<<<<<<<
+ *                 if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
+ *                     denom = s_fall - s_rise
 */
-      /*else*/ {
-        __pyx_t_3 = 0;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_4 = 0;
-        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-        __pyx_t_7 = -1L;
-        if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-        __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-        if (unlikely(__pyx_v_dr == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 415, __pyx_L1_error)
-        }
-        __pyx_v_U_peak_m = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_t_8 / ((double)__pyx_v_dr))));
-      }
-      __pyx_L5:;
+            __pyx_t_2 = ((__pyx_v_U[-1L]) - (__pyx_v_U[-2L]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 476, __pyx_L4_error)
+            }
+            __pyx_v_s_fall = (__pyx_t_2 / ((double)__pyx_v_dr));
 
-      /* "Cflux_corrected_transport.pyx":417
- *                 U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
- * 
- *             q_min_minus = fmin(U[0], U_peak_m)             # <<<<<<<<<<<<<<
- *             return fmin(U_d[0], q_min_minus) - U_d[0]
- * 
+            /* "Cflux_corrected_transport.pyx":477
+ *                 s_rise = (U[1] - U[0]) / dr
+ *                 s_fall = (U[-1] - U[-2]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:             # <<<<<<<<<<<<<<
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
 */
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_v_q_min_minus = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_m);
+            __pyx_t_3 = (__pyx_v_s_fall < 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (__pyx_v_s_rise > 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[-1L]) - (__pyx_v_U[-2L])) < ((__pyx_v_U[0]) - (__pyx_v_U[-1L])));
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) > ((__pyx_v_U[0]) - (__pyx_v_U[-1L])));
+            __pyx_t_1 = __pyx_t_3;
+            __pyx_L9_bool_binop_done:;
+            if (__pyx_t_1) {
 
-      /* "Cflux_corrected_transport.pyx":418
- * 
- *             q_min_minus = fmin(U[0], U_peak_m)
- *             return fmin(U_d[0], q_min_minus) - U_d[0]             # <<<<<<<<<<<<<<
- * 
- *         elif v < 0:
+              /* "Cflux_corrected_transport.pyx":478
+ *                 s_fall = (U[-1] - U[-2]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:
+ *                     denom = s_fall - s_rise             # <<<<<<<<<<<<<<
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_rise * dr) / denom
 */
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_min_minus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
+              __pyx_v_denom = (__pyx_v_s_fall - __pyx_v_s_rise);
 
-      /* "Cflux_corrected_transport.pyx":402
- *         return fmin(U_d[0], U[0]) - U_d[0]
- *     else:
- *         if v > 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[1] - U[0]) / dr
- *             s_fall = (U[-1] - U[-2]) / dr
+              /* "Cflux_corrected_transport.pyx":480
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_rise * dr) / denom             # <<<<<<<<<<<<<<
+ *                     if delta_r > dt:
+ *                         U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
 */
-    }
+              __pyx_t_2 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) - (__pyx_v_s_rise * __pyx_v_dr));
+              if (unlikely(__pyx_v_denom == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 480, __pyx_L4_error)
+              }
+              __pyx_v_delta_r = (__pyx_t_2 / __pyx_v_denom);
 
-    /* "Cflux_corrected_transport.pyx":420
- *             return fmin(U_d[0], q_min_minus) - U_d[0]
- * 
- *         elif v < 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[2] - U[1]) / dr
- *             s_fall = (U[0] - U[-1]) / dr
+              /* "Cflux_corrected_transport.pyx":481
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_rise * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
+ *                     else:
 */
-    __pyx_t_1 = (__pyx_v_v < 0.0);
-    if (__pyx_t_1) {
+              __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+              if (__pyx_t_1) {
 
-      /* "Cflux_corrected_transport.pyx":421
- * 
- *         elif v < 0:
- *             s_rise = (U[2] - U[1]) / dr             # <<<<<<<<<<<<<<
- *             s_fall = (U[0] - U[-1]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
+                /* "Cflux_corrected_transport.pyx":482
+ *                     delta_r = (U[0] - U[-1] - s_rise * dr) / denom
+ *                     if delta_r > dt:
+ *                         U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                     else:
+ *                        # U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
 */
-      __pyx_t_3 = 2;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 1;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_8 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 421, __pyx_L1_error)
-      }
-      __pyx_v_s_rise = (__pyx_t_8 / ((double)__pyx_v_dr));
+                __pyx_t_2 = (((__pyx_v_U[-1L]) - (__pyx_v_U[-2L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 482, __pyx_L4_error)
+                }
+                __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 482, __pyx_L4_error)
+                }
+                __pyx_v_U_peak_m = fmin(fmin((__pyx_v_U[-1L]), (__pyx_t_2 / ((double)__pyx_v_dr))), (__pyx_t_4 / ((double)__pyx_v_dr)));
 
-      /* "Cflux_corrected_transport.pyx":422
- *         elif v < 0:
- *             s_rise = (U[2] - U[1]) / dr
- *             s_fall = (U[0] - U[-1]) / dr             # <<<<<<<<<<<<<<
- *             if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
- *                 denom = s_fall - s_rise
+                /* "Cflux_corrected_transport.pyx":481
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
+ *                     delta_r = (U[0] - U[-1] - s_rise * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_m = fmin(fmin(U[-1], (U[-1] - U[-2]) * dt / dr), (U[0] - U[-1]) * dt / dr)
+ *                     else:
 */
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -1L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_8 = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))));
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 422, __pyx_L1_error)
-      }
-      __pyx_v_s_fall = (__pyx_t_8 / ((double)__pyx_v_dr));
+                goto __pyx_L13;
+              }
 
-      /* "Cflux_corrected_transport.pyx":423
- *             s_rise = (U[2] - U[1]) / dr
- *             s_fall = (U[0] - U[-1]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:             # <<<<<<<<<<<<<<
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
-*/
-      __pyx_t_6 = (__pyx_v_s_fall < 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_6 = (__pyx_v_s_rise > 0.);
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) < ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))));
-      if (__pyx_t_6) {
-      } else {
-        __pyx_t_1 = __pyx_t_6;
-        goto __pyx_L12_bool_binop_done;
-      }
-      __pyx_t_4 = 2;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 1;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_6 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) > ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))));
-      __pyx_t_1 = __pyx_t_6;
-      __pyx_L12_bool_binop_done:;
-      if (__pyx_t_1) {
-
-        /* "Cflux_corrected_transport.pyx":424
- *             s_fall = (U[0] - U[-1]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
- *                 denom = s_fall - s_rise             # <<<<<<<<<<<<<<
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_rise * dr) / denom
-*/
-        __pyx_v_denom = (__pyx_v_s_fall - __pyx_v_s_rise);
-
-        /* "Cflux_corrected_transport.pyx":426
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_rise * dr) / denom             # <<<<<<<<<<<<<<
- *                 if delta_r > dt:
- *                     U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
-*/
-        __pyx_t_3 = 1;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) )))) - (__pyx_v_s_rise * __pyx_v_dr));
-        if (unlikely(__pyx_v_denom == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 426, __pyx_L1_error)
-        }
-        __pyx_v_delta_r = (__pyx_t_8 / __pyx_v_denom);
-
-        /* "Cflux_corrected_transport.pyx":427
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_rise * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+              /* "Cflux_corrected_transport.pyx":485
+ *                     else:
+ *                        # U_peak_m = ((U[-1] - U[-2]) * U[0] + (U[1] - U[0]) * U[-1])/(U[1] - U[0] + U[-1] - U[-2])
+ *                         U_peak_m = U[-1] + s_fall * delta_r             # <<<<<<<<<<<<<<
  *                 else:
+ *                     U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
 */
-        __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
-        if (__pyx_t_1) {
+              /*else*/ {
+                __pyx_v_U_peak_m = ((__pyx_v_U[-1L]) + (__pyx_v_s_fall * __pyx_v_delta_r));
+              }
+              __pyx_L13:;
 
-          /* "Cflux_corrected_transport.pyx":428
- *                 delta_r = (U[1] - U[0] - s_rise * dr) / denom
- *                 if delta_r > dt:
- *                     U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- *                 else:
- *                     #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+              /* "Cflux_corrected_transport.pyx":477
+ *                 s_rise = (U[1] - U[0]) / dr
+ *                 s_fall = (U[-1] - U[-2]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[-1] - U[-2] < U[0] - U[-1] and U[1] - U[0] > U[0] - U[-1]:             # <<<<<<<<<<<<<<
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[0] - U[-1]) + (U[1] - U[0])) / (U[-1] - U[-2] + U[1] - U[0])
 */
-          __pyx_t_2 = 0;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_t_3 = 0;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_7 = -1L;
-          if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-          __pyx_t_8 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 428, __pyx_L1_error)
+              goto __pyx_L8;
+            }
+
+            /* "Cflux_corrected_transport.pyx":487
+ *                         U_peak_m = U[-1] + s_fall * delta_r
+ *                 else:
+ *                     U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ * 
+ *                 q_min_minus = fmin(U[0], U_peak_m)
+*/
+            /*else*/ {
+              __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+              if (unlikely(__pyx_v_dr == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 487, __pyx_L4_error)
+              }
+              __pyx_v_U_peak_m = fmin((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_4 / ((double)__pyx_v_dr))));
+            }
+            __pyx_L8:;
+
+            /* "Cflux_corrected_transport.pyx":489
+ *                     U_peak_m = fmin(U[0], U[0] + (U[0] - U[-1]) * dt / dr)
+ * 
+ *                 q_min_minus = fmin(U[0], U_peak_m)             # <<<<<<<<<<<<<<
+ *                 return fmin(U_d[0], q_min_minus) - U_d[0]
+ * 
+*/
+            __pyx_v_q_min_minus = fmin((__pyx_v_U[0]), __pyx_v_U_peak_m);
+
+            /* "Cflux_corrected_transport.pyx":490
+ * 
+ *                 q_min_minus = fmin(U[0], U_peak_m)
+ *                 return fmin(U_d[0], q_min_minus) - U_d[0]             # <<<<<<<<<<<<<<
+ * 
+ *             elif v < 0:
+*/
+            __pyx_r = (fmin((__pyx_v_U_d[0]), __pyx_v_q_min_minus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+
+            /* "Cflux_corrected_transport.pyx":474
+ *             return fmin(U_d[0], U[0]) - U_d[0]
+ *         else:
+ *             if v > 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[1] - U[0]) / dr
+ *                 s_fall = (U[-1] - U[-2]) / dr
+*/
           }
-          __pyx_t_7 = 1;
-          if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-          __pyx_t_3 = 0;
-          if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-          __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-          if (unlikely(__pyx_v_dr == 0)) {
-            PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-            __PYX_ERR(0, 428, __pyx_L1_error)
-          }
-          __pyx_v_U_peak_p = fmin(fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), (__pyx_t_8 / ((double)__pyx_v_dr))), (__pyx_t_5 / ((double)__pyx_v_dr)));
 
-          /* "Cflux_corrected_transport.pyx":427
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
- *                 delta_r = (U[1] - U[0] - s_rise * dr) / denom
- *                 if delta_r > dt:             # <<<<<<<<<<<<<<
- *                     U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
- *                 else:
+          /* "Cflux_corrected_transport.pyx":492
+ *                 return fmin(U_d[0], q_min_minus) - U_d[0]
+ * 
+ *             elif v < 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[2] - U[1]) / dr
+ *                 s_fall = (U[0] - U[-1]) / dr
 */
-          goto __pyx_L16;
-        }
+          __pyx_t_1 = (__pyx_v_v < 0.0);
+          if (__pyx_t_1) {
 
-        /* "Cflux_corrected_transport.pyx":431
+            /* "Cflux_corrected_transport.pyx":493
+ * 
+ *             elif v < 0:
+ *                 s_rise = (U[2] - U[1]) / dr             # <<<<<<<<<<<<<<
+ *                 s_fall = (U[0] - U[-1]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
+*/
+            __pyx_t_4 = ((__pyx_v_U[2]) - (__pyx_v_U[1]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 493, __pyx_L4_error)
+            }
+            __pyx_v_s_rise = (__pyx_t_4 / ((double)__pyx_v_dr));
+
+            /* "Cflux_corrected_transport.pyx":494
+ *             elif v < 0:
+ *                 s_rise = (U[2] - U[1]) / dr
+ *                 s_fall = (U[0] - U[-1]) / dr             # <<<<<<<<<<<<<<
+ *                 if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
+ *                     denom = s_fall - s_rise
+*/
+            __pyx_t_4 = ((__pyx_v_U[0]) - (__pyx_v_U[-1L]));
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 494, __pyx_L4_error)
+            }
+            __pyx_v_s_fall = (__pyx_t_4 / ((double)__pyx_v_dr));
+
+            /* "Cflux_corrected_transport.pyx":495
+ *                 s_rise = (U[2] - U[1]) / dr
+ *                 s_fall = (U[0] - U[-1]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:             # <<<<<<<<<<<<<<
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+*/
+            __pyx_t_3 = (__pyx_v_s_fall < 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (__pyx_v_s_rise > 0.);
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) < ((__pyx_v_U[1]) - (__pyx_v_U[0])));
+            if (__pyx_t_3) {
+            } else {
+              __pyx_t_1 = __pyx_t_3;
+              goto __pyx_L15_bool_binop_done;
+            }
+            __pyx_t_3 = (((__pyx_v_U[2]) - (__pyx_v_U[1])) > ((__pyx_v_U[1]) - (__pyx_v_U[0])));
+            __pyx_t_1 = __pyx_t_3;
+            __pyx_L15_bool_binop_done:;
+            if (__pyx_t_1) {
+
+              /* "Cflux_corrected_transport.pyx":496
+ *                 s_fall = (U[0] - U[-1]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:
+ *                     denom = s_fall - s_rise             # <<<<<<<<<<<<<<
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_rise * dr) / denom
+*/
+              __pyx_v_denom = (__pyx_v_s_fall - __pyx_v_s_rise);
+
+              /* "Cflux_corrected_transport.pyx":498
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_rise * dr) / denom             # <<<<<<<<<<<<<<
+ *                     if delta_r > dt:
+ *                         U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+*/
+              __pyx_t_4 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) - (__pyx_v_s_rise * __pyx_v_dr));
+              if (unlikely(__pyx_v_denom == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 498, __pyx_L4_error)
+              }
+              __pyx_v_delta_r = (__pyx_t_4 / __pyx_v_denom);
+
+              /* "Cflux_corrected_transport.pyx":499
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_rise * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+ *                     else:
+*/
+              __pyx_t_1 = (__pyx_v_delta_r > __pyx_v_dt);
+              if (__pyx_t_1) {
+
+                /* "Cflux_corrected_transport.pyx":500
+ *                     delta_r = (U[1] - U[0] - s_rise * dr) / denom
+ *                     if delta_r > dt:
+ *                         U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                     else:
+ *                         #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+*/
+                __pyx_t_4 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 500, __pyx_L4_error)
+                }
+                __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+                if (unlikely(__pyx_v_dr == 0)) {
+                  PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                  PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                  __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                  __PYX_ERR(0, 500, __pyx_L4_error)
+                }
+                __pyx_v_U_peak_p = fmin(fmin((__pyx_v_U[0]), (__pyx_t_4 / ((double)__pyx_v_dr))), (__pyx_t_2 / ((double)__pyx_v_dr)));
+
+                /* "Cflux_corrected_transport.pyx":499
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+ *                     delta_r = (U[1] - U[0] - s_rise * dr) / denom
+ *                     if delta_r > dt:             # <<<<<<<<<<<<<<
+ *                         U_peak_p = fmin(fmin(U[0], (U[0] - U[-1]) * dt / dr), (U[1] - U[0]) * dt / dr)
+ *                     else:
+*/
+                goto __pyx_L19;
+              }
+
+              /* "Cflux_corrected_transport.pyx":503
+ *                     else:
+ *                         #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
+ *                         U_peak_p = U[0] + s_fall * delta_r             # <<<<<<<<<<<<<<
  *                 else:
- *                     #U_peak_p = ((U[0] - U[-1]) * U[1] + (U[2] - U[1]) * U[0])/(U[2] - U[1] + U[0] - U[1])
- *                     U_peak_p = U[0] + s_fall * delta_r             # <<<<<<<<<<<<<<
+ *                     U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+*/
+              /*else*/ {
+                __pyx_v_U_peak_p = ((__pyx_v_U[0]) + (__pyx_v_s_fall * __pyx_v_delta_r));
+              }
+              __pyx_L19:;
+
+              /* "Cflux_corrected_transport.pyx":495
+ *                 s_rise = (U[2] - U[1]) / dr
+ *                 s_fall = (U[0] - U[-1]) / dr
+ *                 if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:             # <<<<<<<<<<<<<<
+ *                     denom = s_fall - s_rise
+ *                     #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
+*/
+              goto __pyx_L14;
+            }
+
+            /* "Cflux_corrected_transport.pyx":505
+ *                         U_peak_p = U[0] + s_fall * delta_r
+ *                 else:
+ *                     U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
+ * 
+ *                 q_min_plus = fmin(U[0], U_peak_p)
+*/
+            /*else*/ {
+              __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+              if (unlikely(__pyx_v_dr == 0)) {
+                PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+                PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+                __Pyx_PyGILState_Release(__pyx_gilstate_save);
+                __PYX_ERR(0, 505, __pyx_L4_error)
+              }
+              __pyx_v_U_peak_p = fmin((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
+            }
+            __pyx_L14:;
+
+            /* "Cflux_corrected_transport.pyx":507
+ *                     U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+ * 
+ *                 q_min_plus = fmin(U[0], U_peak_p)             # <<<<<<<<<<<<<<
+ *                 return fmin(U_d[0], q_min_plus) - U_d[0]
  *             else:
+*/
+            __pyx_v_q_min_plus = fmin((__pyx_v_U[0]), __pyx_v_U_peak_p);
+
+            /* "Cflux_corrected_transport.pyx":508
+ * 
+ *                 q_min_plus = fmin(U[0], U_peak_p)
+ *                 return fmin(U_d[0], q_min_plus) - U_d[0]             # <<<<<<<<<<<<<<
+ *             else:
+ *                 U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+*/
+            __pyx_r = (fmin((__pyx_v_U_d[0]), __pyx_v_q_min_plus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+
+            /* "Cflux_corrected_transport.pyx":492
+ *                 return fmin(U_d[0], q_min_minus) - U_d[0]
+ * 
+ *             elif v < 0:             # <<<<<<<<<<<<<<
+ *                 s_rise = (U[2] - U[1]) / dr
+ *                 s_fall = (U[0] - U[-1]) / dr
+*/
+          }
+
+          /* "Cflux_corrected_transport.pyx":510
+ *                 return fmin(U_d[0], q_min_plus) - U_d[0]
+ *             else:
+ *                 U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
+ *                 q_min_minus = fmin(U[0], U_peak_m)
  *                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
 */
-        /*else*/ {
-          __pyx_t_2 = 0;
-          if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-          __pyx_v_U_peak_p = ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_v_s_fall * __pyx_v_delta_r));
-        }
-        __pyx_L16:;
+          /*else*/ {
+            __pyx_t_2 = (((__pyx_v_U[0]) - (__pyx_v_U[-1L])) * __pyx_v_dt);
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 510, __pyx_L4_error)
+            }
+            __pyx_v_U_peak_m = fmin((__pyx_v_U[-1L]), ((__pyx_v_U[-1L]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
 
-        /* "Cflux_corrected_transport.pyx":423
- *             s_rise = (U[2] - U[1]) / dr
- *             s_fall = (U[0] - U[-1]) / dr
- *             if s_fall < 0. and s_rise > 0. and U[0] - U[-1] < U[1] - U[0] and U[2] - U[1] > U[1] - U[0]:             # <<<<<<<<<<<<<<
- *                 denom = s_fall - s_rise
- *                 #delta_r = dr * ((U[1] - U[0]) + (U[2] - U[1])) / (U[0] - U[-1] + U[2] - U[1])
-*/
-        goto __pyx_L11;
-      }
-
-      /* "Cflux_corrected_transport.pyx":433
- *                     U_peak_p = U[0] + s_fall * delta_r
+            /* "Cflux_corrected_transport.pyx":511
  *             else:
+ *                 U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+ *                 q_min_minus = fmin(U[0], U_peak_m)             # <<<<<<<<<<<<<<
+ *                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_min_plus = fmin(U[0], U_peak_p)
+*/
+            __pyx_v_q_min_minus = fmin((__pyx_v_U[0]), __pyx_v_U_peak_m);
+
+            /* "Cflux_corrected_transport.pyx":512
+ *                 U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
+ *                 q_min_minus = fmin(U[0], U_peak_m)
  *                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- * 
- *             q_min_plus = fmin(U[0], U_peak_p)
+ *                 q_min_plus = fmin(U[0], U_peak_p)
+ *                 return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]
 */
-      /*else*/ {
-        __pyx_t_2 = 0;
-        if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-        __pyx_t_3 = 0;
-        if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-        __pyx_t_7 = 1;
-        if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-        __pyx_t_4 = 0;
-        if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-        __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-        if (unlikely(__pyx_v_dr == 0)) {
-          PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-          __PYX_ERR(0, 433, __pyx_L1_error)
-        }
-        __pyx_v_U_peak_p = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
-      }
-      __pyx_L11:;
+            __pyx_t_2 = (((__pyx_v_U[1]) - (__pyx_v_U[0])) * __pyx_v_dt);
+            if (unlikely(__pyx_v_dr == 0)) {
+              PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+              PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+              __Pyx_PyGILState_Release(__pyx_gilstate_save);
+              __PYX_ERR(0, 512, __pyx_L4_error)
+            }
+            __pyx_v_U_peak_p = fmin((__pyx_v_U[0]), ((__pyx_v_U[0]) + (__pyx_t_2 / ((double)__pyx_v_dr))));
 
-      /* "Cflux_corrected_transport.pyx":435
+            /* "Cflux_corrected_transport.pyx":513
+ *                 q_min_minus = fmin(U[0], U_peak_m)
  *                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_min_plus = fmin(U[0], U_peak_p)             # <<<<<<<<<<<<<<
+ *                 return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]
  * 
- *             q_min_plus = fmin(U[0], U_peak_p)             # <<<<<<<<<<<<<<
- *             return fmin(U_d[0], q_min_plus) - U_d[0]
- *         else:
 */
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_v_q_min_plus = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_p);
+            __pyx_v_q_min_plus = fmin((__pyx_v_U[0]), __pyx_v_U_peak_p);
 
-      /* "Cflux_corrected_transport.pyx":436
+            /* "Cflux_corrected_transport.pyx":514
+ *                 U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
+ *                 q_min_plus = fmin(U[0], U_peak_p)
+ *                 return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]             # <<<<<<<<<<<<<<
  * 
- *             q_min_plus = fmin(U[0], U_peak_p)
- *             return fmin(U_d[0], q_min_plus) - U_d[0]             # <<<<<<<<<<<<<<
- *         else:
- *             U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
-*/
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_min_plus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
-
-      /* "Cflux_corrected_transport.pyx":420
- *             return fmin(U_d[0], q_min_minus) - U_d[0]
  * 
- *         elif v < 0:             # <<<<<<<<<<<<<<
- *             s_rise = (U[2] - U[1]) / dr
- *             s_fall = (U[0] - U[-1]) / dr
 */
-    }
-
-    /* "Cflux_corrected_transport.pyx":438
- *             return fmin(U_d[0], q_min_plus) - U_d[0]
- *         else:
- *             U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)             # <<<<<<<<<<<<<<
- *             q_min_minus = fmin(U[0], U_peak_m)
- *             U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
-*/
-    /*else*/ {
-      __pyx_t_2 = -1L;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_3 = -1L;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_7 = -1L;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 438, __pyx_L1_error)
+            __pyx_r = (fmin(fmin((__pyx_v_U_d[0]), __pyx_v_q_min_minus), __pyx_v_q_min_plus) - (__pyx_v_U_d[0]));
+            goto __pyx_L3_return;
+          }
+        }
       }
-      __pyx_v_U_peak_m = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
 
-      /* "Cflux_corrected_transport.pyx":439
- *         else:
- *             U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
- *             q_min_minus = fmin(U[0], U_peak_m)             # <<<<<<<<<<<<<<
- *             U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
- *             q_min_plus = fmin(U[0], U_peak_p)
+      /* "Cflux_corrected_transport.pyx":468
+ *     cdef double s_rise = 0.
+ *     cdef double s_fall = 0.
+ *     with nogil:             # <<<<<<<<<<<<<<
+ *         if i == 0:
+ *             return fmin(U_d[0], U[0]) - U_d[0]
 */
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_v_q_min_minus = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_m);
-
-      /* "Cflux_corrected_transport.pyx":440
- *             U_peak_m = fmin(U[-1], U[-1] + (U[0] - U[-1]) * dt / dr)
- *             q_min_minus = fmin(U[0], U_peak_m)
- *             U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)             # <<<<<<<<<<<<<<
- *             q_min_plus = fmin(U[0], U_peak_p)
- *             return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]
-*/
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U.shape[0];
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_t_7 = 1;
-      if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_v_U.shape[0];
-      __pyx_t_4 = 0;
-      if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_v_U.shape[0];
-      __pyx_t_5 = (((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_7 * __pyx_v_U.strides[0]) ))) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_4 * __pyx_v_U.strides[0]) )))) * __pyx_v_dt);
-      if (unlikely(__pyx_v_dr == 0)) {
-        PyErr_SetString(PyExc_ZeroDivisionError, "float division");
-        __PYX_ERR(0, 440, __pyx_L1_error)
+      /*finally:*/ {
+        __pyx_L3_return: {
+          __Pyx_FastGIL_Forget();
+          __Pyx_RestoreUnknownThread(_save);
+          goto __pyx_L0;
+        }
+        __pyx_L4_error: {
+          __Pyx_FastGIL_Forget();
+          __Pyx_RestoreUnknownThread(_save);
+          goto __pyx_L1_error;
+        }
       }
-      __pyx_v_U_peak_p = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_3 * __pyx_v_U.strides[0]) ))), ((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))) + (__pyx_t_5 / ((double)__pyx_v_dr))));
-
-      /* "Cflux_corrected_transport.pyx":441
- *             q_min_minus = fmin(U[0], U_peak_m)
- *             U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
- *             q_min_plus = fmin(U[0], U_peak_p)             # <<<<<<<<<<<<<<
- *             return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]
- * 
-*/
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U.shape[0];
-      __pyx_v_q_min_plus = fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U.data + __pyx_t_2 * __pyx_v_U.strides[0]) ))), __pyx_v_U_peak_p);
-
-      /* "Cflux_corrected_transport.pyx":442
- *             U_peak_p = fmin(U[0],  U[0] + (U[1] - U[0]) * dt / dr)
- *             q_min_plus = fmin(U[0], U_peak_p)
- *             return fmin(fmin(U_d[0], q_min_minus), q_min_plus) - U_d[0]             # <<<<<<<<<<<<<<
- * 
- * 
-*/
-      __pyx_t_2 = 0;
-      if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_v_U_d.shape[0];
-      __pyx_t_3 = 0;
-      if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_v_U_d.shape[0];
-      __pyx_r = (fmin(fmin((*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_2 * __pyx_v_U_d.strides[0]) ))), __pyx_v_q_min_minus), __pyx_v_q_min_plus) - (*((double const  *) ( /* dim=0 */ (__pyx_v_U_d.data + __pyx_t_3 * __pyx_v_U_d.strides[0]) ))));
-      goto __pyx_L0;
-    }
   }
 
-  /* "Cflux_corrected_transport.pyx":385
+  /* "Cflux_corrected_transport.pyx":456
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * #@cython.wraparound(False)   # Deactivate negative indexing.
- * cdef inline double Q_values_minus(const double[:] U, const double[:] U_d,
+ * cdef inline double Q_values_minus(const double* U, const double* U_d,
 */
 
   /* function exit code */
   __pyx_L1_error:;
-  __Pyx_AddTraceback("Cflux_corrected_transport.Q_values_minus", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
+  __Pyx_WriteUnraisable("Cflux_corrected_transport.Q_values_minus", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
+  __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
 
-/* "Cflux_corrected_transport.pyx":445
+/* "Cflux_corrected_transport.pyx":517
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double R_values(const double Q, const double P):
+ * cdef inline double R_values(const double Q, const double P) noexcept nogil:
  *     cdef double R = 1.
 */
 
@@ -25467,17 +25427,17 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double 
   double __pyx_r;
   int __pyx_t_1;
 
-  /* "Cflux_corrected_transport.pyx":447
+  /* "Cflux_corrected_transport.pyx":519
  * @cython.cdivision(True)
- * cdef inline double R_values(const double Q, const double P):
+ * cdef inline double R_values(const double Q, const double P) noexcept nogil:
  *     cdef double R = 1.             # <<<<<<<<<<<<<<
  *     if P != 0.:
  *         R = fmin(1., Q / P)
 */
   __pyx_v_R = 1.;
 
-  /* "Cflux_corrected_transport.pyx":448
- * cdef inline double R_values(const double Q, const double P):
+  /* "Cflux_corrected_transport.pyx":520
+ * cdef inline double R_values(const double Q, const double P) noexcept nogil:
  *     cdef double R = 1.
  *     if P != 0.:             # <<<<<<<<<<<<<<
  *         R = fmin(1., Q / P)
@@ -25486,7 +25446,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double 
   __pyx_t_1 = (__pyx_v_P != 0.);
   if (__pyx_t_1) {
 
-    /* "Cflux_corrected_transport.pyx":449
+    /* "Cflux_corrected_transport.pyx":521
  *     cdef double R = 1.
  *     if P != 0.:
  *         R = fmin(1., Q / P)             # <<<<<<<<<<<<<<
@@ -25495,8 +25455,8 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double 
 */
     __pyx_v_R = fmin(1., (((double)__pyx_v_Q) / ((double)__pyx_v_P)));
 
-    /* "Cflux_corrected_transport.pyx":448
- * cdef inline double R_values(const double Q, const double P):
+    /* "Cflux_corrected_transport.pyx":520
+ * cdef inline double R_values(const double Q, const double P) noexcept nogil:
  *     cdef double R = 1.
  *     if P != 0.:             # <<<<<<<<<<<<<<
  *         R = fmin(1., Q / P)
@@ -25505,7 +25465,7 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double 
     goto __pyx_L3;
   }
 
-  /* "Cflux_corrected_transport.pyx":451
+  /* "Cflux_corrected_transport.pyx":523
  *         R = fmin(1., Q / P)
  *     else:
  *         R = 1.             # <<<<<<<<<<<<<<
@@ -25517,26 +25477,1452 @@ static CYTHON_INLINE double __pyx_f_25Cflux_corrected_transport_R_values(double 
   }
   __pyx_L3:;
 
-  /* "Cflux_corrected_transport.pyx":452
+  /* "Cflux_corrected_transport.pyx":524
  *     else:
  *         R = 1.
  *     return R             # <<<<<<<<<<<<<<
  * 
- * 
+ * # def Ubar(U):
 */
   __pyx_r = __pyx_v_R;
   goto __pyx_L0;
 
-  /* "Cflux_corrected_transport.pyx":445
+  /* "Cflux_corrected_transport.pyx":517
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double R_values(const double Q, const double P):
+ * cdef inline double R_values(const double Q, const double P) noexcept nogil:
  *     cdef double R = 1.
 */
 
   /* function exit code */
   __pyx_L0:;
+  return __pyx_r;
+}
+
+/* "Cflux_corrected_transport.pyx":538
+ * #     return U_matrix
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_sources(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+/* Python wrapper */
+static PyObject *__pyx_pw_25Cflux_corrected_transport_9apply_sources(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+PyDoc_STRVAR(__pyx_doc_25Cflux_corrected_transport_8apply_sources, "tau[:n] -= dt * Gtau[:n] / mass[:n]; same for Z.");
+static PyMethodDef __pyx_mdef_25Cflux_corrected_transport_9apply_sources = {"apply_sources", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_25Cflux_corrected_transport_9apply_sources, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_25Cflux_corrected_transport_8apply_sources};
+static PyObject *__pyx_pw_25Cflux_corrected_transport_9apply_sources(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  PyArrayObject *__pyx_v_tau = 0;
+  PyArrayObject *__pyx_v_Z = 0;
+  PyArrayObject *__pyx_v_Gtau = 0;
+  PyArrayObject *__pyx_v_GZ = 0;
+  PyArrayObject *__pyx_v_mass = 0;
+  double __pyx_v_dt;
+  #if !CYTHON_METH_FASTCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[6] = {0,0,0,0,0,0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("apply_sources (wrapper)", 0);
+  #if !CYTHON_METH_FASTCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_tau,&__pyx_mstate_global->__pyx_n_u_Z,&__pyx_mstate_global->__pyx_n_u_Gtau,&__pyx_mstate_global->__pyx_n_u_GZ,&__pyx_mstate_global->__pyx_n_u_mass,&__pyx_mstate_global->__pyx_n_u_dt,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 538, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  6:
+        values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  5:
+        values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  4:
+        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  3:
+        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  2:
+        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 538, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "apply_sources", 0) < (0)) __PYX_ERR(0, 538, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 6; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("apply_sources", 1, 6, 6, i); __PYX_ERR(0, 538, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 6)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 538, __pyx_L3_error)
+      values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 538, __pyx_L3_error)
+      values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 538, __pyx_L3_error)
+      values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 538, __pyx_L3_error)
+      values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 538, __pyx_L3_error)
+      values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 538, __pyx_L3_error)
+    }
+    __pyx_v_tau = ((PyArrayObject *)values[0]);
+    __pyx_v_Z = ((PyArrayObject *)values[1]);
+    __pyx_v_Gtau = ((PyArrayObject *)values[2]);
+    __pyx_v_GZ = ((PyArrayObject *)values[3]);
+    __pyx_v_mass = ((PyArrayObject *)values[4]);
+    __pyx_v_dt = __Pyx_PyFloat_AsDouble(values[5]); if (unlikely((__pyx_v_dt == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 545, __pyx_L3_error)
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("apply_sources", 1, 6, 6, __pyx_nargs); __PYX_ERR(0, 538, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_AddTraceback("Cflux_corrected_transport.apply_sources", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 540, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 541, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Gtau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Gtau", 0))) __PYX_ERR(0, 542, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_GZ), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "GZ", 0))) __PYX_ERR(0, 543, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_mass), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "mass", 0))) __PYX_ERR(0, 544, __pyx_L1_error)
+  __pyx_r = __pyx_pf_25Cflux_corrected_transport_8apply_sources(__pyx_self, __pyx_v_tau, __pyx_v_Z, __pyx_v_Gtau, __pyx_v_GZ, __pyx_v_mass, __pyx_v_dt);
+
+  /* function exit code */
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __pyx_r = NULL;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  goto __pyx_L7_cleaned_up;
+  __pyx_L0:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __pyx_L7_cleaned_up:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_25Cflux_corrected_transport_8apply_sources(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_Gtau, PyArrayObject *__pyx_v_GZ, PyArrayObject *__pyx_v_mass, double __pyx_v_dt) {
+  Py_ssize_t __pyx_v_i;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_GZ;
+  __Pyx_Buffer __pyx_pybuffer_GZ;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_Gtau;
+  __Pyx_Buffer __pyx_pybuffer_Gtau;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_Z;
+  __Pyx_Buffer __pyx_pybuffer_Z;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_mass;
+  __Pyx_Buffer __pyx_pybuffer_mass;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_tau;
+  __Pyx_Buffer __pyx_pybuffer_tau;
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
+  Py_ssize_t __pyx_t_4;
+  Py_ssize_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("apply_sources", 0);
+  __pyx_pybuffer_tau.pybuffer.buf = NULL;
+  __pyx_pybuffer_tau.refcount = 0;
+  __pyx_pybuffernd_tau.data = NULL;
+  __pyx_pybuffernd_tau.rcbuffer = &__pyx_pybuffer_tau;
+  __pyx_pybuffer_Z.pybuffer.buf = NULL;
+  __pyx_pybuffer_Z.refcount = 0;
+  __pyx_pybuffernd_Z.data = NULL;
+  __pyx_pybuffernd_Z.rcbuffer = &__pyx_pybuffer_Z;
+  __pyx_pybuffer_Gtau.pybuffer.buf = NULL;
+  __pyx_pybuffer_Gtau.refcount = 0;
+  __pyx_pybuffernd_Gtau.data = NULL;
+  __pyx_pybuffernd_Gtau.rcbuffer = &__pyx_pybuffer_Gtau;
+  __pyx_pybuffer_GZ.pybuffer.buf = NULL;
+  __pyx_pybuffer_GZ.refcount = 0;
+  __pyx_pybuffernd_GZ.data = NULL;
+  __pyx_pybuffernd_GZ.rcbuffer = &__pyx_pybuffer_GZ;
+  __pyx_pybuffer_mass.pybuffer.buf = NULL;
+  __pyx_pybuffer_mass.refcount = 0;
+  __pyx_pybuffernd_mass.data = NULL;
+  __pyx_pybuffernd_mass.rcbuffer = &__pyx_pybuffer_mass;
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 538, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_tau.diminfo[0].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau.diminfo[0].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 538, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Gtau.rcbuffer->pybuffer, (PyObject*)__pyx_v_Gtau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 538, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_Gtau.diminfo[0].strides = __pyx_pybuffernd_Gtau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Gtau.diminfo[0].shape = __pyx_pybuffernd_Gtau.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_GZ.rcbuffer->pybuffer, (PyObject*)__pyx_v_GZ, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 538, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_GZ.diminfo[0].strides = __pyx_pybuffernd_GZ.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_GZ.diminfo[0].shape = __pyx_pybuffernd_GZ.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_mass.rcbuffer->pybuffer, (PyObject*)__pyx_v_mass, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 538, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_mass.diminfo[0].strides = __pyx_pybuffernd_mass.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_mass.diminfo[0].shape = __pyx_pybuffernd_mass.rcbuffer->pybuffer.shape[0];
+
+  /* "Cflux_corrected_transport.pyx":548
+ *     """tau[:n] -= dt * Gtau[:n] / mass[:n]; same for Z."""
+ *     cdef Py_ssize_t i
+ *     for i in prange(n_N, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         tau[i] -= dt * Gtau[i] / mass[i]
+ *         Z[i] -= dt * GZ[i] / mass[i]
+*/
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
+        __pyx_t_1 = __pyx_v_25Cflux_corrected_transport_n_N;
+        {
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_3 = (__pyx_t_1 - 0 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_3 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_4, __pyx_t_5, __pyx_t_6)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_i) lastprivate(__pyx_v_i) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_2 = 0; __pyx_t_2 < __pyx_t_3; __pyx_t_2++){
+                        {
+                            __pyx_v_i = (Py_ssize_t)(0 + 1 * __pyx_t_2);
+
+                            /* "Cflux_corrected_transport.pyx":549
+ *     cdef Py_ssize_t i
+ *     for i in prange(n_N, nogil=True, schedule='static'):
+ *         tau[i] -= dt * Gtau[i] / mass[i]             # <<<<<<<<<<<<<<
+ *         Z[i] -= dt * GZ[i] / mass[i]
+ * 
+*/
+                            __pyx_t_4 = __pyx_v_i;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_Gtau.diminfo[0].shape;
+                            __pyx_t_5 = __pyx_v_i;
+                            if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                            __pyx_t_6 = __pyx_v_i;
+                            if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_tau.diminfo[0].shape;
+                            *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_tau.diminfo[0].strides) -= ((__pyx_v_dt * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Gtau.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_Gtau.diminfo[0].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_mass.diminfo[0].strides)));
+
+                            /* "Cflux_corrected_transport.pyx":550
+ *     for i in prange(n_N, nogil=True, schedule='static'):
+ *         tau[i] -= dt * Gtau[i] / mass[i]
+ *         Z[i] -= dt * GZ[i] / mass[i]             # <<<<<<<<<<<<<<
+ * 
+ * @cython.boundscheck(False)
+*/
+                            __pyx_t_5 = __pyx_v_i;
+                            if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_GZ.diminfo[0].shape;
+                            __pyx_t_4 = __pyx_v_i;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                            __pyx_t_6 = __pyx_v_i;
+                            if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_Z.diminfo[0].shape;
+                            *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_Z.diminfo[0].strides) -= ((__pyx_v_dt * (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_GZ.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_GZ.diminfo[0].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_4, __pyx_pybuffernd_mass.diminfo[0].strides)));
+                        }
+                    }
+                }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
+      }
+
+      /* "Cflux_corrected_transport.pyx":548
+ *     """tau[:n] -= dt * Gtau[:n] / mass[:n]; same for Z."""
+ *     cdef Py_ssize_t i
+ *     for i in prange(n_N, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         tau[i] -= dt * Gtau[i] / mass[i]
+ *         Z[i] -= dt * GZ[i] / mass[i]
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L5:;
+      }
+  }
+
+  /* "Cflux_corrected_transport.pyx":538
+ * #     return U_matrix
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_sources(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+  /* function exit code */
+  __pyx_r = Py_None; __Pyx_INCREF(Py_None);
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
+    __Pyx_PyThreadState_declare
+    __Pyx_PyThreadState_assign
+    __Pyx_ErrFetch(&__pyx_type, &__pyx_value, &__pyx_tb);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_GZ.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Gtau.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __Pyx_ErrRestore(__pyx_type, __pyx_value, __pyx_tb);}
+  __Pyx_AddTraceback("Cflux_corrected_transport.apply_sources", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  goto __pyx_L2;
+  __pyx_L0:;
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_GZ.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Gtau.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __pyx_L2:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "Cflux_corrected_transport.pyx":552
+ *         Z[i] -= dt * GZ[i] / mass[i]
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_fluxes(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+/* Python wrapper */
+static PyObject *__pyx_pw_25Cflux_corrected_transport_11apply_fluxes(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+PyDoc_STRVAR(__pyx_doc_25Cflux_corrected_transport_10apply_fluxes, "Add the row sums of the limited fluxes; rows 0 and N-1 are boundaries.");
+static PyMethodDef __pyx_mdef_25Cflux_corrected_transport_11apply_fluxes = {"apply_fluxes", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_25Cflux_corrected_transport_11apply_fluxes, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_25Cflux_corrected_transport_10apply_fluxes};
+static PyObject *__pyx_pw_25Cflux_corrected_transport_11apply_fluxes(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  PyArrayObject *__pyx_v_tau = 0;
+  PyArrayObject *__pyx_v_Z = 0;
+  PyArrayObject *__pyx_v_Ftau = 0;
+  PyArrayObject *__pyx_v_FZ = 0;
+  PyArrayObject *__pyx_v_mass = 0;
+  #if !CYTHON_METH_FASTCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[5] = {0,0,0,0,0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("apply_fluxes (wrapper)", 0);
+  #if !CYTHON_METH_FASTCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_tau,&__pyx_mstate_global->__pyx_n_u_Z,&__pyx_mstate_global->__pyx_n_u_Ftau,&__pyx_mstate_global->__pyx_n_u_FZ,&__pyx_mstate_global->__pyx_n_u_mass,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 552, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  5:
+        values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 552, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  4:
+        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 552, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  3:
+        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 552, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  2:
+        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 552, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 552, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "apply_fluxes", 0) < (0)) __PYX_ERR(0, 552, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 5; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("apply_fluxes", 1, 5, 5, i); __PYX_ERR(0, 552, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 5)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 552, __pyx_L3_error)
+      values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 552, __pyx_L3_error)
+      values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 552, __pyx_L3_error)
+      values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 552, __pyx_L3_error)
+      values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 552, __pyx_L3_error)
+    }
+    __pyx_v_tau = ((PyArrayObject *)values[0]);
+    __pyx_v_Z = ((PyArrayObject *)values[1]);
+    __pyx_v_Ftau = ((PyArrayObject *)values[2]);
+    __pyx_v_FZ = ((PyArrayObject *)values[3]);
+    __pyx_v_mass = ((PyArrayObject *)values[4]);
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("apply_fluxes", 1, 5, 5, __pyx_nargs); __PYX_ERR(0, 552, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_AddTraceback("Cflux_corrected_transport.apply_fluxes", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 554, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 555, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Ftau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Ftau", 0))) __PYX_ERR(0, 556, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_FZ), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "FZ", 0))) __PYX_ERR(0, 557, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_mass), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "mass", 0))) __PYX_ERR(0, 558, __pyx_L1_error)
+  __pyx_r = __pyx_pf_25Cflux_corrected_transport_10apply_fluxes(__pyx_self, __pyx_v_tau, __pyx_v_Z, __pyx_v_Ftau, __pyx_v_FZ, __pyx_v_mass);
+
+  /* function exit code */
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __pyx_r = NULL;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  goto __pyx_L7_cleaned_up;
+  __pyx_L0:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __pyx_L7_cleaned_up:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_25Cflux_corrected_transport_10apply_fluxes(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_Ftau, PyArrayObject *__pyx_v_FZ, PyArrayObject *__pyx_v_mass) {
+  Py_ssize_t __pyx_v_i;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_FZ;
+  __Pyx_Buffer __pyx_pybuffer_FZ;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_Ftau;
+  __Pyx_Buffer __pyx_pybuffer_Ftau;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_Z;
+  __Pyx_Buffer __pyx_pybuffer_Z;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_mass;
+  __Pyx_Buffer __pyx_pybuffer_mass;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_tau;
+  __Pyx_Buffer __pyx_pybuffer_tau;
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
+  Py_ssize_t __pyx_t_4;
+  Py_ssize_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  Py_ssize_t __pyx_t_7;
+  Py_ssize_t __pyx_t_8;
+  Py_ssize_t __pyx_t_9;
+  Py_ssize_t __pyx_t_10;
+  Py_ssize_t __pyx_t_11;
+  PyObject *__pyx_t_12 = NULL;
+  PyObject *__pyx_t_13 = NULL;
+  PyObject *__pyx_t_14 = NULL;
+  __pyx_t_25Cflux_corrected_transport_DTYPE_t __pyx_t_15;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("apply_fluxes", 0);
+  __pyx_pybuffer_tau.pybuffer.buf = NULL;
+  __pyx_pybuffer_tau.refcount = 0;
+  __pyx_pybuffernd_tau.data = NULL;
+  __pyx_pybuffernd_tau.rcbuffer = &__pyx_pybuffer_tau;
+  __pyx_pybuffer_Z.pybuffer.buf = NULL;
+  __pyx_pybuffer_Z.refcount = 0;
+  __pyx_pybuffernd_Z.data = NULL;
+  __pyx_pybuffernd_Z.rcbuffer = &__pyx_pybuffer_Z;
+  __pyx_pybuffer_Ftau.pybuffer.buf = NULL;
+  __pyx_pybuffer_Ftau.refcount = 0;
+  __pyx_pybuffernd_Ftau.data = NULL;
+  __pyx_pybuffernd_Ftau.rcbuffer = &__pyx_pybuffer_Ftau;
+  __pyx_pybuffer_FZ.pybuffer.buf = NULL;
+  __pyx_pybuffer_FZ.refcount = 0;
+  __pyx_pybuffernd_FZ.data = NULL;
+  __pyx_pybuffernd_FZ.rcbuffer = &__pyx_pybuffer_FZ;
+  __pyx_pybuffer_mass.pybuffer.buf = NULL;
+  __pyx_pybuffer_mass.refcount = 0;
+  __pyx_pybuffernd_mass.data = NULL;
+  __pyx_pybuffernd_mass.rcbuffer = &__pyx_pybuffer_mass;
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 552, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_tau.diminfo[0].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau.diminfo[0].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 552, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Ftau.rcbuffer->pybuffer, (PyObject*)__pyx_v_Ftau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 552, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_Ftau.diminfo[0].strides = __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Ftau.diminfo[0].shape = __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_Ftau.diminfo[1].strides = __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_Ftau.diminfo[1].shape = __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_FZ.rcbuffer->pybuffer, (PyObject*)__pyx_v_FZ, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 552, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_FZ.diminfo[0].strides = __pyx_pybuffernd_FZ.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_FZ.diminfo[0].shape = __pyx_pybuffernd_FZ.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_FZ.diminfo[1].strides = __pyx_pybuffernd_FZ.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_FZ.diminfo[1].shape = __pyx_pybuffernd_FZ.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_mass.rcbuffer->pybuffer, (PyObject*)__pyx_v_mass, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 552, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_mass.diminfo[0].strides = __pyx_pybuffernd_mass.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_mass.diminfo[0].shape = __pyx_pybuffernd_mass.rcbuffer->pybuffer.shape[0];
+
+  /* "Cflux_corrected_transport.pyx":561
+ *     """Add the row sums of the limited fluxes; rows 0 and N-1 are boundaries."""
+ *     cdef Py_ssize_t i
+ *     tau[0] += (Ftau[0, 0] + Ftau[0, 1]) / mass[0]             # <<<<<<<<<<<<<<
+ *     Z[0] += (FZ[0, 0] + FZ[0, 1]) / mass[0]
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):
+*/
+  __pyx_t_1 = 0;
+  __pyx_t_2 = 0;
+  if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_Ftau.diminfo[0].shape;
+  if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_Ftau.diminfo[1].shape;
+  __pyx_t_3 = 0;
+  __pyx_t_4 = 1;
+  if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_Ftau.diminfo[0].shape;
+  if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_Ftau.diminfo[1].shape;
+  __pyx_t_5 = 0;
+  if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_mass.diminfo[0].shape;
+  __pyx_t_6 = 0;
+  if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_tau.diminfo[0].shape;
+  *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_tau.diminfo[0].strides) += (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_Ftau.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_Ftau.diminfo[1].strides)) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_Ftau.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_Ftau.diminfo[1].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_mass.diminfo[0].strides)));
+
+  /* "Cflux_corrected_transport.pyx":562
+ *     cdef Py_ssize_t i
+ *     tau[0] += (Ftau[0, 0] + Ftau[0, 1]) / mass[0]
+ *     Z[0] += (FZ[0, 0] + FZ[0, 1]) / mass[0]             # <<<<<<<<<<<<<<
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]
+*/
+  __pyx_t_5 = 0;
+  __pyx_t_4 = 0;
+  if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_FZ.diminfo[0].shape;
+  if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_FZ.diminfo[1].shape;
+  __pyx_t_3 = 0;
+  __pyx_t_2 = 1;
+  if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_FZ.diminfo[0].shape;
+  if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_FZ.diminfo[1].shape;
+  __pyx_t_1 = 0;
+  if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_mass.diminfo[0].shape;
+  __pyx_t_6 = 0;
+  if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_Z.diminfo[0].shape;
+  *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_Z.diminfo[0].strides) += (((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FZ.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_FZ.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_FZ.diminfo[1].strides)) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FZ.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_FZ.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_FZ.diminfo[1].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_mass.diminfo[0].strides)));
+
+  /* "Cflux_corrected_transport.pyx":563
+ *     tau[0] += (Ftau[0, 0] + Ftau[0, 1]) / mass[0]
+ *     Z[0] += (FZ[0, 0] + FZ[0, 1]) / mass[0]
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]
+*/
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
+        __pyx_t_7 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        {
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_9 = (__pyx_t_7 - 1 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_9 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel private(__pyx_t_1, __pyx_t_10, __pyx_t_11, __pyx_t_2, __pyx_t_3, __pyx_t_4, __pyx_t_5, __pyx_t_6)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_i) lastprivate(__pyx_v_i) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_8 = 0; __pyx_t_8 < __pyx_t_9; __pyx_t_8++){
+                        {
+                            __pyx_v_i = (Py_ssize_t)(1 + 1 * __pyx_t_8);
+
+                            /* "Cflux_corrected_transport.pyx":564
+ *     Z[0] += (FZ[0, 0] + FZ[0, 1]) / mass[0]
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]             # <<<<<<<<<<<<<<
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]
+ *     tau[n_N - 1] += (Ftau[N - 1, -1] + Ftau[N - 1, 0]) / mass[N - 1]
+*/
+                            __pyx_t_1 = __pyx_v_i;
+                            __pyx_t_2 = -1L;
+                            if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_Ftau.diminfo[0].shape;
+                            if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_Ftau.diminfo[1].shape;
+                            __pyx_t_3 = __pyx_v_i;
+                            __pyx_t_4 = 0;
+                            if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_Ftau.diminfo[0].shape;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_Ftau.diminfo[1].shape;
+                            __pyx_t_5 = __pyx_v_i;
+                            __pyx_t_6 = 1;
+                            if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_Ftau.diminfo[0].shape;
+                            if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_Ftau.diminfo[1].shape;
+                            __pyx_t_10 = __pyx_v_i;
+                            if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                            __pyx_t_11 = __pyx_v_i;
+                            if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_tau.diminfo[0].shape;
+                            *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_tau.diminfo[0].strides) += ((((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_Ftau.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_Ftau.diminfo[1].strides)) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_Ftau.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_Ftau.diminfo[1].strides))) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Ftau.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_Ftau.diminfo[0].strides, __pyx_t_6, __pyx_pybuffernd_Ftau.diminfo[1].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_mass.diminfo[0].strides)));
+
+                            /* "Cflux_corrected_transport.pyx":565
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]             # <<<<<<<<<<<<<<
+ *     tau[n_N - 1] += (Ftau[N - 1, -1] + Ftau[N - 1, 0]) / mass[N - 1]
+ *     Z[n_N - 1] += (FZ[N - 1, -1] + FZ[N - 1, 0]) / mass[N - 1]
+*/
+                            __pyx_t_10 = __pyx_v_i;
+                            __pyx_t_6 = -1L;
+                            if (__pyx_t_10 < 0) __pyx_t_10 += __pyx_pybuffernd_FZ.diminfo[0].shape;
+                            if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_FZ.diminfo[1].shape;
+                            __pyx_t_5 = __pyx_v_i;
+                            __pyx_t_4 = 0;
+                            if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_FZ.diminfo[0].shape;
+                            if (__pyx_t_4 < 0) __pyx_t_4 += __pyx_pybuffernd_FZ.diminfo[1].shape;
+                            __pyx_t_3 = __pyx_v_i;
+                            __pyx_t_2 = 1;
+                            if (__pyx_t_3 < 0) __pyx_t_3 += __pyx_pybuffernd_FZ.diminfo[0].shape;
+                            if (__pyx_t_2 < 0) __pyx_t_2 += __pyx_pybuffernd_FZ.diminfo[1].shape;
+                            __pyx_t_1 = __pyx_v_i;
+                            if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                            __pyx_t_11 = __pyx_v_i;
+                            if (__pyx_t_11 < 0) __pyx_t_11 += __pyx_pybuffernd_Z.diminfo[0].shape;
+                            *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_11, __pyx_pybuffernd_Z.diminfo[0].strides) += ((((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FZ.rcbuffer->pybuffer.buf, __pyx_t_10, __pyx_pybuffernd_FZ.diminfo[0].strides, __pyx_t_6, __pyx_pybuffernd_FZ.diminfo[1].strides)) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FZ.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_FZ.diminfo[0].strides, __pyx_t_4, __pyx_pybuffernd_FZ.diminfo[1].strides))) + (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_FZ.rcbuffer->pybuffer.buf, __pyx_t_3, __pyx_pybuffernd_FZ.diminfo[0].strides, __pyx_t_2, __pyx_pybuffernd_FZ.diminfo[1].strides))) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_mass.diminfo[0].strides)));
+                        }
+                    }
+                }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
+      }
+
+      /* "Cflux_corrected_transport.pyx":563
+ *     tau[0] += (Ftau[0, 0] + Ftau[0, 1]) / mass[0]
+ *     Z[0] += (FZ[0, 0] + FZ[0, 1]) / mass[0]
+ *     for i in prange(1, n_N - 1, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L5:;
+      }
+  }
+
+  /* "Cflux_corrected_transport.pyx":566
+ *         tau[i] += (Ftau[i, -1] + Ftau[i, 0] + Ftau[i, 1]) / mass[i]
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]
+ *     tau[n_N - 1] += (Ftau[N - 1, -1] + Ftau[N - 1, 0]) / mass[N - 1]             # <<<<<<<<<<<<<<
+ *     Z[n_N - 1] += (FZ[N - 1, -1] + FZ[N - 1, 0]) / mass[N - 1]
+ * 
+*/
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_12, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_12 = PyTuple_New(2); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_GIVEREF(__pyx_t_13);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_12, 0, __pyx_t_13) != (0)) __PYX_ERR(0, 566, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_12, 1, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 566, __pyx_L1_error);
+  __pyx_t_13 = 0;
+  __pyx_t_13 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Ftau), __pyx_t_12); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_14 = __Pyx_PyLong_SubtractObjC(__pyx_t_12, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_12 = PyTuple_New(2); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_GIVEREF(__pyx_t_14);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_12, 0, __pyx_t_14) != (0)) __PYX_ERR(0, 566, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_12, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 566, __pyx_L1_error);
+  __pyx_t_14 = 0;
+  __pyx_t_14 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_Ftau), __pyx_t_12); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_12 = PyNumber_Add(__pyx_t_13, __pyx_t_14); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __pyx_t_13 = __Pyx_PyLong_SubtractObjC(__pyx_t_14, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __pyx_t_14 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_mass), __pyx_t_13); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_13 = __Pyx_PyNumber_Divide(__pyx_t_12, __pyx_t_14); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __pyx_t_15 = __Pyx_PyFloat_AsDouble(__pyx_t_13); if (unlikely((__pyx_t_15 == ((npy_double)-1)) && PyErr_Occurred())) __PYX_ERR(0, 566, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+  if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_tau.diminfo[0].shape;
+  *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_tau.diminfo[0].strides) += __pyx_t_15;
+
+  /* "Cflux_corrected_transport.pyx":567
+ *         Z[i] += (FZ[i, -1] + FZ[i, 0] + FZ[i, 1]) / mass[i]
+ *     tau[n_N - 1] += (Ftau[N - 1, -1] + Ftau[N - 1, 0]) / mass[N - 1]
+ *     Z[n_N - 1] += (FZ[N - 1, -1] + FZ[N - 1, 0]) / mass[N - 1]             # <<<<<<<<<<<<<<
+ * 
+ * 
+*/
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_14 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_13 = PyTuple_New(2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_GIVEREF(__pyx_t_14);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_13, 0, __pyx_t_14) != (0)) __PYX_ERR(0, 567, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_neg_1);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_neg_1);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_13, 1, __pyx_mstate_global->__pyx_int_neg_1) != (0)) __PYX_ERR(0, 567, __pyx_L1_error);
+  __pyx_t_14 = 0;
+  __pyx_t_14 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_FZ), __pyx_t_13); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_12 = __Pyx_PyLong_SubtractObjC(__pyx_t_13, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_13 = PyTuple_New(2); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_GIVEREF(__pyx_t_12);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_13, 0, __pyx_t_12) != (0)) __PYX_ERR(0, 567, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_mstate_global->__pyx_int_0);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_0);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_13, 1, __pyx_mstate_global->__pyx_int_0) != (0)) __PYX_ERR(0, 567, __pyx_L1_error);
+  __pyx_t_12 = 0;
+  __pyx_t_12 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_FZ), __pyx_t_13); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_13 = PyNumber_Add(__pyx_t_14, __pyx_t_12); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_14 = __Pyx_PyLong_SubtractObjC(__pyx_t_12, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_12 = __Pyx_PyObject_GetItem(((PyObject *)__pyx_v_mass), __pyx_t_14); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __pyx_t_14 = __Pyx_PyNumber_Divide(__pyx_t_13, __pyx_t_12); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __pyx_t_15 = __Pyx_PyFloat_AsDouble(__pyx_t_14); if (unlikely((__pyx_t_15 == ((npy_double)-1)) && PyErr_Occurred())) __PYX_ERR(0, 567, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+  if (__pyx_t_1 < 0) __pyx_t_1 += __pyx_pybuffernd_Z.diminfo[0].shape;
+  *__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_1, __pyx_pybuffernd_Z.diminfo[0].strides) += __pyx_t_15;
+
+  /* "Cflux_corrected_transport.pyx":552
+ *         Z[i] -= dt * GZ[i] / mass[i]
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_fluxes(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+  /* function exit code */
+  __pyx_r = Py_None; __Pyx_INCREF(Py_None);
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_12);
+  __Pyx_XDECREF(__pyx_t_13);
+  __Pyx_XDECREF(__pyx_t_14);
+  { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
+    __Pyx_PyThreadState_declare
+    __Pyx_PyThreadState_assign
+    __Pyx_ErrFetch(&__pyx_type, &__pyx_value, &__pyx_tb);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_FZ.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Ftau.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __Pyx_ErrRestore(__pyx_type, __pyx_value, __pyx_tb);}
+  __Pyx_AddTraceback("Cflux_corrected_transport.apply_fluxes", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  goto __pyx_L2;
+  __pyx_L0:;
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_FZ.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Ftau.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __pyx_L2:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "Cflux_corrected_transport.pyx":570
+ * 
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def check(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+/* Python wrapper */
+static PyObject *__pyx_pw_25Cflux_corrected_transport_13check(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+static PyMethodDef __pyx_mdef_25Cflux_corrected_transport_13check = {"check", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_25Cflux_corrected_transport_13check, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
+static PyObject *__pyx_pw_25Cflux_corrected_transport_13check(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  PyArrayObject *__pyx_v_tau = 0;
+  PyArrayObject *__pyx_v_Z = 0;
+  PyArrayObject *__pyx_v_antidiffusive_flux_tau = 0;
+  PyArrayObject *__pyx_v_antidiffusive_flux_Z = 0;
+  PyArrayObject *__pyx_v_limited_flux_tau = 0;
+  PyArrayObject *__pyx_v_limited_flux_Z = 0;
+  PyArrayObject *__pyx_v_mass = 0;
+  double __pyx_v_precision;
+  #if !CYTHON_METH_FASTCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[8] = {0,0,0,0,0,0,0,0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("check (wrapper)", 0);
+  #if !CYTHON_METH_FASTCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_tau,&__pyx_mstate_global->__pyx_n_u_Z,&__pyx_mstate_global->__pyx_n_u_antidiffusive_flux_tau,&__pyx_mstate_global->__pyx_n_u_antidiffusive_flux_Z,&__pyx_mstate_global->__pyx_n_u_limited_flux_tau,&__pyx_mstate_global->__pyx_n_u_limited_flux_Z,&__pyx_mstate_global->__pyx_n_u_mass,&__pyx_mstate_global->__pyx_n_u_precision,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 570, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  8:
+        values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  7:
+        values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  6:
+        values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  5:
+        values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  4:
+        values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  3:
+        values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  2:
+        values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 570, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "check", 0) < (0)) __PYX_ERR(0, 570, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 8; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("check", 1, 8, 8, i); __PYX_ERR(0, 570, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 8)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 570, __pyx_L3_error)
+      values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 570, __pyx_L3_error)
+    }
+    __pyx_v_tau = ((PyArrayObject *)values[0]);
+    __pyx_v_Z = ((PyArrayObject *)values[1]);
+    __pyx_v_antidiffusive_flux_tau = ((PyArrayObject *)values[2]);
+    __pyx_v_antidiffusive_flux_Z = ((PyArrayObject *)values[3]);
+    __pyx_v_limited_flux_tau = ((PyArrayObject *)values[4]);
+    __pyx_v_limited_flux_Z = ((PyArrayObject *)values[5]);
+    __pyx_v_mass = ((PyArrayObject *)values[6]);
+    __pyx_v_precision = __Pyx_PyFloat_AsDouble(values[7]); if (unlikely((__pyx_v_precision == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 579, __pyx_L3_error)
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("check", 1, 8, 8, __pyx_nargs); __PYX_ERR(0, 570, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_AddTraceback("Cflux_corrected_transport.check", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "tau", 0))) __PYX_ERR(0, 572, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "Z", 0))) __PYX_ERR(0, 573, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_antidiffusive_flux_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "antidiffusive_flux_tau", 0))) __PYX_ERR(0, 574, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_antidiffusive_flux_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "antidiffusive_flux_Z", 0))) __PYX_ERR(0, 575, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_tau), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_tau", 0))) __PYX_ERR(0, 576, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_limited_flux_Z), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "limited_flux_Z", 0))) __PYX_ERR(0, 577, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_mass), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "mass", 0))) __PYX_ERR(0, 578, __pyx_L1_error)
+  __pyx_r = __pyx_pf_25Cflux_corrected_transport_12check(__pyx_self, __pyx_v_tau, __pyx_v_Z, __pyx_v_antidiffusive_flux_tau, __pyx_v_antidiffusive_flux_Z, __pyx_v_limited_flux_tau, __pyx_v_limited_flux_Z, __pyx_v_mass, __pyx_v_precision);
+
+  /* function exit code */
+  goto __pyx_L0;
+  __pyx_L1_error:;
+  __pyx_r = NULL;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  goto __pyx_L7_cleaned_up;
+  __pyx_L0:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __pyx_L7_cleaned_up:;
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_pf_25Cflux_corrected_transport_12check(CYTHON_UNUSED PyObject *__pyx_self, PyArrayObject *__pyx_v_tau, PyArrayObject *__pyx_v_Z, PyArrayObject *__pyx_v_antidiffusive_flux_tau, PyArrayObject *__pyx_v_antidiffusive_flux_Z, PyArrayObject *__pyx_v_limited_flux_tau, PyArrayObject *__pyx_v_limited_flux_Z, PyArrayObject *__pyx_v_mass, double __pyx_v_precision) {
+  Py_ssize_t __pyx_v_bad;
+  double __pyx_v_r;
+  long __pyx_v_k;
+  Py_ssize_t __pyx_v_i;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_Z;
+  __Pyx_Buffer __pyx_pybuffer_Z;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_antidiffusive_flux_Z;
+  __Pyx_Buffer __pyx_pybuffer_antidiffusive_flux_Z;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_antidiffusive_flux_tau;
+  __Pyx_Buffer __pyx_pybuffer_antidiffusive_flux_tau;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_limited_flux_Z;
+  __Pyx_Buffer __pyx_pybuffer_limited_flux_Z;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_limited_flux_tau;
+  __Pyx_Buffer __pyx_pybuffer_limited_flux_tau;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_mass;
+  __Pyx_Buffer __pyx_pybuffer_mass;
+  __Pyx_LocalBuf_ND __pyx_pybuffernd_tau;
+  __Pyx_Buffer __pyx_pybuffer_tau;
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  Py_ssize_t __pyx_t_1;
+  Py_ssize_t __pyx_t_2;
+  Py_ssize_t __pyx_t_3;
+  long __pyx_t_4;
+  Py_ssize_t __pyx_t_5;
+  Py_ssize_t __pyx_t_6;
+  Py_ssize_t __pyx_t_7;
+  Py_ssize_t __pyx_t_8;
+  int __pyx_t_9;
+  PyObject *__pyx_t_10 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("check", 0);
+  __pyx_pybuffer_tau.pybuffer.buf = NULL;
+  __pyx_pybuffer_tau.refcount = 0;
+  __pyx_pybuffernd_tau.data = NULL;
+  __pyx_pybuffernd_tau.rcbuffer = &__pyx_pybuffer_tau;
+  __pyx_pybuffer_Z.pybuffer.buf = NULL;
+  __pyx_pybuffer_Z.refcount = 0;
+  __pyx_pybuffernd_Z.data = NULL;
+  __pyx_pybuffernd_Z.rcbuffer = &__pyx_pybuffer_Z;
+  __pyx_pybuffer_antidiffusive_flux_tau.pybuffer.buf = NULL;
+  __pyx_pybuffer_antidiffusive_flux_tau.refcount = 0;
+  __pyx_pybuffernd_antidiffusive_flux_tau.data = NULL;
+  __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer = &__pyx_pybuffer_antidiffusive_flux_tau;
+  __pyx_pybuffer_antidiffusive_flux_Z.pybuffer.buf = NULL;
+  __pyx_pybuffer_antidiffusive_flux_Z.refcount = 0;
+  __pyx_pybuffernd_antidiffusive_flux_Z.data = NULL;
+  __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer = &__pyx_pybuffer_antidiffusive_flux_Z;
+  __pyx_pybuffer_limited_flux_tau.pybuffer.buf = NULL;
+  __pyx_pybuffer_limited_flux_tau.refcount = 0;
+  __pyx_pybuffernd_limited_flux_tau.data = NULL;
+  __pyx_pybuffernd_limited_flux_tau.rcbuffer = &__pyx_pybuffer_limited_flux_tau;
+  __pyx_pybuffer_limited_flux_Z.pybuffer.buf = NULL;
+  __pyx_pybuffer_limited_flux_Z.refcount = 0;
+  __pyx_pybuffernd_limited_flux_Z.data = NULL;
+  __pyx_pybuffernd_limited_flux_Z.rcbuffer = &__pyx_pybuffer_limited_flux_Z;
+  __pyx_pybuffer_mass.pybuffer.buf = NULL;
+  __pyx_pybuffer_mass.refcount = 0;
+  __pyx_pybuffernd_mass.data = NULL;
+  __pyx_pybuffernd_mass.rcbuffer = &__pyx_pybuffer_mass;
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_tau.diminfo[0].strides = __pyx_pybuffernd_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_tau.diminfo[0].shape = __pyx_pybuffernd_tau.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_antidiffusive_flux_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].strides = __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].shape = __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].strides = __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].shape = __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_antidiffusive_flux_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].strides = __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].shape = __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].strides = __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].shape = __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_tau, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_limited_flux_tau.diminfo[0].strides = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_limited_flux_tau.diminfo[0].shape = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_limited_flux_tau.diminfo[1].strides = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_limited_flux_tau.diminfo[1].shape = __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer, (PyObject*)__pyx_v_limited_flux_Z, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_limited_flux_Z.diminfo[0].strides = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_limited_flux_Z.diminfo[0].shape = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_limited_flux_Z.diminfo[1].strides = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_limited_flux_Z.diminfo[1].shape = __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.shape[1];
+  {
+    __Pyx_BufFmt_StackElem __pyx_stack[1];
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_mass.rcbuffer->pybuffer, (PyObject*)__pyx_v_mass, &__Pyx_TypeInfo_nn___pyx_t_25Cflux_corrected_transport_DTYPE_t, PyBUF_FORMAT| PyBUF_STRIDES, 1, 0, __pyx_stack) == -1)) __PYX_ERR(0, 570, __pyx_L1_error)
+  }
+  __pyx_pybuffernd_mass.diminfo[0].strides = __pyx_pybuffernd_mass.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_mass.diminfo[0].shape = __pyx_pybuffernd_mass.rcbuffer->pybuffer.shape[0];
+
+  /* "Cflux_corrected_transport.pyx":580
+ *           np.ndarray[DTYPE_t, ndim=1] mass,
+ *           double precision):
+ *     cdef Py_ssize_t bad = 0             # <<<<<<<<<<<<<<
+ *     cdef double r
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):
+*/
+  __pyx_v_bad = 0;
+
+  /* "Cflux_corrected_transport.pyx":582
+ *     cdef Py_ssize_t bad = 0
+ *     cdef double r
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         for k in range(-1, 2):
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+*/
+  {
+      PyThreadState * _save;
+      _save = PyEval_SaveThread();
+      __Pyx_FastGIL_Remember();
+      /*try:*/ {
+        __pyx_t_1 = (__pyx_v_25Cflux_corrected_transport_n_N - 1);
+        {
+            #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+                #undef likely
+                #undef unlikely
+                #define likely(x)   (x)
+                #define unlikely(x) (x)
+            #endif
+            __pyx_t_3 = (__pyx_t_1 - 0 + 1 - 1/abs(1)) / 1;
+            if (__pyx_t_3 > 0)
+            {
+                #ifdef _OPENMP
+                #pragma omp parallel reduction(+:__pyx_v_bad) private(__pyx_t_4, __pyx_t_5, __pyx_t_6, __pyx_t_7, __pyx_t_8, __pyx_t_9)
+                #endif /* _OPENMP */
+                {
+                    #ifdef _OPENMP
+                    #pragma omp for firstprivate(__pyx_v_i) lastprivate(__pyx_v_i) firstprivate(__pyx_v_k) lastprivate(__pyx_v_k) firstprivate(__pyx_v_r) lastprivate(__pyx_v_r) schedule(static)
+                    #endif /* _OPENMP */
+                    for (__pyx_t_2 = 0; __pyx_t_2 < __pyx_t_3; __pyx_t_2++){
+                        {
+                            __pyx_v_i = (Py_ssize_t)(0 + 1 * __pyx_t_2);
+
+                            /* "Cflux_corrected_transport.pyx":583
+ *     cdef double r
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):
+ *         for k in range(-1, 2):             # <<<<<<<<<<<<<<
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+*/
+                            for (__pyx_t_4 = -1L; __pyx_t_4 < 2; __pyx_t_4+=1) {
+                              __pyx_v_k = __pyx_t_4;
+
+                              /* "Cflux_corrected_transport.pyx":584
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):
+ *         for k in range(-1, 2):
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):             # <<<<<<<<<<<<<<
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+ *                 if r > precision:      # False for NaN
+*/
+                              __pyx_t_5 = __pyx_v_i;
+                              __pyx_t_6 = __pyx_v_k;
+                              if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].shape;
+                              if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].shape;
+                              __pyx_t_7 = __pyx_v_i;
+                              if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                              __pyx_t_8 = __pyx_v_i;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_tau.diminfo[0].shape;
+                              __pyx_t_9 = (fabs(((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].strides, __pyx_t_6, __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].strides)) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_mass.diminfo[0].strides)))) > (__pyx_v_precision * fabs((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_tau.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_tau.diminfo[0].strides)))));
+                              if (__pyx_t_9) {
+
+                                /* "Cflux_corrected_transport.pyx":585
+ *         for k in range(-1, 2):
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])             # <<<<<<<<<<<<<<
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1
+*/
+                                __pyx_t_8 = __pyx_v_i;
+                                __pyx_t_7 = __pyx_v_k;
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_limited_flux_tau.diminfo[0].shape;
+                                if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_pybuffernd_limited_flux_tau.diminfo[1].shape;
+                                __pyx_t_6 = __pyx_v_i;
+                                __pyx_t_5 = __pyx_v_k;
+                                if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].shape;
+                                if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].shape;
+                                __pyx_v_r = fabs(((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_limited_flux_tau.diminfo[0].strides, __pyx_t_7, __pyx_pybuffernd_limited_flux_tau.diminfo[1].strides)) / (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[0].strides, __pyx_t_5, __pyx_pybuffernd_antidiffusive_flux_tau.diminfo[1].strides))));
+
+                                /* "Cflux_corrected_transport.pyx":586
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+ *                 if r > precision:      # False for NaN             # <<<<<<<<<<<<<<
+ *                     bad += 1
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+*/
+                                __pyx_t_9 = (__pyx_v_r > __pyx_v_precision);
+                                if (__pyx_t_9) {
+
+                                  /* "Cflux_corrected_transport.pyx":587
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1             # <<<<<<<<<<<<<<
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+*/
+                                  __pyx_v_bad = (__pyx_v_bad + 1);
+
+                                  /* "Cflux_corrected_transport.pyx":586
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+ *                 if r > precision:      # False for NaN             # <<<<<<<<<<<<<<
+ *                     bad += 1
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+*/
+                                }
+
+                                /* "Cflux_corrected_transport.pyx":584
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):
+ *         for k in range(-1, 2):
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):             # <<<<<<<<<<<<<<
+ *                 r = fabs(limited_flux_tau[i, k] / antidiffusive_flux_tau[i, k])
+ *                 if r > precision:      # False for NaN
+*/
+                              }
+
+                              /* "Cflux_corrected_transport.pyx":588
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):             # <<<<<<<<<<<<<<
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+ *                 if r > precision:      # False for NaN
+*/
+                              __pyx_t_5 = __pyx_v_i;
+                              __pyx_t_6 = __pyx_v_k;
+                              if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].shape;
+                              if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].shape;
+                              __pyx_t_7 = __pyx_v_i;
+                              if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_pybuffernd_mass.diminfo[0].shape;
+                              __pyx_t_8 = __pyx_v_i;
+                              if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_Z.diminfo[0].shape;
+                              __pyx_t_9 = (fabs(((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.buf, __pyx_t_5, __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].strides, __pyx_t_6, __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].strides)) / (*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_mass.rcbuffer->pybuffer.buf, __pyx_t_7, __pyx_pybuffernd_mass.diminfo[0].strides)))) > (__pyx_v_precision * fabs((*__Pyx_BufPtrStrided1d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_Z.diminfo[0].strides)))));
+                              if (__pyx_t_9) {
+
+                                /* "Cflux_corrected_transport.pyx":589
+ *                     bad += 1
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])             # <<<<<<<<<<<<<<
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1
+*/
+                                __pyx_t_8 = __pyx_v_i;
+                                __pyx_t_7 = __pyx_v_k;
+                                if (__pyx_t_8 < 0) __pyx_t_8 += __pyx_pybuffernd_limited_flux_Z.diminfo[0].shape;
+                                if (__pyx_t_7 < 0) __pyx_t_7 += __pyx_pybuffernd_limited_flux_Z.diminfo[1].shape;
+                                __pyx_t_6 = __pyx_v_i;
+                                __pyx_t_5 = __pyx_v_k;
+                                if (__pyx_t_6 < 0) __pyx_t_6 += __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].shape;
+                                if (__pyx_t_5 < 0) __pyx_t_5 += __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].shape;
+                                __pyx_v_r = fabs(((*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer.buf, __pyx_t_8, __pyx_pybuffernd_limited_flux_Z.diminfo[0].strides, __pyx_t_7, __pyx_pybuffernd_limited_flux_Z.diminfo[1].strides)) / (*__Pyx_BufPtrStrided2d(__pyx_t_25Cflux_corrected_transport_DTYPE_t *, __pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer.buf, __pyx_t_6, __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[0].strides, __pyx_t_5, __pyx_pybuffernd_antidiffusive_flux_Z.diminfo[1].strides))));
+
+                                /* "Cflux_corrected_transport.pyx":590
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+ *                 if r > precision:      # False for NaN             # <<<<<<<<<<<<<<
+ *                     bad += 1
+ *     return bad == 0
+*/
+                                __pyx_t_9 = (__pyx_v_r > __pyx_v_precision);
+                                if (__pyx_t_9) {
+
+                                  /* "Cflux_corrected_transport.pyx":591
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1             # <<<<<<<<<<<<<<
+ *     return bad == 0
+*/
+                                  __pyx_v_bad = (__pyx_v_bad + 1);
+
+                                  /* "Cflux_corrected_transport.pyx":590
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+ *                 if r > precision:      # False for NaN             # <<<<<<<<<<<<<<
+ *                     bad += 1
+ *     return bad == 0
+*/
+                                }
+
+                                /* "Cflux_corrected_transport.pyx":588
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1
+ *             if fabs(antidiffusive_flux_Z[i, k] / mass[i]) > precision * fabs(Z[i]):             # <<<<<<<<<<<<<<
+ *                 r = fabs(limited_flux_Z[i, k] / antidiffusive_flux_Z[i, k])
+ *                 if r > precision:      # False for NaN
+*/
+                              }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #if ((defined(__APPLE__) || defined(__OSX__)) && (defined(__GNUC__) && (__GNUC__ > 2 || (__GNUC__ == 2 && (__GNUC_MINOR__ > 95)))))
+            #undef likely
+            #undef unlikely
+            #define likely(x)   __builtin_expect(!!(x), 1)
+            #define unlikely(x) __builtin_expect(!!(x), 0)
+        #endif
+      }
+
+      /* "Cflux_corrected_transport.pyx":582
+ *     cdef Py_ssize_t bad = 0
+ *     cdef double r
+ *     for i in prange(n_N - 1, nogil=True, schedule='static'):             # <<<<<<<<<<<<<<
+ *         for k in range(-1, 2):
+ *             if fabs(antidiffusive_flux_tau[i, k] / mass[i]) > precision * fabs(tau[i]):
+*/
+      /*finally:*/ {
+        /*normal exit:*/{
+          __Pyx_FastGIL_Forget();
+          PyEval_RestoreThread(_save);
+          goto __pyx_L5;
+        }
+        __pyx_L5:;
+      }
+  }
+
+  /* "Cflux_corrected_transport.pyx":592
+ *                 if r > precision:      # False for NaN
+ *                     bad += 1
+ *     return bad == 0             # <<<<<<<<<<<<<<
+*/
+  __Pyx_XDECREF(__pyx_r);
+  __pyx_t_10 = __Pyx_PyBool_FromLong((__pyx_v_bad == 0)); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 592, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_10);
+  __pyx_r = __pyx_t_10;
+  __pyx_t_10 = 0;
+  goto __pyx_L0;
+
+  /* "Cflux_corrected_transport.pyx":570
+ * 
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def check(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_10);
+  { PyObject *__pyx_type, *__pyx_value, *__pyx_tb;
+    __Pyx_PyThreadState_declare
+    __Pyx_PyThreadState_assign
+    __Pyx_ErrFetch(&__pyx_type, &__pyx_value, &__pyx_tb);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+    __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __Pyx_ErrRestore(__pyx_type, __pyx_value, __pyx_tb);}
+  __Pyx_AddTraceback("Cflux_corrected_transport.check", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  goto __pyx_L2;
+  __pyx_L0:;
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_Z.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_antidiffusive_flux_Z.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_antidiffusive_flux_tau.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_limited_flux_Z.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_limited_flux_tau.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_mass.rcbuffer->pybuffer);
+  __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_tau.rcbuffer->pybuffer);
+  __pyx_L2:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 /* #### Code section: module_exttypes ### */
@@ -26419,8 +27805,6 @@ static int __Pyx_modinit_global_init_code(__pyx_mstatetype *__pyx_mstate) {
   __pyx_v_25Cflux_corrected_transport_R1_minus_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
   __pyx_v_25Cflux_corrected_transport_R2_plus_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
   __pyx_v_25Cflux_corrected_transport_R2_minus_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
-  __pyx_v_25Cflux_corrected_transport_tau_prim_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
-  __pyx_v_25Cflux_corrected_transport_Z_prim_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
   __pyx_v_25Cflux_corrected_transport_tau_old_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
   __pyx_v_25Cflux_corrected_transport_Z_old_array = ((arrayobject *)Py_None); Py_INCREF(Py_None);
   __pyx_collections_abc_Sequence = Py_None; Py_INCREF(Py_None);
@@ -27050,13 +28434,13 @@ static CYTHON_SMALL_CODE int __pyx_pymod_exec_Cflux_corrected_transport(PyObject
   static PyThread_type_lock __pyx_t_7[8];
   int __pyx_t_8;
   Py_ssize_t __pyx_t_9;
-  int __pyx_t_10;
+  PyObject *__pyx_t_10 = NULL;
   PyObject *__pyx_t_11 = NULL;
   PyObject *__pyx_t_12 = NULL;
-  PyObject *__pyx_t_13 = NULL;
+  __Pyx_memviewslice __pyx_t_13 = { 0, 0, { 0 }, { 0 }, { 0 } };
   PyObject *__pyx_t_14 = NULL;
   __Pyx_memviewslice __pyx_t_15 = { 0, 0, { 0 }, { 0 }, { 0 } };
-  __Pyx_memviewslice __pyx_t_16 = { 0, 0, { 0 }, { 0 }, { 0 } };
+  int __pyx_t_16;
   __Pyx_memviewslice __pyx_t_17 = { 0, 0, { 0 }, { 0 }, { 0 } };
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
@@ -27635,33 +29019,33 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_pyx_unpickle_Enum, __pyx_t_4) < (0)) __PYX_ERR(1, 4, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":22
+  /* "Cflux_corrected_transport.pyx":25
  * from cpython cimport array
  * from cython cimport view
  * import array             # <<<<<<<<<<<<<<
  * # end: Importing Cython array support.
  * 
 */
-  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_array, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 22, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_array, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 25, __pyx_L1_error)
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_array, __pyx_t_4) < (0)) __PYX_ERR(0, 22, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_array, __pyx_t_4) < (0)) __PYX_ERR(0, 25, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":26
+  /* "Cflux_corrected_transport.pyx":29
  * 
  * # %% Import numpy.
  * import numpy as np             # <<<<<<<<<<<<<<
  * cimport numpy as np
  * # end: Import numpy.
 */
-  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 26, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_4) < (0)) __PYX_ERR(0, 26, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_4) < (0)) __PYX_ERR(0, 29, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":31
+  /* "Cflux_corrected_transport.pyx":34
  * 
  * # %% Import rescaled quantities.
  * from lattice import N, r, dr, dt             # <<<<<<<<<<<<<<
@@ -27670,22 +29054,22 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_N,__pyx_mstate_global->__pyx_n_u_r,__pyx_mstate_global->__pyx_n_u_dr,__pyx_mstate_global->__pyx_n_u_dt};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_lattice, __pyx_imported_names, 4, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 31, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_lattice, __pyx_imported_names, 4, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 34, __pyx_L1_error)
   }
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_N,__pyx_mstate_global->__pyx_n_u_r,__pyx_mstate_global->__pyx_n_u_dr,__pyx_mstate_global->__pyx_n_u_dt};
     for (__pyx_t_9=0; __pyx_t_9 < 4; __pyx_t_9++) {
-      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 31, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 34, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_5);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 31, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 34, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":39
+  /* "Cflux_corrected_transport.pyx":42
  * 
  * # %% Import matrices of the high order integration scheme.
  * from matrices_high_order import advection_matrix             # <<<<<<<<<<<<<<
@@ -27694,22 +29078,22 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_advection_matrix};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_matrices_high_order, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 39, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_matrices_high_order, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 42, __pyx_L1_error)
   }
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_advection_matrix};
     __pyx_t_9 = 0; {
-      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 39, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 42, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_5);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 39, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 42, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":43
+  /* "Cflux_corrected_transport.pyx":46
  * 
  * # %% Import matrices of the high order integration scheme.
  * from flux_corrected_transport import maxima_matrix             # <<<<<<<<<<<<<<
@@ -27718,210 +29102,258 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_maxima_matrix};
-    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_flux_corrected_transport, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 43, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_flux_corrected_transport, __pyx_imported_names, 1, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 46, __pyx_L1_error)
   }
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
   {
     PyObject* const __pyx_imported_names[] = {__pyx_mstate_global->__pyx_n_u_maxima_matrix};
     __pyx_t_9 = 0; {
-      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 43, __pyx_L1_error)
+      __pyx_t_5 = __Pyx_ImportFrom(__pyx_t_4, __pyx_imported_names[__pyx_t_9]); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 46, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_5);
-      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 43, __pyx_L1_error)
+      if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_imported_names[__pyx_t_9], __pyx_t_5) < (0)) __PYX_ERR(0, 46, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     }
   }
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "Cflux_corrected_transport.pyx":51
+  /* "Cflux_corrected_transport.pyx":54
  * 
  * # %% Fixing a datatype for numpy arrays.
  * DTYPE = np.double             # <<<<<<<<<<<<<<
  * ctypedef np.double_t DTYPE_t
  * # end: Fixing a datatype for numpy arrays.
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 51, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 54, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_double); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 51, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_double); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 54, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_DTYPE, __pyx_t_5) < (0)) __PYX_ERR(0, 51, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_DTYPE, __pyx_t_5) < (0)) __PYX_ERR(0, 54, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":55
+  /* "Cflux_corrected_transport.pyx":58
  * # end: Fixing a datatype for numpy arrays.
  * 
- * cdef int n_N = N             # <<<<<<<<<<<<<<
+ * cdef Py_ssize_t n_N = N             # <<<<<<<<<<<<<<
+ * 
+ * r_num_np = np.array(r, dtype=float)
+*/
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 58, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_5);
+  __pyx_t_9 = __Pyx_PyIndex_AsSsize_t(__pyx_t_5); if (unlikely((__pyx_t_9 == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 58, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+  __pyx_v_25Cflux_corrected_transport_n_N = __pyx_t_9;
+
+  /* "Cflux_corrected_transport.pyx":60
+ * cdef Py_ssize_t n_N = N
+ * 
+ * r_num_np = np.array(r, dtype=float)             # <<<<<<<<<<<<<<
+ * cdef double[::1] r_num = r_num_np
+ * 
+*/
+  __pyx_t_4 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_10);
+  __pyx_t_11 = __Pyx_PyObject_GetAttrStr(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_array); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_11);
+  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_10, __pyx_mstate_global->__pyx_n_u_r); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_10);
+  __pyx_t_6 = 1;
+  {
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_10};
+    __pyx_t_12 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 60, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_12);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, ((PyObject *)(&PyFloat_Type)), __pyx_t_12, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 60, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_11, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_12);
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 60, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_5);
+  }
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_r_num_np, __pyx_t_5) < (0)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "Cflux_corrected_transport.pyx":61
+ * 
+ * r_num_np = np.array(r, dtype=float)
+ * cdef double[::1] r_num = r_num_np             # <<<<<<<<<<<<<<
  * 
  * advection_num_np = np.array(advection_matrix, dtype=DTYPE)
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_N); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 55, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_r_num_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_10 = __Pyx_PyLong_As_int(__pyx_t_5); if (unlikely((__pyx_t_10 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 55, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_to_MemoryviewSlice_dc_double(__pyx_t_5, PyBUF_WRITABLE); if (unlikely(!__pyx_t_13.memview)) __PYX_ERR(0, 61, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_v_25Cflux_corrected_transport_n_N = __pyx_t_10;
+  __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_r_num, 1);
+  __pyx_v_25Cflux_corrected_transport_r_num = __pyx_t_13;
+  __pyx_t_13.memview = NULL;
+  __pyx_t_13.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":57
- * cdef int n_N = N
+  /* "Cflux_corrected_transport.pyx":63
+ * cdef double[::1] r_num = r_num_np
  * 
  * advection_num_np = np.array(advection_matrix, dtype=DTYPE)             # <<<<<<<<<<<<<<
  * cdef double[:, ::1] advection_num = advection_num_np
  * 
 */
-  __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_11, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 57, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __pyx_t_12 = __Pyx_PyObject_GetAttrStr(__pyx_t_11, __pyx_mstate_global->__pyx_n_u_array); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 57, __pyx_L1_error)
+  __pyx_t_11 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_12);
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_11, __pyx_mstate_global->__pyx_n_u_advection_matrix); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 57, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_DTYPE); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 57, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_10 = __Pyx_PyObject_GetAttrStr(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_array); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 63, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_10);
+  __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_advection_matrix); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 63, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_DTYPE); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 63, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_11};
-    __pyx_t_14 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 57, __pyx_L1_error)
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_11, __pyx_t_12};
+    __pyx_t_14 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 63, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_14);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_13, __pyx_t_14, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 57, __pyx_L1_error)
-    __pyx_t_5 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_12, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_14);
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-    __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_4, __pyx_t_14, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 63, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_10, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_14);
+    __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
     __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 57, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 63, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_advection_num_np, __pyx_t_5) < (0)) __PYX_ERR(0, 57, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_advection_num_np, __pyx_t_5) < (0)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":58
+  /* "Cflux_corrected_transport.pyx":64
  * 
  * advection_num_np = np.array(advection_matrix, dtype=DTYPE)
  * cdef double[:, ::1] advection_num = advection_num_np             # <<<<<<<<<<<<<<
  * 
  * maxima_num_np = np.array(maxima_matrix, dtype=DTYPE)
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_advection_num_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 58, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_advection_num_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 64, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(__pyx_t_5, PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 58, __pyx_L1_error)
+  __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(__pyx_t_5, PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 64, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_advection_num, 1);
   __pyx_v_25Cflux_corrected_transport_advection_num = __pyx_t_15;
   __pyx_t_15.memview = NULL;
   __pyx_t_15.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":60
+  /* "Cflux_corrected_transport.pyx":66
  * cdef double[:, ::1] advection_num = advection_num_np
  * 
  * maxima_num_np = np.array(maxima_matrix, dtype=DTYPE)             # <<<<<<<<<<<<<<
  * cdef double[::1] maxima_num = maxima_num_np
  * 
 */
-  __pyx_t_12 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __pyx_t_10 = NULL;
+  __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 66, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_14);
-  __pyx_t_13 = __Pyx_PyObject_GetAttrStr(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_array); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 60, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_array); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 66, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_maxima_matrix); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 60, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_14, __pyx_mstate_global->__pyx_n_u_maxima_matrix); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 66, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_14);
-  __Pyx_GetModuleGlobalName(__pyx_t_11, __pyx_mstate_global->__pyx_n_u_DTYPE); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 60, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
+  __Pyx_GetModuleGlobalName(__pyx_t_12, __pyx_mstate_global->__pyx_n_u_DTYPE); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 66, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_12, __pyx_t_14};
-    __pyx_t_4 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 60, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_11, __pyx_t_4, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 60, __pyx_L1_error)
-    __pyx_t_5 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_13, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_4);
-    __Pyx_XDECREF(__pyx_t_12); __pyx_t_12 = 0;
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_10, __pyx_t_14};
+    __pyx_t_11 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 66, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_11);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_12, __pyx_t_11, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 66, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_11);
+    __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
     __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+    __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
     __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 60, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 66, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_maxima_num_np, __pyx_t_5) < (0)) __PYX_ERR(0, 60, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_maxima_num_np, __pyx_t_5) < (0)) __PYX_ERR(0, 66, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":61
+  /* "Cflux_corrected_transport.pyx":67
  * 
  * maxima_num_np = np.array(maxima_matrix, dtype=DTYPE)
  * cdef double[::1] maxima_num = maxima_num_np             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_maxima_num_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_maxima_num_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 67, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_16 = __Pyx_PyObject_to_MemoryviewSlice_dc_double(__pyx_t_5, PyBUF_WRITABLE); if (unlikely(!__pyx_t_16.memview)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_13 = __Pyx_PyObject_to_MemoryviewSlice_dc_double(__pyx_t_5, PyBUF_WRITABLE); if (unlikely(!__pyx_t_13.memview)) __PYX_ERR(0, 67, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_maxima_num, 1);
-  __pyx_v_25Cflux_corrected_transport_maxima_num = __pyx_t_16;
-  __pyx_t_16.memview = NULL;
-  __pyx_t_16.data = NULL;
+  __pyx_v_25Cflux_corrected_transport_maxima_num = __pyx_t_13;
+  __pyx_t_13.memview = NULL;
+  __pyx_t_13.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":64
+  /* "Cflux_corrected_transport.pyx":70
  * 
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * @cython.wraparound(False)   # Deactivate negative indexing.
  * def antidiffusive_matrix(np.ndarray[DTYPE_t, ndim=2] KL,
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_1antidiffusive_matrix, 0, __pyx_mstate_global->__pyx_n_u_antidiffusive_matrix, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 64, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_1antidiffusive_matrix, 0, __pyx_mstate_global->__pyx_n_u_antidiffusive_matrix, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 70, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_antidiffusive_matrix, __pyx_t_5) < (0)) __PYX_ERR(0, 64, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_antidiffusive_matrix, __pyx_t_5) < (0)) __PYX_ERR(0, 70, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":95
- *     A[n_N-1][1] = 0.
+  /* "Cflux_corrected_transport.pyx":102
+ *         A[n_N-1, 1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * def prelimiting(np.ndarray[DTYPE_t, ndim=2] A,
  *                 np.ndarray[DTYPE_t, ndim=1] u):
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_3prelimiting, 0, __pyx_mstate_global->__pyx_n_u_prelimiting, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 95, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_3prelimiting, 0, __pyx_mstate_global->__pyx_n_u_prelimiting, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 102, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_prelimiting, __pyx_t_5) < (0)) __PYX_ERR(0, 95, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_prelimiting, __pyx_t_5) < (0)) __PYX_ERR(0, 102, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":109
- *         A[n_N-1][-1] = 0.
+  /* "Cflux_corrected_transport.pyx":117
+ *             A[n_N-1, -1] = 0.
  * 
  * @cython.boundscheck(False)  # Deactivate bounds checking             # <<<<<<<<<<<<<<
  * @cython.wraparound(False)   # Deactivate negative indexing.
  * def trans_antidiffusive_matrix(np.ndarray[DTYPE_t, ndim=2] A1,
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_5trans_antidiffusive_matrix, 0, __pyx_mstate_global->__pyx_n_u_trans_antidiffusive_matrix, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 109, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_5trans_antidiffusive_matrix, 0, __pyx_mstate_global->__pyx_n_u_trans_antidiffusive_matrix, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_trans_antidiffusive_matrix, __pyx_t_5) < (0)) __PYX_ERR(0, 109, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_trans_antidiffusive_matrix, __pyx_t_5) < (0)) __PYX_ERR(0, 117, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":151
+  /* "Cflux_corrected_transport.pyx":159
  *     PyMem_Free(T_inv)
  * 
  * cdef array.array P1_plus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array P1_minus_array = array.array('d')
  * cdef array.array P2_plus_array = array.array('d')
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 151, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 159, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_plus_array);
@@ -27929,20 +29361,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":152
+  /* "Cflux_corrected_transport.pyx":160
  * 
  * cdef array.array P1_plus_array = array.array('d')
  * cdef array.array P1_minus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array P2_plus_array = array.array('d')
  * cdef array.array P2_minus_array = array.array('d')
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 152, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 160, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_minus_array);
@@ -27950,20 +29382,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":153
+  /* "Cflux_corrected_transport.pyx":161
  * cdef array.array P1_plus_array = array.array('d')
  * cdef array.array P1_minus_array = array.array('d')
  * cdef array.array P2_plus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array P2_minus_array = array.array('d')
  * array.resize(P1_plus_array, n_N + 1)
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 153, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 161, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_plus_array);
@@ -27971,20 +29403,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":154
+  /* "Cflux_corrected_transport.pyx":162
  * cdef array.array P1_minus_array = array.array('d')
  * cdef array.array P2_plus_array = array.array('d')
  * cdef array.array P2_minus_array = array.array('d')             # <<<<<<<<<<<<<<
  * array.resize(P1_plus_array, n_N + 1)
  * array.resize(P1_minus_array, n_N + 1)
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 154, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 162, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_minus_array);
@@ -27992,7 +29424,7 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":155
+  /* "Cflux_corrected_transport.pyx":163
  * cdef array.array P2_plus_array = array.array('d')
  * cdef array.array P2_minus_array = array.array('d')
  * array.resize(P1_plus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28001,10 +29433,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_plus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 155, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 163, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":156
+  /* "Cflux_corrected_transport.pyx":164
  * cdef array.array P2_minus_array = array.array('d')
  * array.resize(P1_plus_array, n_N + 1)
  * array.resize(P1_minus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28013,10 +29445,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_minus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 156, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 164, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":157
+  /* "Cflux_corrected_transport.pyx":165
  * array.resize(P1_plus_array, n_N + 1)
  * array.resize(P1_minus_array, n_N + 1)
  * array.resize(P2_plus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28025,10 +29457,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_plus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 157, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 165, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":158
+  /* "Cflux_corrected_transport.pyx":166
  * array.resize(P1_minus_array, n_N + 1)
  * array.resize(P2_plus_array, n_N + 1)
  * array.resize(P2_minus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28037,75 +29469,75 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_minus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 158, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 166, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":159
+  /* "Cflux_corrected_transport.pyx":167
  * array.resize(P2_plus_array, n_N + 1)
  * array.resize(P2_minus_array, n_N + 1)
  * cdef double[:] P1_plus = P1_plus_array             # <<<<<<<<<<<<<<
  * cdef double[:] P1_minus = P1_minus_array
  * cdef double[:] P2_plus = P2_plus_array
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 159, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 167, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_P1_plus, 1);
   __pyx_v_25Cflux_corrected_transport_P1_plus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":160
+  /* "Cflux_corrected_transport.pyx":168
  * array.resize(P2_minus_array, n_N + 1)
  * cdef double[:] P1_plus = P1_plus_array
  * cdef double[:] P1_minus = P1_minus_array             # <<<<<<<<<<<<<<
  * cdef double[:] P2_plus = P2_plus_array
  * cdef double[:] P2_minus = P2_minus_array
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 160, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P1_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 168, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_P1_minus, 1);
   __pyx_v_25Cflux_corrected_transport_P1_minus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":161
+  /* "Cflux_corrected_transport.pyx":169
  * cdef double[:] P1_plus = P1_plus_array
  * cdef double[:] P1_minus = P1_minus_array
  * cdef double[:] P2_plus = P2_plus_array             # <<<<<<<<<<<<<<
  * cdef double[:] P2_minus = P2_minus_array
  * 
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 169, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_P2_plus, 1);
   __pyx_v_25Cflux_corrected_transport_P2_plus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":162
+  /* "Cflux_corrected_transport.pyx":170
  * cdef double[:] P1_minus = P1_minus_array
  * cdef double[:] P2_plus = P2_plus_array
  * cdef double[:] P2_minus = P2_minus_array             # <<<<<<<<<<<<<<
  * 
  * cdef array.array R1_plus_array = array.array('d')
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_P2_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 170, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_P2_minus, 1);
   __pyx_v_25Cflux_corrected_transport_P2_minus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":164
+  /* "Cflux_corrected_transport.pyx":172
  * cdef double[:] P2_minus = P2_minus_array
  * 
  * cdef array.array R1_plus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array R1_minus_array = array.array('d')
  * cdef array.array R2_plus_array = array.array('d')
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 164, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 172, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_plus_array);
@@ -28113,20 +29545,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":165
+  /* "Cflux_corrected_transport.pyx":173
  * 
  * cdef array.array R1_plus_array = array.array('d')
  * cdef array.array R1_minus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array R2_plus_array = array.array('d')
  * cdef array.array R2_minus_array = array.array('d')
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 165, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 173, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_minus_array);
@@ -28134,20 +29566,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":166
+  /* "Cflux_corrected_transport.pyx":174
  * cdef array.array R1_plus_array = array.array('d')
  * cdef array.array R1_minus_array = array.array('d')
  * cdef array.array R2_plus_array = array.array('d')             # <<<<<<<<<<<<<<
  * cdef array.array R2_minus_array = array.array('d')
  * array.resize(R1_plus_array, n_N + 1)
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 166, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 174, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_plus_array);
@@ -28155,20 +29587,20 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":167
+  /* "Cflux_corrected_transport.pyx":175
  * cdef array.array R1_minus_array = array.array('d')
  * cdef array.array R2_plus_array = array.array('d')
  * cdef array.array R2_minus_array = array.array('d')             # <<<<<<<<<<<<<<
  * array.resize(R1_plus_array, n_N + 1)
  * array.resize(R1_minus_array, n_N + 1)
 */
-  __pyx_t_13 = NULL;
+  __pyx_t_4 = NULL;
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d};
+    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (2-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 167, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 175, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_minus_array);
@@ -28176,7 +29608,7 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":168
+  /* "Cflux_corrected_transport.pyx":176
  * cdef array.array R2_plus_array = array.array('d')
  * cdef array.array R2_minus_array = array.array('d')
  * array.resize(R1_plus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28185,10 +29617,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_plus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 168, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 176, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":169
+  /* "Cflux_corrected_transport.pyx":177
  * cdef array.array R2_minus_array = array.array('d')
  * array.resize(R1_plus_array, n_N + 1)
  * array.resize(R1_minus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28197,10 +29629,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_minus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 169, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 177, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":170
+  /* "Cflux_corrected_transport.pyx":178
  * array.resize(R1_plus_array, n_N + 1)
  * array.resize(R1_minus_array, n_N + 1)
  * array.resize(R2_plus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28209,10 +29641,10 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_plus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 170, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 178, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":171
+  /* "Cflux_corrected_transport.pyx":179
  * array.resize(R1_minus_array, n_N + 1)
  * array.resize(R2_plus_array, n_N + 1)
  * array.resize(R2_minus_array, n_N + 1)             # <<<<<<<<<<<<<<
@@ -28221,152 +29653,78 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
 */
   __pyx_t_5 = ((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_minus_array);
   __Pyx_INCREF(__pyx_t_5);
-  __pyx_t_10 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_10 == ((int)-1))) __PYX_ERR(0, 171, __pyx_L1_error)
+  __pyx_t_16 = resize(((arrayobject *)__pyx_t_5), (__pyx_v_25Cflux_corrected_transport_n_N + 1)); if (unlikely(__pyx_t_16 == ((int)-1))) __PYX_ERR(0, 179, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":172
+  /* "Cflux_corrected_transport.pyx":180
  * array.resize(R2_plus_array, n_N + 1)
  * array.resize(R2_minus_array, n_N + 1)
  * cdef double[:] R1_plus = R1_plus_array             # <<<<<<<<<<<<<<
  * cdef double[:] R1_minus = R1_minus_array
  * cdef double[:] R2_plus = R2_plus_array
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 172, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 180, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_R1_plus, 1);
   __pyx_v_25Cflux_corrected_transport_R1_plus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":173
+  /* "Cflux_corrected_transport.pyx":181
  * array.resize(R2_minus_array, n_N + 1)
  * cdef double[:] R1_plus = R1_plus_array
  * cdef double[:] R1_minus = R1_minus_array             # <<<<<<<<<<<<<<
  * cdef double[:] R2_plus = R2_plus_array
  * cdef double[:] R2_minus = R2_minus_array
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R1_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 181, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_R1_minus, 1);
   __pyx_v_25Cflux_corrected_transport_R1_minus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":174
+  /* "Cflux_corrected_transport.pyx":182
  * cdef double[:] R1_plus = R1_plus_array
  * cdef double[:] R1_minus = R1_minus_array
  * cdef double[:] R2_plus = R2_plus_array             # <<<<<<<<<<<<<<
  * cdef double[:] R2_minus = R2_minus_array
  * 
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 174, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_plus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 182, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_R2_plus, 1);
   __pyx_v_25Cflux_corrected_transport_R2_plus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":175
+  /* "Cflux_corrected_transport.pyx":183
  * cdef double[:] R1_minus = R1_minus_array
  * cdef double[:] R2_plus = R2_plus_array
  * cdef double[:] R2_minus = R2_minus_array             # <<<<<<<<<<<<<<
  * 
- * cdef array.array tau_prim_array = array.array('d', [0, 0, 0, 0, 0])
+ * # cdef array.array tau_prim_array = array.array('d', [0, 0, 0, 0, 0])
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_R2_minus_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 183, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_R2_minus, 1);
   __pyx_v_25Cflux_corrected_transport_R2_minus = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":177
- * cdef double[:] R2_minus = R2_minus_array
- * 
- * cdef array.array tau_prim_array = array.array('d', [0, 0, 0, 0, 0])             # <<<<<<<<<<<<<<
- * cdef array.array Z_prim_array = array.array('d', [0, 0, 0, 0, 0])
- * cdef double[:] tau_prim = tau_prim_array
-*/
-  __pyx_t_13 = NULL;
-  __pyx_t_4 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 177, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_6 = 1;
-  {
-    PyObject *__pyx_callargs[3] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_4};
-    __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 177, __pyx_L1_error)
-    __Pyx_GOTREF((PyObject *)__pyx_t_5);
-  }
-  __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_tau_prim_array);
-  __Pyx_DECREF_SET(__pyx_v_25Cflux_corrected_transport_tau_prim_array, ((arrayobject *)__pyx_t_5));
-  __Pyx_GIVEREF((PyObject *)__pyx_t_5);
-  __pyx_t_5 = 0;
-
-  /* "Cflux_corrected_transport.pyx":178
- * 
- * cdef array.array tau_prim_array = array.array('d', [0, 0, 0, 0, 0])
- * cdef array.array Z_prim_array = array.array('d', [0, 0, 0, 0, 0])             # <<<<<<<<<<<<<<
- * cdef double[:] tau_prim = tau_prim_array
- * cdef double[:] Z_prim = Z_prim_array
-*/
-  __pyx_t_4 = NULL;
-  __pyx_t_13 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 178, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_6 = 1;
-  {
-    PyObject *__pyx_callargs[3] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_13};
-    __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 178, __pyx_L1_error)
-    __Pyx_GOTREF((PyObject *)__pyx_t_5);
-  }
-  __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_Z_prim_array);
-  __Pyx_DECREF_SET(__pyx_v_25Cflux_corrected_transport_Z_prim_array, ((arrayobject *)__pyx_t_5));
-  __Pyx_GIVEREF((PyObject *)__pyx_t_5);
-  __pyx_t_5 = 0;
-
-  /* "Cflux_corrected_transport.pyx":179
- * cdef array.array tau_prim_array = array.array('d', [0, 0, 0, 0, 0])
- * cdef array.array Z_prim_array = array.array('d', [0, 0, 0, 0, 0])
- * cdef double[:] tau_prim = tau_prim_array             # <<<<<<<<<<<<<<
- * cdef double[:] Z_prim = Z_prim_array
- * 
-*/
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_tau_prim_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 179, __pyx_L1_error)
-  __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_tau_prim, 1);
-  __pyx_v_25Cflux_corrected_transport_tau_prim = __pyx_t_17;
-  __pyx_t_17.memview = NULL;
-  __pyx_t_17.data = NULL;
-
-  /* "Cflux_corrected_transport.pyx":180
- * cdef array.array Z_prim_array = array.array('d', [0, 0, 0, 0, 0])
- * cdef double[:] tau_prim = tau_prim_array
- * cdef double[:] Z_prim = Z_prim_array             # <<<<<<<<<<<<<<
- * 
- * cdef array.array tau_old_array = array.array('d', [0, 0, 0, 0, 0])
-*/
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_Z_prim_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 180, __pyx_L1_error)
-  __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_Z_prim, 1);
-  __pyx_v_25Cflux_corrected_transport_Z_prim = __pyx_t_17;
-  __pyx_t_17.memview = NULL;
-  __pyx_t_17.data = NULL;
-
-  /* "Cflux_corrected_transport.pyx":182
- * cdef double[:] Z_prim = Z_prim_array
+  /* "Cflux_corrected_transport.pyx":190
+ * # cdef double[:] Z_prim = Z_prim_array
  * 
  * cdef array.array tau_old_array = array.array('d', [0, 0, 0, 0, 0])             # <<<<<<<<<<<<<<
  * cdef array.array Z_old_array = array.array('d', [0, 0, 0, 0, 0])
  * cdef double[:] tau_old = tau_old_array
 */
-  __pyx_t_13 = NULL;
-  __pyx_t_4 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 182, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_4 = NULL;
+  __pyx_t_11 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 190, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_11);
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[3] = {__pyx_t_13, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_4};
+    PyObject *__pyx_callargs[3] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_11};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_13); __pyx_t_13 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 182, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 190, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_tau_old_array);
@@ -28374,23 +29732,23 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":183
+  /* "Cflux_corrected_transport.pyx":191
  * 
  * cdef array.array tau_old_array = array.array('d', [0, 0, 0, 0, 0])
  * cdef array.array Z_old_array = array.array('d', [0, 0, 0, 0, 0])             # <<<<<<<<<<<<<<
  * cdef double[:] tau_old = tau_old_array
  * cdef double[:] Z_old = Z_old_array
 */
-  __pyx_t_4 = NULL;
-  __pyx_t_13 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 183, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_13);
+  __pyx_t_11 = NULL;
+  __pyx_t_4 = __Pyx_PyList_Pack(5, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 191, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __pyx_t_6 = 1;
   {
-    PyObject *__pyx_callargs[3] = {__pyx_t_4, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_13};
+    PyObject *__pyx_callargs[3] = {__pyx_t_11, __pyx_mstate_global->__pyx_n_u_d, __pyx_t_4};
     __pyx_t_5 = __Pyx_PyObject_FastCall((PyObject*)__pyx_mstate_global->__pyx_ptype_7cpython_5array_array, __pyx_callargs+__pyx_t_6, (3-__pyx_t_6) | (__pyx_t_6*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 183, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 191, __pyx_L1_error)
     __Pyx_GOTREF((PyObject *)__pyx_t_5);
   }
   __Pyx_XGOTREF((PyObject *)__pyx_v_25Cflux_corrected_transport_Z_old_array);
@@ -28398,45 +29756,90 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __Pyx_GIVEREF((PyObject *)__pyx_t_5);
   __pyx_t_5 = 0;
 
-  /* "Cflux_corrected_transport.pyx":184
+  /* "Cflux_corrected_transport.pyx":192
  * cdef array.array tau_old_array = array.array('d', [0, 0, 0, 0, 0])
  * cdef array.array Z_old_array = array.array('d', [0, 0, 0, 0, 0])
  * cdef double[:] tau_old = tau_old_array             # <<<<<<<<<<<<<<
  * cdef double[:] Z_old = Z_old_array
  * 
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_tau_old_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 184, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_tau_old_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 192, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_tau_old, 1);
   __pyx_v_25Cflux_corrected_transport_tau_old = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":185
+  /* "Cflux_corrected_transport.pyx":193
  * cdef array.array Z_old_array = array.array('d', [0, 0, 0, 0, 0])
  * cdef double[:] tau_old = tau_old_array
  * cdef double[:] Z_old = Z_old_array             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_Z_old_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_25Cflux_corrected_transport_Z_old_array), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 193, __pyx_L1_error)
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_25Cflux_corrected_transport_Z_old, 1);
   __pyx_v_25Cflux_corrected_transport_Z_old = __pyx_t_17;
   __pyx_t_17.memview = NULL;
   __pyx_t_17.data = NULL;
 
-  /* "Cflux_corrected_transport.pyx":188
+  /* "Cflux_corrected_transport.pyx":196
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * @cython.boundscheck(False)  # Deactivate bounds checking
  * def limit_fluxes(np.ndarray[DTYPE_t, ndim=2] A1_prim,
 */
-  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_7limit_fluxes, 0, __pyx_mstate_global->__pyx_n_u_limit_fluxes, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 188, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_7limit_fluxes, 0, __pyx_mstate_global->__pyx_n_u_limit_fluxes, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 196, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_limit_fluxes, __pyx_t_5) < (0)) __PYX_ERR(0, 188, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_limit_fluxes, __pyx_t_5) < (0)) __PYX_ERR(0, 196, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "Cflux_corrected_transport.pyx":538
+ * #     return U_matrix
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_sources(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_9apply_sources, 0, __pyx_mstate_global->__pyx_n_u_apply_sources, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 538, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_5);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
+  #endif
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_apply_sources, __pyx_t_5) < (0)) __PYX_ERR(0, 538, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "Cflux_corrected_transport.pyx":552
+ *         Z[i] -= dt * GZ[i] / mass[i]
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def apply_fluxes(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_11apply_fluxes, 0, __pyx_mstate_global->__pyx_n_u_apply_fluxes, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[5])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 552, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_5);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
+  #endif
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_apply_fluxes, __pyx_t_5) < (0)) __PYX_ERR(0, 552, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
+
+  /* "Cflux_corrected_transport.pyx":570
+ * 
+ * 
+ * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
+ * @cython.cdivision(True)
+ * def check(np.ndarray[DTYPE_t, ndim=1] tau,
+*/
+  __pyx_t_5 = __Pyx_CyFunction_New(&__pyx_mdef_25Cflux_corrected_transport_13check, 0, __pyx_mstate_global->__pyx_n_u_check, NULL, __pyx_mstate_global->__pyx_n_u_Cflux_corrected_transport, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[6])); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 570, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_5);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_5);
+  #endif
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_check, __pyx_t_5) < (0)) __PYX_ERR(0, 570, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
 
   /* "Cflux_corrected_transport.pyx":1
@@ -28455,12 +29858,12 @@ __Pyx_RefNannySetupContext("PyInit_Cflux_corrected_transport", 0);
   __pyx_L1_error:;
   __Pyx_XDECREF(__pyx_t_4);
   __Pyx_XDECREF(__pyx_t_5);
+  __Pyx_XDECREF(__pyx_t_10);
   __Pyx_XDECREF(__pyx_t_11);
   __Pyx_XDECREF(__pyx_t_12);
-  __Pyx_XDECREF(__pyx_t_13);
+  __PYX_XCLEAR_MEMVIEW(&__pyx_t_13, 1);
   __Pyx_XDECREF(__pyx_t_14);
   __PYX_XCLEAR_MEMVIEW(&__pyx_t_15, 1);
-  __PYX_XCLEAR_MEMVIEW(&__pyx_t_16, 1);
   __PYX_XCLEAR_MEMVIEW(&__pyx_t_17, 1);
   if (__pyx_m) {
     if (__pyx_mstate->__pyx_d && stringtab_initialized) {
@@ -28552,14 +29955,14 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_slice[0]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_slice[0]);
 
-  /* "Cflux_corrected_transport.pyx":134
+  /* "Cflux_corrected_transport.pyx":142
  *     cdef int j
  *     for i in range(1, n_N-1):
  *         for j in [-1, 0, 1]:             # <<<<<<<<<<<<<<
  *             tauZphi2Tpv_mod(tau[i][j], Z[i][j], phi[i][j], &T, &P, &v)
  *             T_matrices(v, phi[i][j], T, T_mat, T_inv)
 */
-  __pyx_mstate_global->__pyx_tuple[2] = PyTuple_Pack(3, __pyx_mstate_global->__pyx_int_neg_1, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 134, __pyx_L1_error)
+  __pyx_mstate_global->__pyx_tuple[2] = PyTuple_Pack(3, __pyx_mstate_global->__pyx_int_neg_1, __pyx_mstate_global->__pyx_int_0, __pyx_mstate_global->__pyx_int_1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 142, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[2]);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[2]);
   #if CYTHON_IMMORTAL_CONSTANTS
@@ -28597,31 +30000,31 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 10; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{29},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{30},{37},{1},{2},{7},{2},{7},{5},{3},{3},{25},{5},{8},{2},{2},{2},{1},{1},{20},{8},{7},{8},{7},{8},{1},{5},{5},{15},{1},{3},{3},{16},{16},{15},{14},{14},{20},{5},{18},{4},{1},{9},{17},{18},{5},{1},{8},{6},{2},{2},{5},{15},{6},{9},{5},{5},{24},{6},{7},{8},{12},{1},{2},{10},{5},{7},{13},{5},{8},{1},{1},{7},{12},{14},{16},{8},{19},{13},{13},{7},{4},{10},{4},{8},{4},{10},{7},{2},{5},{3},{4},{3},{5},{3},{11},{14},{11},{10},{19},{14},{12},{1},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{3},{5},{8},{26},{1},{6},{6},{1},{6},{1},{538},{962},{229},{1000},{96},{60},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (2480 bytes) */
-const char* const cstring = "BZh91AY&SY\004B\346\201\000\002-\177\377\377\377\377\375{\367~\327\277\357\377\361\277\377\377\362@@@@@@@@@@@@@\000@\000`\n\016\370B\263qW3\014 \244\200([\207\024v\307.\t\"D\322\203j\003j\r\372\206\251\240\377H\240\000\003@\000\r\032\000\000\036\243OH\311\223\323S@JI\243A4\3654\324\314\321)\240\321\372F\240\332\236\241\220\032\000\000\000\001\240\014\236\240\000\000p\000\000\000\000\000\000\000\000\000\000\000\000\000\000\003 Jh@\210I\212mM\250a\223S\312\031\003@h\320\000\032\000\000\000\003F\2154\323\324\304\034\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\310\022$@\021\241O\010\323A\202#MCB6S\322z\217H\000\000\001\240\000\320\003OSM6\226(\"nv\366\014m\346`\233=\006\202\375 \321H\322_\263\n4\303\024\363P\235M\212\206!`(\030\032Y\250\005\211\226bZZF\303_\2603vD$\301@\320\227*.E\302\270\273\322sR\202Es\260\025\2555M%\345\304\226dTc\204V\001X\300 j\236~\222\332\354\201b&Vu(\260\264\224\314\200\250\311P\214\200\262#\001dK*\357L\241\325UJ\240\225\226[*@\254U\201X\025\226\205\245\271p\013\357//\013\321yD\224\256\270\301\\\253PT\203\260\251\261-\335\031\216\025cN\316\3343$j;\301\360.\344$\373\372gT\374\210\352\307QA\372Q\217\355\272)\351\353\305\274\367:Y\327\2517\321q\364U$z\320W\241\2072\037\244\364k\343\257l\307\211\236\236\037J\322\313\321\377}V\016\375M\377\235\032\2727\265\265\024\324C\337[I:\324\207\216\264\302\320P\341\313)D\250\276\204A~$u\353E\303{f\371]<X\2350\236 &:\242\252'\216UW}\324\347~\016\320i\035\002\016\344\273\353\264\365\250\227\250E+\3059\020\312\323vb$%\232\205\000\270Z\326f\263\035\365\332\341f\345\005Y\253@\234*\275r^k:\260\336\232\241\305\226\\\211\004@\307gN\246\372\316W\271m\243\032\360\234\230\246h\320\362\263\214zpf\217\223mE*\003\034Q\005JE\261Rn&\232\261Y&\266\377F\"X\261*P\212\222\260\013\022\276\360\275bH\251\025\025S\356\376*\022\240\235d\201\022?\243\355\234\316\316(S\r\\\225\t\231\307\243\301\272\360\302\366\263\355\234D\236\370\215@u\260\241\n*xX\301\366\026D\370,H\220\030\201\t\017\276\311\260\232\013\314\232f\200""\326\215\021\2506\2148\330\214a\210\365C\247*Ks^\344\206\262\222\277[\363lk^X\262\2656\230 [\006\3177\373\237\366\244\361T\275&\337\262-H\324\007@\203`\271\005\260\350[\332\242\302\211ND\263cH\310Q\010\304\201\010\302\030\214y\366\333<\251i\022\320\215\212#\027\273y\374\353g\310]\t\014\275\273\260Ih\337\251\31313\034v\3726y\351\307$\263\316\217j\376\352[\025=\320.o^g\312|x\360y\271V\261\032fB\374Jt/A,\274}J+\216c\3455\324\320\355\004\013IH\240\211\\X\216y2,L\257\017\223M\304a\031k\017\214>~nY%,6\221Ya\026\265\023Z\210\264h\314\374(\245J\250n\376y$\347\301\315\346\343.l)%$\301n\235&L\205\3756\021\240<\034\025\241]l\006[\252u:\233\267\202\033\025\031{\005N\025\"<\251\207\340\026\305d.A\310\376\205\256\242Mu\245\305\007\205\007b=\201w\322\356]\336\305e\025\272\341\225\325<\334:\316\006Cg\234$\004\301\2466L\344gC\371\013\005\202\014\020`\030\373wt\360\315\031\026\023\310\021\226\226\2722\224\3217C\237\212\302)\337\336^A\234\n\033_\014\213R.\032\033F)\024\032V\201\032\026\203@\266#Y\222\353\306\020\217\332\023\216\241\240\355\0077(\346\362mm\372\355\225e6[\222d\306\304\300\230\214!\3312<\270p7\220\253\024,\367A\\d-\223cO+}\216\316D\250\007\343\357\306\365\022\346Cw\026\233Km[\\\330\335\242J\305c20\343\321*\316e\302p\372Sv\020$U3\324\312#\031\266\355\016.t\031A\213\206\210\275z\316E(-}T\262u\254\017@\324'\222\254Y\250\240NL\362wC\032s\317\027\342\253>\253\216\365&C>i\304\261[\205k\300\333\237@\026;M\215l<\317\202[\003\201\224=\315\232*\031\245\031C\022\331\217\3273AY\233\271\304\254;\301t\273\256$\3518p\222\261j\346#\0202O[\231s\204p4\355:'\244z\n\275\276yk)0\222*+>\006\330\335J\334\371iXf5\332u\030Z\214bzkae\222\221T@SAMye\237q\\bSLk[\030\030\3143\n\\\230\332\333\317J'={b\207<T\202\314&\360\r\303y\260=y\273\3544w\272d\036\255@jiC\345\247a \270\307i\021\355\362\022\272\2777O\271`M5z\2761\230\013Z\272\307H\352\010/4J\005\0339\256CE\325\n\252\210f\236\332\0143Kj\253Cs\254\372\014\254\351\t\343\217\021 \235\331+\0345/\221\256\251>2\303\007w\220U\334*d\3729.U1-f1Se$$\"\265""\266\312B\233D\302\024\340\205,(!\364\346\271b*\317@\\\305E\345x\260X\032\231\325Ho'u\204\367E\360\020\2743\372d\202\244\262\341G0\362P]8E)A\215(9q\003cb\277.@]%\217\221b\274\323\266\322tY\312\231\316\310\324t\350\333e5\350$y\264n\036\230\207\212\255\230Sa~Z,\371\215uR\217\r=\235\2761\020\210\000\360$z\302\355A\343K\307\345\231\"\251\305T\222e>Z2\\\323F'\326\332L\352D\367\263I\274\325\251\005)\330g\0354Uh\020[\352I\023\221\331l\215\350j|\316\020J\230KA\241jA\251#JY\315:L\346\236x0\031\212 \303\245\323\024S5&\350\212Byh\242T\020<\206\374\336J)5r.^\374\224\247p\265\364\3403\035N\200w\212\025\0222\0262\373+\362\246C8\272\255\346A\314\216dk5\345U6\215\245\t\271\002\t\343\033$\311\241<\241\222\345\325\310\330\306\036\365~l\261\215\274\364\351\325o5\325\261\261c\307\210\205\"\021\030x\361\312d_ML\231\245\035\210\315\206\010\214\2057\025\274\216\333D_|\206\022\244\230\273\240\"\352\253U\305\025kvf\"6\206\243Q\300\335\252\325\361d$\n\340\306\347\237\270\370\031:\315\326g^\006\034c\263\021\257<u\256<\366\314-\310\335\205\363\372\230\340\333H\270\025\354g\r\2539(\3507,\\\264\347\332\"\221-\363q\240\271\306wvI6G\273$\354\216\202\\\026\326\304\210]\253\362\r\223\320\201b\230\247\333\010\234;\002\024\202%!\210\232R58|\346WO\323\274z\024\220\t\256\032\252EaI0@\366\255\213\014\307\320\035\335\027\303\356\0134\300\312\300w\363\233E!\257\374\206\322l\346\355\257\022k)\206\030\t\205\360[Dn\277'\215\207sw\005\004_|\207:J$\006\302\014mr\325\322+\301\276d\255[\034\200\314\210E\346\2578<\301k1\363\330\202\256\311hSI8\310\270\026\201\213N>A\207\272~\002\347Zr\010\234P\014&{\275Cg\2763j\222\"\004\374F\363\241{\314{H\026\330P\206@\316\257\n\332{\304\211\"RO{D\177\311\215#hoc\\\023<\344@q\217A\305\260\342\034@\200j p\2063\177\241\234A\361\016\344p\3428\032\204\034$5N\344\023\274\007%\246\022\177aR\202\030\200\340\262C\001\307\263\262`\302n\"\032\202\016\"\340\217\241\352\246\341IDA\007\3468\207bL\342\240\204n8#t\003\202\010`\316\223k\332|\361D\244\266|R\232\235\035\206\325\274='\3228\311""\204\340f\364\267\030\206\330o\343\006\335\257\3327\310m|3\r\335\315\356[yC\271\300S\361\"\247\000s\2077\370\016\005\370C\300|2HG\003\031\nU\016\207/\227u/\017\304gf\030.\251\005]\300\274\340\3143\177\245%\211\332\350\311 \237\177\300\206\373\034\017\314p\016\267\330\340m2_\347\254\375\247\000\343\300\357\302\240\034\203q\305\234\032=\237\226n7\234\023C[Ci\354\220t\006\355\246\343\322MM\017q\357\214\332\r\265\020.\201u\003\347K\307\322A\312\032\326\260c\\\210eQYC\203\200<\025\013X\347!\376QBPTh\016\nD\261\034\016\322z\221\330T9\306Er\016\221\223\005g\232\260\254r;\211PT9\305\372B\222\235\225\353\344\371\2712\345\303\007\315\2065\207.3\035\346\230+n\342\222X\303\023\240\260\212\"\034\213\252\252\211\321U0IGr\212\326\243\265\253d\324\036\316\023g-\026\265\234R$Z\036\021ZR\332\237:R\013\326\317\t\245\177\342\356H\247\n\022\000\210\\\320 ";
-    PyObject *data = __Pyx_DecompressString(cstring, 2480, 2);
+    const struct { const unsigned int length: 11; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{29},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{30},{37},{1},{2},{7},{2},{7},{5},{3},{3},{25},{5},{8},{2},{2},{2},{4},{2},{4},{2},{1},{1},{20},{8},{7},{8},{7},{8},{1},{5},{5},{15},{1},{3},{5},{10},{6},{11},{3},{16},{16},{15},{14},{14},{20},{22},{20},{12},{13},{5},{18},{3},{4},{1},{5},{9},{17},{18},{5},{1},{8},{6},{2},{2},{5},{15},{6},{9},{5},{5},{24},{6},{7},{8},{12},{1},{2},{10},{5},{13},{5},{8},{1},{7},{6},{1},{7},{6},{7},{12},{14},{16},{8},{4},{19},{13},{13},{7},{4},{10},{9},{4},{8},{4},{7},{2},{5},{3},{4},{3},{5},{3},{9},{11},{14},{11},{10},{19},{14},{12},{1},{8},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{3},{5},{7},{12},{8},{13},{8},{3},{26},{1},{6},{6},{1},{6},{1},{212},{61},{205},{1170},{503},{1000},{267},{96},{60},{1}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (2912 bytes) */
+const char* const cstring = "BZh91AY&SY\032{9M\000\002\264\177\377\377\377\377\377\377\367\177\367\277\377\377\376\277\377\377\361@@@@@@@@@@@@@\000@\000`\013\317\203N!\241K\271\356zA\330\301\243#\254\223g\230\251!S\205\340\224\024D \032i\3524\r4i\236\232l\224\2003P\0324\000\000\032\000h\3204\006\217$\375D\000J\"M0\023F\232i\264\232i1=%<\215& =M46\240\000\000\000\000\006\2154h=@4\r4 \232\023J\000\r\000\001\246\203@\000\323A\240\000\000\000\000\003@\3201\001)\221E5L\237\251\352\236\232=S\365C\020\361\224c&Td\323\320\320C\000\215\000\000h\031\r\006\201\201\240\215\0100\000L\000\004\3010\000\000\000\000L\002`!\200\000#\000\000\001$\232\002\236\223M&#$\321\246\004\322a\2253)\246\200\320\332\200\000\000h\036\240\017S h\0004_\327\305\301\325X\277\\-\206\267\017\002\273\337\026s\004[\200]M\021?\000\025\"i&\232'\344\375V\254\321\377n\302\260X\232Q\013 \262(\213\"\317ED\005\n\"((\251O\372 \367X\026kUQO\205.\341<\005E\377\224PG9l\344\213\244\260d\273\265\t+\217\250\n\016\240\022\326\243A\025d\303\0030\300\302\2213b):\300N\201\346!Q!\207e5\202\027>\323%\220d#%\220\215\3405'!d\357$Ni\241\251A8\302\200\313E\210\n@L\037\020\2050\316\031\t\311K\321c\010\221\010\202)b\224\306\031\017\370\337\222RRS\031\212\317\245bcJ%M\026\311I\202\022\303S\204\223\nf\227\251\245d:\026\364\342l\212&i\007-\341;\204\305E\254\361\020\013g\353&\367\331\330aOG\362?\271\355\217\371l\202\303\343\004\037\244\350\225\207A\245\307Q\217\\r\036vL-\221$\216k\010\341T\242\201q\326\t:\262\345XVw\372\324\266\233P\343es\020\0142\363\373\331{\2379J\360\205\340\313;\255\017t\031[\366\354l\020\0314\243\220\345\247a\014'}\262\343\003\2239V\264\231V\220{Y\240\356\021\032\220\244\243\213\322\270^z\333\227\303\313\327\345\006\016\201\0365\024\217\032\017 u\036D\241B\212o\004NN\361z\241\322\354\353\t \241AY*\n\302\252\2310\232SJD\242y9\302!\020\244\221\351[\336sx=\236\033\204\354@Y\215\032>\251\313\306g\354\261dv\026\262,p\264\224\026k{W1\347\346nNK<\210\235\021\344\244<2\357/\303\331\354\014\335[\203R \300\034&\244C\323r\006\3017\360\215\302\n<\3009""\357\237G\371\320GF`\250,E\212F\010/ $\022\002H\222\303\360\375\3155\250\025\250UW#5B\244+@g \274\216C\367f5\235\356\361\265\242y\352z\275\241y\267\375\237S\357\316\036\210\343\277\260Z\314\022\304Z\270\t\243\201\034\020\034\244c5\007Tzw\255\030\240\212\n\212\311\177\016\366]G\201\365e\212X%\200`\006\010\300\337\352\362\324+P\201 \203\223\234}q\3652\221\221\221\317\327\354c\375\240\360X\303\356\234\247O^\n\265\332\332\240\222/\303*m\323\215\354l5\313o\365\227g\361\251\345\252\211\365\r\2428\204`\007\022;\246\304l\016\216\236GT\245(\021C\\\344\275\302\242\252\n\210\242\013\205\373\371\226;\327.\\W\024qv\272k\031\317\223\263\336\177\276\256\351\246\th)\304q\310\233\364\001\n\020\220\346\302M\005\371\326\237\321\344\325\214]\2764ok\014c\\\336\306lLEKX\327\313U\202TM\305\357\026\362\306\372\265<\027\034K\311\330M\206\355\306!\301\312\252\225\306,\326;\201\014\3441\231\301\253\235s\342\031U\236[\255\240\212\316\372AQ\303\002\034\035D\236 \2078\022lP\341\305n\347\201\203\034\"(E\226\242\335J5\276a\273:wn\245T\225\260F\177\371\203A\267z\363\267p\225D\264_\317\334\031\306\305\372\316\204\261\256\032?\314\345C9\231\242oRBk\254$#\252W^\374\350e\352\276B\200\300\3535\013m\215\320\006J\242\236\266\255i]\031\203\r6\2621\2669\302\304\214Z\007\260\rQ!`\203\206s\33435\007e\351\372\202d\227H|\004x\305\352\243\323\017)8\312\022gb\032x4\3564\023\216\362\301\240<\n\212*\217\026\242\212,HbBTIIP\304\207|\336-zv\256$\232\207\247\006\343yS6\202\203\016\001\367\325\212\367\177\020\307\365\322\236\030\246\303\002\262\3609\231\"\343!\231\030\271#\210\r\3107#r\337F\325\267+\3400A\036\343\264\0103\2475\2209y'\001\316\334 \262\350\241\332(\2325n\324K\206\250\270<\021h\020L\230\371\017\0009\230i\274\214\325\254l\301\\\323\033\327\331\260\326r\031t\357#\335\316E\234!\307\322\375\022f\360\272\356R4\212\335M\206\377<\231\232\204\336\343\332\004$\315r\222\201TF\3203\214\273\030\031\211\262\204\314\316\366\272\347\221\266\362\0239T\300\261\247\034E\r\010\034\305\350T\363K\207\360\024T7\345nf\020\010X""\216\026\n\220Q^\312\311%\303\225\321\224>Ne\\\2175\262\305\212\004\342UW\264\201\n\304\\\245\307*\351M7\201q\220<{scHF\025 \320\231\013q\035\"\206\004\005\034j\310\036\2042\204m\343\221\253\204\276\366\245\374R#\264\214\234\025-\025\244\252\3016\032\231\230\\\306\016[\232\342f\207E\021S\327fa\232\210\315\236K\r&\333*2\3451tg\026\312\260Z\316\354\310\214IW'\323\316V\031\324S&lma\031\302\341*\221z\352\335|\354K\r\265\315#\326\032N\024C.\003\277\036\225a\274x\365\312\032\3306k\343p\217\020X\0102Um\324\342\03404\\\204<\233G\302\276\306\1775\202)\226\013\010bhA\271]\313Bi\232\203\014\231`\266<40?k\207\00423TU\241\001Gs\231\222:]\024d\303\222\353\357\n\346\244\202\257\200\314\340\025T\242\255C\026B\227\345\2321\206\350\346A\337\272\234 \023/\014X\223!\324\321Y\032\331\230f\030\231Ff&\211\330L\020Q\200A>RPn\326\253\254\nl\220]\205,\n\347\305q\233\230\356\3149\212\004\257b\\\260\302\001\005\342\217\315\035\024K\023KK\2665\344^0D\322a2#\007J\n\242\250\222c\234\023Q\ru\244\322\225E\261G\260D\344R\345\031\234\336\315\256\027\354!\250\244\300u\252\310+\314b\3151\0048\260\303\020\222\343~>\252\246\247\320\342\177w\010\206Gb\021\322\221\330\216\304\227\224G\204\367\317\022%%\t\204\235\244\376\376U\033+\262aq\364\301\222b\010\340\2173\033N\256c\204\334\202\251\267\315\361\251*\340\004\005\207\211\321\027:\2639^\332 \2440\2402i\301.\005\255\006\305\276\205\255.\014\001\203@\277\347\263\000\213\255\227\267\312\327e\265\022\225\216\320\252\247LQx\323\317\330\262f\335kw}\323\306\352l\270{\270\203\030\325\251\225\252\021\316\224\025^#dA\213\300\216.DQ\212^\270br\032\221\013\004\260,\007WB@VV\255T\270Pz\322\221\347\211\225\217(\212\273_`\332a\205\220>\316s\310\220\3659t\313Y\300\273\027E\263i\305\"\214\302\336\336\322A9\004CW\255\274\361!\204\350\304N$zH\226\376\215\000\354\237x\245\3136Muq\030,\316e\005\032\022\027\\\002\030V\312\320\225;\255l\304!\306\270\316;\204\270\277U\343\245@\355\255\003A&\014k\202\256\202\037\322\243\320\033\241\2509\352\034,\336\224\266\246p\247q\252'\202)""\325a\t\036\363fa\265\364\013\021\3341\\\247\016\3243\rf\361\277\027\270v\337\303tP\031\302WYp\3006\341\266(\333\036\315Q\240EH+\373\232\030n\010q\232\217bND\204\332Y\350/\205\324\025R\263#\"\345Z\001\321\273\360s\375/6\210}\223\347\036\322\0179@d\310\363\267\241\020\001\227\354\013\207\033\001\355\242\341\234\270\036L\321\335s\256\250\252.{c\314`J\214\022\211\200\006\375K\037@\3543'\211\203\005\315\227\031S\344\315Pls\227\025{]i\223\t%\021\326\327\\\303\024`\347^\243\206n\200R\217\351\014\351\177r$,V)\246[(\322p\201!\210=\000\3724C\262\342l4\354'L\267D\332\355\311\334`8\222\204\233\030MI\265K`0\307\330\034\013\227\010\340)-\031lD\313\203\206Pa:Gw\352\034\203z\202\230%@Y\027\023\024\314\367\272\202(\216\223\017\366\222I\264\311\320\231,\265t*s!k\211*\205c\3305\214\355Ln)R\376P\224<\201c\"\330H@\204\"Mb\325\2602\215\226\245\265\035\305\"\205\252\006\022\206T\210\354\235\"R\244\200\020\212d\343\264\002$M!\367\200\317 c\312\340\303\213dH\020\005\206[\364\t%AH\247\017\030zFbBL\260\235\222I\022\204-\366\234x2FE@\377\023!A\256Q\225\245\022\\2\254pk\267\256!\304f2\027C\303\304\022d\216\006$\230\260\202*\300\240o\360+\204\223\247\036\344R\201d\030f\006\t\246\246\321\224;P2\250\3024a=\006\352\241\222J\020RWUQ\346\3202\211\335m\"\243A\211\356\237\341[<\240\241EqU\t\313]\330\003\300$B\010\342\204\201\000\277\034\311\25218\212\324\243\216\203*A)\024\"\250\302\351\026\350\267\356b\225\221ivdUF\251\371\232\331PN`\312f\314E\002\226\341\3063\231\225\302\327N\014\251 \250\320`\304\310\005I\025\005\024\311i_\224[\267\030\322\303#\2623\244\256\034\272B4\231G\220\250`\233\023\036\260n`H5^\317\214\3256q\203!\td7\360j\013PbZA\213\010\261\030\242\222(T\346t\203\017\276b\211Cph\206\323`\305\005\027y.\rg\200\300i\241-5-\305\250\\\207z\035\025cZ.\215*Z\212\n0\264\266\321\201\333`\315\006\202\3254;B\013\300\226Y\241\216r\212\233\226\313\035\314\177\004\326_\3429\007\025\327\334\355\n\310\372\037\215n\255\312\216r\347\317\234\331\25754\360S\323\272\225\314\342~N\2159<\310\351\336\351X\234\214N""\326\304\3469\257\325\270\220`0((n\001\303\037c\024\305\364\221\362\273\2235l\225h6+\\\325\311\221\014\244[R\252\013&\344\036\032r\361yFh\240\202\210\300D8x\002\\\263(\005\206\037\371\253\273\355\02146\251P(E\216kfd\020\251\177\342\356H\247\n\022\003Og)\240";
+    PyObject *data = __Pyx_DecompressString(cstring, 2912, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (2338 bytes) */
-const char* const cstring = "x\332\335XKo\033\327\025\026\365\210\345D~\220\262\023\333\r\202K\t\212\354\302&BZA\213\302u1\242\345Z\210\353\230\024\2356^dp9s)^{83\234\207D\032(\340%\227\263\234\345,g\311%\227\\r\231%\227\372\t\376\t\375\356\235!EJv`\304\335\264\200%\336\307y~\347;\347\212\376\013Q\014\203\350\274\305L\227[\246Kl\207iL\347\346\341\351!\331\322I\313w=Rg\204\233:\3530\235PS'\246\345\021\327\340\020\337\365\033\r\346\220#\316\216\211n1W^\261\216m\271\214\270\236\303u\346\226\251I,\323\350\022\315a\324c\204\222z\242\3445\251G\270K4\313\364\370\241o\371.\234\220\026kYN\267\000-a\212\272.?4\211g\021(\353\367\244\235DB\270L\205R\303\307\016\367h\335`\251@\022T\303\261Z\277\245+\323\"\307\334k\022\257k3\262\235\236{\0165]\231\306\251J\"\006\r\016\250\274\031\354\312\r\303\357\250\232\345\210s\246\253\251\262\343\025\354n\347\321,\232<A(\261\260\327\262\275.q\233\024~=\337F\344\r\313!Z\327kZf\201:\016\355\356\313\350,\337#V\203\324-\337\324]r\233v`eK\277\263\177>\220\2442\276-|3}\337<\242\006G\t-\235\335\025U\221\321\221mm\233\300\3176\234\211@\267\357\222ChM\204\223pP\010\351\346\301?d\366?\211\354\021\3023\0138\313\272\225e\224\"\037\235\031\274\316\034T\000\370\212\232\303\211,\256I\236\357=\277\267\363\347\035\311\031\207\275\202{\027\321\3255\003e\005WDN>7<8\023\330\273\005\262\337 ]\313'&C\230\250\271\r\271Y\005\257\311L\3422O,\310\266,\024\365\220\267\nu\020w;\305\225\0371\241\375\230\032.+\3748\007\036BN\331G5\215\271\0234\017<f\223\026\355J\374@\3667\314\261N\201~aJZ\301$\250z\304\034\260\306c-\261\267\352\"\251\302\303\355;\177\243\272\256\232\002\036\221,\001B\337u4\3130D8(L\201\326\265\0073D\027BI\260\017\317\036O\370\365P\347\256\360\313\244\367C\215\334\026e:\224\354\021\031\210Ne\035\217\231\236\354\233\323\246\345n\242\242\213(]\376\206\221\007\177%\337\235\343\226i\241t\r\352\033\036QU\207\351\276\306T\225\350\276L\324\264\314{(\345\021\247\006n5nrOUM\277ew\013\2409+\264\240\306\245\031\322\240\334H\312\305[\202w3R~\213\242a\316\n\244\250=t\231\321(\230\264\305&]\361""\3142\331\203dj\350s\010\235?\023\004\236\0025w?=\365\247U\243\206air\364\310\200u\352\321\302{n\023\346\013\033\351\344*(JQ)\252\266\303[JI)%\213\203\362\376\276R+*\265\322\007\273\376Q\355\347\347{{\206\301m\227\273\217\237<~\372\303\323g\317U\365y\267\203\237G\350\017\365\031\nWe\215JQmq\323w\361i\033\370(\245\333\222\334\036\260\266\317L\215\325j*7\217j*\300\024}X8m\311\227/\325\247 \026\325\217\022\232\t\021\207wN\367\250\205j\332\223\014\325\204\372\324\260\233T5x\013\374p\212s\273\022\005\025\005\275|\027M41'P\243n\327\324\270%\352\212q\304M\346\326\251\3134pC\364\246\252N\026\207\314\023\264\023[\010!p\001\213\306\352T{\255\241\005=]Uu\201\200\252[\276\340\250\243{\272h~\371K\345\256\232\220\003ych1\304/'\013s\034\313i\030\364\320\375\020\346`7\242MG\232\2526|S\023A!\034\327\023\251\253\234\303uB@|\212\271\232\274h\256p:\315*i\231\264o^\2756\250\347\341\231\223\350\250\3025s\023\244t\271S_\316\355<\352\253\300\0149'\310a\300\250M~\330T-Gg\010\257\303[4\3054\335$\365\301\013#\236\0271\246\241i\351\276\201O\321\030\323\337hn\304v\330\304\024s\000\266\311\216\361\313\226\235\006\274l\200k79\376\251Om\313\306C.\303\302\200PU<@\252\326d\332k\027\256\344.\305C,%\346r\345\2336\327^\303\357\2369\221;\222\217\251\000\261\355S#\t\3049\235\024\323U2Sf\016XG,\017\271\013B\251*\306u\232\005V\351\300\221\3534\216\231\365\304\222lDQ\000\034;\270c\266\353Y\370q|\315\003\306\002\346\247\252\352\341ZM\010\240\276\217\266>r\0020\276\215~gGx\334|\346v\336f\336]^X\371\354m\345m\275\227\351]\357\321\361\362\312\0076=7\330\014~\211JQ%\322\342\\\\\212+\261\326\317\216\257o\236?\372*h\207\213a>\274\037\326\243\305(\037\335\217\350\371\303\342\311\362jo\245\367\"\310\007\367\003-\314\206\371\361\352\305^\266\267\321S\246\207\337DN\234\2157\343j\354\364\263\375\215\376n_\033d\3077\267q<q\227\353\227\372\225\344\370\017a1\334\ri\350F\033\321nD\245\320\375\230N.&\261\324\343\3058\037\027\347\274}\242\353\033\267\220X)\254\204Z\224\223p\010\037\233qerQ\r\235(\033mFUi4\237\340\252\245""\036\177\n\212A9p\303B\274\024\027\343\335\230\306\256\364G\373\336\24048\030f\3067\276\215\364xc\356\312\035\344\007\367\007t\374\345\2150\023\256\207\n\\\264\243%\370\256F\355x\031\242\242\020\362\362\332\031\357\010+\246\363\021\010\000\316\036\200\031\337.\254\\\356Uz<\350F\231\361\362\245\311\362\335\327\013+\027\247\225\323\303\215P\031\257~\321+\365\016\202\314x\355\313\200\"\227\374x\355&J\272\031V>|u\000\253\227\256\200VyqU\017\227\302\242\270\312\201!4\271\330\010v\003z\346r\007\345\315\237\244gBrz\272\031\035\304\231w\237/\\\274\324\333\013\262\343\265k\201\022\274\010\267\200\313\"\010QN\240G\351DEs}\230[\007\360{)xN\264.9\323F\341\004\322\365>\002\316!\303\357\205k\311\236%YY\232\022\240\032\267\307k\331 \033l\201\327\031\204PBBKQ1R$\316\222#\"\230utM5\3707\216\177\216_\r\226\006\305\2012\250\r\257\rk\243\334\2508RF\325\221\363k\245z\262\272\016,\353\341e\330\357\366?\037l\016*\003:\360\206;CoT\032UFTH\035\374zP;Y\315M\r\3763~\322/\367\333\203\314\340\2324Y\035\266G\031\230\205\302\254\275\343\270)H\n\302\354H\213\316(;\312C\250:j\237\254^\351\265\203\225\340_\240.\207 ER\253W\203Lp=h\242\221\336\3047\300}4\307\307H}\034-\316\024|\266\220\253k\242n\357V\027.]\355\035C\334\231\262\344\3527p#8\274\025yh\221\277\367\213\375G\203\325af\230\033\226\206\225\2233\327O\372J\2776\370jr=^\273\362\33757\351u\026\025?eS\r\375H\371\255\233\257\323\256^A\241\025\301\267\376\022\006\316/\303\342pwH\207\355Y\325?Ib'3\351\3410;\334\030*\303\n:\370\263\205\225\325\267m\314\357\\\257\330+\013\344\345\254\021P\344\3213Hrn\360\275g\"\177\001E\245W\3559\301:\024\333r\330\210\031\2334\325#1J\307kb4\324\203E\321\n\247\032\355`\tf(t\226d\224\002\323\\\264#\332p\242!\030\204QtA\206\270~\316\217\202j\311\227\002\315\233\0145\232\204\273y\352\017I\336XX\271\025\336\212\036\000\240ELGe\274|s~\273.\223N^\237\035D\236A\034E\304>\031\267\036\010 \372H6\347x\371r\372\326U\300L1>\017\242\013Q;\211r\261\227\357}\217N\250\000\236\234\314\252\016kbr0\330*'\203E\316\347\337\243\360\277\021""\247 \325\305\2634\021\255\233K\266\3435\361\334\226%C\362\250w;\316`\032\026\343G\240o1}\326\212\203\362\240=\\\002\225\225\311h\330L}^\303\024\277 f\253\2309\213r\000\257\314=\254\231x\035h0\211\2053\310\301\326.F\345\357P\230\342\235A\016\230Va\r=\237O'\270\340[\031\024\312\310\307_L\200\254\034\312\032\272+?\213=\235\026\314\215\266A\355\224\315\223\236\332J\371_\225\365\314\242g\024$\270\030o\245\355\\\225\363;;\330\300\263P\371D\345\377\257|NdP\355$\266\366\221\305ur;\371\222$\376\333\301\365\310]\362Q\333?\276oug\001\1775\277\3047\204R\315>\022\3371f\355O\304\316~\316\033\250M\277\324\374\370\037\007\255\006f";
-    PyObject *data = __Pyx_DecompressString(cstring, 2338, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (2842 bytes) */
+const char* const cstring = "x\332\335X=s\333F\032\026\365q\226\0239'J\264\035;\216\003J\266eg\034MH)\311%\343\370\206\372\260\343\234\3171%\312N\224\273\301,\201\225\004\033\004@, \213)2.Y\242D\211\022%J\226,Y\262d\251\237\340\237p\317\356\202\024)+\231\214s\315\335\214\r\354.v\337\217\347}\336\367]\352\033\245d\232\212n\324\250\305\014\333b\212\343R\215\352\206\265\177\262\250\334\324\225\232\317<\245J\025\303\322\351\021\325\025b\351\212e{\n3\rl_\363\367\366\250\253\034\032\364\225\242\333\224\211O\364\310\261\031U\230\347\032:e\353\304Rl\313l(\232K\211G\025\242T\345!\357\200x\212\301\024\315\266<c\337\267}\006%J\215\326l\267\261\214S\\\024a\314\330\267\024\317VpX\377L\310\221;\270\312tS*\370\225kx\244j\322t\2034j\317\265k\277wV\270\245\2742\274\003\305k8TYJ\327=\227XL\270qrDn\303\t\003PyC\330\255\357\231\376\221\252\331._\247\272\232\036v\275e\247q\2641\214\246!\021\222\0226k\216\327P\330\001\201^\317w`\371\236\355*Z\303;\260\255e\342\272\244\361HXg\373\236b\357)U\333\267t\246\334&G\220rS\277\363\350mCdd|\207\353\246\372#\353\220\230\006Bh\353\364.\217\212\260NY\322\226\024\350Y\2022n\350\322]e\037\247\372\233\2459\010\204Ps\357\237\302\373g\334{\230\360\304\006\316\"n\353\302J\356\217NM\243J]D\000\370\362\230C\211\010\256\245<\335|\372\331\352\337V\005g\\\372\002\352\031\254\253j&\302\n\256p\237|\303\364\240\214c\317\226\225G{J\303\366\025\213\302L\304\334\301\276\341\003\336\001\265\024F=>P\226D\240\210\007\277U\034\007q\227R\\\215C\312O? &\243\313?\214\200\007\223S\366\021M\243\254\217\346\266G\035\245F\032\002?\220\375\027\352\332'@\357X\202V\020\t\252\036R\027\254\361h\215\317\355*wj\371\376\322\235\277\023]W-\016\017wV\001B\237\037i\266irs\020\230eR\325\356\r\021\235o\222\306\336?\275\334\347\327}\335`\\/\025\332\3675\3456\017\323\276`\017\367\200g*=\362\250\345\211\2749IZ\203\311#:\267\222\031\277P\345\336\267\312\347oq\313\262\021\272=\342\233\236\242\252.\325}\215\252\252\242\373\302Q\313\266>C(\017\rb\342\253fX\206\247\252\226_s\032\313\2409]\256\341\230!\304({\3040e\270\214\032""\347\335\320.\277F\2200\2477\244\250\335g\324\334[\266H\215\366\263\342\211m\321{\262j\350#\010\275\275\306\t<\000j\344\373`\325\037D\215\230\246\255\211\322#\014\326\211G\226\317\370*\231\317e\244\225k\271T*\224\n\252\343\032\265R\261T\224\203\355\365G\217J\225B\251R\374\315\254\337\250\374\364ts\3234\r\207\031\354\301w\017\036?\330}\340\021\377\341\356C<\377\361\370\311SU}\3328\302\377\r\344\212\372\004A\334\242{\345\202Z3,\237\341\355\230x\025\323iQL\267i\335\247\226F+\025\325\260\016+*\200\3459\271|\222\236\273\273\352\343]\3256uU>A\363]a\261\232\276\260\000\022\022\375PR\222\213p\215\243\2239\342\246ZN\037\rU\246\t1\235\003\242\232F\r\\r\013#\263\"\001m9\025}\206\204S\005\030\273g\254\301\347\321\325T\261\343\230\r\261\20329f\266\357\"'E\220\010kX\232as\032\241\372\031\026eU\242W\t\243\232v@\265\227\240$/\t\252\332\037\354S\217\263\235O\261\031\030\361hh\264J\264\227\0322\337\323UU\347`\253\272\355\363\324puO\3475G<T\203\251\222\223\200\030\265\222\002\nQ\320\250\353\332\356\236I\366\331o\205\032I\005w\322J\252\252{\276\245q\243`\016\3638\212\252a@\265\344=\336\274\234sm\003\267d\212\246y\372\342\205\212S\256\307_\266\363\362\245\234\275\0243\223x\036\032\256\300>EM\306AO\221\037\231\001s\0258\003\006<\031\023\210\003Z\365\300\330?PmW\247\260\372\310\250\2214\026\351D2\000\375\2167;\3364p\332\326}\023o\340y\300\273(\343\371\212\251|\242\346\340I_\341\341\210\264\007\212\016 w\016\014\374S\037;\266\303o\025\006/K\030\010\023Q\266T\025mQ\025\201dP)f)\\|(B\"F\276\345\030\332K\350\337\264\372\373\016E\213\347\030\327}bJ;\\75\375\244\216\rF\262\342\r- \000\030\356\033\014\024VU4\223\324\031\214\322r(\306\251=C\343\276$Q&x\270Dt \306\341\361A\311\3605\017\270s\350\037\363\007O\302\376\033\311\304\207\"\017\007\003,\252\252\0071x\032\272\240\224zV\246\370\200\001\240\372\016\n\027=D\227\366);z\235y3=\366\336\373\275\351\367\233\205f\251\271\035L\004+\001\t\352\341DX\014\313!\t\275\250\030\225{3\027\232\345\246\026\\\014Ho\346\262\370\272\032\272Q\2667\363\327f=\310""\004\271`\033K\205\260\024nG\343Q>*DkQ5\236\214\327b\322\233\315\006\331\340F@\303B\177\367|\260\036\2600\217\375\353\\\010\366\027\243\255\310\213\213qY\356^\014v\302\374\211I\243\3623\321<\244\223\250\036O\304\205x#\031O\362}\363R=\360)7v>\027\024\202\222\024\362\000\022\267\002/U\230\213\312\021\351M\237of\233\267\340n\021\237\244\273\025n\2138<\365Q\230?\236\236\207\204\215p\234\2332\323\334\204\363Un\004\367\302\013\n\335\334\247q>^\211\265d.YM\352\255\311\326Z\353Eg\274s\243C:\254\273\265\335\335\256\364fs8\237\351^\271\023g\343\305x;\031\357\026\277\353d:\363\235Rov^*\356\345>\032\022y;\316\304\363\361z\354&\271\244\234\350\255\205\326\367\355jg\262S\352\224!\266\236\n\014\257\013\347W\342j\367\363\215v\251\275\335\311\234\2227\371~s\265\311\002\356\314\255\261\251\017\000\216\0214\242Lo\362B\177\370\346\275\261\251\253\335+w\343\322\233\017\306\246\026\242\253\361\227I6\371\024NT\333\343\355|o2\377nKo\024\260\351x\224#\237\204u\316\232_\323 o\301\275\354;,\034\003%\027\344)\035\317^ELf\257\204\331\223Q\357w?f\3479\253\217g96\362S\177$?\351\341BX:\353\363\233\277\214e\257\275\275:3v!\033Lq\226\206_G\010\346\207\010\312\305\220\246\274\237\200\305;I>)&[\211\333\232k\341\020\307cJ\220w\016d\337\216\307\343\233q\035\324]H\326\222j\013\341\273\204\244\363A\317:\362g!Z\217\334\370bL\340\365\234\220\202\310_\014\312\234\333H\201-\240:\217-~\\\022\300\360-e\304\363\302\345@\013\347\302o\301\241+\010\310z\253\336\316\264s\355J'\327\331\352\370\335\312Nw\347y\367\371O\335\237vy|\030\\~\002\006\177\235|\337\322\332\331v\276\275\332\366:\253\035\267[~\326}&7\376\334\375\371_\3073\227\006b/'\323\255\211V\241UjU\204\340\271\316\027\335\247\345n\031d\207\360g\303b\277Jn\267\026[\345\026iyBp\261\263#\222B\032\361\343\361\014O\256\315\360C\244\334\035l\316'H\202\\P\002\244\267Q\017\276\211\177\004\377Qk\376\310\2567\327\307\316_\006|,\274\t\242M_\372#C?\334\0043\305\3600\334\211\362g\257\036\237\256u\247\030\366\026\257F\35023{B\021\024\331l.\370\n\223\225PC\364J\275\334""\002<X\211h\274\n\"\234\023\005\344;\344\362V\333\355d\217G>N\2672\255\\\353y\377#O\365\377\222 E\024\323M\3045\223\314'\353 \353\365v\2753\321\201\003\327Q\372Yt3z\005\026\262d\021\034\374\265]nk\374\224\304\344\313n\276\200\304_L\312\203\225\350:\224L F\223\323\315L3{\346\013\025iV\364\033^~\027\233;A\376\354!p\325\302\217Q\346\031*\247H\177\241\352\312\255\267\227>\022u\235!m\326\304\307\374\351\245\372\251\2365\350e`\304b\370\357A\031G\032!\031\3079o{\037\363\352\316\013\217t\336me\3452jY4\001D\253H\341\376\206\274\\\226\211\313\342\005\336\366\342\372H\317\374\023*\257\311P,\242\024\272\350#\\\272\206\352(\226]\224\223\225H\213\347x\357\214I\037?\256\353\222\360x%\254\241I\256\213\270\254\010M\371\326j\313m\317\267K\275k\274-\335\210\253C\237V\220\257\014u\375\352\265A\253\345\245h.m\264\034n\361\2512\242\027\346$\371a\335\334\345\321)\302\376!\032Nx5\272\227\326\275Ro\362\312\350\224\347\372:\254F\303E\244\352\242V\026\242\r\321\3469\242^R\000G\353\262\002\365&?h\022\264\270E\224\305*\252o\016\346\236C\244'\317\275\2567\307\233\371\346\027H\276\262\250\\\374\036SM\257\rT\240\301kf\001\225\227$\357r\340\177\303N\224\242\251\363\315\251A.e\373\327\23099\355\315\310$\251\213\013\333*n\024\2314\316\023\251\010\017\366\363&2\321.\200-3\227R\362J\23594\261s\234\344\374J7\016\035_\240\277\225Q\222x\177+#=\370Ef-\246\002\013\321\004qC \255w80\300;\003\037\026\004\371\262\342\212YBF\324q\311\344\354\316\200\202 QR\221I#;\3320\366d\0200\026-\305Y\t'\352Qs\001W\314\235\340fz\005\334\022\361\314\"\223K\203.=![0\212g\026\027\262\022R\362\317\035\376\377\362\347X\030U\227\266\325\221\347scS\323\020w\216\337h\305E\177!\334\020$\335\200\210\033\2422NN\275.\277\336on\201\t\374\347FUx\262\022\352\320\264\001\036\240\005K\214<Nqy\205\177\030\254\302\252\311\301\005^\023l\321q%X\021\367\344\r\334u\262\262\350,\201\342\374\342\336w\341\244\\\257\340\300B\262\301\215\227>O6\327\232\373AE\004b\r\372\027\305}\223\2471\257\212\253\340a\016\340\247w]n\264\016\210\036\342\246]\026F\337""\030\242\3578\232R%\375-0\316\2419\264\r]\271-\377N\300\377\340\307<\345\256\362\207\246\237\2365\2723\206\037|\273\3709\\\2548\207\374\367\364\260\374\376\266\323\357Q\001\025\265\377\003\376\207\377\000\307\274t\305";
+    PyObject *data = __Pyx_DecompressString(cstring, 2842, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (5180 bytes) */
-const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsCflux_corrected_transport.pyxDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.AA1A1_primA2A2_primASCIIAT1AT2Cflux_corrected_transportDTYPEEllipsisFHFLKLNP__Pyx_PyDict_NextRefQ1_minusQ1_plusQ2_minusQ2_plusSequenceTT_invT_matView.MemoryViewZZ_Labcadvection_matrixadvection_num_npallocate_bufferalpha_limiter1alpha_limiter2antidiffusive_matrixarrayasyncio.coroutinesbasec__class____class_getitem__cline_in_tracebackcountd__dict__doubledrdtdtypedtype_is_objectencodeenumerateerrorflagsflux_corrected_transportformatfortran__func____getstate__iid__import__indexindexes_is_coroutineitemsitemsizejklatticelimit_fluxeslimited_flux_Zlimited_flux_tau__main__matrices_high_ordermaxima_matrixmaxima_num_npmemviewmode__module__name__name__ndimneighbours__new__npnumpyobjpackp""hiphi_Lpopprelimiting__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__r__reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstructtautau_L__test__trans_antidiffusive_matrixuunpackupdatevvaluesx\200\001\360\016\000\005\006\200Q\200b\210\001\210\025\210a\330\004\005\200Q\200b\210\001\210\025\210a\330\004\005\200Q\200b\210\001\210\025\210a\210s\220#\220^\2402\240Q\240c\250\022\2502\250Q\250c\260\021\330\025#\2402\240Q\240c\250\022\2502\250Q\250c\260\021\330\025\027\220q\230\002\230!\2303\230b\240\002\240!\2403\240a\330\025\027\220q\230\002\230!\2303\230b\240\002\240!\2401\340\004\010\210\005\210U\220!\2203\220c\230\021\230!\330\010\t\210\021\210\"\210A\210U\220!\2203\220c\230\036\240r\250\021\250#\250R\250r\260\021\260\"\260B\260c\270\021\330\031'\240r\250\022\2502\250Q\250c\260\022\2602\260Q\260c\270\021\330\031\033\2301\230B\230a\230s\240\"\240B\240a\240r\250\022\2503\250a\330\031\033\2301\230B\230b\240\002\240!\2403\240b\250\002\250!\2501\330\010\t\210\021\210\"\210A\210U\220!\330\010\t\210\021\210\"\210A\210U\220!\2203\220c\230\036\240r\250\021\250#\250R\250r\260\021\260\"\260B\260c\270\021\330\031'\240r\250\022\2502\250Q\250c\260\022\2602\260Q\260c\270\021\330\030\032\230!\2302\230Q\230c\240\022\2402\240Q\240b\250\002\250#\250Q\330\030\032\230!\2302\230R\230r\240\021\240#\240R\240r\250\021\250!\330\004\005\200Q\200c\210\021\210\"\210A\210V\2201\220C\220s\230.\250\003\2501\250B\250a\250s\260\"\260B\260a\260t\2702\270S\300\001\330\030&\240d\250\"\250B\250a\250s\260\"\260B\260a\260s\270!\2703\270a\330\026\030\230\001\230\023\230A\230R\230q\240\003\2402\240R\240q\250\004\250B\250c\260\021\330\026\030\230\001\230\024\230R\230r\240\021\240#\240R\240r\250\021\250#\250Q\250a\330\004\005\200Q\200c\210\021\210\"\210A\210U\220!\330\004\005\200Q\200c\210\021\210\"\210A\210U\220!\200\001\360&\000\005\016\210Q\210i\220y\240\001\330\004\r\210Q\210i\220y\240\001\360\034\000\005""\t\210\005\210U\220!\2203\220d\230\"\230A\330\010\013\2102\210S\220\001\330\014\026\220a\220s\230!\330\014\031\230\021\230#\230Q\330\010\013\2102\210S\220\001\330\014\026\220a\220s\230!\330\014\031\230\021\230#\230S\240\001\330\r\017\210s\220!\330\014\026\220b\230\003\2301\330\014\031\230\022\2303\230a\330\r\017\210s\220\"\220B\220a\330\014\026\220b\230\003\2301\330\014\031\230\022\2304\230s\240!\340\014\026\220b\230\003\2303\230a\330\014\031\230\022\2304\230s\240#\240S\250\001\360\n\000\t\r\210E\220\021\330\014\024\220A\220U\230%\230q\240\002\240\"\240C\240r\250\021\250!\2502\250R\250r\260\022\2601\330\014\023\2201\220E\230\023\230A\230R\230r\240\023\240B\240a\240q\250\002\250\"\250B\250b\260\001\330\014\022\220!\2205\230\003\2301\230B\230b\240\003\2402\240Q\240a\240r\250\022\2502\250R\250q\330\014\021\220\021\220%\220q\230\001\230\022\2302\230S\240\003\2401\240A\240R\240r\250\022\2502\250Q\360\n\000\t\023\220#\220R\220}\240A\240Y\250j\270\003\2701\270A\270T\300\024\300T\310\022\3101\310A\310R\310r\320QR\340\010\023\2203\220b\230\016\240a\240y\260\n\270#\270Q\270a\270t\3004\300t\3102\310Q\310a\310r\320QS\320ST\340\010\022\220#\220R\220}\240A\240W\250H\260C\260q\270\001\270\024\270T\300\024\300R\300q\310\001\310\022\3102\310Q\340\010\023\2203\220b\230\016\240a\240w\250h\260c\270\021\270!\2704\270t\3004\300r\310\021\310!\3102\310R\310q\340\010\017\210q\220\005\220X\230Q\230i\240w\250a\250q\330\010\020\220\001\220\025\220h\230a\230z\250\030\260\021\260!\330\010\017\210q\220\005\220X\230Q\230i\240w\250a\250q\330\010\020\220\001\220\025\220h\230a\230z\250\030\260\021\260!\360\034\000\005\t\210\005\210U\220!\2203\220d\230\"\230A\330\010\013\2102\210S\220\001\330\014\026\220a\220s\230!\330\r\017\210s\220!\330\014\026\220b\230\003\2301\340\014\026\220b\230\003\2303\230a\330\010\014\210E\220\021\360\010\000\r\020\210w\220a\220r\230\021\230#\230S\240\001\330\020\036\230a\230r\240\021\240%\240t\2501\250G\2601\260D\270\010\300\001\300\022\3002\300Q\340\020\036\230a\230r\240""\021\240%\240t\2501\250H\260A\260T\270\027\300\001\300\022\3002\300Q\330\014\017\210w\220a\220r\230\021\230#\230S\240\001\330\020\036\230a\230r\240\021\240%\240t\2501\250G\2601\260D\270\010\300\001\300\022\3002\300Q\340\020\036\230a\230r\240\021\240%\240t\2501\250H\260A\260T\270\027\300\001\300\022\3002\300Q\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230R\230u\240A\330\014\032\230!\2302\230Q\230e\2401\330\014\032\230!\2302\230R\230u\240A\330\014\034\230A\230R\230q\240\005\240W\250A\250R\250q\260\003\2602\260^\3001\300B\300a\300q\330\014\032\230!\2302\230Q\230e\2407\250!\2502\250Q\250c\260\022\260>\300\021\300\"\300A\300Q\200\001\360\006\000\005\010\200q\210\001\210\022\2101\210C\210s\220!\2201\220C\220r\230\021\230!\2304\230r\240\021\330\010\t\210\021\210\"\210A\210U\220!\340\004\010\210\005\210U\220!\2203\220c\230\021\230!\330\010\013\2101\210A\210R\210r\220\023\220C\220q\230\001\230\023\230B\230a\230q\240\002\240\"\240D\250\002\250!\330\014\r\210Q\210b\220\002\220%\220q\330\010\013\2101\210A\210R\210q\220\003\2203\220a\220q\230\003\2302\230Q\230a\230r\240\022\2404\240r\250\021\330\014\r\210Q\210b\220\001\220\025\220a\330\004\007\200q\210\001\210\023\210A\210R\210r\220\023\220C\220q\230\001\230\023\230A\230S\240\002\240!\2401\240C\240q\250\004\250B\250a\330\010\t\210\021\210#\210Q\210b\220\002\220%\220q\200\001\360\030\000\005\032\230\032\240<\250q\260\002\260\"\260A\330\004\031\230\032\240<\250q\260\002\260\"\260A\330\004\023\2201\220C\220q\230\002\230!\2304\230q\240\001\240\022\2401\240D\250\003\2501\250B\250a\250t\2601\260C\260q\270\003\2701\270A\330\004\016\210a\210s\220#\220Q\220b\230\001\230\024\230S\240\007\240q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\330\004\007\200q\210\002\210!\2105\220\005""\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\330\004\023\2201\220C\220q\230\002\230!\2304\230q\240\001\240\022\2401\240D\250\003\2501\250B\250a\250t\2601\260C\260q\270\003\2701\270A\330\004\016\210a\210s\220#\220Q\220b\230\001\230\024\230S\240\007\240q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\360\006\000\005\t\210\005\210U\220!\2203\220c\230\021\230!\330\010\014\210E\220\022\2203\220c\230\021\330\014\033\2301\230C\230q\240\002\240!\2404\240q\250\001\250\022\2501\250D\260\003\2601\260B\260a\260t\2701\270C\270q\300\003\3001\300A\330\014\026\220a\220s\230#\230Q\230b\240\001\240\024\240S\250\007\250q\330\014\017\210q\220\002\220!\2205\230\005\230Q\230c\240\022\2402\240Q\240b\250\001\250\023\250B\250e\2601\260C\260r\270\022\2701\270B\270a\270q\330\014\017\210q\220\002\220!\2205\230\005\230Q\230c\240\022\2402\240Q\240b\250\001\250\023\250B\250e\2601\260C\260r\270\022\2701\270B\270a\270q\330\004\023\2201\220C\220q\230\001\230\021\230\"\230A\230T\240\021\240!\2401\240A\240R\240q\250\004\250C\250q\260\001\260\021\260\"\260A\260T\270\021\270#\270Q\270c\300\021\300!\330\004\016\210a\210s\220#\220Q\220a\220q\230\002\230!\2304\230s\240'\250\021\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\023\2201\220C\220q\230\001\230\021\230\"\230A\230T\240\021\240!\2401\240A\240R\240q\250\004\250C\250q\260\001\260\021\260\"\260A\260T\270\021\270#\270Q\270c\300""\021\300!\330\004\016\210a\210s\220#\220Q\220a\220q\230\002\230!\2304\230s\240'\250\021\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\340\004\016\210a\210q\330\004\016\210a\210qvoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_modvoid (double, double, double, double *, double *)\000T_matricesO";
+    #else /* compression: none (6070 bytes) */
+const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsCflux_corrected_transport.pyxDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.AA1A1_primA2A2_primASCIIAT1AT2Cflux_corrected_transportDTYPEEllipsisFHFLFZFtauGZGtauKLNP__Pyx_PyDict_NextRefQ1_minusQ1_plusQ2_minusQ2_plusSequenceTT_invT_matView.MemoryViewZZ_LZ_old_Z_old_bufZ_prim_Z_prim_bufabcadvection_matrixadvection_num_npallocate_bufferalpha_limiter1alpha_limiter2antidiffusive_flux_Zantidiffusive_flux_tauantidiffusive_matrixapply_fluxesapply_sourcesarrayasyncio.coroutinesbadbaseccheck__class____class_getitem__cline_in_tracebackcountd__dict__doubledrdtdtypedtype_is_objectencodeenumerateerrorflagsflux_corrected_transportformatfortran__func____getstate__iid__import__index_is_coroutineitemsitemsizejj_startj_stopkk_startk_stoplatticelimit_fluxeslimited_flux_Z""limited_flux_tau__main__massmatrices_high_ordermaxima_matrixmaxima_num_npmemviewmode__module__n_threadsname__name__ndim__new__npnumpyobjpackphiphi_Lpopprecisionprelimiting__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__rr_num_np__reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstructtautau_Ltau_old_tau_old_buftau_prim_tau_prim_buf__test__tidtrans_antidiffusive_matrixuunpackupdatevvaluesx\200\001\360\010\000\n\013\330\010\013\2101\210A\210S\220\003\2203\220a\220q\230\003\2302\230Q\230a\230t\2402\240Q\330\014\r\210Q\210c\220\025\220a\330\014\027\220q\230\003\2304\230r\240\021\330\014\017\210q\220\001\220\024\220S\230\003\2301\230A\230S\240\002\240!\2401\240B\240b\250\004\250B\250a\330\020\021\220\021\220$\220e\2301\330\014\017\210q\220\001\220\023\220C\220s\230!\2301\230C\230r\240\021\240!\2402\240R\240t\2502\250Q\330\020\021\220\021\220#\220U\230!\330\010\013\2101\210A\210S\220\001\220\024\220S\230\003\2301\230A\230S\240\001\240\023\240B\240a\240q\250\003\2501\250D\260\002\260!\330\014\r\210Q\210c\220\021\220$\220e\2301\200\001\360\024\000\t\024\2201\220A\330\010\013\2101\210F\220#\220R\220t\2301\230C\230r\240\024\240Q\240a\330\010\t\210\021\210&\220\003\2202\220R\220q\230\003\2302\230T\240\021\240!\200\001\360\024\000\005\033\230!\340\010\023\2201\220D\230\002\230!\330\010\014\210E\220\025\220b\230\003\2301\330\014\017\210t\2201\320\024*\250!\2503\250c\260\022\2604\260q\270\004\270B\270j\310\002\310$\310a\310s\320RS\320ST\330\020\024\220D\230\001\320\031)\250\021\250#\250S\260\002\3202H\310\001\310\023\310A\330\020\023\2202\220R\220q\330\024\033\2301\330\014\017\210t\2201\320\024(\250\001\250\023\250C\250r\260\024\260Q\260d\270\"\270J\300b\310\004\310A\310Q\310a\310q\330\020\024\220D\230\001\230\036\240q\250\003\2503\250b\3200D\300A\300S\310\001\330\020\023\2202\220R\220q\330\024\033\2301\330\004\013\2104\210s\220!\200\001\360&\000\005\016\210Q\210i\220y\240\001""\330\004\r\210Q\210i\220y\240\001\360\n\000\005\032\320\031,\250A\360\016\000\005\"\240\032\2506\260\021\260*\270B\270b\300\002\300!\330\004!\240\032\2506\260\021\260*\270B\270b\300\002\300!\330\004!\240\032\2506\260\021\260*\270B\270b\300\002\300!\330\004!\240\032\2506\260\021\260*\270B\270b\300\002\300!\360 \000\n\013\340\014\027\220q\230\003\2304\230r\240\021\330\014\037\230q\330\014\027\220~\240R\240t\2502\250R\250r\260\021\330\014\027\220~\240R\240t\2502\250R\250r\260\021\330\014\027\220~\240R\240t\2502\250R\250r\260\021\330\014\027\220~\240R\240t\2502\250R\250r\260\021\340\014\017\210r\220\023\220A\340\020\032\230!\330\020\031\230\021\340\020\032\230!\330\020\031\230\021\330\014\017\210r\220\023\220A\340\020\032\230!\330\020\031\230\021\340\020\032\230!\330\020\031\230\021\330\021\023\2203\220a\340\020\033\2301\330\020\031\230\021\340\020\033\2301\330\020\031\230\021\330\021\023\2203\220d\230\"\230A\340\020\033\2301\330\020\031\230\021\340\020\033\2301\330\020\031\230\021\360\006\000\021\034\2301\330\020\031\230\021\340\020\033\2301\330\020\031\230\021\360\014\000\r\021\220\005\220U\230!\2309\240A\330\020\030\230\001\230\025\230e\2401\240B\240b\250\003\2502\250U\260!\2602\260R\260r\270\022\2701\330\020\027\220q\230\005\230S\240\001\240\022\2402\240S\250\002\250%\250q\260\002\260\"\260B\260b\270\001\330\020\026\220a\220u\230C\230q\240\002\240\"\240C\240r\250\025\250a\250r\260\022\2602\260R\260q\330\020\025\220Q\220e\2301\230A\230R\230r\240\023\240C\240u\250A\250R\250r\260\022\2602\260Q\360\n\000\r\027\220c\230\022\230=\250\001\250\031\260*\270C\270q\300\001\300\024\300T\310\024\310R\310u\320TU\320UW\320WY\320YZ\340\014\027\220s\230\"\230N\250!\2509\260J\270c\300\021\300!\3004\300t\3104\310r\320QV\320VW\320WY\320Y[\320[\\\340\014\026\220c\230\022\230=\250\001\250\027\260\010\270\003\2701\270A\270T\300\024\300T\310\022\3105\320PQ\320QS\320SU\320UV\340\014\027\220s\230\"\230N\250!\2507\260(\270#\270Q\270a\270t\3004\300t\3102\310U\320RS\320SU\320UW\320WX\340\014""\023\2201\220E\230\030\240\021\240)\2507\260!\2601\330\014\024\220A\220U\230(\240!\240:\250X\260Q\260a\330\014\023\2201\220E\230\030\240\021\240)\2507\260!\2601\330\014\024\220A\220U\230(\240!\240:\250X\260Q\260a\360\036\000\t\027\220a\220s\230%\230q\330\010\026\220a\220s\230%\230q\330\010\026\220a\220s\230%\230q\330\010\026\220a\220s\230%\230q\330\010\026\220a\220u\230E\240\021\330\010\026\220a\220v\230U\240!\330\010\026\220a\220u\230E\240\021\330\010\026\220a\220v\230U\240!\340\014\027\220q\230\003\2304\230r\240\021\330\014\017\210r\220\023\220A\340\020\032\230!\330\020\031\230\021\330\021\023\2203\220a\340\020\033\2301\330\020\031\230\021\360\006\000\021\034\2301\330\020\031\230\021\340\014\020\220\005\220U\230!\2309\240A\360\010\000\021\024\2207\230!\2303\230c\240\023\240A\330\024\"\240!\2403\240e\2504\250q\260\007\260q\270\004\270H\300A\300R\300r\310\021\340\024\"\240!\2403\240e\2504\250q\260\010\270\001\270\024\270W\300A\300R\300r\310\021\330\020\023\2207\230!\2303\230c\240\023\240A\330\024\"\240!\2403\240e\2504\250q\260\007\260q\270\004\270H\300A\300R\300r\310\021\340\024\"\240!\2403\240e\2504\250q\260\010\270\001\270\024\270W\300A\300R\300r\310\021\330\020 \240\001\240\023\240E\250\027\260\001\260\023\260C\260r\270\036\300q\310\003\3101\330\020\036\230a\230s\240%\240w\250a\250s\260#\260R\260~\300Q\300c\310\021\330\020\027\220q\230\003\2306\320!1\260\021\260#\260Q\330\020\027\220q\230\003\2306\240\036\250q\260\003\2601\330\004\010\210\001\210\021\330\004\010\210\001\210\021\330\004\010\210\001\210\021\330\004\010\210\001\210\021\200\001\360\020\000\n\013\330\010\t\210\021\210#\210U\220!\330\010\t\210\021\210#\210U\220!\330\010\t\210\021\210#\210U\220!\2203\220c\230\035\240a\240s\250#\250R\250r\260\021\260#\260Q\330\031&\240a\240s\250#\250R\250r\260\021\260#\260Q\330\031\033\2301\230C\230s\240\"\240B\240a\240s\250!\330\031\033\2301\230C\230s\240\"\240B\240a\240q\330\014\027\220q\230\003\2304\230r\240\021\330\014\r\210Q\210c\220\025\220a\220s\230#\230]\250!""\2503\250c\260\022\2602\260Q\260b\270\002\270#\270Q\330\035*\250!\2502\250R\250s\260#\260R\260r\270\021\270#\270Q\330\035\037\230q\240\003\2403\240b\250\002\250!\2502\250R\250s\260!\330\035\037\230q\240\002\240\"\240C\240s\250\"\250B\250a\250q\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\220s\230#\230]\250!\2503\250c\260\022\2602\260Q\260b\270\002\270#\270Q\330\035*\250!\2502\250R\250s\260#\260R\260r\270\021\270#\270Q\330\034\036\230a\230s\240#\240R\240r\250\021\250\"\250B\250c\260\021\330\034\036\230a\230r\240\022\2403\240c\250\022\2502\250Q\250a\330\010\t\210\021\210#\210Q\210c\220\026\220q\230\003\2303\230m\2501\250C\250q\260\003\2603\260b\270\002\270!\2704\270r\300\023\300A\330\034)\250\021\250$\250b\260\003\2603\260b\270\002\270!\2703\270a\270s\300!\330\032\034\230A\230S\240\001\240\023\240C\240r\250\022\2501\250D\260\002\260#\260Q\330\032\034\230A\230T\240\022\2403\240c\250\022\2502\250Q\250c\260\021\260!\330\010\t\210\021\210#\210Q\210c\220\025\220a\330\010\t\210\021\210#\210Q\210c\220\025\220a\200\001\360\030\000\005\032\230\032\240<\250q\260\002\260\"\260A\330\004\031\230\032\240<\250q\260\002\260\"\260A\330\004\023\2201\220C\220q\230\002\230!\2304\230q\240\001\240\022\2401\240D\250\003\2501\250B\250a\250t\2601\260C\260q\270\003\2701\270A\330\004\016\210a\210s\220#\220Q\220b\230\001\230\024\230S\240\007\240q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\330\004\023\2201\220C\220q\230\002\230!\2304\230q\240\001\240\022\2401\240D\250\003\2501\250B\250a\250t\2601\260C\260q\270\003\2701\270A\330\004\016\210a\210s\220#\220Q\220b\230\001\230\024\230S\240\007\240q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a""\260q\330\004\007\200q\210\002\210!\2105\220\005\220Q\220c\230\022\2302\230Q\230b\240\001\240\023\240B\240e\2501\250C\250r\260\022\2601\260B\260a\260q\360\006\000\005\t\210\005\210U\220!\2203\220c\230\021\230!\330\010\014\210E\220\022\2203\220c\230\021\330\014\033\2301\230C\230q\240\002\240!\2404\240q\250\001\250\022\2501\250D\260\003\2601\260B\260a\260t\2701\270C\270q\300\003\3001\300A\330\014\026\220a\220s\230#\230Q\230b\240\001\240\024\240S\250\007\250q\330\014\017\210q\220\002\220!\2205\230\005\230Q\230c\240\022\2402\240Q\240b\250\001\250\023\250B\250e\2601\260C\260r\270\022\2701\270B\270a\270q\330\014\017\210q\220\002\220!\2205\230\005\230Q\230c\240\022\2402\240Q\240b\250\001\250\023\250B\250e\2601\260C\260r\270\022\2701\270B\270a\270q\330\004\023\2201\220C\220q\230\001\230\021\230\"\230A\230T\240\021\240!\2401\240A\240R\240q\250\004\250C\250q\260\001\260\021\260\"\260A\260T\270\021\270#\270Q\270c\300\021\300!\330\004\016\210a\210s\220#\220Q\220a\220q\230\002\230!\2304\230s\240'\250\021\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\023\2201\220C\220q\230\001\230\021\230\"\230A\230T\240\021\240!\2401\240A\240R\240q\250\004\250C\250q\260\001\260\021\260\"\260A\260T\270\021\270#\270Q\270c\300\021\300!\330\004\016\210a\210s\220#\220Q\220a\220q\230\002\230!\2304\230s\240'\250\021\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270\"\270A\270Q\330\004\007\200q\210\001\210\021\210\"\210A\210U\220%\220q\230\003\2302\230R\230q\240\001\240\021\240\"\240A\240S\250\002\250%\250q\260\003\2602\260R\260q\270\001\270\021\270""\"\270A\270Q\340\004\016\210a\210q\330\004\016\210a\210q\200\001\360\022\000\005\010\200q\210\007\210t\2201\220C\220s\230\"\230D\240\001\240\023\240D\250\002\250$\250a\250q\330\004\005\200Q\200g\210R\210q\220\003\2203\220b\230\002\230!\2303\230d\240\"\240D\250\001\250\021\330\010\023\2201\220C\220t\2302\230Q\330\010\013\2101\210G\2204\220q\230\004\230C\230r\240\024\240Q\240c\250\023\250B\250d\260!\2603\260d\270\"\270D\300\001\300\021\330\010\t\210\021\210'\220\022\2201\220D\230\003\2302\230R\230q\240\003\2403\240b\250\002\250!\2503\250d\260\"\260D\270\001\270\021\330\004\007\200q\210\004\210B\210g\220T\230\021\230\"\230B\230d\240#\240R\240t\2501\250B\250b\260\003\2604\260r\270\024\270Q\270b\300\002\300!\330\004\005\200Q\200d\210\"\210G\2202\220Q\220b\230\002\230$\230c\240\022\2402\240Q\240b\250\002\250#\250T\260\022\2604\260q\270\002\270\"\270Avoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_modvoid (double, double, double, double *, double *)\000T_matricesO";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 172; i++) {
+    for (int i = 0; i < 197; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
       if (likely(string) && i >= 48) PyUnicode_InternInPlace(&string);
@@ -28632,7 +30035,7 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 172; i < 179; i++) {
+    for (int i = 197; i < 207; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -28643,15 +30046,15 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 179; i++) {
+    for (Py_ssize_t i = 0; i < 207; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 172;
-      for (Py_ssize_t i=0; i<7; ++i) {
+      PyObject **table = stringtab + 197;
+      for (Py_ssize_t i=0; i<10; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
         #else
@@ -28662,26 +30065,18 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
     #endif
   }
   {
-    PyObject **numbertab = __pyx_mstate->__pyx_number_tab;
-    double const c_constants[] = {0.,1.};
-    for (int i = 0; i < 2; i++) {
-      numbertab[i] = PyFloat_FromDouble(c_constants[i]);
-      if (unlikely(!numbertab[i])) __PYX_ERR(0, 1, __pyx_L1_error)
-    }
-  }
-  {
-    PyObject **numbertab = __pyx_mstate->__pyx_number_tab + 2;
-    int8_t const cint_constants_1[] = {0,-1,1,-2,2};
+    PyObject **numbertab = __pyx_mstate->__pyx_number_tab + 0;
+    int8_t const cint_constants_1[] = {0,-1,1,2};
     int32_t const cint_constants_4[] = {136983863L};
-    for (int i = 0; i < 6; i++) {
-      numbertab[i] = PyLong_FromLong((i < 5 ? cint_constants_1[i - 0] : cint_constants_4[i - 5]));
+    for (int i = 0; i < 5; i++) {
+      numbertab[i] = PyLong_FromLong((i < 4 ? cint_constants_1[i - 0] : cint_constants_4[i - 4]));
       if (unlikely(!numbertab[i])) __PYX_ERR(0, 1, __pyx_L1_error)
     }
   }
   #if CYTHON_IMMORTAL_CONSTANTS
   {
     PyObject **table = __pyx_mstate->__pyx_number_tab;
-    for (Py_ssize_t i=0; i<8; ++i) {
+    for (Py_ssize_t i=0; i<5; ++i) {
       #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
       Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
       #else
@@ -28699,9 +30094,9 @@ typedef struct {
     unsigned int argcount : 4;
     unsigned int num_posonly_args : 1;
     unsigned int num_kwonly_args : 1;
-    unsigned int nlocals : 5;
+    unsigned int nlocals : 6;
     unsigned int flags : 10;
-    unsigned int first_line : 8;
+    unsigned int first_line : 10;
 } __Pyx_PyCode_New_function_description;
 /* NewCodeObj.proto */
 static PyObject* __Pyx_PyCode_New(
@@ -28718,24 +30113,39 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {5, 0, 0, 6, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 64};
+    const __Pyx_PyCode_New_function_description descr = {5, 0, 0, 6, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 70};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_KL, __pyx_mstate->__pyx_n_u_FH, __pyx_mstate->__pyx_n_u_FL, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_A, __pyx_mstate->__pyx_n_u_j};
-    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_antidiffusive_matrix, __pyx_mstate->__pyx_kp_b_iso88591_Qb_a_Qb_a_Qb_as_2Qc_2Qc_2Qc_2Qc, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_antidiffusive_matrix, __pyx_mstate->__pyx_kp_b_iso88591_U_U_U_3c_as_Rr_Q_as_Rr_Q_1Cs_Ba, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 95};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 3, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 102};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_A, __pyx_mstate->__pyx_n_u_u, __pyx_mstate->__pyx_n_u_j};
-    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_prelimiting, __pyx_mstate->__pyx_kp_b_iso88591_q_1Cs_1Cr_4r_AU_U_3c_1ARr_Cq_Ba, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_prelimiting, __pyx_mstate->__pyx_kp_b_iso88591_1AS_3aq_2Qat2Q_Qc_a_q_4r_q_S_1A, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {7, 0, 0, 14, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 109};
+    const __Pyx_PyCode_New_function_description descr = {7, 0, 0, 14, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 117};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_A1, __pyx_mstate->__pyx_n_u_A2, __pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_phi, __pyx_mstate->__pyx_n_u_AT1, __pyx_mstate->__pyx_n_u_AT2, __pyx_mstate->__pyx_n_u_T, __pyx_mstate->__pyx_n_u_P, __pyx_mstate->__pyx_n_u_v, __pyx_mstate->__pyx_n_u_T_mat, __pyx_mstate->__pyx_n_u_T_inv, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_j};
     __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_trans_antidiffusive_matrix, __pyx_mstate->__pyx_kp_b_iso88591_q_A_q_A_1Cq_4q_1D_1Bat1Cq_1A_as, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {15, 0, 0, 26, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 188};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_A1_prim, __pyx_mstate->__pyx_n_u_A2_prim, __pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_phi, __pyx_mstate->__pyx_n_u_v, __pyx_mstate->__pyx_n_u_tau_L, __pyx_mstate->__pyx_n_u_Z_L, __pyx_mstate->__pyx_n_u_phi_L, __pyx_mstate->__pyx_n_u_alpha_limiter1, __pyx_mstate->__pyx_n_u_alpha_limiter2, __pyx_mstate->__pyx_n_u_limited_flux_tau, __pyx_mstate->__pyx_n_u_limited_flux_Z, __pyx_mstate->__pyx_n_u_dr, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_j, __pyx_mstate->__pyx_n_u_k, __pyx_mstate->__pyx_n_u_T, __pyx_mstate->__pyx_n_u_P, __pyx_mstate->__pyx_n_u_Q1_plus, __pyx_mstate->__pyx_n_u_Q1_minus, __pyx_mstate->__pyx_n_u_Q2_plus, __pyx_mstate->__pyx_n_u_Q2_minus, __pyx_mstate->__pyx_n_u_indexes, __pyx_mstate->__pyx_n_u_neighbours};
-    __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_limit_fluxes, __pyx_mstate->__pyx_kp_b_iso88591_Qiy_Qiy_U_3d_A_2S_as_Q_2S_as_S, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {15, 0, 0, 38, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 196};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_A1_prim, __pyx_mstate->__pyx_n_u_A2_prim, __pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_phi, __pyx_mstate->__pyx_n_u_v, __pyx_mstate->__pyx_n_u_tau_L, __pyx_mstate->__pyx_n_u_Z_L, __pyx_mstate->__pyx_n_u_phi_L, __pyx_mstate->__pyx_n_u_alpha_limiter1, __pyx_mstate->__pyx_n_u_alpha_limiter2, __pyx_mstate->__pyx_n_u_limited_flux_tau, __pyx_mstate->__pyx_n_u_limited_flux_Z, __pyx_mstate->__pyx_n_u_dr, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_n_threads, __pyx_mstate->__pyx_n_u_tid, __pyx_mstate->__pyx_n_u_tau_prim, __pyx_mstate->__pyx_n_u_tau_old, __pyx_mstate->__pyx_n_u_Z_prim, __pyx_mstate->__pyx_n_u_Z_old, __pyx_mstate->__pyx_n_u_tau_prim_buf, __pyx_mstate->__pyx_n_u_tau_old_buf, __pyx_mstate->__pyx_n_u_Z_prim_buf, __pyx_mstate->__pyx_n_u_Z_old_buf, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_j, __pyx_mstate->__pyx_n_u_k, __pyx_mstate->__pyx_n_u_j_start, __pyx_mstate->__pyx_n_u_j_stop, __pyx_mstate->__pyx_n_u_k_start, __pyx_mstate->__pyx_n_u_k_stop, __pyx_mstate->__pyx_n_u_T, __pyx_mstate->__pyx_n_u_P, __pyx_mstate->__pyx_n_u_Q1_plus, __pyx_mstate->__pyx_n_u_Q1_minus, __pyx_mstate->__pyx_n_u_Q2_plus, __pyx_mstate->__pyx_n_u_Q2_minus};
+    __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_limit_fluxes, __pyx_mstate->__pyx_kp_b_iso88591_Qiy_Qiy_A_6_Bb_6_Bb_6_Bb_6_Bb_q, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {6, 0, 0, 7, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 538};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_Gtau, __pyx_mstate->__pyx_n_u_GZ, __pyx_mstate->__pyx_n_u_mass, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_i};
+    __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_apply_sources, __pyx_mstate->__pyx_kp_b_iso88591_1A_1F_Rt1Cr_Qa_2Rq_2T, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {5, 0, 0, 6, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 552};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_Ftau, __pyx_mstate->__pyx_n_u_FZ, __pyx_mstate->__pyx_n_u_mass, __pyx_mstate->__pyx_n_u_i};
+    __pyx_mstate_global->__pyx_codeobj_tab[5] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_apply_fluxes, __pyx_mstate->__pyx_kp_b_iso88591_q_t1Cs_D_D_aq_QgRq_3b_3d_D_1Ct2, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[5])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {8, 0, 0, 12, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 570};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_tau, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_antidiffusive_flux_tau, __pyx_mstate->__pyx_n_u_antidiffusive_flux_Z, __pyx_mstate->__pyx_n_u_limited_flux_tau, __pyx_mstate->__pyx_n_u_limited_flux_Z, __pyx_mstate->__pyx_n_u_mass, __pyx_mstate->__pyx_n_u_precision, __pyx_mstate->__pyx_n_u_bad, __pyx_mstate->__pyx_n_u_r, __pyx_mstate->__pyx_n_u_k, __pyx_mstate->__pyx_n_u_i};
+    __pyx_mstate_global->__pyx_codeobj_tab[6] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_Cflux_corrected_transport_pyx, __pyx_mstate->__pyx_n_u_check, __pyx_mstate->__pyx_kp_b_iso88591_1D_E_b_1_t1_3c_4q_Bj_asRSST_D_S, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[6])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -32142,6 +33552,13 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
     return -1;
   }
   
+/* RaiseUnboundLocalErrorNogil */
+  static void __Pyx_RaiseUnboundLocalErrorNogil(const char *varname) {
+      PyGILState_STATE gilstate = PyGILState_Ensure();
+      __Pyx_RaiseUnboundLocalError(varname);
+      PyGILState_Release(gilstate);
+  }
+  
 /* PyLongBinop */
   #if !CYTHON_COMPILING_IN_PYPY
   static PyObject* __Pyx_Fallback___Pyx_PyLong_SubtractObjC(PyObject *op1, PyObject *op2, int inplace) {
@@ -32240,6 +33657,61 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
       return __Pyx_Fallback___Pyx_PyLong_SubtractObjC(op1, op2, inplace);
   }
   #endif
+  
+/* ReleaseUnknownGil */
+  static __Pyx_UnknownThreadState __Pyx_SaveUnknownThread(void) {
+  #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+      if (__Pyx_get_runtime_version() >= 0x030d0000) {
+          PyThreadState *ts = PyThreadState_Swap(NULL);
+          __Pyx_UnknownThreadState out = { ts, PyGILState_UNLOCKED  };
+          return out;
+      } else {
+          PyGILState_STATE gil_state = PyGILState_Ensure();
+          PyThreadState *ts = PyEval_SaveThread();
+          __Pyx_UnknownThreadState out = { ts, gil_state };
+          return out;
+      }
+  #elif __PYX_LIMITED_VERSION_HEX >= 0x030d0000
+      return PyThreadState_Swap(NULL);
+  #else
+    #if CYTHON_COMPILING_IN_PYPY || PY_VERSION_HEX < 0x030C0000
+      if (PyGILState_Check())
+    #else
+      if (_PyThreadState_UncheckedGet())  // UncheckedGet is a reliable check for the GIL from 3.12 upwards
+    #endif
+      {
+        return PyEval_SaveThread();
+      }
+      return NULL; // Nothing to release - we don't have the GIL
+  #endif
+  }
+  static void __Pyx_RestoreUnknownThread(__Pyx_UnknownThreadState state) {
+  #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+      if (!state.ts) return;
+      PyEval_RestoreThread(state.ts);
+      if (__Pyx_get_runtime_version() < 0x030d0000) {
+          PyGILState_Release(state.gil_state);
+      }
+  #else
+      if (state) {
+          PyEval_RestoreThread(state);
+      }
+  #endif
+  }
+  static CYTHON_INLINE int __Pyx_UnknownThreadStateDefinitelyHadGil(__Pyx_UnknownThreadState state) {
+    #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+    return ((state.ts != NULL) && (__Pyx_get_runtime_version() >= 0x030d0000));
+    #else
+    return state != NULL;
+    #endif
+  }
+  static CYTHON_INLINE int __Pyx_UnknownThreadStateMayHaveHadGil(__Pyx_UnknownThreadState state) {
+    #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030d0000
+    return state.ts != NULL;
+    #else
+    return state != NULL;
+    #endif
+  }
   
 /* AllocateExtensionType */
   static PyObject *__Pyx_AllocateExtensionType(PyTypeObject *t, int is_final) {
@@ -35069,28 +36541,6 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
       return retval;
   }
   
-/* CIntFromPyVerify */
-  #define __PYX_VERIFY_RETURN_INT(target_type, func_type, func_value)\
-      __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 0)
-  #define __PYX_VERIFY_RETURN_INT_EXC(target_type, func_type, func_value)\
-      __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 1)
-  #define __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, exc)\
-      {\
-          func_type value = func_value;\
-          if (sizeof(target_type) < sizeof(func_type)) {\
-              if (unlikely(value != (func_type) (target_type) value)) {\
-                  func_type zero = 0;\
-                  if (exc && unlikely(value == (func_type)-1 && PyErr_Occurred()))\
-                      return (target_type) -1;\
-                  if (is_unsigned && unlikely(value < zero))\
-                      goto raise_neg_overflow;\
-                  else\
-                      goto raise_overflow;\
-              }\
-          }\
-          return (target_type) value;\
-      }
-  
 /* TypeInfoCompare (used by MemviewSliceValidateAndInit) */
   static int
   __pyx_typeinfo_cmp(const __Pyx_TypeInfo *a, const __Pyx_TypeInfo *b)
@@ -35315,17 +36765,17 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
   }
   
 /* ObjectToMemviewSlice */
-  static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(PyObject *obj, int writable_flag) {
+  static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_dc_double(PyObject *obj, int writable_flag) {
       __Pyx_memviewslice result = __Pyx_MEMSLICE_INIT;
       __Pyx_BufFmt_StackElem stack[1];
-      int axes_specs[] = { (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_FOLLOW), (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_CONTIG) };
+      int axes_specs[] = { (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_CONTIG) };
       int retcode;
       if (obj == Py_None) {
           result.memview = (struct __pyx_memoryview_obj *) Py_None;
           return result;
       }
       retcode = __Pyx_ValidateAndInit_memviewslice(axes_specs, __Pyx_IS_C_CONTIG,
-                                                   (PyBUF_C_CONTIGUOUS | PyBUF_FORMAT) | writable_flag, 2,
+                                                   (PyBUF_C_CONTIGUOUS | PyBUF_FORMAT) | writable_flag, 1,
                                                    &__Pyx_TypeInfo_double, stack,
                                                    &result, obj);
       if (unlikely(retcode == -1))
@@ -35338,17 +36788,17 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
   }
   
 /* ObjectToMemviewSlice */
-  static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_dc_double(PyObject *obj, int writable_flag) {
+  static CYTHON_INLINE __Pyx_memviewslice __Pyx_PyObject_to_MemoryviewSlice_d_dc_double(PyObject *obj, int writable_flag) {
       __Pyx_memviewslice result = __Pyx_MEMSLICE_INIT;
       __Pyx_BufFmt_StackElem stack[1];
-      int axes_specs[] = { (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_CONTIG) };
+      int axes_specs[] = { (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_FOLLOW), (__Pyx_MEMVIEW_DIRECT | __Pyx_MEMVIEW_CONTIG) };
       int retcode;
       if (obj == Py_None) {
           result.memview = (struct __pyx_memoryview_obj *) Py_None;
           return result;
       }
       retcode = __Pyx_ValidateAndInit_memviewslice(axes_specs, __Pyx_IS_C_CONTIG,
-                                                   (PyBUF_C_CONTIGUOUS | PyBUF_FORMAT) | writable_flag, 1,
+                                                   (PyBUF_C_CONTIGUOUS | PyBUF_FORMAT) | writable_flag, 2,
                                                    &__Pyx_TypeInfo_double, stack,
                                                    &result, obj);
       if (unlikely(retcode == -1))
@@ -35382,6 +36832,28 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
       result.data = NULL;
       return result;
   }
+  
+/* CIntFromPyVerify */
+  #define __PYX_VERIFY_RETURN_INT(target_type, func_type, func_value)\
+      __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 0)
+  #define __PYX_VERIFY_RETURN_INT_EXC(target_type, func_type, func_value)\
+      __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 1)
+  #define __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, exc)\
+      {\
+          func_type value = func_value;\
+          if (sizeof(target_type) < sizeof(func_type)) {\
+              if (unlikely(value != (func_type) (target_type) value)) {\
+                  func_type zero = 0;\
+                  if (exc && unlikely(value == (func_type)-1 && PyErr_Occurred()))\
+                      return (target_type) -1;\
+                  if (is_unsigned && unlikely(value < zero))\
+                      goto raise_neg_overflow;\
+                  else\
+                      goto raise_overflow;\
+              }\
+          }\
+          return (target_type) value;\
+      }
   
 /* Declarations */
   #if CYTHON_CCOMPLEX && (1) && (!0 || __cplusplus)
@@ -35764,6 +37236,75 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
       return new_mvs;
   }
   
+/* CIntToPy */
+  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
+  #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+  #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Wconversion"
+  #endif
+      const long neg_one = (long) -1, const_zero = (long) 0;
+  #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+  #pragma GCC diagnostic pop
+  #endif
+      const int is_unsigned = neg_one > const_zero;
+      if (is_unsigned) {
+          if (sizeof(long) < sizeof(long)) {
+              return PyLong_FromLong((long) value);
+          } else if (sizeof(long) <= sizeof(unsigned long)) {
+              return PyLong_FromUnsignedLong((unsigned long) value);
+  #if !CYTHON_COMPILING_IN_PYPY
+          } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
+              return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
+  #endif
+          }
+      } else {
+          if (sizeof(long) <= sizeof(long)) {
+              return PyLong_FromLong((long) value);
+          } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
+              return PyLong_FromLongLong((PY_LONG_LONG) value);
+          }
+      }
+      {
+          unsigned char *bytes = (unsigned char *)&value;
+  #if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
+          if (is_unsigned) {
+              return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
+          } else {
+              return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
+          }
+  #elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
+          int one = 1; int little = (int)*(unsigned char *)&one;
+          return _PyLong_FromByteArray(bytes, sizeof(long),
+                                       little, !is_unsigned);
+  #else
+          int one = 1; int little = (int)*(unsigned char *)&one;
+          PyObject *from_bytes, *result = NULL, *kwds = NULL;
+          PyObject *py_bytes = NULL, *order_str = NULL;
+          from_bytes = PyObject_GetAttrString((PyObject*)&PyLong_Type, "from_bytes");
+          if (!from_bytes) return NULL;
+          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
+          if (!py_bytes) goto limited_bad;
+          order_str = PyUnicode_FromString(little ? "little" : "big");
+          if (!order_str) goto limited_bad;
+          {
+              PyObject *args[3+(CYTHON_VECTORCALL ? 1 : 0)] = { NULL, py_bytes, order_str };
+              if (!is_unsigned) {
+                  kwds = __Pyx_MakeVectorcallBuilderKwds(1);
+                  if (!kwds) goto limited_bad;
+                  if (__Pyx_VectorcallBuilder_AddArgStr("signed", __Pyx_NewRef(Py_True), kwds, args+3, 0) < 0) goto limited_bad;
+              }
+              result = __Pyx_Object_Vectorcall_CallFromBuilder(from_bytes, args+1, 2 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
+          }
+          limited_bad:
+          Py_XDECREF(kwds);
+          Py_XDECREF(order_str);
+          Py_XDECREF(py_bytes);
+          Py_XDECREF(from_bytes);
+          return result;
+  #endif
+      }
+  }
+  
 /* CIntFromPy */
   static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *x) {
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
@@ -36015,75 +37556,6 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
   }
   
 /* CIntToPy */
-  static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
-  #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-  #pragma GCC diagnostic push
-  #pragma GCC diagnostic ignored "-Wconversion"
-  #endif
-      const long neg_one = (long) -1, const_zero = (long) 0;
-  #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-  #pragma GCC diagnostic pop
-  #endif
-      const int is_unsigned = neg_one > const_zero;
-      if (is_unsigned) {
-          if (sizeof(long) < sizeof(long)) {
-              return PyLong_FromLong((long) value);
-          } else if (sizeof(long) <= sizeof(unsigned long)) {
-              return PyLong_FromUnsignedLong((unsigned long) value);
-  #if !CYTHON_COMPILING_IN_PYPY
-          } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
-              return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
-  #endif
-          }
-      } else {
-          if (sizeof(long) <= sizeof(long)) {
-              return PyLong_FromLong((long) value);
-          } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
-              return PyLong_FromLongLong((PY_LONG_LONG) value);
-          }
-      }
-      {
-          unsigned char *bytes = (unsigned char *)&value;
-  #if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
-          if (is_unsigned) {
-              return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
-          } else {
-              return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
-          }
-  #elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
-          int one = 1; int little = (int)*(unsigned char *)&one;
-          return _PyLong_FromByteArray(bytes, sizeof(long),
-                                       little, !is_unsigned);
-  #else
-          int one = 1; int little = (int)*(unsigned char *)&one;
-          PyObject *from_bytes, *result = NULL, *kwds = NULL;
-          PyObject *py_bytes = NULL, *order_str = NULL;
-          from_bytes = PyObject_GetAttrString((PyObject*)&PyLong_Type, "from_bytes");
-          if (!from_bytes) return NULL;
-          py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
-          if (!py_bytes) goto limited_bad;
-          order_str = PyUnicode_FromString(little ? "little" : "big");
-          if (!order_str) goto limited_bad;
-          {
-              PyObject *args[3+(CYTHON_VECTORCALL ? 1 : 0)] = { NULL, py_bytes, order_str };
-              if (!is_unsigned) {
-                  kwds = __Pyx_MakeVectorcallBuilderKwds(1);
-                  if (!kwds) goto limited_bad;
-                  if (__Pyx_VectorcallBuilder_AddArgStr("signed", __Pyx_NewRef(Py_True), kwds, args+3, 0) < 0) goto limited_bad;
-              }
-              result = __Pyx_Object_Vectorcall_CallFromBuilder(from_bytes, args+1, 2 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
-          }
-          limited_bad:
-          Py_XDECREF(kwds);
-          Py_XDECREF(order_str);
-          Py_XDECREF(py_bytes);
-          Py_XDECREF(from_bytes);
-          return result;
-  #endif
-      }
-  }
-  
-/* CIntToPy */
   static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
   #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
   #pragma GCC diagnostic push
@@ -36150,119 +37622,6 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
           return result;
   #endif
       }
-  }
-  
-/* PyObjectCall2Args (used by PyObjectCallMethod1) */
-  static CYTHON_INLINE PyObject* __Pyx_PyObject_Call2Args(PyObject* function, PyObject* arg1, PyObject* arg2) {
-      PyObject *args[3] = {NULL, arg1, arg2};
-      return __Pyx_PyObject_FastCall(function, args+1, 2 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET);
-  }
-  
-/* PyObjectCallMethod1 (used by UpdateUnpickledDict) */
-  #if !(CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000)))
-  static PyObject* __Pyx__PyObject_CallMethod1(PyObject* method, PyObject* arg) {
-      PyObject *result = __Pyx_PyObject_CallOneArg(method, arg);
-      Py_DECREF(method);
-      return result;
-  }
-  #endif
-  static PyObject* __Pyx_PyObject_CallMethod1(PyObject* obj, PyObject* method_name, PyObject* arg) {
-  #if CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000))
-      PyObject *args[2] = {obj, arg};
-      (void) __Pyx_PyObject_CallOneArg;
-      (void) __Pyx_PyObject_Call2Args;
-      return PyObject_VectorcallMethod(method_name, args, 2 | PY_VECTORCALL_ARGUMENTS_OFFSET, NULL);
-  #else
-      PyObject *method = NULL, *result;
-      int is_method = __Pyx_PyObject_GetMethod(obj, method_name, &method);
-      if (likely(is_method)) {
-          result = __Pyx_PyObject_Call2Args(method, obj, arg);
-          Py_DECREF(method);
-          return result;
-      }
-      if (unlikely(!method)) return NULL;
-      return __Pyx__PyObject_CallMethod1(method, arg);
-  #endif
-  }
-  
-/* UpdateUnpickledDict */
-  static int __Pyx__UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
-      PyObject *state_dict = __Pyx_PySequence_ITEM(state, index);
-      if (unlikely(!state_dict)) {
-          return -1;
-      }
-      int non_empty = PyObject_IsTrue(state_dict);
-      if (non_empty == 0) {
-          Py_DECREF(state_dict);
-          return 0;
-      } else if (unlikely(non_empty == -1)) {
-          return -1;
-      }
-      PyObject *dict;
-      #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030A0000
-      dict = PyObject_GetAttrString(obj, "__dict__");
-      #else
-      dict = PyObject_GenericGetDict(obj, NULL);
-      #endif
-      if (unlikely(!dict)) {
-          Py_DECREF(state_dict);
-          return -1;
-      }
-      int result;
-      if (likely(PyDict_CheckExact(dict))) {
-          result = PyDict_Update(dict, state_dict);
-      } else {
-          PyObject *obj_result = __Pyx_PyObject_CallMethod1(dict, __pyx_mstate_global->__pyx_n_u_update, state_dict);
-          if (likely(obj_result)) {
-              Py_DECREF(obj_result);
-              result = 0;
-          } else {
-              result = -1;
-          }
-      }
-      Py_DECREF(state_dict);
-      Py_DECREF(dict);
-      return result;
-  }
-  static int __Pyx_UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
-      Py_ssize_t state_size = __Pyx_PyTuple_GET_SIZE(state);
-      #if !CYTHON_ASSUME_SAFE_SIZE
-      if (unlikely(state_size == -1)) return -1;
-      #endif
-      if (state_size <= index) {
-          return 0;
-      }
-      return __Pyx__UpdateUnpickledDict(obj, state, index);
-  }
-  
-/* CheckUnpickleChecksum */
-  static void __Pyx_RaiseUnpickleChecksumError(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
-      PyObject *pickle_module = PyImport_ImportModule("pickle");
-      if (unlikely(!pickle_module)) return;
-      PyObject *pickle_error = PyObject_GetAttrString(pickle_module, "PickleError");
-      Py_DECREF(pickle_module);
-      if (unlikely(!pickle_error)) return;
-      if (checksum2 == checksum1) {
-          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x) = (%s))",
-              checksum, checksum1, members);
-      } else if (checksum3 == checksum2) {
-          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x) = (%s))",
-              checksum, checksum1, checksum2, members);
-      } else {
-          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x, 0x%x) = (%s))",
-              checksum, checksum1, checksum2, checksum3, members);
-      }
-      Py_DECREF(pickle_error);
-  }
-  static int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
-      int found = 0;
-      found |= checksum1 == checksum;
-      found |= checksum2 == checksum;
-      found |= checksum3 == checksum;
-      if (likely(found))
-          return 0;
-      __Pyx_RaiseUnpickleChecksumError(checksum, checksum1, checksum2, checksum3, members);
-      return -1;
   }
   
 /* CIntFromPy */
@@ -36513,6 +37872,119 @@ static const char* __Pyx_BufFmt_CheckString(__Pyx_BufFmt_Context* ctx, const cha
       PyErr_SetString(PyExc_OverflowError,
           "can't convert negative value to long");
       return (long) -1;
+  }
+  
+/* PyObjectCall2Args (used by PyObjectCallMethod1) */
+  static CYTHON_INLINE PyObject* __Pyx_PyObject_Call2Args(PyObject* function, PyObject* arg1, PyObject* arg2) {
+      PyObject *args[3] = {NULL, arg1, arg2};
+      return __Pyx_PyObject_FastCall(function, args+1, 2 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET);
+  }
+  
+/* PyObjectCallMethod1 (used by UpdateUnpickledDict) */
+  #if !(CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000)))
+  static PyObject* __Pyx__PyObject_CallMethod1(PyObject* method, PyObject* arg) {
+      PyObject *result = __Pyx_PyObject_CallOneArg(method, arg);
+      Py_DECREF(method);
+      return result;
+  }
+  #endif
+  static PyObject* __Pyx_PyObject_CallMethod1(PyObject* obj, PyObject* method_name, PyObject* arg) {
+  #if CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000))
+      PyObject *args[2] = {obj, arg};
+      (void) __Pyx_PyObject_CallOneArg;
+      (void) __Pyx_PyObject_Call2Args;
+      return PyObject_VectorcallMethod(method_name, args, 2 | PY_VECTORCALL_ARGUMENTS_OFFSET, NULL);
+  #else
+      PyObject *method = NULL, *result;
+      int is_method = __Pyx_PyObject_GetMethod(obj, method_name, &method);
+      if (likely(is_method)) {
+          result = __Pyx_PyObject_Call2Args(method, obj, arg);
+          Py_DECREF(method);
+          return result;
+      }
+      if (unlikely(!method)) return NULL;
+      return __Pyx__PyObject_CallMethod1(method, arg);
+  #endif
+  }
+  
+/* UpdateUnpickledDict */
+  static int __Pyx__UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
+      PyObject *state_dict = __Pyx_PySequence_ITEM(state, index);
+      if (unlikely(!state_dict)) {
+          return -1;
+      }
+      int non_empty = PyObject_IsTrue(state_dict);
+      if (non_empty == 0) {
+          Py_DECREF(state_dict);
+          return 0;
+      } else if (unlikely(non_empty == -1)) {
+          return -1;
+      }
+      PyObject *dict;
+      #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030A0000
+      dict = PyObject_GetAttrString(obj, "__dict__");
+      #else
+      dict = PyObject_GenericGetDict(obj, NULL);
+      #endif
+      if (unlikely(!dict)) {
+          Py_DECREF(state_dict);
+          return -1;
+      }
+      int result;
+      if (likely(PyDict_CheckExact(dict))) {
+          result = PyDict_Update(dict, state_dict);
+      } else {
+          PyObject *obj_result = __Pyx_PyObject_CallMethod1(dict, __pyx_mstate_global->__pyx_n_u_update, state_dict);
+          if (likely(obj_result)) {
+              Py_DECREF(obj_result);
+              result = 0;
+          } else {
+              result = -1;
+          }
+      }
+      Py_DECREF(state_dict);
+      Py_DECREF(dict);
+      return result;
+  }
+  static int __Pyx_UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
+      Py_ssize_t state_size = __Pyx_PyTuple_GET_SIZE(state);
+      #if !CYTHON_ASSUME_SAFE_SIZE
+      if (unlikely(state_size == -1)) return -1;
+      #endif
+      if (state_size <= index) {
+          return 0;
+      }
+      return __Pyx__UpdateUnpickledDict(obj, state, index);
+  }
+  
+/* CheckUnpickleChecksum */
+  static void __Pyx_RaiseUnpickleChecksumError(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
+      PyObject *pickle_module = PyImport_ImportModule("pickle");
+      if (unlikely(!pickle_module)) return;
+      PyObject *pickle_error = PyObject_GetAttrString(pickle_module, "PickleError");
+      Py_DECREF(pickle_module);
+      if (unlikely(!pickle_error)) return;
+      if (checksum2 == checksum1) {
+          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x) = (%s))",
+              checksum, checksum1, members);
+      } else if (checksum3 == checksum2) {
+          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x) = (%s))",
+              checksum, checksum1, checksum2, members);
+      } else {
+          PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x, 0x%x) = (%s))",
+              checksum, checksum1, checksum2, checksum3, members);
+      }
+      Py_DECREF(pickle_error);
+  }
+  static int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
+      int found = 0;
+      found |= checksum1 == checksum;
+      found |= checksum2 == checksum;
+      found |= checksum3 == checksum;
+      if (likely(found))
+          return 0;
+      __Pyx_RaiseUnpickleChecksumError(checksum, checksum1, checksum2, checksum3, members);
+      return -1;
   }
   
 /* CIntFromPy */
