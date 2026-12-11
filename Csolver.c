@@ -1568,71 +1568,6 @@ static const char* const __pyx_f[] = {
 #define __Pyx_CLEAR(r)    do { PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);} while(0)
 #define __Pyx_XCLEAR(r)   do { if((r) != NULL) {PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);}} while(0)
 
-/* PyRuntimeError_Check.proto */
-#define __Pyx_PyExc_RuntimeError_Check(obj)  __Pyx_TypeCheck(obj, PyExc_RuntimeError)
-
-/* PyObjectCall.proto (used by PyObjectFastCall) */
-#if CYTHON_COMPILING_IN_CPYTHON
-static CYTHON_INLINE PyObject* __Pyx_PyObject_Call(PyObject *func, PyObject *arg, PyObject *kw);
-#else
-#define __Pyx_PyObject_Call(func, arg, kw) PyObject_Call(func, arg, kw)
-#endif
-
-/* PyObjectCallMethO.proto (used by PyObjectFastCall) */
-#if CYTHON_COMPILING_IN_CPYTHON
-static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethO(PyObject *func, PyObject *arg);
-#endif
-
-/* PyObjectFastCall.proto */
-#define __Pyx_PyObject_FastCall(func, args, nargs)  __Pyx_PyObject_FastCallDict(func, args, (size_t)(nargs), NULL)
-static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObject * const*args, size_t nargs, PyObject *kwargs);
-
-/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
-#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
-#if PY_VERSION_HEX >= 0x030C00A6
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
-#else
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
-#endif
-#else
-#define __Pyx_PyThreadState_declare
-#define __Pyx_PyThreadState_assign
-#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
-#endif
-
-/* PyErrFetchRestore.proto (used by RaiseException) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
-#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
-#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
-#else
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#endif
-#else
-#define __Pyx_PyErr_Clear() PyErr_Clear()
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
-#endif
-
-/* RaiseException.export */
-static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause);
-
 /* FunctionExport.proto */
 static int __Pyx_ExportFunction(PyObject *api_dict, const char *name, void (*f)(void), const char *sig);
 
@@ -1682,6 +1617,49 @@ static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tsta
 #define __Pyx_PyErr_ExceptionMatches(err)  PyErr_ExceptionMatches(err)
 #endif
 
+/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
+#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
+#if PY_VERSION_HEX >= 0x030C00A6
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
+#else
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
+#endif
+#else
+#define __Pyx_PyThreadState_declare
+#define __Pyx_PyThreadState_assign
+#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
+#endif
+
+/* PyErrFetchRestore.proto (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
+#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
+#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
+#else
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#endif
+#else
+#define __Pyx_PyErr_Clear() PyErr_Clear()
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
+#endif
+
 /* PyObjectGetAttrStr.proto (used by PyObjectGetAttrStrNoError) */
 #if CYTHON_USE_TYPE_SLOTS
 static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStr(PyObject* obj, PyObject* attr_name);
@@ -1729,6 +1707,22 @@ static void __Pyx_AddTraceback(const char *funcname, int c_line,
 #if !defined(__INTEL_COMPILER) && defined(__GNUC__) && (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 6))
 #define __Pyx_HAS_GCC_DIAGNOSTIC
 #endif
+
+/* PyObjectCall.proto */
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_PyObject_Call(PyObject *func, PyObject *arg, PyObject *kw);
+#else
+#define __Pyx_PyObject_Call(func, arg, kw) PyObject_Call(func, arg, kw)
+#endif
+
+/* PyObjectCallMethO.proto */
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethO(PyObject *func, PyObject *arg);
+#endif
+
+/* PyObjectFastCall.proto (used by PyObjectVectorCallKwBuilder) */
+#define __Pyx_PyObject_FastCall(func, args, nargs)  __Pyx_PyObject_FastCallDict(func, args, (size_t)(nargs), NULL)
+static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObject * const*args, size_t nargs, PyObject *kwargs);
 
 /* PyObjectVectorCallKwBuilder.proto (used by CIntToPy) */
 CYTHON_UNUSED static int __Pyx_VectorcallBuilder_AddArg_Check(PyObject *key, PyObject *value, PyObject *builder, PyObject **args, int n);
@@ -1877,12 +1871,12 @@ static int __Pyx_State_RemoveModule(void*);
 /* Module declarations from "libc.math" */
 
 /* Module declarations from "Cthermo" */
-static double (*__pyx_f_7Cthermo_p)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_w)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_dpdT)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_d2pdT)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_dwdT)(double const , double const ); /*proto*/
-static double (*__pyx_f_7Cthermo_d2wdT)(double const , double const ); /*proto*/
+static double (*__pyx_f_7Cthermo_p)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_w)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_dpdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_d2pdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_dwdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
+static double (*__pyx_f_7Cthermo_d2wdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
 
 /* Module declarations from "Csolver" */
 static CYTHON_INLINE double __pyx_f_7Csolver_solve_func(double const , double const , double const , double const ); /*proto*/
@@ -1919,7 +1913,7 @@ typedef struct {
   PyObject *__pyx_empty_tuple;
   PyObject *__pyx_empty_bytes;
   PyObject *__pyx_empty_unicode;
-  PyObject *__pyx_string_tab[12];
+  PyObject *__pyx_string_tab[11];
 /* #### Code section: module_state_contents ### */
 /* CodeObjectCache.module_state_decls */
 struct __Pyx_CodeObjectCache __pyx_code_cache;
@@ -1950,17 +1944,16 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #endif
 /* #### Code section: constant_name_defines ### */
 #define __pyx_kp_u_ __pyx_string_tab[0]
-#define __pyx_kp_u_Derivative_was_zero __pyx_string_tab[1]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[2]
-#define __pyx_n_u_main __pyx_string_tab[3]
-#define __pyx_n_u_module __pyx_string_tab[4]
-#define __pyx_n_u_name __pyx_string_tab[5]
-#define __pyx_n_u_pyx_capi __pyx_string_tab[6]
-#define __pyx_n_u_qualname __pyx_string_tab[7]
-#define __pyx_n_u_setdefault __pyx_string_tab[8]
-#define __pyx_n_u_test __pyx_string_tab[9]
-#define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[10]
-#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[11]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[1]
+#define __pyx_n_u_main __pyx_string_tab[2]
+#define __pyx_n_u_module __pyx_string_tab[3]
+#define __pyx_n_u_name __pyx_string_tab[4]
+#define __pyx_n_u_pyx_capi __pyx_string_tab[5]
+#define __pyx_n_u_qualname __pyx_string_tab[6]
+#define __pyx_n_u_setdefault __pyx_string_tab[7]
+#define __pyx_n_u_test __pyx_string_tab[8]
+#define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[9]
+#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[10]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -1975,7 +1968,7 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   #if CYTHON_PEP489_MULTI_PHASE_INIT
   __Pyx_State_RemoveModule(NULL);
   #endif
-  for (int i=0; i<12; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<11; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* #### Code section: module_state_clear_end ### */
 return 0;
@@ -1992,7 +1985,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_tuple);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_bytes);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_unicode);
-  for (int i=0; i<12; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<11; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* #### Code section: module_state_traverse_end ### */
 return 0;
@@ -2003,47 +1996,33 @@ return 0;
 /* "Csolver.pyx":19
  * 
  * 
- * cdef inline double solve_func(const double x, const double t, const double f, const double z):             # <<<<<<<<<<<<<<
+ * cdef inline double solve_func(const double x, const double t, const double f, const double z) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return t + p(f, x) - 0.5 * (w(f, x) + sqrt(w(f, x) * w(f, x) + 4 * z * z))
  * 
 */
 
 static CYTHON_INLINE double __pyx_f_7Csolver_solve_func(double const __pyx_v_x, double const __pyx_v_t, double const __pyx_v_f, double const __pyx_v_z) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Csolver.pyx":20
  * 
- * cdef inline double solve_func(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return t + p(f, x) - 0.5 * (w(f, x) + sqrt(w(f, x) * w(f, x) + 4 * z * z))             # <<<<<<<<<<<<<<
  * 
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_p(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 20, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 20, __pyx_L1_error)
-  __pyx_t_3 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 20, __pyx_L1_error)
-  __pyx_t_4 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 20, __pyx_L1_error)
-  __pyx_r = ((__pyx_v_t + __pyx_t_1) - (0.5 * (__pyx_t_2 + sqrt(((__pyx_t_3 * __pyx_t_4) + ((4.0 * __pyx_v_z) * __pyx_v_z))))));
+  __pyx_r = ((__pyx_v_t + __pyx_f_7Cthermo_p(__pyx_v_f, __pyx_v_x, 0)) - (0.5 * (__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) + sqrt(((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0)) + ((4.0 * __pyx_v_z) * __pyx_v_z))))));
   goto __pyx_L0;
 
   /* "Csolver.pyx":19
  * 
  * 
- * cdef inline double solve_func(const double x, const double t, const double f, const double z):             # <<<<<<<<<<<<<<
+ * cdef inline double solve_func(const double x, const double t, const double f, const double z) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return t + p(f, x) - 0.5 * (w(f, x) + sqrt(w(f, x) * w(f, x) + 4 * z * z))
  * 
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Csolver.solve_func", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2052,66 +2031,32 @@ static CYTHON_INLINE double __pyx_f_7Csolver_solve_func(double const __pyx_v_x, 
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /
 */
 
 static CYTHON_INLINE double __pyx_f_7Csolver_solve_func_prime(double const __pyx_v_x, CYTHON_UNUSED double const __pyx_v_t, double const __pyx_v_f, double const __pyx_v_z) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
-  double __pyx_t_5;
-  double __pyx_t_6;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Csolver.pyx":25
  * @cython.cdivision(True)
- * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /             # <<<<<<<<<<<<<<
  *                                sqrt(w(f, x) * w(f, x) + 4 * z * z))
  * 
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_dpdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 25, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 25, __pyx_L1_error)
-  __pyx_t_3 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 25, __pyx_L1_error)
-  __pyx_t_4 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 25, __pyx_L1_error)
-
-  /* "Csolver.pyx":26
- * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
- *     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z))             # <<<<<<<<<<<<<<
- * 
- * 
-*/
-  __pyx_t_5 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 26, __pyx_L1_error)
-  __pyx_t_6 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 26, __pyx_L1_error)
-
-  /* "Csolver.pyx":25
- * @cython.cdivision(True)
- * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
- *     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /             # <<<<<<<<<<<<<<
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z))
- * 
-*/
-  __pyx_r = (__pyx_t_1 - (0.5 * (__pyx_t_2 + ((__pyx_t_3 * __pyx_t_4) / sqrt(((__pyx_t_5 * __pyx_t_6) + ((4.0 * __pyx_v_z) * __pyx_v_z)))))));
+  __pyx_r = (__pyx_f_7Cthermo_dpdT(__pyx_v_f, __pyx_v_x, 0) - (0.5 * (__pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0) + ((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0)) / sqrt(((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0)) + ((4.0 * __pyx_v_z) * __pyx_v_z)))))));
   goto __pyx_L0;
 
   /* "Csolver.pyx":23
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return dpdT(f, x) - 0.5 * (dwdT(f, x) + (w(f, x) * dwdT(f, x)) /
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Csolver.solve_func_prime", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2120,126 +2065,32 @@ static CYTHON_INLINE double __pyx_f_7Csolver_solve_func_prime(double const __pyx
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +
 */
 
 static CYTHON_INLINE double __pyx_f_7Csolver_solve_func_prime2(double const __pyx_v_x, CYTHON_UNUSED double const __pyx_v_t, double const __pyx_v_f, double const __pyx_v_z) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  double __pyx_t_3;
-  double __pyx_t_4;
-  double __pyx_t_5;
-  double __pyx_t_6;
-  double __pyx_t_7;
-  double __pyx_t_8;
-  double __pyx_t_9;
-  double __pyx_t_10;
-  double __pyx_t_11;
-  double __pyx_t_12;
-  double __pyx_t_13;
-  double __pyx_t_14;
-  double __pyx_t_15;
-  double __pyx_t_16;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Csolver.pyx":31
  * @cython.cdivision(True)
- * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +             # <<<<<<<<<<<<<<
  *                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *
  *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
 */
-  __pyx_t_1 = __pyx_f_7Cthermo_d2pdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 31, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_7Cthermo_d2wdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 31, __pyx_L1_error)
-
-  /* "Csolver.pyx":32
- * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
- *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +
- *                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *             # <<<<<<<<<<<<<<
- *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
- *                                  (dwdT(f, x) + (w(f, x) * dwdT(f, x))) *
-*/
-  __pyx_t_3 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 32, __pyx_L1_error)
-  __pyx_t_4 = __pyx_f_7Cthermo_d2wdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 32, __pyx_L1_error)
-  __pyx_t_5 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 32, __pyx_L1_error)
-
-  /* "Csolver.pyx":33
- *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +
- *                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *
- *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -             # <<<<<<<<<<<<<<
- *                                  (dwdT(f, x) + (w(f, x) * dwdT(f, x))) *
- *                                                 (w(f, x) * dwdT(f, x)) /
-*/
-  __pyx_t_6 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 33, __pyx_L1_error)
-  __pyx_t_7 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 33, __pyx_L1_error)
-
-  /* "Csolver.pyx":34
- *                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *
- *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
- *                                  (dwdT(f, x) + (w(f, x) * dwdT(f, x))) *             # <<<<<<<<<<<<<<
- *                                                 (w(f, x) * dwdT(f, x)) /
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z)) /
-*/
-  __pyx_t_8 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 34, __pyx_L1_error)
-  __pyx_t_9 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 34, __pyx_L1_error)
-  __pyx_t_10 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 34, __pyx_L1_error)
-
-  /* "Csolver.pyx":35
- *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
- *                                  (dwdT(f, x) + (w(f, x) * dwdT(f, x))) *
- *                                                 (w(f, x) * dwdT(f, x)) /             # <<<<<<<<<<<<<<
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z)) /
- *                                (w(f, x) * w(f, x) + 4 * z * z))
-*/
-  __pyx_t_11 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 35, __pyx_L1_error)
-  __pyx_t_12 = __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 35, __pyx_L1_error)
-
-  /* "Csolver.pyx":36
- *                                  (dwdT(f, x) + (w(f, x) * dwdT(f, x))) *
- *                                                 (w(f, x) * dwdT(f, x)) /
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z)) /             # <<<<<<<<<<<<<<
- *                                (w(f, x) * w(f, x) + 4 * z * z))
- * 
-*/
-  __pyx_t_13 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 36, __pyx_L1_error)
-  __pyx_t_14 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 36, __pyx_L1_error)
-
-  /* "Csolver.pyx":37
- *                                                 (w(f, x) * dwdT(f, x)) /
- *                                sqrt(w(f, x) * w(f, x) + 4 * z * z)) /
- *                                (w(f, x) * w(f, x) + 4 * z * z))             # <<<<<<<<<<<<<<
- * 
- * 
-*/
-  __pyx_t_15 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 37, __pyx_L1_error)
-  __pyx_t_16 = __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 37, __pyx_L1_error)
-
-  /* "Csolver.pyx":31
- * @cython.cdivision(True)
- * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
- *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +             # <<<<<<<<<<<<<<
- *                                 ((w(f, x) * d2wdT(f, x) + dwdT(f, x)**2) *
- *                                  sqrt(w(f, x) * w(f, x) + 4 * z * z) -
-*/
-  __pyx_r = (__pyx_t_1 - (0.5 * (__pyx_t_2 + (((((__pyx_t_3 * __pyx_t_4) + pow(__pyx_t_5, 2.0)) * sqrt(((__pyx_t_6 * __pyx_t_7) + ((4.0 * __pyx_v_z) * __pyx_v_z)))) - (((__pyx_t_8 + (__pyx_t_9 * __pyx_t_10)) * (__pyx_t_11 * __pyx_t_12)) / sqrt(((__pyx_t_13 * __pyx_t_14) + ((4.0 * __pyx_v_z) * __pyx_v_z))))) / ((__pyx_t_15 * __pyx_t_16) + ((4.0 * __pyx_v_z) * __pyx_v_z))))));
+  __pyx_r = (__pyx_f_7Cthermo_d2pdT(__pyx_v_f, __pyx_v_x, 0) - (0.5 * (__pyx_f_7Cthermo_d2wdT(__pyx_v_f, __pyx_v_x, 0) + (((((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_d2wdT(__pyx_v_f, __pyx_v_x, 0)) + pow(__pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0), 2.0)) * sqrt(((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0)) + ((4.0 * __pyx_v_z) * __pyx_v_z)))) - (((__pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0) + (__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0))) * (__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_dwdT(__pyx_v_f, __pyx_v_x, 0))) / sqrt(((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0)) + ((4.0 * __pyx_v_z) * __pyx_v_z))))) / ((__pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0) * __pyx_f_7Cthermo_w(__pyx_v_f, __pyx_v_x, 0)) + ((4.0 * __pyx_v_z) * __pyx_v_z))))));
   goto __pyx_L0;
 
   /* "Csolver.pyx":29
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z):
+ * cdef inline double solve_func_prime2(const double x, const double t, const double f, const double z) noexcept nogil:
  *     return d2pdT(f, x) - 0.5 * (d2wdT(f, x) +
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Csolver.solve_func_prime2", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2249,7 +2100,7 @@ static CYTHON_INLINE double __pyx_f_7Csolver_solve_func_prime2(double const __py
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cdef void tauZphi2Tpv_new(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
 */
 
 static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double const __pyx_v_Z, double const __pyx_v_phi, double *__pyx_v_T, double *__pyx_v_P, double *__pyx_v_v) {
@@ -2264,35 +2115,25 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
   double __pyx_v_fder2;
   double __pyx_v_newton_step;
   double __pyx_v_adj;
-  PyObject *__pyx_v_msg = NULL;
-  __Pyx_RefNannyDeclarations
   int __pyx_t_1;
   int __pyx_t_2;
   int __pyx_t_3;
-  double __pyx_t_4;
-  int __pyx_t_5;
-  PyObject *__pyx_t_6 = NULL;
-  PyObject *__pyx_t_7 = NULL;
-  size_t __pyx_t_8;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("tauZphi2Tpv_new", 0);
+  int __pyx_t_4;
 
   /* "Csolver.pyx":43
  * cdef void tauZphi2Tpv_new(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
  *     cdef int maxiter = 100             # <<<<<<<<<<<<<<
  *     cdef double tol=1.11e-16
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
 */
   __pyx_v_maxiter = 0x64;
 
   /* "Csolver.pyx":44
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
  *     cdef int maxiter = 100
  *     cdef double tol=1.11e-16             # <<<<<<<<<<<<<<
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
  * 
 */
   __pyx_v_tol = 1.11e-16;
@@ -2300,14 +2141,14 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
   /* "Csolver.pyx":45
  *     cdef int maxiter = 100
  *     cdef double tol=1.11e-16
- *     cdef double rtol=1.48e-10             # <<<<<<<<<<<<<<
+ *     cdef double rtol=1.48e-8             # <<<<<<<<<<<<<<
  * 
  *     cdef double x = T[0]
 */
-  __pyx_v_rtol = 1.48e-10;
+  __pyx_v_rtol = 1.48e-8;
 
   /* "Csolver.pyx":47
- *     cdef double rtol=1.48e-10
+ *     cdef double rtol=1.48e-8
  * 
  *     cdef double x = T[0]             # <<<<<<<<<<<<<<
  *     cdef double x0 = T[0]
@@ -2343,8 +2184,7 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *         # If fval is 0, a root has been found, then terminate
  *         if fval == 0.:
 */
-    __pyx_t_4 = __pyx_f_7Csolver_solve_func(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z); if (unlikely(__pyx_t_4 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 60, __pyx_L1_error)
-    __pyx_v_fval = __pyx_t_4;
+    __pyx_v_fval = __pyx_f_7Csolver_solve_func(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z);
 
     /* "Csolver.pyx":62
  *         fval = solve_func(x0, tau, phi, Z)
@@ -2353,15 +2193,15 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *             break
  *         fder = solve_func_prime(x0, tau, phi, Z)
 */
-    __pyx_t_5 = (__pyx_v_fval == 0.);
-    if (__pyx_t_5) {
+    __pyx_t_4 = (__pyx_v_fval == 0.);
+    if (__pyx_t_4) {
 
       /* "Csolver.pyx":63
  *         # If fval is 0, a root has been found, then terminate
  *         if fval == 0.:
  *             break             # <<<<<<<<<<<<<<
  *         fder = solve_func_prime(x0, tau, phi, Z)
- *         if fder == 0:
+ *         # if fder == 0:
 */
       goto __pyx_L4_break;
 
@@ -2378,64 +2218,14 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *         if fval == 0.:
  *             break
  *         fder = solve_func_prime(x0, tau, phi, Z)             # <<<<<<<<<<<<<<
- *         if fder == 0:
- *             msg = "Derivative was zero."
+ *         # if fder == 0:
+ *         #     msg = "Derivative was zero."
 */
-    __pyx_t_4 = __pyx_f_7Csolver_solve_func_prime(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z); if (unlikely(__pyx_t_4 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 64, __pyx_L1_error)
-    __pyx_v_fder = __pyx_t_4;
-
-    /* "Csolver.pyx":65
- *             break
- *         fder = solve_func_prime(x0, tau, phi, Z)
- *         if fder == 0:             # <<<<<<<<<<<<<<
- *             msg = "Derivative was zero."
- *             raise RuntimeError(msg)
-*/
-    __pyx_t_5 = (__pyx_v_fder == 0.0);
-    if (unlikely(__pyx_t_5)) {
-
-      /* "Csolver.pyx":66
- *         fder = solve_func_prime(x0, tau, phi, Z)
- *         if fder == 0:
- *             msg = "Derivative was zero."             # <<<<<<<<<<<<<<
- *             raise RuntimeError(msg)
- *         newton_step = fval / fder
-*/
-      __Pyx_INCREF(__pyx_mstate_global->__pyx_kp_u_Derivative_was_zero);
-      __pyx_v_msg = __pyx_mstate_global->__pyx_kp_u_Derivative_was_zero;
-
-      /* "Csolver.pyx":67
- *         if fder == 0:
- *             msg = "Derivative was zero."
- *             raise RuntimeError(msg)             # <<<<<<<<<<<<<<
- *         newton_step = fval / fder
- *         fder2 = solve_func_prime2(x0, tau, phi, Z)
-*/
-      __pyx_t_7 = NULL;
-      __pyx_t_8 = 1;
-      {
-        PyObject *__pyx_callargs[2] = {__pyx_t_7, __pyx_v_msg};
-        __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_RuntimeError)), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
-        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 67, __pyx_L1_error)
-        __Pyx_GOTREF(__pyx_t_6);
-      }
-      __Pyx_Raise(__pyx_t_6, 0, 0, 0);
-      __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __PYX_ERR(0, 67, __pyx_L1_error)
-
-      /* "Csolver.pyx":65
- *             break
- *         fder = solve_func_prime(x0, tau, phi, Z)
- *         if fder == 0:             # <<<<<<<<<<<<<<
- *             msg = "Derivative was zero."
- *             raise RuntimeError(msg)
-*/
-    }
+    __pyx_v_fder = __pyx_f_7Csolver_solve_func_prime(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z);
 
     /* "Csolver.pyx":68
- *             msg = "Derivative was zero."
- *             raise RuntimeError(msg)
+ *         #     msg = "Derivative was zero."
+ *         #     raise RuntimeError(msg)
  *         newton_step = fval / fder             # <<<<<<<<<<<<<<
  *         fder2 = solve_func_prime2(x0, tau, phi, Z)
  *         # Halley's method:
@@ -2443,14 +2233,13 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
     __pyx_v_newton_step = (__pyx_v_fval / __pyx_v_fder);
 
     /* "Csolver.pyx":69
- *             raise RuntimeError(msg)
+ *         #     raise RuntimeError(msg)
  *         newton_step = fval / fder
  *         fder2 = solve_func_prime2(x0, tau, phi, Z)             # <<<<<<<<<<<<<<
  *         # Halley's method:
  *         #   newton_step /= (1.0 - 0.5 * newton_step * fder2 / fder)
 */
-    __pyx_t_4 = __pyx_f_7Csolver_solve_func_prime2(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z); if (unlikely(__pyx_t_4 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 69, __pyx_L1_error)
-    __pyx_v_fder2 = __pyx_t_4;
+    __pyx_v_fder2 = __pyx_f_7Csolver_solve_func_prime2(__pyx_v_x0, __pyx_v_tau, __pyx_v_phi, __pyx_v_Z);
 
     /* "Csolver.pyx":76
  *         # opposite direction to Newton. Doesn't happen if x is close
@@ -2468,8 +2257,8 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *             newton_step /= 1.0 - adj
  *         x = x0 - newton_step
 */
-    __pyx_t_5 = (fabs(__pyx_v_adj) < 1.);
-    if (__pyx_t_5) {
+    __pyx_t_4 = (fabs(__pyx_v_adj) < 1.);
+    if (__pyx_t_4) {
 
       /* "Csolver.pyx":78
  *         adj = newton_step * fder2 / fder / 2
@@ -2505,8 +2294,8 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *             break
  *         x0 = x
 */
-    __pyx_t_5 = (fabs((__pyx_v_x - __pyx_v_x0)) <= (__pyx_v_tol + (__pyx_v_rtol * fabs(__pyx_v_x))));
-    if (__pyx_t_5) {
+    __pyx_t_4 = (fabs((__pyx_v_x - __pyx_v_x0)) <= (__pyx_v_tol + (__pyx_v_rtol * fabs(__pyx_v_x))));
+    if (__pyx_t_4) {
 
       /* "Csolver.pyx":81
  *         x = x0 - newton_step
@@ -2552,8 +2341,7 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  *     P[0] = p(phi, x)             # <<<<<<<<<<<<<<
  *     v[0] = Z / (tau + P[0])
 */
-  __pyx_t_4 = __pyx_f_7Cthermo_p(__pyx_v_phi, __pyx_v_x); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 85, __pyx_L1_error)
-  (__pyx_v_P[0]) = __pyx_t_4;
+  (__pyx_v_P[0]) = __pyx_f_7Cthermo_p(__pyx_v_phi, __pyx_v_x, 0);
 
   /* "Csolver.pyx":86
  *     T[0] = x
@@ -2567,18 +2355,10 @@ static void __pyx_f_7Csolver_tauZphi2Tpv_new(double const __pyx_v_tau, double co
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cdef void tauZphi2Tpv_new(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
 */
 
   /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_6);
-  __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_AddTraceback("Csolver.tauZphi2Tpv_new", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_L0:;
-  __Pyx_XDECREF(__pyx_v_msg);
-  __Pyx_RefNannyFinishContext();
 }
 /* #### Code section: module_exttypes ### */
 
@@ -2698,7 +2478,7 @@ static int __Pyx_modinit_function_import_code(__pyx_mstatetype *__pyx_mstate) {
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (unlikely(!__pyx_import_signature)) __PYX_ERR(0, 1, __pyx_L1_error)
     #endif
-    const char * __pyx_import_name = __pyx_import_signature + 43;
+    const char * __pyx_import_name = __pyx_import_signature + 68;
     void (**const __pyx_import_pointers[])(void) = {(void (**)(void))&__pyx_f_7Cthermo_d2pdT, (void (**)(void))&__pyx_f_7Cthermo_d2wdT, (void (**)(void))&__pyx_f_7Cthermo_dpdT, (void (**)(void))&__pyx_f_7Cthermo_dwdT, (void (**)(void))&__pyx_f_7Cthermo_p, (void (**)(void))&__pyx_f_7Cthermo_w, (void (**)(void)) NULL};
     void (**const *__pyx_import_pointer)(void) = __pyx_import_pointers;
     const char *__pyx_import_current_signature = __pyx_import_signature;
@@ -3047,34 +2827,34 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 7; } index[] = {{1},{20},{18},{8},{10},{8},{12},{12},{10},{8},{68},{96}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (205 bytes) */
-const char* const cstring = "BZh91AY&SY\352\276\234\000\000\000\033\337\200P\000@u\020\000\204\000\004\020\277o\377\3600\000\272P\321\024x\243\311\251\345=L\217\023F\246\324\320\306\023\023A\2021\014\214&\t\024$6\2044\362\2004\320\320\223W,\006\310\367\225)\234\023\006\213\304\363\271`\323\030e\327a\362\220\n{\200\005\273\203\037d\243\nI\340\302\361n\033\320o\0066\355Y\000\333\215\263!\033R\271\031\273\262\310lf\251\237\004\004\016BR\235\371\313ei\034\033\364\362\372w}\010\t\241hZ\004\272\016\330Jh\235+4U\005\271CK\364\260\337BXU\021\342,u\306\315M\375\305\001\311\316B\254\254V\336Y\327\370\273\222)\302\204\207U\364\340\000";
-    PyObject *data = __Pyx_DecompressString(cstring, 205, 2);
+    const struct { const unsigned int length: 7; } index[] = {{1},{18},{8},{10},{8},{12},{12},{10},{8},{93},{96}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (198 bytes) */
+const char* const cstring = "BZh91AY&SY\202\357\337\362\000\000\033\333\200P\000@t\020\000\204\020\277o\377\3400\000\272hh\246\t\350!\222=G\243I\247\250\032ML\232i\265\000=@\320\320\022J4\0004\000\000\034\312e@\314C\253\237hr&E)NaT\t\206F2\0360?\272\301s\000\350\331\353V6\315g\203\0134\373\307\311,]\360\352- \037\323\016\372\220\2376\205L\363@\342\027\006\336\317\260B\202\224\263\360\275\331\245\316\033\353\0358\222G\321\001U&I\220\236\201\2216\241\003\307\210\020B\002\247'-\232M\350\3051\005 \261 l\275\360s\301\342d\004\225[;f'\340\321\374]\311\024\341BB\013\277\177\310";
+    PyObject *data = __Pyx_DecompressString(cstring, 198, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (151 bytes) */
-const char* const cstring = "x\332}\2141\016\3020\014E{\224\214\024!\206^\200\205#tb\261Lb\204E\232\204\306I\200\323\223\024\026$\340\017\357\277\357\301\273=\315\234Q8\223*\030\325\203f\277\325\226\035\001;\220\0315\035Q_\000&\254\273f\362&Yj\346pZ:\334o\2401p\363kB\373\272G\022C'LV\000\204b\245\361\351hI\255\336\255\275\213\2426\352c\366\335\0223\0043V\226\306E\233\205\256d\317\346\377\207_s\375\315\372N0\035\302\231\2071dpT\236\325\204_u";
-    PyObject *data = __Pyx_DecompressString(cstring, 151, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (149 bytes) */
+const char* const cstring = "x\332\205\214\261\016\3020\014D\373)\031)b\352\017\360\023\235X,71\252\32541\304i\341\357IZ&T\211\033\356\336\335pW\3539\020p\000}\242\245\001\355\0040c\351Est\331S\245\200\363\226\362~\201E\341\312\217\214~\337\023\251\243;f\257\000J\251\270\213y\360dN\337\2641$5\027\363S9\250\331?\323\304\002\216\223\240\332\261m6\271N\\_|\255\276a%i\326%\262\373w}\\\317G\3246\212\371&#w\275,\020h\375\000\013\013a\204";
+    PyObject *data = __Pyx_DecompressString(cstring, 149, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (271 bytes) */
-const char* const bytes = "?Derivative was zero.cline_in_traceback__main____module____name____pyx_capi____qualname__setdefault__test__double (double const , double const )\000\000\000\000\000\000d2pdT\000d2wdT\000dpdT\000dwdT\000p\000wvoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_new";
+    #else /* compression: none (276 bytes) */
+const char* const bytes = "?cline_in_traceback__main____module____name____pyx_capi____qualname__setdefault__test__double (double const , double const , int __pyx_skip_dispatch)\000\000\000\000\000\000d2pdT\000d2wdT\000dpdT\000dwdT\000p\000wvoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_new";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 9; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
-      if (likely(string) && i >= 2) PyUnicode_InternInPlace(&string);
+      if (likely(string) && i >= 1) PyUnicode_InternInPlace(&string);
       if (unlikely(!string)) {
         Py_XDECREF(data);
         __PYX_ERR(0, 1, __pyx_L1_error)
@@ -3082,7 +2862,7 @@ const char* const bytes = "?Derivative was zero.cline_in_traceback__main____modu
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 10; i < 12; i++) {
+    for (int i = 9; i < 11; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -3093,14 +2873,14 @@ const char* const bytes = "?Derivative was zero.cline_in_traceback__main____modu
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 12; i++) {
+    for (Py_ssize_t i = 0; i < 11; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 10;
+      PyObject **table = stringtab + 9;
       for (Py_ssize_t i=0; i<2; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
@@ -3167,290 +2947,6 @@ end:
     return (__Pyx_RefNannyAPIStruct *)r;
 }
 #endif
-
-/* PyObjectCall (used by PyObjectFastCall) */
-#if CYTHON_COMPILING_IN_CPYTHON
-static CYTHON_INLINE PyObject* __Pyx_PyObject_Call(PyObject *func, PyObject *arg, PyObject *kw) {
-    PyObject *result;
-    ternaryfunc call = Py_TYPE(func)->tp_call;
-    if (unlikely(!call))
-        return PyObject_Call(func, arg, kw);
-    if (unlikely(Py_EnterRecursiveCall(" while calling a Python object")))
-        return NULL;
-    result = (*call)(func, arg, kw);
-    Py_LeaveRecursiveCall();
-    if (unlikely(!result) && unlikely(!PyErr_Occurred())) {
-        PyErr_SetString(
-            PyExc_SystemError,
-            "NULL result without error in PyObject_Call");
-    }
-    return result;
-}
-#endif
-
-/* PyObjectCallMethO (used by PyObjectFastCall) */
-#if CYTHON_COMPILING_IN_CPYTHON
-static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethO(PyObject *func, PyObject *arg) {
-    PyObject *self, *result;
-    PyCFunction cfunc;
-    cfunc = __Pyx_CyOrPyCFunction_GET_FUNCTION(func);
-    self = __Pyx_CyOrPyCFunction_GET_SELF(func);
-    if (unlikely(Py_EnterRecursiveCall(" while calling a Python object")))
-        return NULL;
-    result = cfunc(self, arg);
-    Py_LeaveRecursiveCall();
-    if (unlikely(!result) && unlikely(!PyErr_Occurred())) {
-        PyErr_SetString(
-            PyExc_SystemError,
-            "NULL result without error in PyObject_Call");
-    }
-    return result;
-}
-#endif
-
-/* PyObjectFastCall */
-#if PY_VERSION_HEX < 0x03090000 || CYTHON_COMPILING_IN_LIMITED_API
-static PyObject* __Pyx_PyObject_FastCall_fallback(PyObject *func, PyObject * const*args, size_t nargs, PyObject *kwargs) {
-    PyObject *argstuple;
-    PyObject *result = 0;
-    size_t i;
-    argstuple = PyTuple_New((Py_ssize_t)nargs);
-    if (unlikely(!argstuple)) return NULL;
-    for (i = 0; i < nargs; i++) {
-        Py_INCREF(args[i]);
-        if (__Pyx_PyTuple_SET_ITEM(argstuple, (Py_ssize_t)i, args[i]) != (0)) goto bad;
-    }
-    result = __Pyx_PyObject_Call(func, argstuple, kwargs);
-  bad:
-    Py_DECREF(argstuple);
-    return result;
-}
-#endif
-#if CYTHON_VECTORCALL && !CYTHON_COMPILING_IN_LIMITED_API
-  #if PY_VERSION_HEX < 0x03090000
-    #define __Pyx_PyVectorcall_Function(callable) _PyVectorcall_Function(callable)
-  #elif CYTHON_COMPILING_IN_CPYTHON
-static CYTHON_INLINE vectorcallfunc __Pyx_PyVectorcall_Function(PyObject *callable) {
-    PyTypeObject *tp = Py_TYPE(callable);
-    #if defined(__Pyx_CyFunction_USED)
-    if (__Pyx_CyFunction_CheckExact(callable)) {
-        return __Pyx_CyFunction_func_vectorcall(callable);
-    }
-    #endif
-    if (!PyType_HasFeature(tp, Py_TPFLAGS_HAVE_VECTORCALL)) {
-        return NULL;
-    }
-    assert(PyCallable_Check(callable));
-    Py_ssize_t offset = tp->tp_vectorcall_offset;
-    assert(offset > 0);
-    vectorcallfunc ptr;
-    memcpy(&ptr, (char *) callable + offset, sizeof(ptr));
-    return ptr;
-}
-  #else
-    #define __Pyx_PyVectorcall_Function(callable) PyVectorcall_Function(callable)
-  #endif
-#endif
-static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObject *const *args, size_t _nargs, PyObject *kwargs) {
-    Py_ssize_t nargs = __Pyx_PyVectorcall_NARGS(_nargs);
-#if CYTHON_COMPILING_IN_CPYTHON
-    if (nargs == 0 && kwargs == NULL) {
-        if (__Pyx_CyOrPyCFunction_Check(func) && likely( __Pyx_CyOrPyCFunction_GET_FLAGS(func) & METH_NOARGS))
-            return __Pyx_PyObject_CallMethO(func, NULL);
-    }
-    else if (nargs == 1 && kwargs == NULL) {
-        if (__Pyx_CyOrPyCFunction_Check(func) && likely( __Pyx_CyOrPyCFunction_GET_FLAGS(func) & METH_O))
-            return __Pyx_PyObject_CallMethO(func, args[0]);
-    }
-#endif
-    if (kwargs == NULL) {
-        #if CYTHON_VECTORCALL
-          #if CYTHON_COMPILING_IN_LIMITED_API
-            return PyObject_Vectorcall(func, args, _nargs, NULL);
-          #else
-            vectorcallfunc f = __Pyx_PyVectorcall_Function(func);
-            if (f) {
-                return f(func, args, _nargs, NULL);
-            }
-          #endif
-        #endif
-    }
-    if (nargs == 0) {
-        return __Pyx_PyObject_Call(func, __pyx_mstate_global->__pyx_empty_tuple, kwargs);
-    }
-    #if PY_VERSION_HEX >= 0x03090000 && !CYTHON_COMPILING_IN_LIMITED_API
-    return PyObject_VectorcallDict(func, args, (size_t)nargs, kwargs);
-    #else
-    return __Pyx_PyObject_FastCall_fallback(func, args, (size_t)nargs, kwargs);
-    #endif
-}
-
-/* PyErrFetchRestore (used by RaiseException) */
-#if CYTHON_FAST_THREAD_STATE
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject *tmp_value;
-    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
-    if (value) {
-        #if CYTHON_COMPILING_IN_CPYTHON
-        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
-        #endif
-            PyException_SetTraceback(value, tb);
-    }
-    tmp_value = tstate->current_exception;
-    tstate->current_exception = value;
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(type);
-    Py_XDECREF(tb);
-#else
-    PyObject *tmp_type, *tmp_value, *tmp_tb;
-    tmp_type = tstate->curexc_type;
-    tmp_value = tstate->curexc_value;
-    tmp_tb = tstate->curexc_traceback;
-    tstate->curexc_type = type;
-    tstate->curexc_value = value;
-    tstate->curexc_traceback = tb;
-    Py_XDECREF(tmp_type);
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(tmp_tb);
-#endif
-}
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject* exc_value;
-    exc_value = tstate->current_exception;
-    tstate->current_exception = 0;
-    *value = exc_value;
-    *type = NULL;
-    *tb = NULL;
-    if (exc_value) {
-        *type = (PyObject*) Py_TYPE(exc_value);
-        Py_INCREF(*type);
-        #if CYTHON_COMPILING_IN_CPYTHON
-        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
-        Py_XINCREF(*tb);
-        #else
-        *tb = PyException_GetTraceback(exc_value);
-        #endif
-    }
-#else
-    *type = tstate->curexc_type;
-    *value = tstate->curexc_value;
-    *tb = tstate->curexc_traceback;
-    tstate->curexc_type = 0;
-    tstate->curexc_value = 0;
-    tstate->curexc_traceback = 0;
-#endif
-}
-#endif
-
-/* RaiseException */
-static void __Pyx_Raise(PyObject *type, PyObject *value, PyObject *tb, PyObject *cause) {
-    PyObject* owned_instance = NULL;
-    if (tb == Py_None) {
-        tb = 0;
-    } else if (tb && !PyTraceBack_Check(tb)) {
-        PyErr_SetString(PyExc_TypeError,
-            "raise: arg 3 must be a traceback or None");
-        goto bad;
-    }
-    if (value == Py_None)
-        value = 0;
-    if (PyExceptionInstance_Check(type)) {
-        if (value) {
-            PyErr_SetString(PyExc_TypeError,
-                "instance exception may not have a separate value");
-            goto bad;
-        }
-        value = type;
-        type = (PyObject*) Py_TYPE(value);
-    } else if (PyExceptionClass_Check(type)) {
-        PyObject *instance_class = NULL;
-        if (value && PyExceptionInstance_Check(value)) {
-            instance_class = (PyObject*) Py_TYPE(value);
-            if (instance_class != type) {
-                int is_subclass = PyObject_IsSubclass(instance_class, type);
-                if (!is_subclass) {
-                    instance_class = NULL;
-                } else if (unlikely(is_subclass == -1)) {
-                    goto bad;
-                } else {
-                    type = instance_class;
-                }
-            }
-        }
-        if (!instance_class) {
-            PyObject *args;
-            if (!value)
-                args = PyTuple_New(0);
-            else if (PyTuple_Check(value)) {
-                Py_INCREF(value);
-                args = value;
-            } else
-                args = PyTuple_Pack(1, value);
-            if (!args)
-                goto bad;
-            owned_instance = PyObject_Call(type, args, NULL);
-            Py_DECREF(args);
-            if (!owned_instance)
-                goto bad;
-            value = owned_instance;
-            if (!PyExceptionInstance_Check(value)) {
-                PyErr_Format(PyExc_TypeError,
-                             "calling %R should have returned an instance of "
-                             "BaseException, not %R",
-                             type, Py_TYPE(value));
-                goto bad;
-            }
-        }
-    } else {
-        PyErr_SetString(PyExc_TypeError,
-            "raise: exception class must be a subclass of BaseException");
-        goto bad;
-    }
-    if (cause) {
-        PyObject *fixed_cause;
-        if (cause == Py_None) {
-            fixed_cause = NULL;
-        } else if (PyExceptionClass_Check(cause)) {
-            fixed_cause = PyObject_CallObject(cause, NULL);
-            if (fixed_cause == NULL)
-                goto bad;
-        } else if (PyExceptionInstance_Check(cause)) {
-            fixed_cause = cause;
-            Py_INCREF(fixed_cause);
-        } else {
-            PyErr_SetString(PyExc_TypeError,
-                            "exception causes must derive from "
-                            "BaseException");
-            goto bad;
-        }
-        PyException_SetCause(value, fixed_cause);
-    }
-    PyErr_SetObject(type, value);
-    if (tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-        PyException_SetTraceback(value, tb);
-#elif CYTHON_FAST_THREAD_STATE
-        PyThreadState *tstate = __Pyx_PyThreadState_Current;
-        PyObject* tmp_tb = tstate->curexc_traceback;
-        if (tb != tmp_tb) {
-            Py_INCREF(tb);
-            tstate->curexc_traceback = tb;
-            Py_XDECREF(tmp_tb);
-        }
-#else
-        PyObject *tmp_type, *tmp_value, *tmp_tb;
-        PyErr_Fetch(&tmp_type, &tmp_value, &tmp_tb);
-        Py_INCREF(tb);
-        PyErr_Restore(tmp_type, tmp_value, tb);
-        Py_XDECREF(tmp_tb);
-#endif
-    }
-bad:
-    Py_XDECREF(owned_instance);
-    return;
-}
 
 /* FunctionExport */
 static int __Pyx_ExportFunction(PyObject *api_dict, const char *name, void (*f)(void), const char *sig) {
@@ -3628,6 +3124,65 @@ static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tsta
     Py_DECREF(exc_type);
     #endif
     return result;
+}
+#endif
+
+/* PyErrFetchRestore (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject *tmp_value;
+    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
+    if (value) {
+        #if CYTHON_COMPILING_IN_CPYTHON
+        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
+        #endif
+            PyException_SetTraceback(value, tb);
+    }
+    tmp_value = tstate->current_exception;
+    tstate->current_exception = value;
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(type);
+    Py_XDECREF(tb);
+#else
+    PyObject *tmp_type, *tmp_value, *tmp_tb;
+    tmp_type = tstate->curexc_type;
+    tmp_value = tstate->curexc_value;
+    tmp_tb = tstate->curexc_traceback;
+    tstate->curexc_type = type;
+    tstate->curexc_value = value;
+    tstate->curexc_traceback = tb;
+    Py_XDECREF(tmp_type);
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(tmp_tb);
+#endif
+}
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject* exc_value;
+    exc_value = tstate->current_exception;
+    tstate->current_exception = 0;
+    *value = exc_value;
+    *type = NULL;
+    *tb = NULL;
+    if (exc_value) {
+        *type = (PyObject*) Py_TYPE(exc_value);
+        Py_INCREF(*type);
+        #if CYTHON_COMPILING_IN_CPYTHON
+        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
+        Py_XINCREF(*tb);
+        #else
+        *tb = PyException_GetTraceback(exc_value);
+        #endif
+    }
+#else
+    *type = tstate->curexc_type;
+    *value = tstate->curexc_value;
+    *tb = tstate->curexc_traceback;
+    tstate->curexc_type = 0;
+    tstate->curexc_value = 0;
+    tstate->curexc_traceback = 0;
+#endif
 }
 #endif
 
@@ -3964,6 +3519,46 @@ bad:
 }
 #endif
 
+/* PyObjectCall */
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_PyObject_Call(PyObject *func, PyObject *arg, PyObject *kw) {
+    PyObject *result;
+    ternaryfunc call = Py_TYPE(func)->tp_call;
+    if (unlikely(!call))
+        return PyObject_Call(func, arg, kw);
+    if (unlikely(Py_EnterRecursiveCall(" while calling a Python object")))
+        return NULL;
+    result = (*call)(func, arg, kw);
+    Py_LeaveRecursiveCall();
+    if (unlikely(!result) && unlikely(!PyErr_Occurred())) {
+        PyErr_SetString(
+            PyExc_SystemError,
+            "NULL result without error in PyObject_Call");
+    }
+    return result;
+}
+#endif
+
+/* PyObjectCallMethO */
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethO(PyObject *func, PyObject *arg) {
+    PyObject *self, *result;
+    PyCFunction cfunc;
+    cfunc = __Pyx_CyOrPyCFunction_GET_FUNCTION(func);
+    self = __Pyx_CyOrPyCFunction_GET_SELF(func);
+    if (unlikely(Py_EnterRecursiveCall(" while calling a Python object")))
+        return NULL;
+    result = cfunc(self, arg);
+    Py_LeaveRecursiveCall();
+    if (unlikely(!result) && unlikely(!PyErr_Occurred())) {
+        PyErr_SetString(
+            PyExc_SystemError,
+            "NULL result without error in PyObject_Call");
+    }
+    return result;
+}
+#endif
+
 /* CIntFromPyVerify */
 #define __PYX_VERIFY_RETURN_INT(target_type, func_type, func_value)\
     __PYX__VERIFY_RETURN_INT(target_type, func_type, func_value, 0)
@@ -3985,6 +3580,83 @@ bad:
         }\
         return (target_type) value;\
     }
+
+/* PyObjectFastCall (used by PyObjectVectorCallKwBuilder) */
+#if PY_VERSION_HEX < 0x03090000 || CYTHON_COMPILING_IN_LIMITED_API
+static PyObject* __Pyx_PyObject_FastCall_fallback(PyObject *func, PyObject * const*args, size_t nargs, PyObject *kwargs) {
+    PyObject *argstuple;
+    PyObject *result = 0;
+    size_t i;
+    argstuple = PyTuple_New((Py_ssize_t)nargs);
+    if (unlikely(!argstuple)) return NULL;
+    for (i = 0; i < nargs; i++) {
+        Py_INCREF(args[i]);
+        if (__Pyx_PyTuple_SET_ITEM(argstuple, (Py_ssize_t)i, args[i]) != (0)) goto bad;
+    }
+    result = __Pyx_PyObject_Call(func, argstuple, kwargs);
+  bad:
+    Py_DECREF(argstuple);
+    return result;
+}
+#endif
+#if CYTHON_VECTORCALL && !CYTHON_COMPILING_IN_LIMITED_API
+  #if PY_VERSION_HEX < 0x03090000
+    #define __Pyx_PyVectorcall_Function(callable) _PyVectorcall_Function(callable)
+  #elif CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE vectorcallfunc __Pyx_PyVectorcall_Function(PyObject *callable) {
+    PyTypeObject *tp = Py_TYPE(callable);
+    #if defined(__Pyx_CyFunction_USED)
+    if (__Pyx_CyFunction_CheckExact(callable)) {
+        return __Pyx_CyFunction_func_vectorcall(callable);
+    }
+    #endif
+    if (!PyType_HasFeature(tp, Py_TPFLAGS_HAVE_VECTORCALL)) {
+        return NULL;
+    }
+    assert(PyCallable_Check(callable));
+    Py_ssize_t offset = tp->tp_vectorcall_offset;
+    assert(offset > 0);
+    vectorcallfunc ptr;
+    memcpy(&ptr, (char *) callable + offset, sizeof(ptr));
+    return ptr;
+}
+  #else
+    #define __Pyx_PyVectorcall_Function(callable) PyVectorcall_Function(callable)
+  #endif
+#endif
+static CYTHON_INLINE PyObject* __Pyx_PyObject_FastCallDict(PyObject *func, PyObject *const *args, size_t _nargs, PyObject *kwargs) {
+    Py_ssize_t nargs = __Pyx_PyVectorcall_NARGS(_nargs);
+#if CYTHON_COMPILING_IN_CPYTHON
+    if (nargs == 0 && kwargs == NULL) {
+        if (__Pyx_CyOrPyCFunction_Check(func) && likely( __Pyx_CyOrPyCFunction_GET_FLAGS(func) & METH_NOARGS))
+            return __Pyx_PyObject_CallMethO(func, NULL);
+    }
+    else if (nargs == 1 && kwargs == NULL) {
+        if (__Pyx_CyOrPyCFunction_Check(func) && likely( __Pyx_CyOrPyCFunction_GET_FLAGS(func) & METH_O))
+            return __Pyx_PyObject_CallMethO(func, args[0]);
+    }
+#endif
+    if (kwargs == NULL) {
+        #if CYTHON_VECTORCALL
+          #if CYTHON_COMPILING_IN_LIMITED_API
+            return PyObject_Vectorcall(func, args, _nargs, NULL);
+          #else
+            vectorcallfunc f = __Pyx_PyVectorcall_Function(func);
+            if (f) {
+                return f(func, args, _nargs, NULL);
+            }
+          #endif
+        #endif
+    }
+    if (nargs == 0) {
+        return __Pyx_PyObject_Call(func, __pyx_mstate_global->__pyx_empty_tuple, kwargs);
+    }
+    #if PY_VERSION_HEX >= 0x03090000 && !CYTHON_COMPILING_IN_LIMITED_API
+    return PyObject_VectorcallDict(func, args, (size_t)nargs, kwargs);
+    #else
+    return __Pyx_PyObject_FastCall_fallback(func, args, (size_t)nargs, kwargs);
+    #endif
+}
 
 /* PyObjectVectorCallKwBuilder (used by CIntToPy) */
 #if CYTHON_VECTORCALL

@@ -67,7 +67,7 @@ cdef int intervals_len = len(intervals_num_np)
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking.
 @cython.wraparound(False)   # Deactivate negative indexing.
-cdef inline int bisection(const double x) noexcept:
+cdef inline int bisection(const double x) noexcept nogil:
     cdef int i = 0
     cdef int j = intervals_len - 1
     cdef int mid
@@ -92,7 +92,7 @@ cdef double zmax_num = zmax
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking.
 @cython.wraparound(False)   # Deactivate negative indexing.
-cdef double interpolated_function_0(const double z) noexcept:
+cdef double interpolated_function_0(const double z) noexcept nogil:
     cdef int i, j
     i = bisection(z)
     j = i+1
@@ -107,7 +107,7 @@ cdef double interpolated_function_0(const double z) noexcept:
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking.
 @cython.wraparound(False)   # Deactivate negative indexing.
-cdef double interpolated_function_1(const double z) noexcept:
+cdef double interpolated_function_1(const double z) noexcept nogil:
     cdef int i, j
     i = bisection(z)
     j = i+1
@@ -122,7 +122,7 @@ cdef double interpolated_function_1(const double z) noexcept:
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking.
 @cython.wraparound(False)   # Deactivate negative indexing.
-cdef double interpolated_function_2(const double z) noexcept:
+cdef double interpolated_function_2(const double z) noexcept nogil:
     cdef int i, j
     i = bisection(z)
     j = i+1
@@ -137,7 +137,7 @@ cdef double interpolated_function_2(const double z) noexcept:
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking.
 @cython.wraparound(False)   # Deactivate negative indexing.
-cdef double interpolated_function_3(const double z) noexcept:
+cdef double interpolated_function_3(const double z) noexcept nogil:
     cdef int i, j
     i = bisection(z)
     j = i+1
@@ -150,22 +150,22 @@ cdef double interpolated_function_3(const double z) noexcept:
 
 
 @cython.cdivision(True)
-cdef double Jb0_low(const double x) noexcept:
+cdef double Jb0_low(const double x) noexcept nogil:
     return sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))
 
 
 @cython.cdivision(True)
-cdef double Jb1_low(const double x) noexcept:
+cdef double Jb1_low(const double x) noexcept nogil:
     return sqrt(pi/2)/4. * exp(-sqrt(x)) * (-3. + 2. * sqrt(x)) / pow(x, 0.25)
 
 
 @cython.cdivision(True)
-cdef double Jb2_low(const double x) noexcept:
+cdef double Jb2_low(const double x) noexcept nogil:
     return sqrt(pi/2.)/16. * exp(-sqrt(x)) * (3. + 8. * sqrt(x) - 4. * x) / pow(x, 1.25)
 
 
 @cython.cdivision(True)
-cdef double Jb3_low(const double x) noexcept:
+cdef double Jb3_low(const double x) noexcept nogil:
     return sqrt(pi/2.)/64. * exp(-sqrt(x)) * (-15. - 30. * sqrt(x) - 12. * x + 8. * pow(x,1.5)) / pow(x,2.25)
 
 
@@ -178,7 +178,7 @@ cdef double C3 = -1. / 32.
 cdef double log_ab = log(a_b)
 
 @cython.cdivision(True)
-cdef double Jb0_high(const double x) noexcept:
+cdef double Jb0_high(const double x) noexcept nogil:
     cdef double x2 = x * x
     if(x>0):
         #return -pi**4 / 45. + x * pi**2 / 12. - x**(1.5) * pi / 6. - x**2 * log(x / a_b) / 32.
@@ -192,10 +192,10 @@ cdef double Jb0_high(const double x) noexcept:
 
 
 @cython.cdivision(True)
-cdef double Jb1_high(const double x) noexcept:
+cdef double Jb1_high(const double x) noexcept nogil:
     if(x>0):
         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - x * log(x / a_b) / 16. - x / 32.
-        return C1 - sqrt(x) * np.pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
+        return C1 - sqrt(x) * pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
     #elif(x>0):
         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - (log(x**x) - x * log(a_b)) / 16. - x / 32.        
     #    return C1 - sqrt(x) * np.pi * 0.25 - 2 * C3 * (log(x**x) - x * log_ab) - C3 * x        
@@ -205,13 +205,13 @@ cdef double Jb1_high(const double x) noexcept:
 
 
 @cython.cdivision(True)
-cdef double Jb2_high(const double x) noexcept:
+cdef double Jb2_high(const double x) noexcept nogil:
     #return -pi / sqrt(x) / 8. - log(x / a_b) / 16. - 3. / 32.
     return -0.128 * pi / sqrt(x) + 2 * C3 * (log(x) -log_ab) + 3. * C3
 
 
 @cython.cdivision(True)
-cdef double Jb3_high(const double x) noexcept:
+cdef double Jb3_high(const double x) noexcept nogil:
     #return pi / sqrt(x)**3 / 16. - 1. / x / 16.
     return 0.0625 * pi / sqrt(x)**3 + 2 * C3 / x
 
@@ -220,7 +220,7 @@ cdef double rescaling_num_total = rescaling_num/zmin_num
 
 
 @cython.cdivision(True)
-cpdef double Jb0_interpolated(const double z) noexcept:
+cpdef double Jb0_interpolated(const double z) noexcept nogil:
     if (z <= zmin_num):
         return Jb0_high(z)
     elif (z >= zmax_num):
@@ -230,7 +230,7 @@ cpdef double Jb0_interpolated(const double z) noexcept:
 
 
 @cython.cdivision(True)
-cpdef double Jb1_interpolated(const double z) noexcept:
+cpdef double Jb1_interpolated(const double z) noexcept nogil:
     if (z <= zmin_num):
         return Jb1_high(z)
     elif (z >= zmax_num):
@@ -240,7 +240,7 @@ cpdef double Jb1_interpolated(const double z) noexcept:
 
 
 @cython.cdivision(True)
-cpdef double Jb2_interpolated(const double z) noexcept:
+cpdef double Jb2_interpolated(const double z) noexcept nogil:
     if (z <= zmin_num):
         return Jb2_high(z)
     elif (z >= zmax_num):
@@ -250,7 +250,7 @@ cpdef double Jb2_interpolated(const double z) noexcept:
 
 
 @cython.cdivision(True)
-cpdef double Jb3_interpolated(const double z) noexcept:
+cpdef double Jb3_interpolated(const double z) noexcept nogil:
     if (z <= zmin_num):
         return Jb3_high(z)
     elif (z >= zmax_num):

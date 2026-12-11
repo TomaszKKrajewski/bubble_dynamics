@@ -1575,6 +1575,9 @@ static PyObject *__Pyx_ApiExport_GetApiDict(void);
 /* IncludeStringH.proto */
 #include <string.h>
 
+/* VoidPtrImport.proto */
+static int __Pyx_ImportVoidPtr_3_2_3(PyObject *module, const char *name, void **p, const char *sig);
+
 /* FunctionImport.proto */
 static int __Pyx_ImportFunction_3_2_3(PyObject *module, const char *funcname, void (**f)(void), const char *sig);
 
@@ -1864,6 +1867,8 @@ static int __Pyx_State_RemoveModule(void*);
 /* Module declarations from "cython" */
 
 /* Module declarations from "Cpotential" */
+static double *__pyx_vp_10Cpotential_gstar = 0;
+#define __pyx_v_10Cpotential_gstar (*__pyx_vp_10Cpotential_gstar)
 static double (*__pyx_f_10Cpotential_VT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
 static double (*__pyx_f_10Cpotential_dVTdphi)(double const , double const , int __pyx_skip_dispatch); /*proto*/
 static double (*__pyx_f_10Cpotential_dVTdT)(double const , double const , int __pyx_skip_dispatch); /*proto*/
@@ -1907,7 +1912,7 @@ typedef struct {
   PyObject *__pyx_empty_tuple;
   PyObject *__pyx_empty_bytes;
   PyObject *__pyx_empty_unicode;
-  PyObject *__pyx_string_tab[12];
+  PyObject *__pyx_string_tab[13];
 /* #### Code section: module_state_contents ### */
 /* CodeObjectCache.module_state_decls */
 struct __Pyx_CodeObjectCache __pyx_code_cache;
@@ -1948,7 +1953,8 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_test __pyx_string_tab[8]
 #define __pyx_kp_b_double_double_const_double_const __pyx_string_tab[9]
 #define __pyx_kp_b_double_double_const_double_const_2 __pyx_string_tab[10]
-#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[11]
+#define __pyx_kp_b_double_gstar __pyx_string_tab[11]
+#define __pyx_kp_b_void_double_const_double_const_d __pyx_string_tab[12]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -1963,7 +1969,7 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   #if CYTHON_PEP489_MULTI_PHASE_INIT
   __Pyx_State_RemoveModule(NULL);
   #endif
-  for (int i=0; i<12; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<13; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* #### Code section: module_state_clear_end ### */
 return 0;
@@ -1980,7 +1986,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_tuple);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_bytes);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_unicode);
-  for (int i=0; i<12; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<13; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* #### Code section: module_state_traverse_end ### */
 return 0;
@@ -1992,40 +1998,32 @@ return 0;
  * 
  * # %% Defining the rescaled potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double VT_mod(const double field, const double temp):
+ * cdef double VT_mod(const double field, const double temp) noexcept nogil:
  *     return VT(field / GeV, temp / GeV) * GeV * GeV * GeV * GeV
 */
 
 static double __pyx_f_7Cscaled_VT_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":28
  * @cython.cdivision(True)
- * cdef double VT_mod(const double field, const double temp):
+ * cdef double VT_mod(const double field, const double temp) noexcept nogil:
  *     return VT(field / GeV, temp / GeV) * GeV * GeV * GeV * GeV             # <<<<<<<<<<<<<<
  * # end: Defining the rescaled potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_VT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 28, __pyx_L1_error)
-  __pyx_r = ((((__pyx_t_1 * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
+  __pyx_r = ((((__pyx_f_10Cpotential_VT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":26
  * 
  * # %% Defining the rescaled potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double VT_mod(const double field, const double temp):
+ * cdef double VT_mod(const double field, const double temp) noexcept nogil:
  *     return VT(field / GeV, temp / GeV) * GeV * GeV * GeV * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.VT_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2034,40 +2032,32 @@ static double __pyx_f_7Cscaled_VT_mod(double const __pyx_v_field, double const _
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double dVTdphi_mod(const double field, const double temp):
+ * cdef double dVTdphi_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdphi(field / GeV, temp / GeV) * GeV * GeV * GeV
 */
 
 static double __pyx_f_7Cscaled_dVTdphi_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":35
  * @cython.cdivision(True)
- * cdef double dVTdphi_mod(const double field, const double temp):
+ * cdef double dVTdphi_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdphi(field / GeV, temp / GeV) * GeV * GeV * GeV             # <<<<<<<<<<<<<<
  * # end: Defining rescaled derivative of the potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_dVTdphi((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 35, __pyx_L1_error)
-  __pyx_r = (((__pyx_t_1 * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
+  __pyx_r = (((__pyx_f_10Cpotential_dVTdphi((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":33
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double dVTdphi_mod(const double field, const double temp):
+ * cdef double dVTdphi_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdphi(field / GeV, temp / GeV) * GeV * GeV * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.dVTdphi_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2076,40 +2066,32 @@ static double __pyx_f_7Cscaled_dVTdphi_mod(double const __pyx_v_field, double co
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double dVTdT_mod(const double field, const double temp):
+ * cdef double dVTdT_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdT(field / GeV, temp / GeV) * GeV * GeV * GeV
 */
 
 static double __pyx_f_7Cscaled_dVTdT_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":42
  * @cython.cdivision(True)
- * cdef double dVTdT_mod(const double field, const double temp):
+ * cdef double dVTdT_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdT(field / GeV, temp / GeV) * GeV * GeV * GeV             # <<<<<<<<<<<<<<
  * # end: Defining rescaled derivative of the potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_dVTdT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 42, __pyx_L1_error)
-  __pyx_r = (((__pyx_t_1 * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
+  __pyx_r = (((__pyx_f_10Cpotential_dVTdT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":40
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double dVTdT_mod(const double field, const double temp):
+ * cdef double dVTdT_mod(const double field, const double temp) noexcept nogil:
  *     return dVTdT(field / GeV, temp / GeV) * GeV * GeV * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.dVTdT_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2118,40 +2100,32 @@ static double __pyx_f_7Cscaled_dVTdT_mod(double const __pyx_v_field, double cons
  * 
  * # %% Defining rescaled second derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d2VTdphidT_mod(const double field, const double temp):
+ * cdef double d2VTdphidT_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdphidT(field / GeV, temp / GeV) * GeV * GeV
 */
 
 static double __pyx_f_7Cscaled_d2VTdphidT_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":49
  * @cython.cdivision(True)
- * cdef double d2VTdphidT_mod(const double field, const double temp):
+ * cdef double d2VTdphidT_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdphidT(field / GeV, temp / GeV) * GeV * GeV             # <<<<<<<<<<<<<<
  * # end: Defining rescaled second derivative of the potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 49, __pyx_L1_error)
-  __pyx_r = ((__pyx_t_1 * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
+  __pyx_r = ((__pyx_f_10Cpotential_d2VTdphidT((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":47
  * 
  * # %% Defining rescaled second derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d2VTdphidT_mod(const double field, const double temp):
+ * cdef double d2VTdphidT_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdphidT(field / GeV, temp / GeV) * GeV * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.d2VTdphidT_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2160,40 +2134,32 @@ static double __pyx_f_7Cscaled_d2VTdphidT_mod(double const __pyx_v_field, double
  * 
  * # %% Defining rescaled second derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d2VTdT2_mod(const double field, const double temp):
+ * cdef double d2VTdT2_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdT2(field / GeV, temp / GeV) * GeV * GeV
 */
 
 static double __pyx_f_7Cscaled_d2VTdT2_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":56
  * @cython.cdivision(True)
- * cdef double d2VTdT2_mod(const double field, const double temp):
+ * cdef double d2VTdT2_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdT2(field / GeV, temp / GeV) * GeV * GeV             # <<<<<<<<<<<<<<
  * # end: Defining rescaled second derivative of the potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdT2((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L1_error)
-  __pyx_r = ((__pyx_t_1 * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
+  __pyx_r = ((__pyx_f_10Cpotential_d2VTdT2((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":54
  * 
  * # %% Defining rescaled second derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d2VTdT2_mod(const double field, const double temp):
+ * cdef double d2VTdT2_mod(const double field, const double temp) noexcept nogil:
  *     return d2VTdT2(field / GeV, temp / GeV) * GeV * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.d2VTdT2_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2202,40 +2168,32 @@ static double __pyx_f_7Cscaled_d2VTdT2_mod(double const __pyx_v_field, double co
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d3VTdT3_mod(const double field, const double temp):
+ * cdef double d3VTdT3_mod(const double field, const double temp) noexcept nogil:
  *     return d3VTdT3(field / GeV, temp / GeV) * GeV
 */
 
 static double __pyx_f_7Cscaled_d3VTdT3_mod(double const __pyx_v_field, double const __pyx_v_temp) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":63
  * @cython.cdivision(True)
- * cdef double d3VTdT3_mod(const double field, const double temp):
+ * cdef double d3VTdT3_mod(const double field, const double temp) noexcept nogil:
  *     return d3VTdT3(field / GeV, temp / GeV) * GeV             # <<<<<<<<<<<<<<
  * # end: Defining rescaled derivative of the potential.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d3VTdT3((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 63, __pyx_L1_error)
-  __pyx_r = (__pyx_t_1 * __pyx_v_7Cscaled_GeV);
+  __pyx_r = (__pyx_f_10Cpotential_d3VTdT3((((double)__pyx_v_field) / __pyx_v_7Cscaled_GeV), (((double)__pyx_v_temp) / __pyx_v_7Cscaled_GeV), 0) * __pyx_v_7Cscaled_GeV);
   goto __pyx_L0;
 
   /* "Cscaled.pyx":61
  * 
  * # %% Defining rescaled derivative of the potential.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double d3VTdT3_mod(const double field, const double temp):
+ * cdef double d3VTdT3_mod(const double field, const double temp) noexcept nogil:
  *     return d3VTdT3(field / GeV, temp / GeV) * GeV
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.d3VTdT3_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2245,7 +2203,7 @@ static double __pyx_f_7Cscaled_d3VTdT3_mod(double const __pyx_v_field, double co
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cdef void tauZphi2Tpv_mod(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
 */
 
 static void __pyx_f_7Cscaled_tauZphi2Tpv_mod(double const __pyx_v_tau, double const __pyx_v_Z, double const __pyx_v_phi, double *__pyx_v_T, double *__pyx_v_P, double *__pyx_v_v) {
@@ -2253,13 +2211,10 @@ static void __pyx_f_7Cscaled_tauZphi2Tpv_mod(double const __pyx_v_tau, double co
   double __pyx_v_newT;
   double __pyx_v_newP;
   double __pyx_v_newv;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cscaled.pyx":70
  * cdef void tauZphi2Tpv_mod(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
  *     cdef double GeV4 = GeV * GeV * GeV * GeV             # <<<<<<<<<<<<<<
  *     cdef double newT = T[0] / GeV
  *     cdef double newP = P[0] / GeV4
@@ -2267,7 +2222,7 @@ static void __pyx_f_7Cscaled_tauZphi2Tpv_mod(double const __pyx_v_tau, double co
   __pyx_v_GeV4 = (((__pyx_v_7Cscaled_GeV * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV) * __pyx_v_7Cscaled_GeV);
 
   /* "Cscaled.pyx":71
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
  *     cdef double GeV4 = GeV * GeV * GeV * GeV
  *     cdef double newT = T[0] / GeV             # <<<<<<<<<<<<<<
  *     cdef double newP = P[0] / GeV4
@@ -2300,7 +2255,7 @@ static void __pyx_f_7Cscaled_tauZphi2Tpv_mod(double const __pyx_v_tau, double co
  *     T[0] = newT * GeV
  *     P[0] = newP * GeV4
 */
-  __pyx_f_7Csolver_tauZphi2Tpv_new((((double)__pyx_v_tau) / __pyx_v_GeV4), (((double)__pyx_v_Z) / __pyx_v_GeV4), (((double)__pyx_v_phi) / __pyx_v_7Cscaled_GeV), (&__pyx_v_newT), (&__pyx_v_newP), (&__pyx_v_newv)); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 74, __pyx_L1_error)
+  __pyx_f_7Csolver_tauZphi2Tpv_new((((double)__pyx_v_tau) / __pyx_v_GeV4), (((double)__pyx_v_Z) / __pyx_v_GeV4), (((double)__pyx_v_phi) / __pyx_v_7Cscaled_GeV), (&__pyx_v_newT), (&__pyx_v_newP), (&__pyx_v_newv));
 
   /* "Cscaled.pyx":75
  *     cdef double newv = v[0]
@@ -2331,14 +2286,10 @@ static void __pyx_f_7Cscaled_tauZphi2Tpv_mod(double const __pyx_v_tau, double co
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cdef void tauZphi2Tpv_mod(const double tau, const double Z, const double phi,
- *                           double* T, double* P, double* v):
+ *                           double* T, double* P, double* v) noexcept nogil:
 */
 
   /* function exit code */
-  goto __pyx_L0;
-  __pyx_L1_error:;
-  __Pyx_AddTraceback("Cscaled.tauZphi2Tpv_mod", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_L0:;
 }
 /* #### Code section: module_exttypes ### */
 
@@ -2436,10 +2387,38 @@ static int __Pyx_modinit_type_import_code(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_modinit_variable_import_code(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_RefNannyDeclarations
   CYTHON_UNUSED_VAR(__pyx_mstate);
+  PyObject *__pyx_t_1 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("__Pyx_modinit_variable_import_code", 0);
   /*--- Variable import code ---*/
+  {
+    __pyx_t_1 = PyImport_ImportModule("Cpotential"); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 1, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    const char * __pyx_import_signature = __Pyx_PyBytes_AsString(__pyx_mstate_global->__pyx_kp_b_double_gstar);
+    #if !CYTHON_ASSUME_SAFE_MACROS
+    if (unlikely(!__pyx_import_signature)) __PYX_ERR(0, 1, __pyx_L1_error)
+    #endif
+    const char * __pyx_import_name = __pyx_import_signature + 7;
+    void **const __pyx_import_pointers[] = {(void **)&__pyx_vp_10Cpotential_gstar, (void **) NULL};
+    void **const *__pyx_import_pointer = __pyx_import_pointers;
+    const char *__pyx_import_current_signature = __pyx_import_signature;
+    while (*__pyx_import_pointer) {
+      if (__Pyx_ImportVoidPtr_3_2_3(__pyx_t_1, __pyx_import_name, *__pyx_import_pointer, __pyx_import_current_signature) < (0)) __PYX_ERR(0, 1, __pyx_L1_error)
+      ++__pyx_import_pointer;
+      __pyx_import_name = strchr(__pyx_import_name, '\0') + 1;
+      __pyx_import_signature = strchr(__pyx_import_signature, '\0') + 1;
+      if (*__pyx_import_signature != '\0') __pyx_import_current_signature = __pyx_import_signature;
+    }
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  }
   __Pyx_RefNannyFinishContext();
   return 0;
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_RefNannyFinishContext();
+  return -1;
 }
 
 static int __Pyx_modinit_function_import_code(__pyx_mstatetype *__pyx_mstate) {
@@ -2761,7 +2740,7 @@ __Pyx_RefNannySetupContext("PyInit_Cscaled", 0);
   if (unlikely((__Pyx_modinit_function_export_code(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   (void)__Pyx_modinit_type_init_code(__pyx_mstate);
   (void)__Pyx_modinit_type_import_code(__pyx_mstate);
-  (void)__Pyx_modinit_variable_import_code(__pyx_mstate);
+  if (unlikely((__Pyx_modinit_variable_import_code(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   if (unlikely((__Pyx_modinit_function_import_code(__pyx_mstate) < 0))) __PYX_ERR(0, 1, __pyx_L1_error)
   /*--- Execution code ---*/
 
@@ -2836,25 +2815,25 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } index[] = {{1},{18},{8},{10},{8},{12},{12},{10},{8},{207},{111},{96}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (240 bytes) */
-const char* const cstring = "BZh91AY&SY\334o\212\177\000\0007[\200P\000@t\030\000\205\020\277o\377\3400\000\371U\tD\022zj~\244\332\021\240i\265\017Pa\221\2014\300\231\014M\030\t\022H\3012f\223\324\0004\025\014N\354\355p\356db\021\263i9\017\323\023\020\304`\205xQ\34210h.\342X\0201\374\234\204\330\304o2\302\251\031\020@\3653\004\332\203e\343\030>\325\224\027&\\\026v\"I[\356\336\351\003~X\225\245\302\004\353\027\347A\032\2133\220\236\210n\002U\330r\255\007\2464\353\r\272\244\023'\234\247he\035\004\250\2531L\361n^p\272\366\324@\350\371\272n\025\023Nb\263\237\200\210\230\035\013D` \253w\302A}\r\327\272Ae\004R\341\020\367\326_\036\003\213P@g\352n\322\374@\376.\344\212p\241!\270\337\024\376";
-    PyObject *data = __Pyx_DecompressString(cstring, 240, 2);
+    const struct { const unsigned int length: 8; } index[] = {{1},{18},{8},{10},{8},{12},{12},{10},{8},{207},{111},{12},{96}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (245 bytes) */
+const char* const cstring = "BZh91AY&SYY\266\022i\000\0007\333\200P\000@t\030\000\205\020\277\357\377\3400\000\371U\tD)\352y\r0\240\014\215\007\2501\204\304\320`\214C#\t\202E\t0\023\004\323@4d$1:\260\245\301\324\310cpG\204\344\242?lLC\021j\025a\315\361\030\2304\025hP\020\030\367\306\"lb./\266Q/ @{\025\004\361C*\35176\376\240\345\256K%\302\346\342\013\227\335}\321\307\231\315M\250\364@\303Y\237\254\204l,\r\004\362Cp\010\317D\317I\320j\306\235\001>\300\213\026\2641\273\253\233\370\t\260\253\210\251jJzg\031sD\016M\213\"\301Q%\304\\a\033DC\020:\224\210\261 \225\233\021\n\363,\255\347(\224f#=\353\020\325\242\304\203\3400\275Q\002M\350m\254?\016?\213\271\"\234(H,\333\t4\200";
+    PyObject *data = __Pyx_DecompressString(cstring, 245, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (191 bytes) */
-const char* const cstring = "x\332\255\220A\016\302 \020E{\024\226\326t\325\036\300K\220.\334\220\0210%\245\2002T\275\275PZ\255\211\032\027\316\202y\237\231\305\377\263\343Z\031\311\224ax\006.\017\300{\306\006\210:\326`E\3202\221\201a\352\356ve\034\234J|\n\240\363\277\227(\344\021\202F\306P\372\370\n\033\016Z\222\315\334\2715\036IE^dYL5Z%\276/~\222\333wT\026-M\306\013Q\267T\320\372\311\256Sb\0365i\324dN\370\240\27031B\330G\256\251\033\223\376%NE\224A\222O\344{\345\230P\336\001\362n\316\331\322\305\322\312\316b%\333X,\374\375$\3538F^\356\216R\253a";
-    PyObject *data = __Pyx_DecompressString(cstring, 191, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (198 bytes) */
+const char* const cstring = "x\332\255\220\301\016\302 \014\206\367(\034\235\331i{\000_\202\354\340\205T@G\306\030\2162\365\355\205\261\351L\324x\260\007\372\375\264i\376v\307\2652\222)\303p\000.\017\300[\306:\010:D\327\013\257e$\003\335\224\355\355\3128X\025\371\354A\247\177'Q\310#x\215\214\241t\341\025\275?hI6s\346\275qH\n\362\"\363l\212\261W\342{\343'\271}GyV\323h<\023eM\005-\237l\033%\346R\025KU\342\210\017\n=\023#\370}\340\222\3321\352_\326)\2102H\322\211\\\253,\023\312Y@\336\314{\326t\261\264\262\263XI6\026\013invr\010\303\337\317\263^\315\310\313\035\351)\257\375";
+    PyObject *data = __Pyx_DecompressString(cstring, 198, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (501 bytes) */
-const char* const bytes = "?cline_in_traceback__main____module____name____pyx_capi____qualname__setdefault__test__double (double const , double const )\000\000\000\000\000\000void (double const , double const , double const , double *, double *, double *)\000VT_mod\000d2VTdT2_mod\000d2VTdphidT_mod\000d3VTdT3_mod\000dVTdT_mod\000dVTdphi_mod\000tauZphi2Tpv_moddouble (double const , double const , int __pyx_skip_dispatch)\000\000\000\000\000\000VT\000d2VTdT2\000d2VTdphidT\000d3VTdT3\000dVTdT\000dVTdphivoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_new";
+    #else /* compression: none (513 bytes) */
+const char* const bytes = "?cline_in_traceback__main____module____name____pyx_capi____qualname__setdefault__test__double (double const , double const )\000\000\000\000\000\000void (double const , double const , double const , double *, double *, double *)\000VT_mod\000d2VTdT2_mod\000d2VTdphidT_mod\000d3VTdT3_mod\000dVTdT_mod\000dVTdphi_mod\000tauZphi2Tpv_moddouble (double const , double const , int __pyx_skip_dispatch)\000\000\000\000\000\000VT\000d2VTdT2\000d2VTdphidT\000d3VTdT3\000dVTdT\000dVTdphidouble\000gstarvoid (double const , double const , double const , double *, double *, double *)\000tauZphi2Tpv_new";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
@@ -2871,7 +2850,7 @@ const char* const bytes = "?cline_in_traceback__main____module____name____pyx_ca
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 9; i < 12; i++) {
+    for (int i = 9; i < 13; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -2882,7 +2861,7 @@ const char* const bytes = "?cline_in_traceback__main____module____name____pyx_ca
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 12; i++) {
+    for (Py_ssize_t i = 0; i < 13; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
@@ -2890,7 +2869,7 @@ const char* const bytes = "?cline_in_traceback__main____module____name____pyx_ca
     #if CYTHON_IMMORTAL_CONSTANTS
     {
       PyObject **table = stringtab + 9;
-      for (Py_ssize_t i=0; i<3; ++i) {
+      for (Py_ssize_t i=0; i<4; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
         #else
@@ -2995,7 +2974,7 @@ bad:
     return NULL;
 }
 
-/* PxdImportShared (used by FunctionImport) */
+/* PxdImportShared (used by VoidPtrImport) */
 #ifndef __PYX_HAVE_RT_ImportFromPxd_3_2_3
 #define __PYX_HAVE_RT_ImportFromPxd_3_2_3
 static int __Pyx_ImportFromPxd_3_2_3(PyObject *module, const char *name, void **p, const char *sig, const char *what) {
@@ -3032,6 +3011,14 @@ bad:
     Py_XDECREF(d);
     Py_XDECREF(cobj);
     return -1;
+}
+#endif
+
+/* VoidPtrImport */
+#ifndef __PYX_HAVE_RT_ImportVoidPtr_3_2_3
+#define __PYX_HAVE_RT_ImportVoidPtr_3_2_3
+static int __Pyx_ImportVoidPtr_3_2_3(PyObject *module, const char *name, void **p, const char *sig) {
+    return __Pyx_ImportFromPxd_3_2_3(module, name, p, sig, "variable");
 }
 #endif
 

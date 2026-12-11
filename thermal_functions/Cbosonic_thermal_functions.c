@@ -2883,6 +2883,9 @@ static void __Pyx_WriteUnraisable(const char *name, int clineno,
 /* PyImportError_Check.proto */
 #define __Pyx_PyExc_ImportError_Check(obj)  __Pyx_TypeCheck(obj, PyExc_ImportError)
 
+/* RaiseUnboundLocalErrorNogil.proto */
+static void __Pyx_RaiseUnboundLocalErrorNogil(const char *varname);
+
 /* RealImag.proto (used by SoftComplexToDouble) */
 #if CYTHON_CCOMPLEX
   #ifdef __cplusplus
@@ -2907,6 +2910,9 @@ static void __Pyx_WriteUnraisable(const char *name, int clineno,
 
 /* SoftComplexToDouble.proto */
 static double __Pyx_SoftComplexToDouble(__pyx_t_double_complex value, int have_nogil);
+
+/* ErrOccurredWithGIL.proto */
+static CYTHON_INLINE int __Pyx_ErrOccurredWithGIL(void);
 
 /* AllocateExtensionType.proto */
 static PyObject *__Pyx_AllocateExtensionType(PyTypeObject *t, int is_final);
@@ -3884,8 +3890,8 @@ typedef struct {
   PyObject *__pyx_slice[1];
   PyObject *__pyx_tuple[2];
   PyObject *__pyx_codeobj_tab[4];
-  PyObject *__pyx_string_tab[159];
-  PyObject *__pyx_number_tab[5];
+  PyObject *__pyx_string_tab[158];
+  PyObject *__pyx_number_tab[4];
 /* #### Code section: module_state_contents ### */
 /* CommonTypesMetaclass.module_state_decls */
 PyTypeObject *__pyx_CommonTypesMetaclassType;
@@ -4043,53 +4049,51 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_pack __pyx_string_tab[114]
 #define __pyx_n_u_parent __pyx_string_tab[115]
 #define __pyx_n_u_pathlib __pyx_string_tab[116]
-#define __pyx_n_u_pi __pyx_string_tab[117]
-#define __pyx_n_u_pop __pyx_string_tab[118]
-#define __pyx_n_u_pyE_gamma __pyx_string_tab[119]
-#define __pyx_n_u_pyx_capi __pyx_string_tab[120]
-#define __pyx_n_u_pyx_checksum __pyx_string_tab[121]
-#define __pyx_n_u_pyx_state __pyx_string_tab[122]
-#define __pyx_n_u_pyx_type __pyx_string_tab[123]
-#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[124]
-#define __pyx_n_u_pyx_vtable __pyx_string_tab[125]
-#define __pyx_n_u_quad __pyx_string_tab[126]
-#define __pyx_n_u_qualname __pyx_string_tab[127]
-#define __pyx_n_u_reduce __pyx_string_tab[128]
-#define __pyx_n_u_reduce_cython __pyx_string_tab[129]
-#define __pyx_n_u_reduce_ex __pyx_string_tab[130]
-#define __pyx_n_u_register __pyx_string_tab[131]
-#define __pyx_n_u_rescaling __pyx_string_tab[132]
-#define __pyx_n_u_scipy_integrate __pyx_string_tab[133]
-#define __pyx_n_u_set_name __pyx_string_tab[134]
-#define __pyx_n_u_setdefault __pyx_string_tab[135]
-#define __pyx_n_u_setstate __pyx_string_tab[136]
-#define __pyx_n_u_setstate_cython __pyx_string_tab[137]
-#define __pyx_n_u_shape __pyx_string_tab[138]
-#define __pyx_n_u_size __pyx_string_tab[139]
-#define __pyx_n_u_start __pyx_string_tab[140]
-#define __pyx_n_u_step __pyx_string_tab[141]
-#define __pyx_n_u_stop __pyx_string_tab[142]
-#define __pyx_n_u_struct __pyx_string_tab[143]
-#define __pyx_n_u_test __pyx_string_tab[144]
-#define __pyx_n_u_thermal_functions_Cbosonic_therm __pyx_string_tab[145]
-#define __pyx_n_u_unpack __pyx_string_tab[146]
-#define __pyx_n_u_update __pyx_string_tab[147]
-#define __pyx_n_u_values __pyx_string_tab[148]
-#define __pyx_n_u_x __pyx_string_tab[149]
-#define __pyx_n_u_z __pyx_string_tab[150]
-#define __pyx_n_u_zmax __pyx_string_tab[151]
-#define __pyx_n_u_zmin __pyx_string_tab[152]
-#define __pyx_kp_b_double_double_const_double_doubl __pyx_string_tab[153]
-#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_1 __pyx_string_tab[154]
-#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq __pyx_string_tab[155]
-#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq_2 __pyx_string_tab[156]
-#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq_3 __pyx_string_tab[157]
-#define __pyx_n_b_O __pyx_string_tab[158]
-#define __pyx_float_0_25 __pyx_number_tab[0]
-#define __pyx_int_0 __pyx_number_tab[1]
-#define __pyx_int_neg_1 __pyx_number_tab[2]
-#define __pyx_int_1 __pyx_number_tab[3]
-#define __pyx_int_136983863 __pyx_number_tab[4]
+#define __pyx_n_u_pop __pyx_string_tab[117]
+#define __pyx_n_u_pyE_gamma __pyx_string_tab[118]
+#define __pyx_n_u_pyx_capi __pyx_string_tab[119]
+#define __pyx_n_u_pyx_checksum __pyx_string_tab[120]
+#define __pyx_n_u_pyx_state __pyx_string_tab[121]
+#define __pyx_n_u_pyx_type __pyx_string_tab[122]
+#define __pyx_n_u_pyx_unpickle_Enum __pyx_string_tab[123]
+#define __pyx_n_u_pyx_vtable __pyx_string_tab[124]
+#define __pyx_n_u_quad __pyx_string_tab[125]
+#define __pyx_n_u_qualname __pyx_string_tab[126]
+#define __pyx_n_u_reduce __pyx_string_tab[127]
+#define __pyx_n_u_reduce_cython __pyx_string_tab[128]
+#define __pyx_n_u_reduce_ex __pyx_string_tab[129]
+#define __pyx_n_u_register __pyx_string_tab[130]
+#define __pyx_n_u_rescaling __pyx_string_tab[131]
+#define __pyx_n_u_scipy_integrate __pyx_string_tab[132]
+#define __pyx_n_u_set_name __pyx_string_tab[133]
+#define __pyx_n_u_setdefault __pyx_string_tab[134]
+#define __pyx_n_u_setstate __pyx_string_tab[135]
+#define __pyx_n_u_setstate_cython __pyx_string_tab[136]
+#define __pyx_n_u_shape __pyx_string_tab[137]
+#define __pyx_n_u_size __pyx_string_tab[138]
+#define __pyx_n_u_start __pyx_string_tab[139]
+#define __pyx_n_u_step __pyx_string_tab[140]
+#define __pyx_n_u_stop __pyx_string_tab[141]
+#define __pyx_n_u_struct __pyx_string_tab[142]
+#define __pyx_n_u_test __pyx_string_tab[143]
+#define __pyx_n_u_thermal_functions_Cbosonic_therm __pyx_string_tab[144]
+#define __pyx_n_u_unpack __pyx_string_tab[145]
+#define __pyx_n_u_update __pyx_string_tab[146]
+#define __pyx_n_u_values __pyx_string_tab[147]
+#define __pyx_n_u_x __pyx_string_tab[148]
+#define __pyx_n_u_z __pyx_string_tab[149]
+#define __pyx_n_u_zmax __pyx_string_tab[150]
+#define __pyx_n_u_zmin __pyx_string_tab[151]
+#define __pyx_kp_b_double_double_const_double_doubl __pyx_string_tab[152]
+#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_1 __pyx_string_tab[153]
+#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq __pyx_string_tab[154]
+#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq_2 __pyx_string_tab[155]
+#define __pyx_kp_b_iso88591_Q_xq_Cq_waq_auA_A_3a_STTWWYYppq_3 __pyx_string_tab[156]
+#define __pyx_n_b_O __pyx_string_tab[157]
+#define __pyx_int_0 __pyx_number_tab[0]
+#define __pyx_int_neg_1 __pyx_number_tab[1]
+#define __pyx_int_1 __pyx_number_tab[2]
+#define __pyx_int_136983863 __pyx_number_tab[3]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -4134,8 +4138,8 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
   for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<159; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<5; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<158; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
 Py_CLEAR(clear_module_state->__pyx_CommonTypesMetaclassType);
@@ -4188,8 +4192,8 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
   for (int i=0; i<2; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
   for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<159; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
-  for (int i=0; i<5; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
+  for (int i=0; i<158; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
 Py_VISIT(traverse_module_state->__pyx_CommonTypesMetaclassType);
@@ -19793,10 +19797,11 @@ static CYTHON_INLINE int __pyx_f_17thermal_functions_26Cbosonic_thermal_function
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":71
  * @cython.wraparound(False)   # Deactivate negative indexing.
- * cdef inline int bisection(const double x) noexcept:
+ * cdef inline int bisection(const double x) noexcept nogil:
  *     cdef int i = 0             # <<<<<<<<<<<<<<
  *     cdef int j = intervals_len - 1
  *     cdef int mid
@@ -19804,7 +19809,7 @@ static CYTHON_INLINE int __pyx_f_17thermal_functions_26Cbosonic_thermal_function
   __pyx_v_i = 0;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":72
- * cdef inline int bisection(const double x) noexcept:
+ * cdef inline int bisection(const double x) noexcept nogil:
  *     cdef int i = 0
  *     cdef int j = intervals_len - 1             # <<<<<<<<<<<<<<
  *     cdef int mid
@@ -19857,7 +19862,7 @@ static CYTHON_INLINE int __pyx_f_17thermal_functions_26Cbosonic_thermal_function
  *             i = mid
  *         else:
 */
-    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 78, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 78, __pyx_L1_error) }
     __pyx_t_2 = __pyx_v_mid;
     __pyx_t_1 = (__pyx_v_x >= (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_2)) ))));
     if (__pyx_t_1) {
@@ -19923,8 +19928,10 @@ static CYTHON_INLINE int __pyx_f_17thermal_functions_26Cbosonic_thermal_function
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.bisection", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -19953,9 +19960,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":97
- * cdef double interpolated_function_0(const double z) noexcept:
+ * cdef double interpolated_function_0(const double z) noexcept nogil:
  *     cdef int i, j
  *     i = bisection(z)             # <<<<<<<<<<<<<<
  *     j = i+1
@@ -19979,11 +19987,11 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     cdef double result = 0
  *     cdef int m
 */
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
   __pyx_t_1 = __pyx_v_i;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
   __pyx_t_2 = __pyx_v_j;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 99, __pyx_L1_error) }
   __pyx_t_3 = (__pyx_v_j - 1);
   __pyx_v_arg = ((__pyx_v_z - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_1)) )))) / ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_2)) ))) - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_3)) )))));
 
@@ -20015,7 +20023,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     return result
  * 
 */
-    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_0.memview)) { __Pyx_RaiseUnboundLocalError("coefficients_num_0"); __PYX_ERR(0, 103, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_0.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("coefficients_num_0"); __PYX_ERR(0, 103, __pyx_L1_error) }
     __pyx_t_3 = (((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_p + 1) * __pyx_v_i) + __pyx_v_m);
     __pyx_v_result = (__pyx_v_result + ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_0.data) + __pyx_t_3)) ))) * pow(__pyx_v_arg, ((double)__pyx_v_m))));
   }
@@ -20040,8 +20048,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.interpolated_function_0", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -20070,9 +20080,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":112
- * cdef double interpolated_function_1(const double z) noexcept:
+ * cdef double interpolated_function_1(const double z) noexcept nogil:
  *     cdef int i, j
  *     i = bisection(z)             # <<<<<<<<<<<<<<
  *     j = i+1
@@ -20096,11 +20107,11 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     cdef double result = 0
  *     cdef int m
 */
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
   __pyx_t_1 = __pyx_v_i;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
   __pyx_t_2 = __pyx_v_j;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 114, __pyx_L1_error) }
   __pyx_t_3 = (__pyx_v_j - 1);
   __pyx_v_arg = ((__pyx_v_z - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_1)) )))) / ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_2)) ))) - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_3)) )))));
 
@@ -20132,7 +20143,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     return result
  * 
 */
-    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_1.memview)) { __Pyx_RaiseUnboundLocalError("coefficients_num_1"); __PYX_ERR(0, 118, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_1.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("coefficients_num_1"); __PYX_ERR(0, 118, __pyx_L1_error) }
     __pyx_t_3 = (((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_p + 1) * __pyx_v_i) + __pyx_v_m);
     __pyx_v_result = (__pyx_v_result + ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_1.data) + __pyx_t_3)) ))) * pow(__pyx_v_arg, ((double)(__pyx_v_m - 1)))));
   }
@@ -20157,8 +20168,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.interpolated_function_1", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -20187,9 +20200,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":127
- * cdef double interpolated_function_2(const double z) noexcept:
+ * cdef double interpolated_function_2(const double z) noexcept nogil:
  *     cdef int i, j
  *     i = bisection(z)             # <<<<<<<<<<<<<<
  *     j = i+1
@@ -20213,11 +20227,11 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     cdef double result = 0
  *     cdef int m
 */
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
   __pyx_t_1 = __pyx_v_i;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
   __pyx_t_2 = __pyx_v_j;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 129, __pyx_L1_error) }
   __pyx_t_3 = (__pyx_v_j - 1);
   __pyx_v_arg = ((__pyx_v_z - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_1)) )))) / ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_2)) ))) - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_3)) )))));
 
@@ -20249,7 +20263,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     return result
  * 
 */
-    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_2.memview)) { __Pyx_RaiseUnboundLocalError("coefficients_num_2"); __PYX_ERR(0, 133, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_2.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("coefficients_num_2"); __PYX_ERR(0, 133, __pyx_L1_error) }
     __pyx_t_3 = (((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_p + 1) * __pyx_v_i) + __pyx_v_m);
     __pyx_v_result = (__pyx_v_result + ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_2.data) + __pyx_t_3)) ))) * pow(__pyx_v_arg, ((double)(__pyx_v_m - 2)))));
   }
@@ -20274,8 +20288,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.interpolated_function_2", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -20304,9 +20320,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":142
- * cdef double interpolated_function_3(const double z) noexcept:
+ * cdef double interpolated_function_3(const double z) noexcept nogil:
  *     cdef int i, j
  *     i = bisection(z)             # <<<<<<<<<<<<<<
  *     j = i+1
@@ -20330,11 +20347,11 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     cdef double result = 0
  *     cdef int m
 */
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
   __pyx_t_1 = __pyx_v_i;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
   __pyx_t_2 = __pyx_v_j;
-  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalError("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
+  if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("intervals_num"); __PYX_ERR(0, 144, __pyx_L1_error) }
   __pyx_t_3 = (__pyx_v_j - 1);
   __pyx_v_arg = ((__pyx_v_z - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_1)) )))) / ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_2)) ))) - (*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_intervals_num.data) + __pyx_t_3)) )))));
 
@@ -20366,7 +20383,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  *     return result
  * 
 */
-    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_3.memview)) { __Pyx_RaiseUnboundLocalError("coefficients_num_3"); __PYX_ERR(0, 148, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_3.memview)) { __Pyx_RaiseUnboundLocalErrorNogil("coefficients_num_3"); __PYX_ERR(0, 148, __pyx_L1_error) }
     __pyx_t_3 = (((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_p + 1) * __pyx_v_i) + __pyx_v_m);
     __pyx_v_result = (__pyx_v_result + ((*((double *) ( /* dim=0 */ ((char *) (((double *) __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_coefficients_num_3.data) + __pyx_t_3)) ))) * pow(__pyx_v_arg, ((double)(__pyx_v_m - 3)))));
   }
@@ -20391,8 +20408,10 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.interpolated_function_3", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -20401,7 +20420,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_interpola
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb0_low(const double x) noexcept:
+ * cdef double Jb0_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))
 */
 
@@ -20410,7 +20429,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_low(d
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":154
  * @cython.cdivision(True)
- * cdef double Jb0_low(const double x) noexcept:
+ * cdef double Jb0_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))             # <<<<<<<<<<<<<<
  * 
  * 
@@ -20422,7 +20441,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb0_low(const double x) noexcept:
+ * cdef double Jb0_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))
 */
 
@@ -20435,7 +20454,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb1_low(const double x) noexcept:
+ * cdef double Jb1_low(const double x) noexcept nogil:
  *     return sqrt(pi/2)/4. * exp(-sqrt(x)) * (-3. + 2. * sqrt(x)) / pow(x, 0.25)
 */
 
@@ -20444,7 +20463,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_low(d
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":159
  * @cython.cdivision(True)
- * cdef double Jb1_low(const double x) noexcept:
+ * cdef double Jb1_low(const double x) noexcept nogil:
  *     return sqrt(pi/2)/4. * exp(-sqrt(x)) * (-3. + 2. * sqrt(x)) / pow(x, 0.25)             # <<<<<<<<<<<<<<
  * 
  * 
@@ -20456,7 +20475,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb1_low(const double x) noexcept:
+ * cdef double Jb1_low(const double x) noexcept nogil:
  *     return sqrt(pi/2)/4. * exp(-sqrt(x)) * (-3. + 2. * sqrt(x)) / pow(x, 0.25)
 */
 
@@ -20469,7 +20488,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb2_low(const double x) noexcept:
+ * cdef double Jb2_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/16. * exp(-sqrt(x)) * (3. + 8. * sqrt(x) - 4. * x) / pow(x, 1.25)
 */
 
@@ -20478,7 +20497,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_low(d
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":164
  * @cython.cdivision(True)
- * cdef double Jb2_low(const double x) noexcept:
+ * cdef double Jb2_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/16. * exp(-sqrt(x)) * (3. + 8. * sqrt(x) - 4. * x) / pow(x, 1.25)             # <<<<<<<<<<<<<<
  * 
  * 
@@ -20490,7 +20509,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb2_low(const double x) noexcept:
+ * cdef double Jb2_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/16. * exp(-sqrt(x)) * (3. + 8. * sqrt(x) - 4. * x) / pow(x, 1.25)
 */
 
@@ -20503,7 +20522,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb3_low(const double x) noexcept:
+ * cdef double Jb3_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/64. * exp(-sqrt(x)) * (-15. - 30. * sqrt(x) - 12. * x + 8. * pow(x,1.5)) / pow(x,2.25)
 */
 
@@ -20512,7 +20531,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_low(d
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":169
  * @cython.cdivision(True)
- * cdef double Jb3_low(const double x) noexcept:
+ * cdef double Jb3_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/64. * exp(-sqrt(x)) * (-15. - 30. * sqrt(x) - 12. * x + 8. * pow(x,1.5)) / pow(x,2.25)             # <<<<<<<<<<<<<<
  * 
  * 
@@ -20524,7 +20543,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_low(d
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb3_low(const double x) noexcept:
+ * cdef double Jb3_low(const double x) noexcept nogil:
  *     return sqrt(pi/2.)/64. * exp(-sqrt(x)) * (-15. - 30. * sqrt(x) - 12. * x + 8. * pow(x,1.5)) / pow(x,2.25)
 */
 
@@ -20537,7 +20556,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_low(d
  * cdef double log_ab = log(a_b)
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb0_high(const double x) noexcept:
+ * cdef double Jb0_high(const double x) noexcept nogil:
  *     cdef double x2 = x * x
 */
 
@@ -20549,10 +20568,11 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_high(
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":182
  * @cython.cdivision(True)
- * cdef double Jb0_high(const double x) noexcept:
+ * cdef double Jb0_high(const double x) noexcept nogil:
  *     cdef double x2 = x * x             # <<<<<<<<<<<<<<
  *     if(x>0):
  *         #return -pi**4 / 45. + x * pi**2 / 12. - x**(1.5) * pi / 6. - x**2 * log(x / a_b) / 32.
@@ -20560,7 +20580,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_high(
   __pyx_v_x2 = (__pyx_v_x * __pyx_v_x);
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":183
- * cdef double Jb0_high(const double x) noexcept:
+ * cdef double Jb0_high(const double x) noexcept nogil:
  *     cdef double x2 = x * x
  *     if(x>0):             # <<<<<<<<<<<<<<
  *         #return -pi**4 / 45. + x * pi**2 / 12. - x**(1.5) * pi / 6. - x**2 * log(x / a_b) / 32.
@@ -20576,12 +20596,12 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_high(
  *     #elif(x>0):
  *         #return -pi**4 / 45. + x * pi**2 / 12. - x**(1.5) * pi / 6. - x * (log(x**x) - x * log(a_b))/ 32.
 */
-    __pyx_t_2 = __Pyx_SoftComplexToDouble(__Pyx_c_sum_double(__Pyx_c_sum_double(__pyx_t_double_complex_from_parts((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C0 + (__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C1 * __pyx_v_x)), 0), __Pyx_c_prod_double(__pyx_t_double_complex_from_parts(__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C2, 0), __Pyx_c_pow_double(__pyx_t_double_complex_from_parts(__pyx_v_x, 0), __pyx_t_double_complex_from_parts(1.5, 0)))), __pyx_t_double_complex_from_parts(((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3 * __pyx_v_x2) * (log(__pyx_v_x) - __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_log_ab)), 0)), 0); if (unlikely(__pyx_t_2 == ((double)-1) && PyErr_Occurred())) __PYX_ERR(0, 185, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_SoftComplexToDouble(__Pyx_c_sum_double(__Pyx_c_sum_double(__pyx_t_double_complex_from_parts((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C0 + (__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C1 * __pyx_v_x)), 0), __Pyx_c_prod_double(__pyx_t_double_complex_from_parts(__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C2, 0), __Pyx_c_pow_double(__pyx_t_double_complex_from_parts(__pyx_v_x, 0), __pyx_t_double_complex_from_parts(1.5, 0)))), __pyx_t_double_complex_from_parts(((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3 * __pyx_v_x2) * (log(__pyx_v_x) - __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_log_ab)), 0)), 2); if (unlikely(__pyx_t_2 == ((double)-1) && __Pyx_ErrOccurredWithGIL())) __PYX_ERR(0, 185, __pyx_L1_error)
     __pyx_r = __pyx_t_2;
     goto __pyx_L0;
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":183
- * cdef double Jb0_high(const double x) noexcept:
+ * cdef double Jb0_high(const double x) noexcept nogil:
  *     cdef double x2 = x * x
  *     if(x>0):             # <<<<<<<<<<<<<<
  *         #return -pi**4 / 45. + x * pi**2 / 12. - x**(1.5) * pi / 6. - x**2 * log(x / a_b) / 32.
@@ -20605,14 +20625,16 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_high(
  * cdef double log_ab = log(a_b)
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb0_high(const double x) noexcept:
+ * cdef double Jb0_high(const double x) noexcept nogil:
  *     cdef double x2 = x * x
 */
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.Jb0_high", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -20621,30 +20643,20 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb1_high(const double x) noexcept:
+ * cdef double Jb1_high(const double x) noexcept nogil:
  *     if(x>0):
 */
 
 static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_high(double const __pyx_v_x) {
   double __pyx_r;
-  __Pyx_RefNannyDeclarations
   int __pyx_t_1;
-  PyObject *__pyx_t_2 = NULL;
-  PyObject *__pyx_t_3 = NULL;
-  PyObject *__pyx_t_4 = NULL;
-  PyObject *__pyx_t_5 = NULL;
-  double __pyx_t_6;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("Jb1_high", 0);
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":196
  * @cython.cdivision(True)
- * cdef double Jb1_high(const double x) noexcept:
+ * cdef double Jb1_high(const double x) noexcept nogil:
  *     if(x>0):             # <<<<<<<<<<<<<<
  *         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - x * log(x / a_b) / 16. - x / 32.
- *         return C1 - sqrt(x) * np.pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
+ *         return C1 - sqrt(x) * pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
 */
   __pyx_t_1 = (__pyx_v_x > 0.0);
   if (__pyx_t_1) {
@@ -20652,53 +20664,19 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_high(
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":198
  *     if(x>0):
  *         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - x * log(x / a_b) / 16. - x / 32.
- *         return C1 - sqrt(x) * np.pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x             # <<<<<<<<<<<<<<
+ *         return C1 - sqrt(x) * pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x             # <<<<<<<<<<<<<<
  *     #elif(x>0):
  *         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - (log(x**x) - x * log(a_b)) / 16. - x / 32.
 */
-    __pyx_t_2 = PyFloat_FromDouble(__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C1); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __pyx_t_3 = PyFloat_FromDouble(sqrt(__pyx_v_x)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_pi); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __pyx_t_4 = PyNumber_Multiply(__pyx_t_3, __pyx_t_5); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyNumber_Multiply(__pyx_t_4, __pyx_mstate_global->__pyx_float_0_25); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __pyx_t_4 = PyNumber_Subtract(__pyx_t_2, __pyx_t_5); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyFloat_FromDouble((((2.0 * __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3) * __pyx_v_x) * (log(__pyx_v_x) - __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_log_ab))); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_2 = PyNumber_Add(__pyx_t_4, __pyx_t_5); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_5 = PyFloat_FromDouble((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3 * __pyx_v_x)); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_4 = PyNumber_Add(__pyx_t_2, __pyx_t_5); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_4);
-    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_6 = __Pyx_PyFloat_AsDouble(__pyx_t_4); if (unlikely((__pyx_t_6 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 198, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    __pyx_r = __pyx_t_6;
+    __pyx_r = (((__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C1 - ((sqrt(__pyx_v_x) * M_PI) * 0.25)) + (((2.0 * __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3) * __pyx_v_x) * (log(__pyx_v_x) - __pyx_v_17thermal_functions_26Cbosonic_thermal_functions_log_ab))) + (__pyx_v_17thermal_functions_26Cbosonic_thermal_functions_C3 * __pyx_v_x));
     goto __pyx_L0;
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":196
  * @cython.cdivision(True)
- * cdef double Jb1_high(const double x) noexcept:
+ * cdef double Jb1_high(const double x) noexcept nogil:
  *     if(x>0):             # <<<<<<<<<<<<<<
  *         #return pi**2 / 12. - sqrt(x) * np.pi / 4. - x * log(x / a_b) / 16. - x / 32.
- *         return C1 - sqrt(x) * np.pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
+ *         return C1 - sqrt(x) * pi * 0.25 + 2 * C3 * x * (log(x) - log_ab) + C3 * x
 */
   }
 
@@ -20718,20 +20696,12 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb1_high(const double x) noexcept:
+ * cdef double Jb1_high(const double x) noexcept nogil:
  *     if(x>0):
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_XDECREF(__pyx_t_2);
-  __Pyx_XDECREF(__pyx_t_3);
-  __Pyx_XDECREF(__pyx_t_4);
-  __Pyx_XDECREF(__pyx_t_5);
-  __Pyx_WriteUnraisable("thermal_functions.Cbosonic_thermal_functions.Jb1_high", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
-  __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
@@ -20739,7 +20709,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb2_high(const double x) noexcept:
+ * cdef double Jb2_high(const double x) noexcept nogil:
  *     #return -pi / sqrt(x) / 8. - log(x / a_b) / 16. - 3. / 32.
 */
 
@@ -20747,7 +20717,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_high(
   double __pyx_r;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":210
- * cdef double Jb2_high(const double x) noexcept:
+ * cdef double Jb2_high(const double x) noexcept nogil:
  *     #return -pi / sqrt(x) / 8. - log(x / a_b) / 16. - 3. / 32.
  *     return -0.128 * pi / sqrt(x) + 2 * C3 * (log(x) -log_ab) + 3. * C3             # <<<<<<<<<<<<<<
  * 
@@ -20760,7 +20730,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb2_high(const double x) noexcept:
+ * cdef double Jb2_high(const double x) noexcept nogil:
  *     #return -pi / sqrt(x) / 8. - log(x / a_b) / 16. - 3. / 32.
 */
 
@@ -20773,7 +20743,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb3_high(const double x) noexcept:
+ * cdef double Jb3_high(const double x) noexcept nogil:
  *     #return pi / sqrt(x)**3 / 16. - 1. / x / 16.
 */
 
@@ -20781,7 +20751,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_high(
   double __pyx_r;
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":216
- * cdef double Jb3_high(const double x) noexcept:
+ * cdef double Jb3_high(const double x) noexcept nogil:
  *     #return pi / sqrt(x)**3 / 16. - 1. / x / 16.
  *     return 0.0625 * pi / sqrt(x)**3 + 2 * C3 / x             # <<<<<<<<<<<<<<
  * 
@@ -20794,7 +20764,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cdef double Jb3_high(const double x) noexcept:
+ * cdef double Jb3_high(const double x) noexcept nogil:
  *     #return pi / sqrt(x)**3 / 16. - 1. / x / 16.
 */
 
@@ -20807,7 +20777,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_high(
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -20824,7 +20794,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_inter
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":224
  * @cython.cdivision(True)
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb0_high(z)
  *     elif (z >= zmax_num):
@@ -20833,7 +20803,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_inter
   if (__pyx_t_1) {
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":225
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
  *         return Jb0_high(z)             # <<<<<<<<<<<<<<
  *     elif (z >= zmax_num):
@@ -20844,7 +20814,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_inter
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":224
  * @cython.cdivision(True)
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb0_high(z)
  *     elif (z >= zmax_num):
@@ -20896,7 +20866,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb0_inter
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21020,7 +20990,7 @@ static PyObject *__pyx_pf_17thermal_functions_26Cbosonic_thermal_functions_Jb0_i
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21037,7 +21007,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_inter
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":234
  * @cython.cdivision(True)
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb1_high(z)
  *     elif (z >= zmax_num):
@@ -21046,7 +21016,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_inter
   if (__pyx_t_1) {
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":235
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
  *         return Jb1_high(z)             # <<<<<<<<<<<<<<
  *     elif (z >= zmax_num):
@@ -21057,7 +21027,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_inter
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":234
  * @cython.cdivision(True)
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb1_high(z)
  *     elif (z >= zmax_num):
@@ -21109,7 +21079,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb1_inter
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21233,7 +21203,7 @@ static PyObject *__pyx_pf_17thermal_functions_26Cbosonic_thermal_functions_2Jb1_
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21250,7 +21220,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_inter
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":244
  * @cython.cdivision(True)
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb2_high(z)
  *     elif (z >= zmax_num):
@@ -21259,7 +21229,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_inter
   if (__pyx_t_1) {
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":245
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
  *         return Jb2_high(z)             # <<<<<<<<<<<<<<
  *     elif (z >= zmax_num):
@@ -21270,7 +21240,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_inter
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":244
  * @cython.cdivision(True)
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb2_high(z)
  *     elif (z >= zmax_num):
@@ -21322,7 +21292,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb2_inter
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21446,7 +21416,7 @@ static PyObject *__pyx_pf_17thermal_functions_26Cbosonic_thermal_functions_4Jb2_
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -21463,7 +21433,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_inter
 
   /* "thermal_functions/Cbosonic_thermal_functions.pyx":254
  * @cython.cdivision(True)
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb3_high(z)
  *     elif (z >= zmax_num):
@@ -21472,7 +21442,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_inter
   if (__pyx_t_1) {
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":255
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
  *         return Jb3_high(z)             # <<<<<<<<<<<<<<
  *     elif (z >= zmax_num):
@@ -21483,7 +21453,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_inter
 
     /* "thermal_functions/Cbosonic_thermal_functions.pyx":254
  * @cython.cdivision(True)
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):             # <<<<<<<<<<<<<<
  *         return Jb3_high(z)
  *     elif (z >= zmax_num):
@@ -21533,7 +21503,7 @@ static double __pyx_f_17thermal_functions_26Cbosonic_thermal_functions_Jb3_inter
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
 
@@ -24281,7 +24251,7 @@ __Pyx_RefNannySetupContext("PyInit_Cbosonic_thermal_functions", 0);
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb0_interpolated(const double z) noexcept:
+ * cpdef double Jb0_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_17thermal_functions_26Cbosonic_thermal_functions_1Jb0_interpolated, 0, __pyx_mstate_global->__pyx_n_u_Jb0_interpolated, NULL, __pyx_mstate_global->__pyx_n_u_thermal_functions_Cbosonic_therm, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 222, __pyx_L1_error)
@@ -24296,7 +24266,7 @@ __Pyx_RefNannySetupContext("PyInit_Cbosonic_thermal_functions", 0);
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb1_interpolated(const double z) noexcept:
+ * cpdef double Jb1_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_17thermal_functions_26Cbosonic_thermal_functions_3Jb1_interpolated, 0, __pyx_mstate_global->__pyx_n_u_Jb1_interpolated, NULL, __pyx_mstate_global->__pyx_n_u_thermal_functions_Cbosonic_therm, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 232, __pyx_L1_error)
@@ -24311,7 +24281,7 @@ __Pyx_RefNannySetupContext("PyInit_Cbosonic_thermal_functions", 0);
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb2_interpolated(const double z) noexcept:
+ * cpdef double Jb2_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_17thermal_functions_26Cbosonic_thermal_functions_5Jb2_interpolated, 0, __pyx_mstate_global->__pyx_n_u_Jb2_interpolated, NULL, __pyx_mstate_global->__pyx_n_u_thermal_functions_Cbosonic_therm, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 242, __pyx_L1_error)
@@ -24326,7 +24296,7 @@ __Pyx_RefNannySetupContext("PyInit_Cbosonic_thermal_functions", 0);
  * 
  * 
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef double Jb3_interpolated(const double z) noexcept:
+ * cpdef double Jb3_interpolated(const double z) noexcept nogil:
  *     if (z <= zmin_num):
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_17thermal_functions_26Cbosonic_thermal_functions_7Jb3_interpolated, 0, __pyx_mstate_global->__pyx_n_u_Jb3_interpolated, NULL, __pyx_mstate_global->__pyx_n_u_thermal_functions_Cbosonic_therm, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[3])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 252, __pyx_L1_error)
@@ -24482,31 +24452,31 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 9; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{39},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{48},{43},{30},{37},{5},{5},{8},{16},{16},{16},{16},{4},{20},{8},{15},{3},{15},{5},{18},{4},{25},{1},{9},{17},{18},{12},{14},{14},{14},{14},{17},{5},{9},{8},{6},{5},{15},{6},{9},{5},{11},{8},{9},{5},{6},{7},{8},{12},{2},{10},{5},{9},{16},{13},{5},{8},{4},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{6},{7},{2},{3},{9},{12},{14},{11},{10},{19},{14},{4},{12},{10},{17},{13},{8},{9},{15},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{44},{6},{6},{6},{1},{1},{4},{4},{216},{55},{129},{213},{297},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1681 bytes) */
-const char* const cstring = "BZh91AY&SY\257`\357i\000\001&\177\367\374T\220\000K\347\374W\277?\377\355\377\377\377\374@@@@@@@\000@@@\000@\000`\006\235\357\230+\321Y\006\261(\215\232\025\021\303CFM\0324i\241\221\220\302\000\310\001\220i\240\000\006@\310\003\"\201\2253\nyO(4h\006\2004\000\r\007\250\000\000\000\000p\320\321\223F\215\032hdd0\2002\000d\032h\000\001\2202\000\224\321\001\023@#(\304\324\303CP\320=F\231\001\240\320\000\007\242\031\006\204j\250\300~\250\000\001\032`\000\000\000\023\000\000\000h\000$\22144hS&h\230\247\204\236\246\240\3654i\350\214h\03245\r3(\007\250\r7\251\244A\350\031&`d\007\353\343_+\273\273\273\300\001\361 Hd\223%\364\006\341\324\211\002$\nh\236)\nb\3401|\225\222\005\177\241\021\203\006\014\0300deEg!\371w\217A\351=gA\220\366\235]5\021\"D\211\022$H\325\270<\334\334\375|\031\365_\323\325\374u\327]uU\030\3061\334\005\201\306\016\016\330n\017\244\026\340\327\210\211\"1\217\341H\351\341>\225\022\372\"\237\033\232\361\247VE\261\260\371\250\222<pS\303w0\037\245\346Z\377\335q\036%/-\337%\223/\027\271\336\371enl\331\374v\255s\223\316C\333FEg\242\222x\376\245\01313\317\2162D\224[2 \266\230\360\322k\315j\342\370Y<T\226xO\020\022\025^\263\226\210\255\263cM\253\300\033\203\344\016\016O\3034\3062[4\230<t\366\002ev\354Z\326\274\036b\221\300\245\256C\361\276\334\273\201\306\356\017\330pt\t\333\360\373:\37552\345,n\255\270\305\317\310z\211\243 \334\020:\014\375w\323\240\325\322\372\366\207\357\246\231K\204\233\301\263\216\235\030\341\373\275\270vEL\223Bd\204\232\311\276\326O\277T6\366\312\345'\243\315,(0\260\314\002\2256\364\343\233\rS\347X\314\321t'\277H\017\261x<\025\303\360]\016\204\010&\316\332Y\235\235\237x_Ov@G\252\354\323\355x\246w\226\311{6\303\275J\256\244\224@S\232t\274\246%X\312\nY\017\006M,\244(\350P\233\276\315\321\313N\377O\223\313b\352s\233\273\314\333\215b\224\245X\316\215:\237\024\265\341\0036\241\031\006\250H\341\335\315\301\225P\230\267*\322\211\022?F\225\001\371\006\236\267\255k\002:\350O\330\242 \214s\205\004\204l\014\0333\027`p\350\211\006\033)\226\352-\274\024""\326\025\356\254\016V\236\354\302\273c\017p \246#\222\225\t\357?\242MDFe\360\r\301\344Z\315\203l\377@0\354\355\032\313L\334 \360\230L\307\203M=\207RR\307\023k\327\257e\264!\237E\252\311\355\007Qf\254\364\314\223Q\205d\252\247\263\021\352\253\317\317\317\351\377\275\275\247\272#q\202\317\006\206cI\261\307\320\350dH\250\355\250\342'\014&<\365N:\206\202\343\215';\227\340\303\267=\345YR\212\014\002\260\351\213\270\354\231\037\014\245\022\345\346'\004\306\235\337Ess\367OFrJ\031\371;\261\326\232^\2446\352\312\274\025\3475u\356\261V\205W\221\027\207\2054\2519\324%g\3117\350\201\"\217H{\006\r\354L\327\204\330Qe`\2261h\351sk4\251:,/\312\361\214~\004*RG\342\225\347\201j\336\022\362\215{*\202$\202u\250L/\202\031\302\346\254\346\315F\2751\266\270k\263s\244\253=\214\327F\007\0228\217\341q\361\351\017\026\375\264\021z0\004\236\223\322\221|\346\016<\017\200\030\023\024\265\325\003\332\006\247\317\262\013\030Pw\312\226VV\003'2\t\003\n\004\016\014\323o\222CaJ\036>\014\320+r$\225G\352\314\3034\367\205\326)\030L\223\330\310\276\306\n'{\306`\323t\t\356\323-5\356]\203?fn\330\010L$\336\235\357<F*\030\005\256J\026\356\014\245\233\251Kx\tR\033\177a\252\262\222\016\254\366\351L\333\246\034\254\026\r\2106\361\365!\356\207\007\330f\266EmO\226\\\263\0050YA\352\245'dS\322\304\320Y\3121\000\375\274\025!1:\2159\314\236\372]\232\255\225\232\033\216\257\277~s\033\272By\361DH\023\270\225\317\372\206\032\362i\313\326N\315v\016\326\rGv$`\371\3214\020\302MF-3jHHE\n\213\032\260`5\234/D\014\355&\r5u\311\307\221>9\202L(\335i\033\236\2572\263%\246p\261\003\353\2116wI\300\343\213B!\351&AH\303\004n\206\261\246+{\210\003\213\022q\251\031\255\006a\230V`\336D\010\344R\221\204/\336\257\215\266Q\212\363\025wfLp\260\342.\336\203\356Af2t\253m\005\336\331\215\222\272\302\343j9&\002\021^\222\241\265\016\310\r4\200\2403.\030\020\2408Ar#k\0225\034F:\3063\342\312{\355lF\303\231\335\232\027,\340\206\n0\231\306y\301\014\327\317\211\326\3529\274E\235\313oTy\322M\r\010u8\t\234\347iy\0106\374\365\223\313\271LL\030U\325=>jd-""\374\312\331\350\261\025\321\013\004\343L\032\013\"\230_\241\220\350\345\270\366\303f\201\314\212hy&\334 \237\001\244\224\213\247\003\221\023\321x\275nO\324y1w\306\217\010Hb\267q\246\254\304\260\365\357\024`tl\253TF\206\"\313ri\035v4Y\226\222F hY\361\030\312\330H\224\206\355)\3213U\251M\252\335Q\337_\240\300v&\025R\317\331<\210\226:\016*\2556\2609\332\200\260}\256\322\264i\204\312-\320\307\230+7\313t=\261\231\224m\355,\215\210]\202\242\\\301\3517e\244{\370\272fF\340@\357\256\241\305\002\026\327\326h\\\315\007\214\352\034\353(\027\223PP\251\234\014e\r\365\3550\034\243\014s-\236W\367\275\300\340\367\207\3000\007\264\016\340H1\206\220\334\016\016\330r\206\340\347S(\204\301\376/b\366/\n\316\244\270\223\007\274=\30082\007\205dL\310\034\003\014\350HC\214\215\255\001\377\213\271\"\234(HW\260w\264\200";
-    PyObject *data = __Pyx_DecompressString(cstring, 1681, 2);
+    const struct { const unsigned int length: 9; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{39},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{38},{33},{8},{21},{20},{32},{22},{48},{43},{30},{37},{5},{5},{8},{16},{16},{16},{16},{4},{20},{8},{15},{3},{15},{5},{18},{4},{25},{1},{9},{17},{18},{12},{14},{14},{14},{14},{17},{5},{9},{8},{6},{5},{15},{6},{9},{5},{11},{8},{9},{5},{6},{7},{8},{12},{2},{10},{5},{9},{16},{13},{5},{8},{4},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{6},{7},{3},{9},{12},{14},{11},{10},{19},{14},{4},{12},{10},{17},{13},{8},{9},{15},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{44},{6},{6},{6},{1},{1},{4},{4},{216},{55},{129},{213},{297},{1}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1678 bytes) */
+const char* const cstring = "BZh91AY&SY\254\265\223\033\000\001&\177\367\374T\220\000K\347\374W\277?\377\355\377\377\377\374@@@@@@@\000@@@\000@\000`\006\235\357\230*\217Y\005I\"\n\221$p\320\321\223F\215\032hdd0\2002\000d\032h\000\001\2202\001\023T\032\r\032h\036\246\200\000\000\310\000\000\000\000\000\000\03444d\321\243F\232\031\031\014 \014\200\031\006\232\000\000d\014\200%4@D\320\004\312O#SL\324\315#COP\003G\2504\001\240\036\240d\032\021\252\243\001\372\240\000\004i\200\000\000\000L\000\000\001\240\000\222A\031\002\000\004\236\022\236(=M\032z\201\344\206G\222=CM<\240<\246\2324\336\251\244A\346\031&`d\007\347\342_#\273\273\273\300\001\360\240Hd\223%\364\006\341\324\211\002$\nh\236)\nb\3401|\225\222\005\177\241\021\203\006\014\0300deEg1\372|\207I\346>\343\254\314z\016\336\312\211\223&L\2312d\352\336\036_\257\253\277F\255\231{;{\273\353\256\272\252\234\3479\357\002\320\345\007\007\2047\207\300\013xm\306L\260\214c\370R:\270\217\241D\276x\247\304\346\274i\347H\2666\0375\022G\212\n{\267s\001\372\236e\257\375\327\021\342R\375\356\371,\231t\373=\377\222V\346\315\237\305j\3279<\344=\264dVz)'\217\352P\263\023<\270\343$IE\263\"\013i\217v\223^KW\027\302\311\342\244\263\302x\200\220\252\365\234\264Em\233\032m^\340o\017\2147u\374y\2461\222\331\244\301\343\253\320\t\225\333\261kZ\360y\212F\345-r\037\221\366\345\334\016Gp\177A\301\320'o\037\327\331\352\251\2379kv\361d\027W1\366\220\235\201\274\"u\232\273\362\313\200\331\330\372\370\203\371\327+,\341!\317\263\222\235\030\341\372\275\270\266EL\223Bd\204\232\311\276\306O\303T7\006\312\345'\243\311,(IIb\007',\035>\342\344\233\227v\245\212fs&\306\245zTH\216z\365(\020\030a6v\322\314\354\354\374\002\372{\262\002=7f\237o\246g}l\227\202\330w\351U\326\222\210\nsN\227\224\304\253\031AK!\340\311\245\224\205\035\n\023{L\335\034\264\366\272\277o\336\305\324\3477w\231\267\032\305)J\261\235\032u>)k\302\006mB2\rP\221\305\277\233vK\200a\266L\260\202'\t\205\240P0\360\243S\253\230\200\301\340\220\236\300\247\000\253O\204@\362\005`~\2132\354\016\035\021 \303e2\337E\267u5\205{""\253\003\225\247\2770\256\330\303\334\010)\214\346\222\215\031OIcS1\231{\003x}Ki\270m\337\340\006\035\334f\322\343O\010< &c\237\\\274\016\221&9\033n\335\273\256\245\014\372nV\321p:\233vj\224\022jp\254\225T\366b=Uy\371\371\373\337\357\243\264\366\304o0Y\340\320\314i68\372\035\014\211\025\035\265\034d\341\204\307\226\251\307P\320\\q\244\347r\373\260\364g\300\253*QA\200V\0351w\035\223#\303)D\271y\211\3011\247w\321\\\334\375\323\315\234\222\206~\277v;\023K\322\206\337YWuy\315]\233\254U\241U\344E\341\341M*Nu\tY\362M\371 H\243\322\036\301\203z\3235\3416\024YX%\214Z:\234\332\315*N\216\266\2141W\217\370d\344\327\350\273\014b)\273JQq\321\360\271\213\232\234\216\255+h\021.'5g6j5\351\215\265\303]\233\235%Y\354f\27208\321\306\177\013\223\223Ht\360\333A\031Q\200,zOJ\303-\006\016\\\017\210\030\023\022k\325\003\332&\307\321\272+ R|\345K;+A\223\231\005\200\302\211\023F\230b,CaJ?N\2151+r33`~\211!*q\006\214\2331\254\337L\223\034Y \255\"\004\203\261\242e4i\226\232\367.\301\237\2657l\004&\022n\365\245\210\305\002\341[\022\205\277vR\307\255Is\220\241\353?\n\245\255\203\006\230\343\276\311f\210lA \310\301\217\203C\3356\034\017\264\323u\205m/%\2368\004\242\263\203\325J\307fTI\210Ej)\306\003\370\264T\204\304\3524\3472|)vj\266VhnJ\277\016\031\314n\351\t\347\307\021 N\342W?\352\030k\311\247/Q;5\330;x5\035\330\221\203\347D\320C\t5\030\264\315\251!!\024*,j\301\200\326p\275\0203\264\2304\325\327_\223\"\214\220\013\030S\275q;\317YL\354\311k\240-@\372\346CS\254p8\344\340D|\304\020Ha\202w\243\264h\025\275\304A\305\2518\330\2157\0030\314+p_DI\346VXa\014\267\353\345m\324\343\312c\256\366\224\307\013\016&\350:\344\027\362\031\032\271\323\243\310\256\301\206\022O\235\217\277\265\221\257\2458\235k\350\t\256\220pK\337\266\226L\031A\274\014dD\014\006\242\274\".\2554s\312U\212\25679'\266\310\274z\n\020\231\306y\301\014\327\317\211\330\3539\300E\235\313pTy\322M\r\010u8\t;\235\255\344b\330\250\254\242\317\024\246`\302\257T\364\370J\301b\322\256\242\233Q]1\264N/\274\320Y\024\302\375\014\207G-\307\266\0334""\016dSC\3116\361\004\367\032IH\272p:\350\236\213\305\353r~\223\311\213\2764xBC\025\273\2155f%\207\253x\242\0071\212\225H\305\344>M\231\224\r\310\275$\327\310\025\201y\256\254E\262\252\004 .&\215\014\225*\2121\264\264\216v\035\345C\221\020\245\241w\264w1\n\357\032\252\270\342`s\266\001h\373\235\255pk\214\024\333\255\217(Vb.\340{d4\251\335\306\263*\302\354\025\022\346\017=\273M#\337\305\32327\202\007}u\0168\020\266\276\263\221\272T\340OW|\2527\207\224*\326\240\033\212\257\007l\324{\302\021\322\335\237\206=\217\0308=a\354\014\001\350\003\304\026\006@\326\033\301\301\341\017\030o\016\245\0050\200z\227\235y\327B\324\254\\\211\203\326\037\230\016\014\301\320\263&d\016\001\204\344$!\306F\326\200\377\305\334\221N\024$+-d\306\300";
+    PyObject *data = __Pyx_DecompressString(cstring, 1678, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1447 bytes) */
-const char* const cstring = "x\332\335V\315n\0337\020v$\035\202\242@\200>\001\201\"U\002\304\212\177r(\n\327\201\343(\200\023\327q\3424?H\020\206\313\235\225\030\357\222\024\311\225%'\207\036}\314\261\307\034\373\030~\004\035s\314#\364\021:\303]\331\222\234\344\320K\201\032\320~$\227C\316|\363\315\254\177a[y\316RU\200\366\312h\317\254\003\t\251\322\275\363Ev5eE\351\003K\200)\235\302\010R&t\312\264\t\314\347\n\267\337)\263\014\034\033*8b\251\001\037_\301\310\032\017\314\007\247R\360\333B3\243\3631\223\016D\000&XR\031\205\276\010Ly&\215\016\252W\232\322\343%\254\200\302\270q\007\255\350(\341\275\352i\026\014C\343t9\236S\355\240+\353M\365\301GN\005\221\344Po\250\234\312\234)\276e\033\303bG*\364Y\030[`\355z=8\241}\014\343\334\244\332\206\026\n\251\n3\334\335\235%LU$T\233\272\205\rc\346\373\002\217\016\245E\3472\343\230\034\207\276\321\035\341\234\030\357D\007L\031\230\311XbJ\235zvM\214\360\224\253\351\365\235\213wU\344\227\326\032\027 \335\321C\221+\314\222I\341\006\021\217\2331Im\331fxO\033/\243@\3327X\017\255\246\233+w\220\353x\315\306o1\300\247\024 \272\260g\220\312\230\232\355\350%\305\223B\256\022pH2RHi\305Kb\3764\333\357\356/\337\372\371V\224\205\203\267x\275G\357\022\231c\346P\016\024S\251\362\200\227\021\275\276\303v266%\323\200nbZ-\356\2335\010}\320\314C\240\001k\307\\\210\200qs4Gm\266k^\325\020\310\372\236\310=t\036\316\221\207.\327\002\023R\202\237\262y\020\300\262B\214#\177\250\347cp\346\234\350\337uT\016\036\211j\034\202Ca\004(hn\022\n\252\263\331\276~[\244)\327D\017\005\313\220\241\225\321\315\304x\243\225\344J#%\326\344\225\263\322@\226)\251@\007\337\321v,M\236\223\327\230\277\216H\344\306\214\344\351\254*\246\315\305\345\251\3226S\345\311=\210N\366$\273F\331\354E\221Q\240T\2630\nt\031e\365\274|\225\257LR\n\306\253c`\033\277\262\225\013\022\324\0063\234\2112\017\214s\007i)\201s\226\226\221\017m\3642f|\250D\216o\245\322*p\256\313\302\216;\3228\350\024h\246\3421,\023*\257\262\252\n\222\347\314\256\262\020X:\213\033jr7=\344YG\213\002\246\305\263g4lT\375#\235c\350\342\032\351\374\214""\250\271\367g\253(%W\210\234g\245\256rps{\232\266\013\257:v<\272\270\370\325\355\345\231nD\236\033\031\373[\344\"\025At\276\360\266\252=r\257n\217\235\255\203\355\235\235\273O^\354w\273y\256\254W\376~\2622\243'H\357'\253\013\363\265\205\371\372\334|\037\271\346|\177<\302\337]\254U\276\207\352x\014\331\001\014J\320\022\250\324;\347U\217\202\234\272\307\253\312\211!\010?\326R\031\312\037v'\245\301'\302\303W\231\220(\016\252a\316\247\203\036\004\322\035M\321\032=\344\330\213$$B\036\316\326\307\354\230\257\314\315V\347fks\263\365\271\031\321-\261\376\003\r\270\215\004\244\024:OMI\025@\335'>\270\362\274\222\035R\201]\023P\245\261\265\201s\250\3242\007\307{\242(\004\347\031\252\265~\322\211Y.z\036k\007\245\\\367U\036\303\247\2101V\037\210@\256R\374Eu#Ro\217\231\301\306\353\317\006T>\\[\362\344\214\334\252B\3532\315\215\300S\n\201\224q\374\374\320\267\207\032<NLZ\222OT+gO\254w|\302\021>l,9\014\317\"\311V8\344\206<\307\356m\2255\326\216\273\323\330P\346\\\n\253\310\3718\356\203<\364\350W\234\325\261\3200r\026G\245\266J\036\342\365]=\3357\214\037\\\316\007%9\214\317\274\362\351\274\215\234\215\252\2063\263\000#\032\366\224GV\034x\324 \3661/\025\266\014b\252\347\242\013\370)\250\343\304Q\335\245\342\270vqf<\275!\226\030\321\210\313\016\337\201\365\301\340\317\225\244\207\200\313\374\013u\277\375\215\032'6K\213\322\002L_\t~t|\\\210\321q\201\371\215\352b\327j\304\006\216\377-]_\252\377\276\370\366\0066&j\264\221\347CeQ\247\036\223$\373\321\214j\277\257z\3758\310\315\321\022\025\177\275\260Z/\254M\027\326\352\205\365\351\302z\2750\337?\226\026\033\310\322b\007YZl!\177\\\372\334\272|\3228\371\361\344\321\247\313WNF\037\006\177^\372\364\335\367'\333'\003\232\037}\020\037\006\237/_\231\\\371\351\243\370X\376\2655Y\336:\375\341t\365\337\231\255\237\212\323\367\223\203'\223'\317&\317^L^\330\211\035L\006\303\311\360\350\357\245\245\321\245\335\006\302nc\217`\257\361\210\340Q\3431\301\343\306k\202\327\rN\300\033o\032\377\261\003\tA\322H\t\322\306;\202w\215\367\004\357\033[M\204\255""\346\035\202;\315\247\004O\233\317\t\2367_\022\274l\276\"x\325\354\023\364\233\212@5\3376\377\207A\345\004yS\023\350f\267\205\320m\335#\270\327z@\360\240\265K\260\333zC\360\246\225\020$- \200VF\220\265\034\201ky\002\337\n\255\207\377\000\307]\274\022";
-    PyObject *data = __Pyx_DecompressString(cstring, 1447, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1445 bytes) */
+const char* const cstring = "x\332\335V\315n\0337\020v$\035\202\242@\200>\001\201\"U\002\304\212\177r(\n\327\201\343(\200\023\327q\3424?H\020\206\273\234\225\030s\311\025\311\225%'\207\036}\314\261\307\034\373\030~\004\035s\314#\364\021:\303]\331\222\234\344\320K\201\032\320~$\227C\316|\363\315\254\177a[Z3\251r0^Y\343Y\341 \005\251L\357|\221]\225,/}`\t0e$\214@2a$360\257\025n\277Sf\03186Tp\304\244\005\037_\301\250\260\036\230\017NI\360\333\3020k\364\230\245\016D\000&XR\031\205\276\010Ly\226Z\023T\257\264\245\307KX\016\271u\343\016Z\321Q\302{\3253,X\206\306r9\236S\355\240+\353M\365\301GN\005\221h\2507TNe\316\346\337\262\215a\261#\025\372,\214\013`\355z=8a|\014\343\334\244\332\206\026\n\251\n3\334\335\235%LU$T\233\272y\021\306\314\367\005\036\035\312\002\235\313\254c\3518\364\255\351\010\347\304x':`\313\300l\306\022[\032\351\33151\302S\256\312\353;\027\357\252\310/\213\302\272\000r\307\014\205V\230%+\341\006\021\217\2331I\355\264\315\360\2366^F\201\264o\260\036ZM7W\356 \327\361\232\215\337b\200O)@ta\317\"\22515\333\321K\212G\202V\t8$\031)\244\264\342%1\177\206\355w\367\227o\375|+\312\302\301[\274\336\243wI\2521s(\007\212\251T:\340eD\257\357\260\235\214\215m\311\014\240\233\230\326\002\367\315\032\204>\030\346!\320\200\265c.D\300\2709\232\2436\3335\257j\010d}Oh\017\235\207s\344\241\313\265\300D\232\202\237\262y\020\240`\271\030G\376P\317\307\340\3549\321\277\233\250\034<\022\3258\004\207\302\010\220\323\334&\024Tg\263}\375\266\220\222\033\242\207\202e\310\320\312\350fb\2755*\345\312 %\205\325\225\263\251\205,S\251\002\023|\307\024\343\324jM^c\376:\"I7f$OgU1m..O\225\266)\225'\367 :\331K\3315\312f/\212\214\002\245\232\205Q\240\313(\253\347\345\253|e\")\030\257\216\201m\374\312V.H\320X\314p&J\035\030\347\016d\231\002\347L\226\221\017c\3152f|\250\204\306\267\2512*pn\312\274\030wR\353\240\223\243\231\212\307\260L(]eU\345$\317\231]e.\260t\0267\324\344nz\320Y\307\210\034\246\305\263g\rlT\375C\3161tq\215t~F\324\334\373\263U\224\222\313\205\346Yi\252\034\334\334\236\246\355\302\253N1\036]\\\374\352\366\362L""7Bk\233\306\376\026\271\220\"\210\316\027\336V\265G\356\325\355\261\263u\260\275\263s\367\311\213\375nWkUx\345\357'+3z\002y?Y]\230\257-\314\327\347\346\373\3105\347\373\343\021\376\356b\255\362=T\307c\310\016`P\202I\201J\275s^\365(\310\251{\274\252\234\030\202\360c\223*K\371\303\356\244\014\370Dx\370*\023)\212\203j\230\363\351\240\007\201tGS\264F\0179\366\242\024\022\221\036\316\326\307\354\230\257\314\315V\347fks\263\365\271\031\321\235b\375\007\032\360\"\022 )t.mI\025@\335'>\270\362\274\222\035R\201]\023P\245\261\265\201s\250\324R\203\343=\221\347\202\363\014\325Z?\351\304L\213\236\307\332A)\327}\225\307\360)b\214\325\007\"\220+\211\277\250nD\352\35513\330x\375\331\200\312\207\233\202<9#\267\252\320\272L\265\025xJ.\2202\216\237\037\372\366P\203\307\211\225%\371D\265r\366\304z\307'\034\341\243\210%\207\341\025Hr!\034rC\236c\367.lQ\214\273\323\310P\344<\025\205\"\327\343\270\017\351\241G\257\342\254\216\204\206\221\2618*M\241\322C\274\274k\246\373\206\361s\313\371\240$w\361\251+\217\316\233\310\331\250j73\0130\242aOy\344\304\201G\005b\027\363\251\302\206A<\365\\t\001?\004u\2248\252{T\034\327.\316\214\2477\304\002#\022q\331\341;(|\260\370s%\251!\3402\377B\325o\177\243\302\211\313\262@a\001&\257\004?:>\316\305\3508\307\354Fm\261k5b\373\306\377\225\256/\325\177_|{\003\333\022\265\331\310\363\241*P\245\036S\224\366\243\031U~_\365\372q\240\355\321\022\225~\275\260Z/\254M\027\326\352\205\365\351\302z\2750\337=\226\026\333\307\322b\377XZl \177\\\372\334\272|\3228\371\361\344\321\247\313WNF\037\006\177^\372\364\335\367'\333'\003\232\037}\020\037\006\237/_\231\\\371\351\243\370X\376\2655Y\336:\375\341t\365\337\231\255\237\212\323\367\223\203'\223'\317&\317^L^\024\223b0\031\014'\303\243\277\227\226F\227v\033\010\273\215=\202\275\306#\202G\215\307\004\217\033\257\t^78\001o\274i\374\307\016$\004IC\022\310\306;\202w\215\367\004\357\033[M\204\255\346\035\202;\315\247\004O\233\317\t\2367_\022\274l\276\"x\325\354\023\364\233\212@5\3376\377\207Ai\002\3354\004\246\331m!t[\367\010""\356\265\036\020<h\355\022\354\266\336\020\274i%\004I\013\010\240\225\021d-G\340Z\236\300\267B\353\341?\222\036\2739";
+    PyObject *data = __Pyx_DecompressString(cstring, 1445, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (3285 bytes) */
-const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0x/bosonic_interpolation_coefficients.npycollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>thermal_functions/Cbosonic_thermal_functions.pyxthermal_functions.bosonic_thermal_functionsunable to allocate array data.unable to allocate shape and strides.ASCIIDTYPEEllipsisJb0_interpolatedJb1_interpolatedJb2_interpolatedJb3_interpolatedPath__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferarrayasyncio.coroutinesbasebosonic_thermal_functionsc__class____class_getitem__cline_in_tracebackcoefficientscoefficients_0coefficients_1coefficients_2coefficients_3coefficients_datacountdata_path__dict__doubledtypedtype_is_objectencodeenumerateerroreuler_gamma__file__file_pathflagsformatfortran__func____getstate__id__import__indexintervalsintervals_num_np_is_coroutineitemsitemsizeload__main__memviewmode__module__name__name__ndim__n""ew__npnumpyobjpackparentpathlibpipoppyE_gamma__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable__quad__qualname____reduce____reduce_cython____reduce_ex__registerrescalingscipy.integrate__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__thermal_functions.Cbosonic_thermal_functionsunpackupdatevaluesxzzmaxzmindouble (double const )\000\000\000\000\000\000\000\000double (double const , int __pyx_skip_dispatch)\000\000\000\000Jb0_high\000Jb0_low\000Jb1_high\000Jb1_low\000Jb2_high\000Jb2_low\000Jb3_high\000Jb3_low\000Jb0_interpolated\000Jb1_interpolated\000Jb2_interpolated\000Jb3_interpolated\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3001\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002`\002\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002b\002\360\000\000b\002d\002\360\000\000d\002{\002\360\000\000{\002|\002\360\000\000|\002A\003\360\000\000A\003B\003\360\000\000B\003V\003\360\000\000V\003X\003\360\000\000X\003[\003\360\000\000[\003\\\003\360\000\000\\\003h\003\360\000\000h\003i\003\360\000\000i\003j\003\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A""\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002b\002\360\000\000b\002d\002\360\000\000d\002{\002\360\000\000{\002|\002\360\000\000|\002A\003\360\000\000A\003B\003\360\000\000B\003V\003\360\000\000V\003X\003\360\000\000X\003[\003\360\000\000[\003\\\003\360\000\000\\\003h\003\360\000\000h\003i\003\360\000\000i\003l\003\360\000\000l\003n\003\360\000\000n\003E\004\360\000\000E\004F\004\360\000\000F\004K\004\360\000\000K\004L\004\360\000\000L\004`\004\360\000\000`\004b\004\360\000\000b\004e\004\360\000\000e\004f\004\360\000\000f\004r\004\360\000\000r\004s\004\360\000\000s\004t\004O";
+    #else /* compression: none (3283 bytes) */
+const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0x/bosonic_interpolation_coefficients.npycollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object>self.name is not None<strided and direct><strided and direct or indirect><strided and indirect>thermal_functions/Cbosonic_thermal_functions.pyxthermal_functions.bosonic_thermal_functionsunable to allocate array data.unable to allocate shape and strides.ASCIIDTYPEEllipsisJb0_interpolatedJb1_interpolatedJb2_interpolatedJb3_interpolatedPath__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferarrayasyncio.coroutinesbasebosonic_thermal_functionsc__class____class_getitem__cline_in_tracebackcoefficientscoefficients_0coefficients_1coefficients_2coefficients_3coefficients_datacountdata_path__dict__doubledtypedtype_is_objectencodeenumerateerroreuler_gamma__file__file_pathflagsformatfortran__func____getstate__id__import__indexintervalsintervals_num_np_is_coroutineitemsitemsizeload__main__memviewmode__module__name__name__ndim__n""ew__npnumpyobjpackparentpathlibpoppyE_gamma__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable__quad__qualname____reduce____reduce_cython____reduce_ex__registerrescalingscipy.integrate__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__thermal_functions.Cbosonic_thermal_functionsunpackupdatevaluesxzzmaxzmindouble (double const )\000\000\000\000\000\000\000\000double (double const , int __pyx_skip_dispatch)\000\000\000\000Jb0_high\000Jb0_low\000Jb1_high\000Jb1_low\000Jb2_high\000Jb2_low\000Jb3_high\000Jb3_low\000Jb0_interpolated\000Jb1_interpolated\000Jb2_interpolated\000Jb3_interpolated\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3001\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002`\002\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002b\002\360\000\000b\002d\002\360\000\000d\002{\002\360\000\000{\002|\002\360\000\000|\002A\003\360\000\000A\003B\003\360\000\000B\003V\003\360\000\000V\003X\003\360\000\000X\003[\003\360\000\000[\003\\\003\360\000\000\\\003h\003\360\000\000h\003i\003\360\000\000i\003j\003\200\001\340\004\010\210\002\210#\210Q\330\010\017\210x\220q\230\001\330\n\014\210C\210q\330\010\017\210w\220a\220q\340\010\017\320\017&\240a\240u\250A""\320-A\300\022\3003\300a\300|\320ST\320TW\320WY\320Yp\320pq\320qv\320vw\360\000\000x\001L\002\360\000\000L\002N\002\360\000\000N\002Q\002\360\000\000Q\002R\002\360\000\000R\002^\002\360\000\000^\002_\002\360\000\000_\002b\002\360\000\000b\002d\002\360\000\000d\002{\002\360\000\000{\002|\002\360\000\000|\002A\003\360\000\000A\003B\003\360\000\000B\003V\003\360\000\000V\003X\003\360\000\000X\003[\003\360\000\000[\003\\\003\360\000\000\\\003h\003\360\000\000h\003i\003\360\000\000i\003l\003\360\000\000l\003n\003\360\000\000n\003E\004\360\000\000E\004F\004\360\000\000F\004K\004\360\000\000K\004L\004\360\000\000L\004`\004\360\000\000`\004b\004\360\000\000b\004e\004\360\000\000e\004f\004\360\000\000f\004r\004\360\000\000r\004s\004\360\000\000s\004t\004O";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 153; i++) {
+    for (int i = 0; i < 152; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
       if (likely(string) && i >= 50) PyUnicode_InternInPlace(&string);
@@ -24517,7 +24487,7 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 153; i < 159; i++) {
+    for (int i = 152; i < 158; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -24528,14 +24498,14 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 159; i++) {
+    for (Py_ssize_t i = 0; i < 158; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 153;
+      PyObject **table = stringtab + 152;
       for (Py_ssize_t i=0; i<6; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
@@ -24547,15 +24517,7 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
     #endif
   }
   {
-    PyObject **numbertab = __pyx_mstate->__pyx_number_tab;
-    double const c_constants[] = {0.25};
-    for (int i = 0; i < 1; i++) {
-      numbertab[i] = PyFloat_FromDouble(c_constants[i]);
-      if (unlikely(!numbertab[i])) __PYX_ERR(0, 1, __pyx_L1_error)
-    }
-  }
-  {
-    PyObject **numbertab = __pyx_mstate->__pyx_number_tab + 1;
+    PyObject **numbertab = __pyx_mstate->__pyx_number_tab + 0;
     int8_t const cint_constants_1[] = {0,-1,1};
     int32_t const cint_constants_4[] = {136983863L};
     for (int i = 0; i < 4; i++) {
@@ -24566,7 +24528,7 @@ const char* const bytes = ": All dimensions preceding dimension %d must be index
   #if CYTHON_IMMORTAL_CONSTANTS
   {
     PyObject **table = __pyx_mstate->__pyx_number_tab;
-    for (Py_ssize_t i=0; i<5; ++i) {
+    for (Py_ssize_t i=0; i<4; ++i) {
       #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
       Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
       #else
@@ -27469,6 +27431,13 @@ static void __Pyx_WriteUnraisable(const char *name, int clineno,
         PyGILState_Release(state);
 }
 
+/* RaiseUnboundLocalErrorNogil */
+static void __Pyx_RaiseUnboundLocalErrorNogil(const char *varname) {
+    PyGILState_STATE gilstate = PyGILState_Ensure();
+    __Pyx_RaiseUnboundLocalError(varname);
+    PyGILState_Release(gilstate);
+}
+
 /* SoftComplexToDouble */
 static double __Pyx_SoftComplexToDouble(__pyx_t_double_complex value, int have_nogil) {
     if (unlikely(__Pyx_CIMAG(value))) {
@@ -27485,6 +27454,15 @@ static double __Pyx_SoftComplexToDouble(__pyx_t_double_complex value, int have_n
         return -1.;
     }
     return __Pyx_CREAL(value);
+}
+
+/* ErrOccurredWithGIL */
+static CYTHON_INLINE int __Pyx_ErrOccurredWithGIL(void) {
+  int err;
+  PyGILState_STATE _save = PyGILState_Ensure();
+  err = !!PyErr_Occurred();
+  PyGILState_Release(_save);
+  return err;
 }
 
 /* AllocateExtensionType */

@@ -11,6 +11,7 @@ cimport cython
 # %% Importing mathematical constants.
 from libc.math cimport pi
 from libc.math cimport log
+from libc.math cimport sqrt
 from libc.math cimport fabs
 # end: Importing mathematical constants.
 
@@ -75,7 +76,7 @@ gstar -= nf * 7 * pi**4 / 360.
 
 
 # %% Defining zero-temperature potential of the model.
-cpdef inline double V0(const double phi) noexcept:
+cpdef inline double V0(const double phi) noexcept nogil:
     cdef double a, b, phi2
     #if phi > 1.:
     #    return (nZp * gBL**4 / (4 * pi**2)) * phi**4 * (log(phi**2 / renormScaleSq) - 0.5)
@@ -91,7 +92,7 @@ cpdef inline double V0(const double phi) noexcept:
          return 0.
  
     
-cpdef inline double dV0dphi(const double phi) noexcept:
+cpdef inline double dV0dphi(const double phi) noexcept nogil:
     cdef double a, b, phi2
     #if phi > 1.:
     #    return (nZp * gBL**4 / pi**2) * phi**3 * log(phi**2 / renormScaleSq)
@@ -104,44 +105,44 @@ cpdef inline double dV0dphi(const double phi) noexcept:
          return 0.
 
 
-cpdef inline double mh2(const double phi) noexcept:
+cpdef inline double mh2(const double phi) noexcept nogil:
     return muHsq  + 3 * lHH * c2beta * phi**2
 
-cpdef inline double MW2(const double phi) noexcept:
+cpdef inline double MW2(const double phi) noexcept nogil:
     return 0.25 * g2sq * c2beta * phi**2
 
-cpdef inline double MZ2(const double phi) noexcept:
+cpdef inline double MZ2(const double phi) noexcept nogil:
     cdef double alfa = 0.25 * g2sq * c2beta * phi**2
     cdef double beta = 0.25 * g1sq * c2beta * phi**2
     cdef double Alfa = 0.5 * (alfa + beta)
-    cdef double Beta = 0.5 * np.sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
+    cdef double Beta = 0.5 * sqrt((alfa - beta)**2 + 0.25 * g2sq * g1sq * (c2beta * phi**2)**2)
     return Alfa + Beta
     
-cpdef inline double MZp2(const double phi) noexcept:
+cpdef inline double MZp2(const double phi) noexcept nogil:
     return 4 * gBL**2 * phi**2
 
-cpdef inline double Mt2(const double phi) noexcept:
+cpdef inline double Mt2(const double phi) noexcept nogil:
     return 0.5 * yt2 * c2beta * phi**2
 
-cpdef inline double dmh2dphi(const double phi) noexcept:
+cpdef inline double dmh2dphi(const double phi) noexcept nogil:
     return 6 * lHH * c2beta * phi
 
-cpdef inline double dMW2dphi(const double phi) noexcept:
+cpdef inline double dMW2dphi(const double phi) noexcept nogil:
     return 0.5 * g2sq * c2beta * phi
 
-cpdef inline double dMZ2dphi(const double phi) noexcept:
+cpdef inline double dMZ2dphi(const double phi) noexcept nogil:
     return 0.5 * (g1sq + g2sq) * c2beta * phi
 
-cpdef inline double dMZp2dphi(const double phi) noexcept:
+cpdef inline double dMZp2dphi(const double phi) noexcept nogil:
     return 8 * gBL**2 * phi
 
-cpdef inline double dMt2dphi(const double phi) noexcept:
+cpdef inline double dMt2dphi(const double phi) noexcept nogil:
     return yt2 * c2beta * phi
 
 
 # %% Defining thermal corrections to the potential.
 @cython.cdivision(True)
-cpdef inline double Vtherm(const double phi, const double T) noexcept:
+cpdef inline double Vtherm(const double phi, const double T) noexcept nogil:
     cdef double T2 = T * T
     cdef double T4 = T2 * T2
     cdef double y = 0
@@ -159,7 +160,7 @@ cpdef inline double Vtherm(const double phi, const double T) noexcept:
 
 
 # %% Defining thermally corrected potential of the model.
-cpdef inline double VT(const double field, const double temp) noexcept:
+cpdef inline double VT(const double field, const double temp) noexcept nogil:
     return V0(field) + Vtherm(field, temp)
 # end: Defining thermally corrected potential of the model.
 
@@ -167,7 +168,7 @@ cpdef inline double VT(const double field, const double temp) noexcept:
 # %% Defining derivative with respect to the field of
 #    thermally corrected potential of the model.
 @cython.cdivision(True)
-cpdef inline double dVTdphi(const double field, const double T) noexcept:
+cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
     cdef double T2 = T * T
     cdef double y = 0
     y += nZp * (T2 / (2 * pi**2)) * dMZp2dphi(field) * Jb1_interpolated(MZp2(field) / T2)# + \
@@ -183,14 +184,14 @@ cpdef inline double dVTdphi(const double field, const double T) noexcept:
 # %% Defining first derivative with respect to the temperature of
 #    thermally corrected potential of the model.
 @cython.cdivision(True)
-cpdef inline double dVTdT(const double field, const double T) noexcept:
+cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
     cdef double nf = num_fermion_dof# - nt
     cdef double T2 = T * T
     cdef double T3 = T2 * T
     cdef double y = 0
-    y += nZp * (2 * T3 / (pi**2)) * Jb0_interpolated(MZp2(field) / T2) - \
-    nZp * (T / pi**2) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
+    y += nZp * 2 * T3 * Jb0_interpolated(MZp2(field) / T2) - \
+    nZp * T * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
     # nh * 2 * T3 / pi**2 * Jb0_interpolated(mh2(field) / T2) - \
     # nh * (T / pi**2) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
     # nW * 2 * T3 / pi**2 * Jb0_interpolated(MW2(field) / T2) - \
@@ -199,22 +200,22 @@ cpdef inline double dVTdT(const double field, const double T) noexcept:
     # nZ * (T / pi**2) * MZ2(field) * Jb1_interpolated(MZ2(field) / T2) + \
     # nt * 2 * T3 / pi**2 * Jf0_interpolated(Mt2(field) / T2) - \
     # nt * (T / pi**2) * Mt2(field) * Jf1_interpolated(Mt2(field) / T2)
-    return y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.
+    return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining first derivative with respect to the temperature of
 #      thermally corrected potential of the model.
 
 
 # %% Defining second mixed derivative of thermally corrected potential of the model.
 @cython.cdivision(True)
-cpdef inline double d2VTdphidT(const double field, const double T):
+cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
     cdef double nf = num_fermion_dof# - nt
     cdef double T2 = T * T
     cdef double T3 = T2 * T
     cdef double y = 0
     if field > 0:
-        y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2) - \
-        nZp * MZp2(field)/(T*pi**2) * Jb2_interpolated(MZp2(field)/T2)# + \
+        y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \
+        nZp * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2)# + \
         # nh * dmh2dphi(field) * (T/(pi**2) * Jb1_interpolated(mh2(field)/T2) - \
         # nh * mh2(field)/(T*pi**2) * Jb2_interpolated(mh2(field)/T2)) + \
         # nW * dMW2dphi(field) * (T/(pi**2) * Jb1_interpolated(MW2(field)/T2) - \
@@ -224,23 +225,23 @@ cpdef inline double d2VTdphidT(const double field, const double T):
         # nt * dMt2dphi(field) * (T/(pi**2) * Jf1_interpolated(Mt2(field)/T2) - \
         # nt * Mt2(field)/(T*pi**2) * Jf2_interpolated(Mt2(field)/T2)) 
     else:
-        y += nZp * dMZp2dphi(field) * (T/(pi**2)) * Jb1_interpolated(MZp2(field)/T2)
-    return y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.
+        y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2)
+    return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining second mixed derivative of thermally corrected potential of the model.
 
 
 # %% Defining second derivative with respect to the temperature of
 #    thermally corrected potential of the model.
 @cython.cdivision(True)
-cpdef inline double d2VTdT2(const double field, const double T) noexcept:
+cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
     cdef double nf = num_fermion_dof# - nt
     cdef double T2 = T * T
     cdef double y = 0
     if field > 0:
-        y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2) + \
-        nZp * MZp2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(MZp2(field) / T2)# + \
+        y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2) + \
+        nZp * (MZp2(field)**2 / (2 * T2)) * Jb2_interpolated(MZp2(field) / T2)# + \
         # nh * 6 * (T2 / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
         # nh * mh2(field) * (5 / pi**2) * Jb1_interpolated(mh2(field) / T2) + \
         # nh * mh2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(mh2(field) / T2) + \
@@ -254,9 +255,9 @@ cpdef inline double d2VTdT2(const double field, const double T) noexcept:
         # nt * Mt2(field) * (5 / pi**2) * Jf1_interpolated(Mt2(field) / T2) + \
         # nt * Mt2(field)**2 / (2 * T2 * pi**2) * Jf2_interpolated(Mt2(field) / T2)
     else:
-        y += nZp * 6 * (T2 / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field) * (5 / pi**2) * Jb1_interpolated(MZp2(field) / T2)
-    return y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.
+        y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2)
+    return (y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining second derivative with respect to the temperature of
 #      thermally corrected potential of the model.
 
@@ -264,7 +265,7 @@ cpdef inline double d2VTdT2(const double field, const double T) noexcept:
 # %% Defining third derivative with respect to the temperature of
 #    thermally corrected potential of the model.
 @cython.cdivision(True)
-cpdef inline double d3VTdT3(const double field, const double T) noexcept:
+cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
     cdef double nf = num_fermion_dof# - nt
     cdef double T2 = T * T
@@ -272,10 +273,10 @@ cpdef inline double d3VTdT3(const double field, const double T) noexcept:
     cdef double T5 = T2 * T3
     cdef double y = 0
     if field > 0:
-        y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
-        nZp * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jb3_interpolated(MZp2(field) / T2)# + \
+        y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
+        nZp * MZp2(field)**2 * (9 / T3) * Jb2_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field)**3 * (1 / T5) * Jb3_interpolated(MZp2(field) / T2)# + \
         # nh * 12 * (T / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
         # nh * (12 / (T * pi**2)) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
         # nh * mh2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(mh2(field) / T2) - \
@@ -293,8 +294,8 @@ cpdef inline double d3VTdT3(const double field, const double T) noexcept:
         # nt * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jf2_interpolated(Mt2(field) / T2) - \
         # nt * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jf3_interpolated(Mt2(field) / T2)
     else:
-        y += nZp * 12 * (T / pi**2) * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * (12 / (T * pi**2)) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
-    return y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.
+        y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
+    return (y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining third derivative with respect to the temperature of
 #      thermally corrected potential of the model.

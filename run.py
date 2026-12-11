@@ -28,10 +28,6 @@ from matrices_high_order import advection_matrix as ho_advection_matrix
 from matrices_high_order import mass_matrix
 # # end: Import matrices of the high order integration scheme.
 
-# # %% Import matrices of the low order integration scheme.
-from matrices_low_order_dynamically import advection
-# # end: Import matrices of the low order integration scheme.
-
 # %% Turning on html files generation from Cython.
 from Cython.Compiler import Options
 Options.annotate = True
@@ -46,7 +42,7 @@ pyximport.install(inplace=True, language_level='3', build_in_temp=False)
 # %% Import evolution functions.
 from Cevolution_functions import update_Tpv, evaluate_fluxes, evaluate_psi,\
     ho_update_taudot, ho_update_Zdot, update_phidot, lo_update_taudot, \
-    lo_update_Zdot, lo_newton, lo_newton_fast
+    lo_update_Zdot, lo_newton, lo_newton_fast, evolve_plasma, evolve_field
 # end: Import evolution functions.
 
 # %% Importing FCT variables.
@@ -58,13 +54,21 @@ from Cflux_corrected_transport import trans_antidiffusive_matrix as trans_am
 #from flux_corrected_transport import R_values
 from Cflux_corrected_transport import limit_fluxes
 from Cflux_corrected_transport import prelimiting
+from Cflux_corrected_transport import apply_fluxes
+from Cflux_corrected_transport import apply_sources
+from Cflux_corrected_transport import check
 # end: Importing FCT variable.
 
 # %% Import potential derivatives.
-from potential import dVTdT, d2VTdT2
+#from Cpotential import dVTdT, d2VTdT2
 # end: Import potential derivatives.
 
-from Cpotential import dVTdphi, VT
+#from Cpotential import dVTdphi, VT
+
+# # %% Import matrices of the low order integration scheme.
+# from Cmatrices_low_order_dynamically import advection
+from Cmatrices_low_order_dynamically import advection
+# # end: Import matrices of the low order integration scheme.
 
 # %% Importing characteristic variables.
 #from characteristic_variables import T_matrices2
@@ -92,7 +96,7 @@ axs[3, 0].set_xlabel(r'$\xi$')
 axs[0, 1].set_ylabel(r'$\psi$')
 axs[1, 1].set_ylabel(r'$T$')
 axs[2, 1].set_ylabel(r'$p$')
-axs[3, 1].set_ylabel(r'$c_s$')
+axs[3, 1].set_ylabel(r'$q$')
 axs[3, 1].set_xlabel(r'$\xi$')
 
 axs[0, 0].set_xlim(0, 1)
@@ -145,10 +149,11 @@ axs_diag[2, 1].set_xlim(0, 1)
 #axs_diag[1, 1].set_ylim(0, 1.)
 #axs_diag[2, 1].set_ylim(0, 1.)
 
-psteps = 500
-nsteps = 100000
+psteps = 1000
+nsteps = 1000
 
 # initial values
+phi, T, P, tau, Z, v = (x.copy() for x in (phi, T, P, tau, Z, v))
 phidot = np.zeros((N + 1, ), dtype=float)
 phi_H, tau_H, Z_H = cp.deepcopy(phi), cp.deepcopy(tau), cp.deepcopy(Z)
 T_H, v_H, P_H = cp.deepcopy(T), cp.deepcopy(v), cp.deepcopy(P)
@@ -193,16 +198,17 @@ Tf_L_banded = np.zeros((7, 2*N), dtype=float)
 
 cs2 = np.ndarray((N + 1, ), dtype=float)
 
-antidiffusive_flux_Z = np.ndarray((N + 1, 3), dtype=float)
-antidiffusive_flux_tau = np.ndarray((N + 1, 3), dtype=float)
-A1_prim = np.ndarray((N + 1, 3), dtype=float)
-A2_prim = np.ndarray((N + 1, 3), dtype=float)
+antidiffusive_flux_Z = np.zeros((N + 1, 3), dtype=float)
+antidiffusive_flux_tau = np.zeros((N + 1, 3), dtype=float)
+A1_prim = np.zeros((N + 1, 3), dtype=float)
+A2_prim = np.zeros((N + 1, 3), dtype=float)
 alpha_limiter1 = np.ones((N + 1, 3), dtype=float)
 alpha_limiter2 = np.ones((N + 1, 3), dtype=float)
 limited_flux_tau = np.zeros((N + 1, 3), dtype=float)
 limited_flux_Z = np.zeros((N + 1, 3), dtype=float)
+KL = np.zeros_like(ho_advection_matrix)
 
-precision = 1.e-16
+precision = 1.e-7
 n_run = 1
 
 # loop over time
@@ -217,19 +223,22 @@ for k in tqdm(range(nsteps)):
     ho_update_Zdot(phi_H, phidot_H, psi_H, T_H, P_H, v_H, q_H, FZ_H, Zdot_H, GZ_H)
 
     # ------tau, Z evolution (temporary values)
-    tau_temp = tau_H - 0.5 * dt * taudot_H
-    Z_temp = Z_H - 0.5 * dt * Zdot_H
+    # tau_temp = tau_H - 0.5 * dt * taudot_H
+    # Z_temp = Z_H - 0.5 * dt * Zdot_H
+    evolve_plasma(tau_H, Z_H, taudot_H, Zdot_H, 0.5 * dt)
 
     # ------phi evolution (half step)
-    phi_H += 0.5 * dt * phidot_H
+    # phi_H += 0.5 * dt * phidot_H
+    evolve_field(phi_H, phidot_H, 0.5 * dt)
 
     # ------ update variables
-    update_Tpv(T_H, P_H, v_H, phi_H, tau_temp, Z_temp)
-    # Ptilde_H = ptilde(phi_H, T_H)
+    # update_Tpv(T_H, P_H, v_H, phi_H, tau_temp, Z_temp)
+    update_Tpv(T_H, P_H, v_H, phi_H, tau_H, Z_H)
+    ## Ptilde_H = ptilde(phi_H, T_H)
     evaluate_psi(P_H, q_H)
     evaluate_fluxes(tau_H, Z_H, P_H, v_H, Ftau_H, FZ_H)
 
-    phidot_H_old = cp.deepcopy(phidot_H)
+    phidot_H_old = cp.copy(phidot_H)
     update_phidot(phi_H, phidot_H, psi_H, v_H, T_H)
     phidot_H_mean = (phidot_H + phidot_H_old) / 2
     evaluate_psi(phi_H, psi_H)
@@ -238,11 +247,13 @@ for k in tqdm(range(nsteps)):
     ho_update_Zdot(phi_H, phidot_H_mean, psi_H, T_H, P_H, v_H, q_H, FZ_H, Zdot_H, GZ_H)
 
     #------tau, Z evolution (full step)
-    #tau_H -= dt * taudot_H # Not needed when FCT used.
-    #Z_H -= dt * Zdot_H # Not needed when FCT used.
+    ##tau_H -= dt * taudot_H # Not needed when FCT used.
+    ##Z_H -= dt * Zdot_H # Not needed when FCT used.
+    # evolve_plasma(tau_H, Z_H, taudot_H, Zdot_H, 0.5 * dt)
 
     # ------phi evolution (half step)
-    phi_H += 0.5 * dt * phidot_H
+    # phi_H += 0.5 * dt * phidot_H
+    evolve_field(phi_H, phidot_H, 0.5 * dt)
     
     # ################LOW ORDER##################
     update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L)
@@ -251,33 +262,38 @@ for k in tqdm(range(nsteps)):
     Ftau_L = tau_L + P_L
     FZ_L = cp.deepcopy(Z_L)
     
-    v_old = cp.deepcopy(v_L)
-    tau_old = cp.deepcopy(tau_L)
-    Z_old = cp.deepcopy(Z_L)
+    # v_old = cp.deepcopy(v_L)
+    # tau_old = cp.deepcopy(tau_L)
+    # Z_old = cp.deepcopy(Z_L)
 
     # ------ update variables
-    KL = advection(v_L)
+    #KL = advection(v_L)
+    advection(v_L, KL, ho_advection_matrix)
     #print(sum(abs(KL[:,-1]) + abs(KL[:,-1])) < sum(abs(KL[:,0])))
     evaluate_psi(phi_L, psi_L)
     lo_update_taudot(phi_L, phidot_L, psi_L, T_L, v_L, Ftau_L, KL, taudot_L, Gtau_L)
     lo_update_Zdot(phi_L, phidot_L, psi_L, T_L, P_L, v_L, q_L, FZ_L, KL, Zdot_L, GZ_L)
 
     # ------phi evolution (half step)
-    phi_L += 0.5 * dt * phidot_L
+    # phi_L += 0.5 * dt * phidot_L
+    evolve_field(phi_L, phidot_L, 0.5 * dt)
 
     # ------tau, Z evolution (half step)
-    tau_L -= 0.5 * dt * taudot_L
-    Z_L -= 0.5 * dt * Zdot_L
+    # tau_L -= 0.5 * dt * taudot_L
+    # Z_L -= 0.5 * dt * Zdot_L
+    evolve_plasma(tau_L, Z_L, taudot_L, Zdot_L, 0.5 * dt)
 
     #update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L) # TODO: Check if this should be here.
     update_phidot(phi_L, phidot_L, psi_L, v_L, T_L)
 
     # ------phi evolution (half step)
-    phi_L += 0.5 * dt * phidot_L
+    # phi_L += 0.5 * dt * phidot_L
+    evolve_field(phi_L, phidot_L, 0.5 * dt)
 
     # ------tau, Z evolution (half step)
-    tau_L -= 0.5 * dt * taudot_L
-    Z_L -= 0.5 * dt * Zdot_L
+    # tau_L -= 0.5 * dt * taudot_L
+    # Z_L -= 0.5 * dt * Zdot_L
+    evolve_plasma(tau_L, Z_L, taudot_L, Zdot_L, 0.5 * dt)
     
     antidiffusive_matrix(KL, FZ_H, FZ_L, dt, antidiffusive_flux_Z)
     antidiffusive_matrix(KL, Ftau_H, Ftau_L, dt, antidiffusive_flux_tau)
@@ -285,92 +301,105 @@ for k in tqdm(range(nsteps)):
     prelimiting(antidiffusive_flux_tau, tau_L)
     prelimiting(antidiffusive_flux_Z, Z_L)
     
-    tau_H = cp.deepcopy(tau_L)
-    Z_H = cp.deepcopy(Z_L)
+    # tau_H = cp.deepcopy(tau_L)
+    # Z_H = cp.deepcopy(Z_L)
+    tau_H = tau_L.copy()
+    Z_H = Z_L.copy()
     
     ###########################################################################
     ########################## EXPERIMENTAL!!!!   #############################
     ###########################################################################
-    tau[0] -= dt * Gtau_L[0] / mass_matrix[0]
-    Z[0] -= dt * GZ_L[0] / mass_matrix[0]
+
+    # tau[:N] -= dt * Gtau_L[:N] / mass_matrix[:N]
+    # Z[:N] -= dt * GZ_L[:N] / mass_matrix[:N]
     
-    for i in range(1, N-1):
-        tau[i] -= dt * Gtau_L[i] / mass_matrix[i]
-        Z[i] -= dt * GZ_L[i] / mass_matrix[i]
-        
-    tau[N-1] -= dt * Gtau_L[N-1] / mass_matrix[N-1]
-    Z[N-1] -= dt * GZ_L[N-1] / mass_matrix[N-1]
+    apply_sources(tau, Z, Gtau_L, GZ_L, mass_matrix, dt)
+
     ###########################################################################
     
-    for m in range(0):
+    for m in range(10):
         limit_fluxes(antidiffusive_flux_tau, antidiffusive_flux_Z,
                  tau, Z, phi, v,
                  tau_H, Z_H, phi_L,# tau_bar, Z_bar, phi_bar,
                  alpha_limiter1, alpha_limiter2,
                  limited_flux_tau, limited_flux_Z, dr, dt)
     
-        tau_H[0] = tau_H[0] + (-dt * (Gtau_H[0] - Gtau_L[0]) +
-                           limited_flux_tau[0][0] +
-                           limited_flux_tau[0][1]) / mass_matrix[0]
-        Z_H[0] = Z_H[0] + (-dt * (GZ_H[0] - GZ_L[0]) +
-                       limited_flux_Z[0][0] +
-                       limited_flux_Z[0][1]) / mass_matrix[0]
+        # tau_H[0] += (limited_flux_tau[0][0] +
+        #                    limited_flux_tau[0][1]) / mass_matrix[0]
+        # Z_H[0] += (limited_flux_Z[0][0] +
+        #                limited_flux_Z[0][1]) / mass_matrix[0]
                        
-        for i in range(1, N-1):
-            tau_H[i] += (limited_flux_tau[i][-1] +
-                         limited_flux_tau[i][0] +
-                         limited_flux_tau[i][1]) / mass_matrix[i]
-            Z_H[i] += (limited_flux_Z[i][-1] +
-                           limited_flux_Z[i][0] +
-                           limited_flux_Z[i][1]) / mass_matrix[i]
-        tau_H[N-1] += (limited_flux_tau[N-1][-1] +
-                       limited_flux_tau[N-1][0]) / mass_matrix[N-1]
-        Z_H[N-1] += (limited_flux_Z[N-1][0] +
-                     limited_flux_Z[N-1][-1]) / mass_matrix[N-1]
+        # for i in range(1, N-1):
+        #     tau_H[i] += (limited_flux_tau[i][-1] +
+        #                  limited_flux_tau[i][0] +
+        #                  limited_flux_tau[i][1]) / mass_matrix[i]
+        #     Z_H[i] += (limited_flux_Z[i][-1] +
+        #                    limited_flux_Z[i][0] +
+        #                    limited_flux_Z[i][1]) / mass_matrix[i]
+        # tau_H[N-1] += (limited_flux_tau[N-1][-1] +
+        #                limited_flux_tau[N-1][0]) / mass_matrix[N-1]
+        # Z_H[N-1] += (limited_flux_Z[N-1][0] +
+        #              limited_flux_Z[N-1][-1]) / mass_matrix[N-1]
         
-        antidiffusive_flux_tau -= limited_flux_tau
-        antidiffusive_flux_Z -= limited_flux_Z
-        # print("limited_flux_tau =", limited_flux_tau)
-        # print("limited_flux_Z =", limited_flux_Z)
-        # print("m= ", m)
-        if(np.sum(limited_flux_tau**2) < precision * np.sum(antidiffusive_flux_tau**2) and
-           np.sum(limited_flux_Z**2) < precision * np.sum(antidiffusive_flux_Z**2)):
+        apply_fluxes(tau_H, Z_H, limited_flux_tau, limited_flux_Z, mass_matrix)
+        
+        # antidiffusive_flux_tau -= limited_flux_tau # Moved to limit_fluxes
+        # antidiffusive_flux_Z -= limited_flux_Z # Moved to limit_fluxes
+        
+        # try:
+        #     if(np.nanmax((limited_flux_tau[antidiffusive_flux_tau != 0.] / antidiffusive_flux_tau[antidiffusive_flux_tau != 0.])**2) < precision and
+        #        np.nanmax((limited_flux_Z[antidiffusive_flux_Z != 0.] / antidiffusive_flux_Z[antidiffusive_flux_Z != 0.])**2) < precision):
+        #         break
+        # except:
+        #     print("no antidiffusive fluxes")
+        if check(tau_H, Z_H, antidiffusive_flux_tau, antidiffusive_flux_Z, limited_flux_tau, limited_flux_Z, mass_matrix, precision) == 0:
             break
         
-    tau_H[0] += (-dt * (Gtau_H[0] - Gtau_L[0])) / mass_matrix[0]
-    Z_H[0] += + (-dt * (GZ_H[0] - GZ_L[0])) / mass_matrix[0]
-                   
-    for i in range(1, N-1):
-        tau_H[i] += (-dt * (Gtau_H[i] - Gtau_L[i])) / mass_matrix[i]
-        Z_H[i] += (-dt * (GZ_H[i] - GZ_L[i])) / mass_matrix[i]
-    tau_H[N-1] += (-dt * (Gtau_H[N-1] - Gtau_L[N-1])) / mass_matrix[N-1]
-    Z_H[N-1] += (-dt * (GZ_H[N-1] - GZ_L[N-1])) / mass_matrix[N-1]
+
+    # tau_H[:N] += (-dt * (Gtau_H[:N] - Gtau_L[:N])) / mass_matrix[:N]
+    # Z_H[:N] += (-dt * (GZ_H[:N] - GZ_L[:N])) / mass_matrix[:N]
+
+    apply_sources(tau_H, Z_H, Gtau_H, GZ_H, mass_matrix, dt)
+    apply_sources(tau_H, Z_H, Gtau_L, GZ_L, mass_matrix, -dt)
 
     update_Tpv(T_H, P_H, v_H, phi_H, tau_H, Z_H)
     # Ptilde_H = ptilde(phi_H, T_H)
     evaluate_psi(P_H, q_H)
-    tau_L = cp.deepcopy(tau_H)
-    tau = cp.deepcopy(tau_H)
-    Z_L = cp.deepcopy(Z_H)
-    Z = cp.deepcopy(Z_H)
-    phi_L = cp.deepcopy(phi_H)
-    phi = cp.deepcopy(phi_H)
-    phidot_L = cp.deepcopy(phidot_H)
-    phidot = cp.deepcopy(phidot_H)
-    T_L = cp.deepcopy(T_H)
-    P_L = cp.deepcopy(P_H)
+    # tau_L = cp.deepcopy(tau_H)
+    # tau = cp.deepcopy(tau_H)
+    # Z_L = cp.deepcopy(Z_H)
+    # Z = cp.deepcopy(Z_H)
+    # phi_L = cp.deepcopy(phi_H)
+    # phi = cp.deepcopy(phi_H)
+    # phidot_L = cp.deepcopy(phidot_H)
+    # phidot = cp.deepcopy(phidot_H)
+    # T_L = cp.deepcopy(T_H)
+    # P_L = cp.deepcopy(P_H)
+    # # Ptilde_L = cp.deepcopy(Ptilde_H)
+    # v_L = cp.deepcopy(v_H)
+    # v = cp.deepcopy(v_H)
+    tau_L = tau_H.copy()
+    tau = tau_H.copy()
+    Z_L = Z_H.copy()
+    Z = Z_H.copy()
+    phi_L = phi_H.copy()
+    phi = phi_H.copy()
+    phidot_L = phidot_H.copy()
+    phidot = phidot_H.copy()
+    T_L = T_H.copy()
+    P_L = P_H.copy()
     # Ptilde_L = cp.deepcopy(Ptilde_H)
-    v_L = cp.deepcopy(v_H)
-    v = cp.deepcopy(v_H)
+    v_L = v_H.copy()
+    v = v_H.copy()
     
     
     # #########PLOTTING############
-    colormap = plt.get_cmap('Blues')
-    colors = colormap(k / nsteps)
     #colors = colormap(0.99)
     #print(k+1, "H: ", phi_H[0:20], v_H[0:20], T_H[0:20], P_H[0:20], Z_H[0:20], tau_H[0:20])
     #print(k+1, "L: ", phi_L[0], v_L[0], T_L[0], P_L[0])
     if((k+1) % psteps == 0):
+        colormap = plt.get_cmap('Blues')
+        colors = colormap(k / nsteps)
         #cs2 = dVTdT(phi_H, T_H)/(T_H*d2VTdT2(phi_H,T_H))
         xi = r/t
         axs[0, 0].plot(xi / GeV**(-1), phi_H / GeV, c=colors)
@@ -380,7 +409,7 @@ for k in tqdm(range(nsteps)):
         axs[0, 1].plot(xi / GeV**(-1), psi_H, c=colors)
         axs[1, 1].plot(xi / GeV**(-1), T_H / GeV, c=colors)
         axs[2, 1].plot(xi / GeV**(-1), P_H / GeV**4, c=colors)
-        #axs[3, 1].plot(xi / GeV**(-1), cs2**(0.5), c=colors)
+        axs[3, 1].plot(xi / GeV**(-1), q_H, c=colors)
         # axs[0, 0].plot(r[:-2] / GeV**(-1), phi_H[:-2] / GeV, c=colors)
         # axs[1, 0].plot(r[:-2] / GeV**(-1), v_H[:-2] / (GeV**4), c=colors)
         # axs[2, 0].plot(r[:-2] / GeV**(-1), Z_H[:-2] / GeV**4, c=colors)

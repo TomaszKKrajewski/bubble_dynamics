@@ -1516,6 +1516,18 @@ static const char* const __pyx_f[] = {
 #define __Pyx_END_CRITICAL_SECTION Py_END_CRITICAL_SECTION
 #endif
 
+/* ForceInitThreads.proto */
+#ifndef __PYX_FORCE_INIT_THREADS
+  #define __PYX_FORCE_INIT_THREADS 0
+#endif
+
+/* NoFastGil.proto */
+#define __Pyx_PyGILState_Ensure PyGILState_Ensure
+#define __Pyx_PyGILState_Release PyGILState_Release
+#define __Pyx_FastGIL_Remember()
+#define __Pyx_FastGIL_Forget()
+#define __Pyx_FastGilFuncInit()
+
 /* IncludeStructmemberH.proto (used by FixUpExtensionType) */
 #include <structmember.h>
 
@@ -1599,54 +1611,6 @@ static const char* const __pyx_f[] = {
     } while (0)
 #define __Pyx_CLEAR(r)    do { PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);} while(0)
 #define __Pyx_XCLEAR(r)   do { if((r) != NULL) {PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);}} while(0)
-
-/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
-#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
-#if PY_VERSION_HEX >= 0x030C00A6
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
-#else
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
-#endif
-#else
-#define __Pyx_PyThreadState_declare
-#define __Pyx_PyThreadState_assign
-#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
-#endif
-
-/* PyErrFetchRestore.proto (used by WriteUnraisableException) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
-#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
-#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
-#else
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#endif
-#else
-#define __Pyx_PyErr_Clear() PyErr_Clear()
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
-#endif
-
-/* WriteUnraisableException.proto */
-static void __Pyx_WriteUnraisable(const char *name, int clineno,
-                                  int lineno, const char *filename,
-                                  int full_traceback, int nogil);
 
 /* TupleAndListFromArray.proto (used by fastcall) */
 #if CYTHON_COMPILING_IN_CPYTHON
@@ -1847,6 +1811,54 @@ static CYTHON_INLINE int __Pyx_ParseKeywords(
 /* RaiseArgTupleInvalid.proto */
 static void __Pyx_RaiseArgtupleInvalid(const char* func_name, int exact,
     Py_ssize_t num_min, Py_ssize_t num_max, Py_ssize_t num_found);
+
+/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
+#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
+#if PY_VERSION_HEX >= 0x030C00A6
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
+#else
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
+#endif
+#else
+#define __Pyx_PyThreadState_declare
+#define __Pyx_PyThreadState_assign
+#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
+#endif
+
+/* PyErrFetchRestore.proto (used by WriteUnraisableException) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
+#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
+#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
+#else
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#endif
+#else
+#define __Pyx_PyErr_Clear() PyErr_Clear()
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
+#endif
+
+/* WriteUnraisableException.proto */
+static void __Pyx_WriteUnraisable(const char *name, int clineno,
+                                  int lineno, const char *filename,
+                                  int full_traceback, int nogil);
 
 /* FunctionExport.proto */
 static int __Pyx_ExportFunction(PyObject *api_dict, const char *name, void (*f)(void), const char *sig);
@@ -2564,7 +2576,7 @@ return 0;
 /* "Cthermo.pyx":37
  * 
  * # %% Defining energy density of the system.
- * cpdef inline double eps(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double eps(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return VT(field, temp) - temp * dVTdT(field, temp)
  * # end: Defining energy density of the system.
 */
@@ -2578,36 +2590,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_eps(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":38
  * # %% Defining energy density of the system.
- * cpdef inline double eps(const double field, const double temp) noexcept:
+ * cpdef inline double eps(const double field, const double temp) noexcept nogil:
  *     return VT(field, temp) - temp * dVTdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining energy density of the system.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 38, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 38, __pyx_L1_error)
-  __pyx_r = (__pyx_t_1 - (__pyx_v_temp * __pyx_t_2));
+  __pyx_r = (__pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 0) - (__pyx_v_temp * __pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_temp, 0)));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":37
  * 
  * # %% Defining energy density of the system.
- * cpdef inline double eps(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double eps(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return VT(field, temp) - temp * dVTdT(field, temp)
  * # end: Defining energy density of the system.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.eps", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2734,7 +2736,7 @@ static PyObject *__pyx_pf_7Cthermo_eps(CYTHON_UNUSED PyObject *__pyx_self, doubl
 /* "Cthermo.pyx":43
  * 
  * # %% Defining pressure of the system.
- * cpdef inline double p(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double p(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return -VT(field, temp)
  * # end: Defining pressure of the system.
 */
@@ -2748,34 +2750,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_p(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":44
  * # %% Defining pressure of the system.
- * cpdef inline double p(const double field, const double temp) noexcept:
+ * cpdef inline double p(const double field, const double temp) noexcept nogil:
  *     return -VT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining pressure of the system.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 44, __pyx_L1_error)
-  __pyx_r = (-__pyx_t_1);
+  __pyx_r = (-__pyx_f_10Cpotential_VT(__pyx_v_field, __pyx_v_temp, 0));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":43
  * 
  * # %% Defining pressure of the system.
- * cpdef inline double p(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double p(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return -VT(field, temp)
  * # end: Defining pressure of the system.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.p", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -2902,7 +2896,7 @@ static PyObject *__pyx_pf_7Cthermo_2p(CYTHON_UNUSED PyObject *__pyx_self, double
 /* "Cthermo.pyx":49
  * 
  * # %% Defining barotropic parameter of the system.
- * cpdef inline double w(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double w(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return eps(field, temp) + p(field, temp)
  * # end: Defining barotropic parameter of the system.
 */
@@ -2919,7 +2913,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_w(double const __pyx_v_field, doubl
 
   /* "Cthermo.pyx":50
  * # %% Defining barotropic parameter of the system.
- * cpdef inline double w(const double field, const double temp) noexcept:
+ * cpdef inline double w(const double field, const double temp) noexcept nogil:
  *     return eps(field, temp) + p(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining barotropic parameter of the system.
  * 
@@ -2930,7 +2924,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_w(double const __pyx_v_field, doubl
   /* "Cthermo.pyx":49
  * 
  * # %% Defining barotropic parameter of the system.
- * cpdef inline double w(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double w(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return eps(field, temp) + p(field, temp)
  * # end: Defining barotropic parameter of the system.
 */
@@ -3062,7 +3056,7 @@ static PyObject *__pyx_pf_7Cthermo_4w(CYTHON_UNUSED PyObject *__pyx_self, double
 /* "Cthermo.pyx":55
  * 
  * # %% Defining derivative of the pressure with respect to temperature.
- * cpdef inline double dpdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dpdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - dVTdT(field, temp)
  * # end: Defining derivative of the pressure with respect to temperature.
 */
@@ -3076,34 +3070,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_dpdT(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":56
  * # %% Defining derivative of the pressure with respect to temperature.
- * cpdef inline double dpdT(const double field, const double temp) noexcept:
+ * cpdef inline double dpdT(const double field, const double temp) noexcept nogil:
  *     return - dVTdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining derivative of the pressure with respect to temperature.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L1_error)
-  __pyx_r = (-__pyx_t_1);
+  __pyx_r = (-__pyx_f_10Cpotential_dVTdT(__pyx_v_field, __pyx_v_temp, 0));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":55
  * 
  * # %% Defining derivative of the pressure with respect to temperature.
- * cpdef inline double dpdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dpdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - dVTdT(field, temp)
  * # end: Defining derivative of the pressure with respect to temperature.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.dpdT", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -3230,7 +3216,7 @@ static PyObject *__pyx_pf_7Cthermo_6dpdT(CYTHON_UNUSED PyObject *__pyx_self, dou
 /* "Cthermo.pyx":61
  * 
  * # %% Defining seond derivative of the pressure with respect to temperature.
- * cpdef inline double d2pdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2pdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp)
  * # end: Defining second derivative of the pressure with respect to temperature.
 */
@@ -3244,34 +3230,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_d2pdT(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":62
  * # %% Defining seond derivative of the pressure with respect to temperature.
- * cpdef inline double d2pdT(const double field, const double temp) noexcept:
+ * cpdef inline double d2pdT(const double field, const double temp) noexcept nogil:
  *     return - d2VTdT2(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining second derivative of the pressure with respect to temperature.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 62, __pyx_L1_error)
-  __pyx_r = (-__pyx_t_1);
+  __pyx_r = (-__pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":61
  * 
  * # %% Defining seond derivative of the pressure with respect to temperature.
- * cpdef inline double d2pdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2pdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp)
  * # end: Defining second derivative of the pressure with respect to temperature.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.d2pdT", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -3398,7 +3376,7 @@ static PyObject *__pyx_pf_7Cthermo_8d2pdT(CYTHON_UNUSED PyObject *__pyx_self, do
 /* "Cthermo.pyx":67
  * 
  * # %% Defining derivative of the energy density with respect to temperature.
- * cpdef inline double depsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double depsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - temp * d2VTdT2(field, temp)
  * # end: Defining derivative of the energy density with respect to temperature.
 */
@@ -3412,34 +3390,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_depsdT(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":68
  * # %% Defining derivative of the energy density with respect to temperature.
- * cpdef inline double depsdT(const double field, const double temp) noexcept:
+ * cpdef inline double depsdT(const double field, const double temp) noexcept nogil:
  *     return - temp * d2VTdT2(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining derivative of the energy density with respect to temperature.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 68, __pyx_L1_error)
-  __pyx_r = ((-__pyx_v_temp) * __pyx_t_1);
+  __pyx_r = ((-__pyx_v_temp) * __pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":67
  * 
  * # %% Defining derivative of the energy density with respect to temperature.
- * cpdef inline double depsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double depsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - temp * d2VTdT2(field, temp)
  * # end: Defining derivative of the energy density with respect to temperature.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.depsdT", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -3566,7 +3536,7 @@ static PyObject *__pyx_pf_7Cthermo_10depsdT(CYTHON_UNUSED PyObject *__pyx_self, 
 /* "Cthermo.pyx":73
  * 
  * # %% Defining second derivative of the energy density with respect to temperature.
- * cpdef inline double d2epsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2epsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp) - temp * d3VTdT3(field, temp)
  * # end: Defining second derivative of the energy density with respect to temperature.
 */
@@ -3580,36 +3550,26 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_d2epsdT(double const __pyx_v_field, double const __pyx_v_temp, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  double __pyx_t_2;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":74
  * # %% Defining second derivative of the energy density with respect to temperature.
- * cpdef inline double d2epsdT(const double field, const double temp) noexcept:
+ * cpdef inline double d2epsdT(const double field, const double temp) noexcept nogil:
  *     return - d2VTdT2(field, temp) - temp * d3VTdT3(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining second derivative of the energy density with respect to temperature.
  * 
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 74, __pyx_L1_error)
-  __pyx_t_2 = __pyx_f_10Cpotential_d3VTdT3(__pyx_v_field, __pyx_v_temp, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 74, __pyx_L1_error)
-  __pyx_r = ((-__pyx_t_1) - (__pyx_v_temp * __pyx_t_2));
+  __pyx_r = ((-__pyx_f_10Cpotential_d2VTdT2(__pyx_v_field, __pyx_v_temp, 0)) - (__pyx_v_temp * __pyx_f_10Cpotential_d3VTdT3(__pyx_v_field, __pyx_v_temp, 0)));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":73
  * 
  * # %% Defining second derivative of the energy density with respect to temperature.
- * cpdef inline double d2epsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2epsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp) - temp * d3VTdT3(field, temp)
  * # end: Defining second derivative of the energy density with respect to temperature.
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.d2epsdT", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -3736,7 +3696,7 @@ static PyObject *__pyx_pf_7Cthermo_12d2epsdT(CYTHON_UNUSED PyObject *__pyx_self,
 /* "Cthermo.pyx":80
  * # %% Defining derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double dwdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dwdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return depsdT(field, temp) + dpdT(field, temp)
  * # end: Defining derivative of the barotropic parameter
 */
@@ -3753,7 +3713,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dwdT(double const __pyx_v_field, do
 
   /* "Cthermo.pyx":81
  * #    with respect to temperature.
- * cpdef inline double dwdT(const double field, const double temp) noexcept:
+ * cpdef inline double dwdT(const double field, const double temp)  noexcept nogil:
  *     return depsdT(field, temp) + dpdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining derivative of the barotropic parameter
  * #      with respect to temperature.
@@ -3764,7 +3724,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dwdT(double const __pyx_v_field, do
   /* "Cthermo.pyx":80
  * # %% Defining derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double dwdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dwdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return depsdT(field, temp) + dpdT(field, temp)
  * # end: Defining derivative of the barotropic parameter
 */
@@ -3896,7 +3856,7 @@ static PyObject *__pyx_pf_7Cthermo_14dwdT(CYTHON_UNUSED PyObject *__pyx_self, do
 /* "Cthermo.pyx":88
  * # %% Defining second derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double d2wdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2wdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return d2epsdT(field, temp) + d2pdT(field, temp)
  * # end: Defining second derivative of the barotropic parameter
 */
@@ -3913,7 +3873,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_d2wdT(double const __pyx_v_field, d
 
   /* "Cthermo.pyx":89
  * #    with respect to temperature.
- * cpdef inline double d2wdT(const double field, const double temp) noexcept:
+ * cpdef inline double d2wdT(const double field, const double temp)  noexcept nogil:
  *     return d2epsdT(field, temp) + d2pdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining second derivative of the barotropic parameter
  * #      with respect to temperature.
@@ -3924,7 +3884,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_d2wdT(double const __pyx_v_field, d
   /* "Cthermo.pyx":88
  * # %% Defining second derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double d2wdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2wdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return d2epsdT(field, temp) + d2pdT(field, temp)
  * # end: Defining second derivative of the barotropic parameter
 */
@@ -4057,7 +4017,7 @@ static PyObject *__pyx_pf_7Cthermo_16d2wdT(CYTHON_UNUSED PyObject *__pyx_self, d
  * 
  * # %% Defining relativistic gamma factor.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double gam(const double vel) noexcept:
+ * cpdef inline double gam(const double vel)  noexcept nogil:
  *     return 1 / sqrt(1 - vel**2)
 */
 
@@ -4073,7 +4033,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_gam(double const __pyx_v_vel, CYTHO
 
   /* "Cthermo.pyx":97
  * @cython.cdivision(True)
- * cpdef inline double gam(const double vel) noexcept:
+ * cpdef inline double gam(const double vel)  noexcept nogil:
  *     return 1 / sqrt(1 - vel**2)             # <<<<<<<<<<<<<<
  * # end: Defining relativistic gamma factor.
  * 
@@ -4085,7 +4045,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_gam(double const __pyx_v_vel, CYTHO
  * 
  * # %% Defining relativistic gamma factor.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double gam(const double vel) noexcept:
+ * cpdef inline double gam(const double vel)  noexcept nogil:
  *     return 1 / sqrt(1 - vel**2)
 */
 
@@ -4208,7 +4168,7 @@ static PyObject *__pyx_pf_7Cthermo_18gam(CYTHON_UNUSED PyObject *__pyx_self, dou
 /* "Cthermo.pyx":101
  * 
  * # %% Defining first derivative of the gamma factor.
- * cpdef inline double dgamdv(const double v) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dgamdv(const double v)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return v * gam(v) * gam(v) * gam(v)
  * # end: Defining first derivative of the gamma factor.
 */
@@ -4225,7 +4185,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dgamdv(double const __pyx_v_v, CYTH
 
   /* "Cthermo.pyx":102
  * # %% Defining first derivative of the gamma factor.
- * cpdef inline double dgamdv(const double v) noexcept:
+ * cpdef inline double dgamdv(const double v)  noexcept nogil:
  *     return v * gam(v) * gam(v) * gam(v)             # <<<<<<<<<<<<<<
  * # end: Defining first derivative of the gamma factor.
  * 
@@ -4236,7 +4196,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dgamdv(double const __pyx_v_v, CYTH
   /* "Cthermo.pyx":101
  * 
  * # %% Defining first derivative of the gamma factor.
- * cpdef inline double dgamdv(const double v) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dgamdv(const double v)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return v * gam(v) * gam(v) * gam(v)
  * # end: Defining first derivative of the gamma factor.
 */
@@ -4362,7 +4322,7 @@ static PyObject *__pyx_pf_7Cthermo_20dgamdv(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining friction source for tau.
  * cpdef inline double Gf_tau(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                           const double dphidr, const double T,
- *                           const double v) noexcept:
+ *                           const double v)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_23Gf_tau(PyObject *__pyx_self, 
@@ -4374,28 +4334,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_Gf_tau(double const __pyx_v_phi, double const __pyx_v_dphidt, double const __pyx_v_dphidr, double const __pyx_v_T, double const __pyx_v_v, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":110
  *                           const double dphidr, const double T,
- *                           const double v) noexcept:
+ *                           const double v)  noexcept nogil:
  *     return dVTdphi(phi, T) * dphidt + \             # <<<<<<<<<<<<<<
  *         eta * gam(v) * (dphidt + v * dphidr) * dphidt
  * # end: Defining friction source for tau.
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_dVTdphi(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 110, __pyx_L1_error)
-
-  /* "Cthermo.pyx":111
- *                           const double v) noexcept:
- *     return dVTdphi(phi, T) * dphidt + \
- *         eta * gam(v) * (dphidt + v * dphidr) * dphidt             # <<<<<<<<<<<<<<
- * # end: Defining friction source for tau.
- * 
-*/
-  __pyx_r = ((__pyx_t_1 * __pyx_v_dphidt) + (((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt));
+  __pyx_r = ((__pyx_f_10Cpotential_dVTdphi(__pyx_v_phi, __pyx_v_T, 0) * __pyx_v_dphidt) + (((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":107
@@ -4403,13 +4350,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_Gf_tau(double const __pyx_v_phi, do
  * # %% Defining friction source for tau.
  * cpdef inline double Gf_tau(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                           const double dphidr, const double T,
- *                           const double v) noexcept:
+ *                           const double v)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.Gf_tau", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -4562,7 +4506,7 @@ static PyObject *__pyx_pf_7Cthermo_22Gf_tau(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining friction source for Z.
  * cpdef inline double Gf_Z(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                         const double dphidr, const double T,
- *                         const double v) noexcept:
+ *                         const double v)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_25Gf_Z(PyObject *__pyx_self, 
@@ -4574,28 +4518,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_Gf_Z(double const __pyx_v_phi, double const __pyx_v_dphidt, double const __pyx_v_dphidr, double const __pyx_v_T, double const __pyx_v_v, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
 
   /* "Cthermo.pyx":119
  *                         const double dphidr, const double T,
- *                         const double v) noexcept:
+ *                         const double v)  noexcept nogil:
  *     return -dVTdphi(phi, T) * dphidr - \             # <<<<<<<<<<<<<<
  *         eta * gam(v) * (dphidt + v * dphidr) * dphidr
  * # end: Defining friction source for Z.
 */
-  __pyx_t_1 = __pyx_f_10Cpotential_dVTdphi(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 119, __pyx_L1_error)
-
-  /* "Cthermo.pyx":120
- *                         const double v) noexcept:
- *     return -dVTdphi(phi, T) * dphidr - \
- *         eta * gam(v) * (dphidt + v * dphidr) * dphidr             # <<<<<<<<<<<<<<
- * # end: Defining friction source for Z.
- * 
-*/
-  __pyx_r = (((-__pyx_t_1) * __pyx_v_dphidr) - (((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr));
+  __pyx_r = (((-__pyx_f_10Cpotential_dVTdphi(__pyx_v_phi, __pyx_v_T, 0)) * __pyx_v_dphidr) - (((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":116
@@ -4603,13 +4534,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_Gf_Z(double const __pyx_v_phi, doub
  * # %% Defining friction source for Z.
  * cpdef inline double Gf_Z(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                         const double dphidr, const double T,
- *                         const double v) noexcept:
+ *                         const double v)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.Gf_Z", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -4762,7 +4690,7 @@ static PyObject *__pyx_pf_7Cthermo_24Gf_Z(CYTHON_UNUSED PyObject *__pyx_self, do
  * # %% Defining tau derivative with respect to p.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dtaudp(const double v, const double field,
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_27dtaudp(PyObject *__pyx_self, 
@@ -4777,7 +4705,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudp(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":128
  * cpdef inline double dtaudp(const double v, const double field,
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
  *     return gam(v)**2 * dwdT(field, temp) / dpdT(field, temp) - 1             # <<<<<<<<<<<<<<
  * # end: Defining tau derivative with respect to p.
  * 
@@ -4790,7 +4718,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudp(double const __pyx_v_v, doub
  * # %% Defining tau derivative with respect to p.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dtaudp(const double v, const double field,
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
 */
 
   /* function exit code */
@@ -4929,7 +4857,7 @@ static PyObject *__pyx_pf_7Cthermo_26dtaudp(CYTHON_UNUSED PyObject *__pyx_self, 
  * 
  * # %% Defining Z derivative with respect to p.
  * cpdef inline double dZdp(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return gam(v)**2 * v * dwdT(field, temp) / dpdT(field, temp)
 */
 
@@ -4947,10 +4875,11 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdp(double const __pyx_v_v, double
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
+  PyGILState_STATE __pyx_gilstate_save;
 
   /* "Cthermo.pyx":135
  * cpdef inline double dZdp(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return gam(v)**2 * v * dwdT(field, temp) / dpdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining Z derivative with respect to p.
  * 
@@ -4958,7 +4887,9 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdp(double const __pyx_v_v, double
   __pyx_t_1 = ((pow(__pyx_f_7Cthermo_gam(__pyx_v_v, 0), 2.0) * __pyx_v_v) * __pyx_f_7Cthermo_dwdT(__pyx_v_field, __pyx_v_temp, 0));
   __pyx_t_2 = __pyx_f_7Cthermo_dpdT(__pyx_v_field, __pyx_v_temp, 0);
   if (unlikely(__pyx_t_2 == 0)) {
+    PyGILState_STATE __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
     PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+    __Pyx_PyGILState_Release(__pyx_gilstate_save);
     __PYX_ERR(0, 135, __pyx_L1_error)
   }
   __pyx_r = (__pyx_t_1 / __pyx_t_2);
@@ -4968,14 +4899,16 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdp(double const __pyx_v_v, double
  * 
  * # %% Defining Z derivative with respect to p.
  * cpdef inline double dZdp(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return gam(v)**2 * v * dwdT(field, temp) / dpdT(field, temp)
 */
 
   /* function exit code */
   __pyx_L1_error:;
+  __pyx_gilstate_save = __Pyx_PyGILState_Ensure();
   __Pyx_WriteUnraisable("Cthermo.dZdp", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
   __pyx_r = 0;
+  __Pyx_PyGILState_Release(__pyx_gilstate_save);
   __pyx_L0:;
   return __pyx_r;
 }
@@ -5111,7 +5044,7 @@ static PyObject *__pyx_pf_7Cthermo_28dZdp(CYTHON_UNUSED PyObject *__pyx_self, do
  * 
  * # %% Defining tau derivative with respect to T.
  * cpdef inline double dtaudT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v)  - dpdT(field, temp)
 */
 
@@ -5127,7 +5060,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudT(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":142
  * cpdef inline double dtaudT(const double v, const double field,
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v)  - dpdT(field, temp)             # <<<<<<<<<<<<<<
  * # end: Defining tau derivative with respect to T.
  * 
@@ -5139,7 +5072,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudT(double const __pyx_v_v, doub
  * 
  * # %% Defining tau derivative with respect to T.
  * cpdef inline double dtaudT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v)  - dpdT(field, temp)
 */
 
@@ -5279,7 +5212,7 @@ static PyObject *__pyx_pf_7Cthermo_30dtaudT(CYTHON_UNUSED PyObject *__pyx_self, 
  * 
  * # %% Defining tau derivative with respect to v.
  * cpdef inline double dtaudv(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return (eps(field, temp) + P) * 2 * v * gam(v) * gam(v) * gam(v) * gam(v)
 */
 
@@ -5295,7 +5228,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudv(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":149
  * cpdef inline double dtaudv(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return (eps(field, temp) + P) * 2 * v * gam(v) * gam(v) * gam(v) * gam(v)             # <<<<<<<<<<<<<<
  * # end: Defining tau derivative with respect to v.
  * 
@@ -5307,7 +5240,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dtaudv(double const __pyx_v_v, doub
  * 
  * # %% Defining tau derivative with respect to v.
  * cpdef inline double dtaudv(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return (eps(field, temp) + P) * 2 * v * gam(v) * gam(v) * gam(v) * gam(v)
 */
 
@@ -5456,7 +5389,7 @@ static PyObject *__pyx_pf_7Cthermo_32dtaudv(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining v derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_35dvdtau(PyObject *__pyx_self, 
@@ -5471,7 +5404,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dvdtau(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":157
  * cpdef inline double dvdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return 1/(dtaudv(v, field, temp, P) - dtaudT(v, field, temp)*dZdT(v, field, temp)**(-1)*dZdv(v, field, temp))             # <<<<<<<<<<<<<<
  * # end: Defining v derivative with respect to tau along Z = const.
  * 
@@ -5484,7 +5417,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dvdtau(double const __pyx_v_v, doub
  * # %% Defining v derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -5632,7 +5565,7 @@ static PyObject *__pyx_pf_7Cthermo_34dvdtau(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining v derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_37dvdZ(PyObject *__pyx_self, 
@@ -5647,7 +5580,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dvdZ(double const __pyx_v_v, double
 
   /* "Cthermo.pyx":165
  * cpdef inline double dvdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
  *     return 1/(dZdv(v, field, temp) - dZdT(v, field, temp)*dtaudT(v, field, temp)**(-1)*dtaudv(v, field, temp, P))             # <<<<<<<<<<<<<<
  * # end: Defining v derivative with respect to Z along tau = const.
  * 
@@ -5660,7 +5593,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dvdZ(double const __pyx_v_v, double
  * # %% Defining v derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -5808,7 +5741,7 @@ static PyObject *__pyx_pf_7Cthermo_36dvdZ(CYTHON_UNUSED PyObject *__pyx_self, do
  * # %% Defining T derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_39dTdtau(PyObject *__pyx_self, 
@@ -5823,7 +5756,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dTdtau(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":173
  * cpdef inline double dTdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return 1/(dtaudT(v, field, temp) - dtaudv(v, field, temp, P)*dZdv(v, field, temp)**(-1)*dZdT(v, field, temp))             # <<<<<<<<<<<<<<
  * # end: Defining T derivative with respect to tau along Z = const.
  * 
@@ -5836,7 +5769,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dTdtau(double const __pyx_v_v, doub
  * # %% Defining T derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -5984,7 +5917,7 @@ static PyObject *__pyx_pf_7Cthermo_38dTdtau(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining T derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_41dTdZ(PyObject *__pyx_self, 
@@ -5999,7 +5932,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dTdZ(double const __pyx_v_v, double
 
   /* "Cthermo.pyx":181
  * cpdef inline double dTdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
  *     return 1/(dZdT(v, field, temp) - dZdv(v, field, temp)*dtaudv(v, field, temp, P)**(-1)*dtaudT(v, field, temp))             # <<<<<<<<<<<<<<
  * # end: Defining T derivative with respect to Z along tau = const.
  * 
@@ -6012,7 +5945,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dTdZ(double const __pyx_v_v, double
  * # %% Defining T derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -6160,7 +6093,7 @@ static PyObject *__pyx_pf_7Cthermo_40dTdZ(CYTHON_UNUSED PyObject *__pyx_self, do
  * # %% Defining p derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_43dpdtau(PyObject *__pyx_self, 
@@ -6175,7 +6108,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dpdtau(double const __pyx_v_v, doub
 
   /* "Cthermo.pyx":189
  * cpdef inline double dpdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return 1/(dtaudp(v, field, temp) - dtaudv(v, field, temp, P)*dZdv(v, field, temp)**(-1)*dZdp(v, field, temp))             # <<<<<<<<<<<<<<
  *     #return dpdT(field, temp) * dTdtau(v, field, temp, P)
  * # end: Defining p derivative with respect to tau along Z = const.
@@ -6188,7 +6121,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dpdtau(double const __pyx_v_v, doub
  * # %% Defining p derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -6336,7 +6269,7 @@ static PyObject *__pyx_pf_7Cthermo_42dpdtau(CYTHON_UNUSED PyObject *__pyx_self, 
  * # %% Defining p derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_45dpdZ(PyObject *__pyx_self, 
@@ -6351,7 +6284,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dpdZ(double const __pyx_v_v, double
 
   /* "Cthermo.pyx":198
  * cpdef inline double dpdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
  *     return 1 / (dZdp(v, field, temp) - dZdv(v, field, temp) * dtaudp(v, field, temp) / dtaudv(v, field, temp, P))             # <<<<<<<<<<<<<<
  *     #return dpdT(field, temp) * dTdZ(v, field, temp, P)
  * # end: Defining p derivative with respect to Z along tau = const.
@@ -6364,7 +6297,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dpdZ(double const __pyx_v_v, double
  * # %% Defining p derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
 
   /* function exit code */
@@ -6512,7 +6445,7 @@ static PyObject *__pyx_pf_7Cthermo_44dpdZ(CYTHON_UNUSED PyObject *__pyx_self, do
  * # %% Defining Z derivative with respect to v.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dZdv(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_47dZdv(PyObject *__pyx_self, 
@@ -6527,7 +6460,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdv(double const __pyx_v_v, double
 
   /* "Cthermo.pyx":207
  * cpdef inline double dZdv(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return 2 * (eps(field, temp) + p(field,temp)) * gam(v) * dgamdv(v) +\             # <<<<<<<<<<<<<<
  *         (eps(field, temp) + p(field,temp)) * gam(v) * gam(v)
  * # end: Defining Z derivative with respect to v.
@@ -6540,7 +6473,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdv(double const __pyx_v_v, double
  * # %% Defining Z derivative with respect to v.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dZdv(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
 */
 
   /* function exit code */
@@ -6679,7 +6612,7 @@ static PyObject *__pyx_pf_7Cthermo_46dZdv(CYTHON_UNUSED PyObject *__pyx_self, do
  * 
  * # %% Defining Z derivative with respect to T.
  * cpdef inline double dZdT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v) * v
 */
 
@@ -6695,7 +6628,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdT(double const __pyx_v_v, double
 
   /* "Cthermo.pyx":215
  * cpdef inline double dZdT(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v) * v             # <<<<<<<<<<<<<<
  * # end: Defining Z derivative with respect to T.
  * 
@@ -6707,7 +6640,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dZdT(double const __pyx_v_v, double
  * 
  * # %% Defining Z derivative with respect to T.
  * cpdef inline double dZdT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v) * v
 */
 
@@ -6847,7 +6780,7 @@ static PyObject *__pyx_pf_7Cthermo_48dZdT(CYTHON_UNUSED PyObject *__pyx_self, do
  * 
  * # %% Defining Ftau derivative with respect to tau.
  * cpdef inline double dFtaudtau(const double v, const double field,             # <<<<<<<<<<<<<<
- *                              const double temp, const double P) noexcept:
+ *                              const double temp, const double P)  noexcept nogil:
  *     return 1 + dpdtau(v, field, temp, P)
 */
 
@@ -6863,7 +6796,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dFtaudtau(double const __pyx_v_v, d
 
   /* "Cthermo.pyx":222
  * cpdef inline double dFtaudtau(const double v, const double field,
- *                              const double temp, const double P) noexcept:
+ *                              const double temp, const double P)  noexcept nogil:
  *     return 1 + dpdtau(v, field, temp, P)             # <<<<<<<<<<<<<<
  * # end: Defining Ftau derivative with respect to tau.
  * 
@@ -6875,7 +6808,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dFtaudtau(double const __pyx_v_v, d
  * 
  * # %% Defining Ftau derivative with respect to tau.
  * cpdef inline double dFtaudtau(const double v, const double field,             # <<<<<<<<<<<<<<
- *                              const double temp, const double P) noexcept:
+ *                              const double temp, const double P)  noexcept nogil:
  *     return 1 + dpdtau(v, field, temp, P)
 */
 
@@ -7023,7 +6956,7 @@ static PyObject *__pyx_pf_7Cthermo_50dFtaudtau(CYTHON_UNUSED PyObject *__pyx_sel
  * 
  * # %% Defining Ftau derivative with respect to Z.
  * cpdef inline double dFtaudZ(const double v, const double field,             # <<<<<<<<<<<<<<
- *                            const double temp, const double P) noexcept:
+ *                            const double temp, const double P)  noexcept nogil:
  *     return dpdZ(v, field, temp, P)
 */
 
@@ -7039,7 +6972,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dFtaudZ(double const __pyx_v_v, dou
 
   /* "Cthermo.pyx":229
  * cpdef inline double dFtaudZ(const double v, const double field,
- *                            const double temp, const double P) noexcept:
+ *                            const double temp, const double P)  noexcept nogil:
  *     return dpdZ(v, field, temp, P)             # <<<<<<<<<<<<<<
  * # end: Defining Ftau derivative with respect to Z.
  * 
@@ -7051,7 +6984,7 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dFtaudZ(double const __pyx_v_v, dou
  * 
  * # %% Defining Ftau derivative with respect to Z.
  * cpdef inline double dFtaudZ(const double v, const double field,             # <<<<<<<<<<<<<<
- *                            const double temp, const double P) noexcept:
+ *                            const double temp, const double P)  noexcept nogil:
  *     return dpdZ(v, field, temp, P)
 */
 
@@ -7200,7 +7133,7 @@ static PyObject *__pyx_pf_7Cthermo_52dFtaudZ(CYTHON_UNUSED PyObject *__pyx_self,
  * # %% Defining Gtau derivative with respect to tau.
  * cpdef inline double dGtaudtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                              const double T, const double P,
- *                              const double dphidt, const double dphidr) noexcept:
+ *                              const double dphidt, const double dphidr)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_55dGtaudtau(PyObject *__pyx_self, 
@@ -7212,28 +7145,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_dGtaudtau(double const __pyx_v_v, double const __pyx_v_phi, double const __pyx_v_T, double const __pyx_v_P, double const __pyx_v_dphidt, double const __pyx_v_dphidr, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-
-  /* "Cthermo.pyx":237
- *                              const double T, const double P,
- *                              const double dphidt, const double dphidr) noexcept:
- *     return d2VTdphidT(phi, T) * dTdtau(v, phi, T, P) * dphidt +\             # <<<<<<<<<<<<<<
- *         eta * dgamdv(v) * dvdtau(v, phi, T, P) * (dphidt + v * dphidr) * dphidt +\
- *         eta * gam(v) * dvdtau(v, phi, T, P) * dphidr * dphidt
-*/
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 237, __pyx_L1_error)
 
   /* "Cthermo.pyx":238
- *                              const double dphidt, const double dphidr) noexcept:
+ *                              const double dphidt, const double dphidr)  noexcept nogil:
  *     return d2VTdphidT(phi, T) * dTdtau(v, phi, T, P) * dphidt +\
  *         eta * dgamdv(v) * dvdtau(v, phi, T, P) * (dphidt + v * dphidr) * dphidt +\             # <<<<<<<<<<<<<<
  *         eta * gam(v) * dvdtau(v, phi, T, P) * dphidr * dphidt
  * # end: Defining Gtau derivative with respect to tau.
 */
-  __pyx_r = ((((__pyx_t_1 * __pyx_f_7Cthermo_dTdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt)) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidt));
+  __pyx_r = ((((__pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0) * __pyx_f_7Cthermo_dTdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt)) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidt));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":234
@@ -7241,13 +7161,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dGtaudtau(double const __pyx_v_v, d
  * # %% Defining Gtau derivative with respect to tau.
  * cpdef inline double dGtaudtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                              const double T, const double P,
- *                              const double dphidt, const double dphidr) noexcept:
+ *                              const double dphidt, const double dphidr)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.dGtaudtau", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -7408,7 +7325,7 @@ static PyObject *__pyx_pf_7Cthermo_54dGtaudtau(CYTHON_UNUSED PyObject *__pyx_sel
  * # %% Defining Gtau derivative with respect to Z.
  * cpdef inline double dGtaudZ(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_57dGtaudZ(PyObject *__pyx_self, 
@@ -7420,28 +7337,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_dGtaudZ(double const __pyx_v_v, double const __pyx_v_phi, double const __pyx_v_T, double const __pyx_v_P, double const __pyx_v_dphidt, double const __pyx_v_dphidr, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-
-  /* "Cthermo.pyx":247
- *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
- *     return d2VTdphidT(phi, T) * dTdZ(v, phi, T, P) * dphidt +\             # <<<<<<<<<<<<<<
- *         eta * dgamdv(v) * dvdZ(v, phi, T, P) * (dphidt + v * dphidr) * dphidt +\
- *         eta * gam(v) * dvdZ(v, phi, T, P) * dphidr * dphidt
-*/
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 247, __pyx_L1_error)
 
   /* "Cthermo.pyx":248
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
  *     return d2VTdphidT(phi, T) * dTdZ(v, phi, T, P) * dphidt +\
  *         eta * dgamdv(v) * dvdZ(v, phi, T, P) * (dphidt + v * dphidr) * dphidt +\             # <<<<<<<<<<<<<<
  *         eta * gam(v) * dvdZ(v, phi, T, P) * dphidr * dphidt
  * # end: Defining Gtau derivative with respect to Z.
 */
-  __pyx_r = ((((__pyx_t_1 * __pyx_f_7Cthermo_dTdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt)) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidt));
+  __pyx_r = ((((__pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0) * __pyx_f_7Cthermo_dTdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidt)) + ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidt));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":244
@@ -7449,13 +7353,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dGtaudZ(double const __pyx_v_v, dou
  * # %% Defining Gtau derivative with respect to Z.
  * cpdef inline double dGtaudZ(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.dGtaudZ", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -7616,7 +7517,7 @@ static PyObject *__pyx_pf_7Cthermo_56dGtaudZ(CYTHON_UNUSED PyObject *__pyx_self,
  * # %% Defining GZ derivative with respect to tau.
  * cpdef inline double dGZdtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_59dGZdtau(PyObject *__pyx_self, 
@@ -7628,28 +7529,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_dGZdtau(double const __pyx_v_v, double const __pyx_v_phi, double const __pyx_v_T, double const __pyx_v_P, double const __pyx_v_dphidt, double const __pyx_v_dphidr, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-
-  /* "Cthermo.pyx":257
- *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
- *     return -d2VTdphidT(phi, T) * dTdtau(v, phi, T, P) * dphidt -\             # <<<<<<<<<<<<<<
- *         eta * dgamdv(v) * dvdtau(v, phi, T, P) * (dphidt + v * dphidr) * dphidr -\
- *         eta * gam(v) * dvdtau(v, phi, T, P) * dphidr * dphidr
-*/
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 257, __pyx_L1_error)
 
   /* "Cthermo.pyx":258
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
  *     return -d2VTdphidT(phi, T) * dTdtau(v, phi, T, P) * dphidt -\
  *         eta * dgamdv(v) * dvdtau(v, phi, T, P) * (dphidt + v * dphidr) * dphidr -\             # <<<<<<<<<<<<<<
  *         eta * gam(v) * dvdtau(v, phi, T, P) * dphidr * dphidr
  * # end: Defining Gtau derivative with respect to tau.
 */
-  __pyx_r = (((((-__pyx_t_1) * __pyx_f_7Cthermo_dTdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr)) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidr));
+  __pyx_r = (((((-__pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0)) * __pyx_f_7Cthermo_dTdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr)) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdtau(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidr));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":254
@@ -7657,13 +7545,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dGZdtau(double const __pyx_v_v, dou
  * # %% Defining GZ derivative with respect to tau.
  * cpdef inline double dGZdtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.dGZdtau", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -7824,7 +7709,7 @@ static PyObject *__pyx_pf_7Cthermo_58dGZdtau(CYTHON_UNUSED PyObject *__pyx_self,
  * # %% Defining GZ derivative with respect to Z.
  * cpdef inline double dGZdZ(const double v, const double phi, const double T,             # <<<<<<<<<<<<<<
  *                          const double P, const double dphidt,
- *                          const double dphidr) noexcept:
+ *                          const double dphidr)  noexcept nogil:
 */
 
 static PyObject *__pyx_pw_7Cthermo_61dGZdZ(PyObject *__pyx_self, 
@@ -7836,28 +7721,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ); /*proto*/
 static CYTHON_INLINE double __pyx_f_7Cthermo_dGZdZ(double const __pyx_v_v, double const __pyx_v_phi, double const __pyx_v_T, double const __pyx_v_P, double const __pyx_v_dphidt, double const __pyx_v_dphidr, CYTHON_UNUSED int __pyx_skip_dispatch) {
   double __pyx_r;
-  double __pyx_t_1;
-  int __pyx_lineno = 0;
-  const char *__pyx_filename = NULL;
-  int __pyx_clineno = 0;
-
-  /* "Cthermo.pyx":267
- *                          const double P, const double dphidt,
- *                          const double dphidr) noexcept:
- *     return -d2VTdphidT(phi, T) * dTdZ(v, phi, T, P) * dphidt -\             # <<<<<<<<<<<<<<
- *         eta * dgamdv(v)*dvdZ(v, phi, T, P) * (dphidt + v * dphidr) * dphidr -\
- *         eta * gam(v) * dvdZ(v, phi, T, P) * dphidr * dphidr
-*/
-  __pyx_t_1 = __pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 267, __pyx_L1_error)
 
   /* "Cthermo.pyx":268
- *                          const double dphidr) noexcept:
+ *                          const double dphidr)  noexcept nogil:
  *     return -d2VTdphidT(phi, T) * dTdZ(v, phi, T, P) * dphidt -\
  *         eta * dgamdv(v)*dvdZ(v, phi, T, P) * (dphidt + v * dphidr) * dphidr -\             # <<<<<<<<<<<<<<
  *         eta * gam(v) * dvdZ(v, phi, T, P) * dphidr * dphidr
  * # end: Defining GZ derivative with respect to Z.
 */
-  __pyx_r = (((((-__pyx_t_1) * __pyx_f_7Cthermo_dTdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr)) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidr));
+  __pyx_r = (((((-__pyx_f_10Cpotential_d2VTdphidT(__pyx_v_phi, __pyx_v_T, 0)) * __pyx_f_7Cthermo_dTdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidt) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_dgamdv(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * (__pyx_v_dphidt + (__pyx_v_v * __pyx_v_dphidr))) * __pyx_v_dphidr)) - ((((__pyx_v_7Cthermo_eta * __pyx_f_7Cthermo_gam(__pyx_v_v, 0)) * __pyx_f_7Cthermo_dvdZ(__pyx_v_v, __pyx_v_phi, __pyx_v_T, __pyx_v_P, 0)) * __pyx_v_dphidr) * __pyx_v_dphidr));
   goto __pyx_L0;
 
   /* "Cthermo.pyx":264
@@ -7865,13 +7737,10 @@ static CYTHON_INLINE double __pyx_f_7Cthermo_dGZdZ(double const __pyx_v_v, doubl
  * # %% Defining GZ derivative with respect to Z.
  * cpdef inline double dGZdZ(const double v, const double phi, const double T,             # <<<<<<<<<<<<<<
  *                          const double P, const double dphidt,
- *                          const double dphidr) noexcept:
+ *                          const double dphidr)  noexcept nogil:
 */
 
   /* function exit code */
-  __pyx_L1_error:;
-  __Pyx_WriteUnraisable("Cthermo.dGZdZ", __pyx_clineno, __pyx_lineno, __pyx_filename, 1, 0);
-  __pyx_r = 0;
   __pyx_L0:;
   return __pyx_r;
 }
@@ -8591,7 +8460,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":37
  * 
  * # %% Defining energy density of the system.
- * cpdef inline double eps(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double eps(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return VT(field, temp) - temp * dVTdT(field, temp)
  * # end: Defining energy density of the system.
 */
@@ -8606,7 +8475,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":43
  * 
  * # %% Defining pressure of the system.
- * cpdef inline double p(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double p(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return -VT(field, temp)
  * # end: Defining pressure of the system.
 */
@@ -8621,7 +8490,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":49
  * 
  * # %% Defining barotropic parameter of the system.
- * cpdef inline double w(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double w(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return eps(field, temp) + p(field, temp)
  * # end: Defining barotropic parameter of the system.
 */
@@ -8636,7 +8505,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":55
  * 
  * # %% Defining derivative of the pressure with respect to temperature.
- * cpdef inline double dpdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dpdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - dVTdT(field, temp)
  * # end: Defining derivative of the pressure with respect to temperature.
 */
@@ -8651,7 +8520,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":61
  * 
  * # %% Defining seond derivative of the pressure with respect to temperature.
- * cpdef inline double d2pdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2pdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp)
  * # end: Defining second derivative of the pressure with respect to temperature.
 */
@@ -8666,7 +8535,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":67
  * 
  * # %% Defining derivative of the energy density with respect to temperature.
- * cpdef inline double depsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double depsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - temp * d2VTdT2(field, temp)
  * # end: Defining derivative of the energy density with respect to temperature.
 */
@@ -8681,7 +8550,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":73
  * 
  * # %% Defining second derivative of the energy density with respect to temperature.
- * cpdef inline double d2epsdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2epsdT(const double field, const double temp) noexcept nogil:             # <<<<<<<<<<<<<<
  *     return - d2VTdT2(field, temp) - temp * d3VTdT3(field, temp)
  * # end: Defining second derivative of the energy density with respect to temperature.
 */
@@ -8696,7 +8565,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":80
  * # %% Defining derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double dwdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dwdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return depsdT(field, temp) + dpdT(field, temp)
  * # end: Defining derivative of the barotropic parameter
 */
@@ -8711,7 +8580,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":88
  * # %% Defining second derivative of the barotropic parameter
  * #    with respect to temperature.
- * cpdef inline double d2wdT(const double field, const double temp) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double d2wdT(const double field, const double temp)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return d2epsdT(field, temp) + d2pdT(field, temp)
  * # end: Defining second derivative of the barotropic parameter
 */
@@ -8727,7 +8596,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining relativistic gamma factor.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
- * cpdef inline double gam(const double vel) noexcept:
+ * cpdef inline double gam(const double vel)  noexcept nogil:
  *     return 1 / sqrt(1 - vel**2)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_19gam, 0, __pyx_mstate_global->__pyx_n_u_gam, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[9])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 95, __pyx_L1_error)
@@ -8741,7 +8610,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
   /* "Cthermo.pyx":101
  * 
  * # %% Defining first derivative of the gamma factor.
- * cpdef inline double dgamdv(const double v) noexcept:             # <<<<<<<<<<<<<<
+ * cpdef inline double dgamdv(const double v)  noexcept nogil:             # <<<<<<<<<<<<<<
  *     return v * gam(v) * gam(v) * gam(v)
  * # end: Defining first derivative of the gamma factor.
 */
@@ -8758,7 +8627,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining friction source for tau.
  * cpdef inline double Gf_tau(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                           const double dphidr, const double T,
- *                           const double v) noexcept:
+ *                           const double v)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_23Gf_tau, 0, __pyx_mstate_global->__pyx_n_u_Gf_tau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[11])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 107, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8773,7 +8642,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining friction source for Z.
  * cpdef inline double Gf_Z(const double phi, const double dphidt,             # <<<<<<<<<<<<<<
  *                         const double dphidr, const double T,
- *                         const double v) noexcept:
+ *                         const double v)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_25Gf_Z, 0, __pyx_mstate_global->__pyx_n_u_Gf_Z, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[12])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 116, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8788,7 +8657,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining tau derivative with respect to p.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dtaudp(const double v, const double field,
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_27dtaudp, 0, __pyx_mstate_global->__pyx_n_u_dtaudp, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[13])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 125, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8802,7 +8671,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining Z derivative with respect to p.
  * cpdef inline double dZdp(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return gam(v)**2 * v * dwdT(field, temp) / dpdT(field, temp)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_29dZdp, 0, __pyx_mstate_global->__pyx_n_u_dZdp, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[14])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 133, __pyx_L1_error)
@@ -8817,7 +8686,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining tau derivative with respect to T.
  * cpdef inline double dtaudT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp) noexcept:
+ *                           const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v)  - dpdT(field, temp)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_31dtaudT, 0, __pyx_mstate_global->__pyx_n_u_dtaudT, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[15])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 140, __pyx_L1_error)
@@ -8832,7 +8701,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining tau derivative with respect to v.
  * cpdef inline double dtaudv(const double v, const double field,             # <<<<<<<<<<<<<<
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
  *     return (eps(field, temp) + P) * 2 * v * gam(v) * gam(v) * gam(v) * gam(v)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_33dtaudv, 0, __pyx_mstate_global->__pyx_n_u_dtaudv, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[16])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 147, __pyx_L1_error)
@@ -8848,7 +8717,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining v derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_35dvdtau, 0, __pyx_mstate_global->__pyx_n_u_dvdtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[17])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 154, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8863,7 +8732,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining v derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dvdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_37dvdZ, 0, __pyx_mstate_global->__pyx_n_u_dvdZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[18])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 162, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8878,7 +8747,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining T derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_39dTdtau, 0, __pyx_mstate_global->__pyx_n_u_dTdtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[19])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 170, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8893,7 +8762,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining T derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dTdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_41dTdZ, 0, __pyx_mstate_global->__pyx_n_u_dTdZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[20])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 178, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8908,7 +8777,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining p derivative with respect to tau along Z = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdtau(const double v, const double field,
- *                           const double temp, const double P) noexcept:
+ *                           const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_43dpdtau, 0, __pyx_mstate_global->__pyx_n_u_dpdtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[21])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8923,7 +8792,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining p derivative with respect to Z along tau = const.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dpdZ(const double v, const double field,
- *                         const double temp, const double P) noexcept:
+ *                         const double temp, const double P)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_45dpdZ, 0, __pyx_mstate_global->__pyx_n_u_dpdZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[22])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 195, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8938,7 +8807,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining Z derivative with respect to v.
  * @cython.cdivision(True)             # <<<<<<<<<<<<<<
  * cpdef inline double dZdv(const double v, const double field,
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_47dZdv, 0, __pyx_mstate_global->__pyx_n_u_dZdv, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[23])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 204, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -8952,7 +8821,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining Z derivative with respect to T.
  * cpdef inline double dZdT(const double v, const double field,             # <<<<<<<<<<<<<<
- *                         const double temp) noexcept:
+ *                         const double temp)  noexcept nogil:
  *     return dwdT(field, temp) * gam(v) * gam(v) * v
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_49dZdT, 0, __pyx_mstate_global->__pyx_n_u_dZdT, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[24])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 213, __pyx_L1_error)
@@ -8967,7 +8836,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining Ftau derivative with respect to tau.
  * cpdef inline double dFtaudtau(const double v, const double field,             # <<<<<<<<<<<<<<
- *                              const double temp, const double P) noexcept:
+ *                              const double temp, const double P)  noexcept nogil:
  *     return 1 + dpdtau(v, field, temp, P)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_51dFtaudtau, 0, __pyx_mstate_global->__pyx_n_u_dFtaudtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[25])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 220, __pyx_L1_error)
@@ -8982,7 +8851,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * 
  * # %% Defining Ftau derivative with respect to Z.
  * cpdef inline double dFtaudZ(const double v, const double field,             # <<<<<<<<<<<<<<
- *                            const double temp, const double P) noexcept:
+ *                            const double temp, const double P)  noexcept nogil:
  *     return dpdZ(v, field, temp, P)
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_53dFtaudZ, 0, __pyx_mstate_global->__pyx_n_u_dFtaudZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[26])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 227, __pyx_L1_error)
@@ -8998,7 +8867,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining Gtau derivative with respect to tau.
  * cpdef inline double dGtaudtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                              const double T, const double P,
- *                              const double dphidt, const double dphidr) noexcept:
+ *                              const double dphidt, const double dphidr)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_55dGtaudtau, 0, __pyx_mstate_global->__pyx_n_u_dGtaudtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[27])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 234, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -9013,7 +8882,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining Gtau derivative with respect to Z.
  * cpdef inline double dGtaudZ(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_57dGtaudZ, 0, __pyx_mstate_global->__pyx_n_u_dGtaudZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[28])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 244, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -9028,7 +8897,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining GZ derivative with respect to tau.
  * cpdef inline double dGZdtau(const double v, const double phi,             # <<<<<<<<<<<<<<
  *                            const double T, const double P, const double dphidt,
- *                            const double dphidr) noexcept:
+ *                            const double dphidr)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_59dGZdtau, 0, __pyx_mstate_global->__pyx_n_u_dGZdtau, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[29])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 254, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -9043,7 +8912,7 @@ __Pyx_RefNannySetupContext("PyInit_Cthermo", 0);
  * # %% Defining GZ derivative with respect to Z.
  * cpdef inline double dGZdZ(const double v, const double phi, const double T,             # <<<<<<<<<<<<<<
  *                          const double P, const double dphidt,
- *                          const double dphidr) noexcept:
+ *                          const double dphidr)  noexcept nogil:
 */
   __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_7Cthermo_61dGZdZ, 0, __pyx_mstate_global->__pyx_n_u_dGZdZ, NULL, __pyx_mstate_global->__pyx_n_u_Cthermo, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[30])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 264, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
@@ -9446,101 +9315,6 @@ end:
     return (__Pyx_RefNannyAPIStruct *)r;
 }
 #endif
-
-/* PyErrFetchRestore (used by WriteUnraisableException) */
-#if CYTHON_FAST_THREAD_STATE
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject *tmp_value;
-    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
-    if (value) {
-        #if CYTHON_COMPILING_IN_CPYTHON
-        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
-        #endif
-            PyException_SetTraceback(value, tb);
-    }
-    tmp_value = tstate->current_exception;
-    tstate->current_exception = value;
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(type);
-    Py_XDECREF(tb);
-#else
-    PyObject *tmp_type, *tmp_value, *tmp_tb;
-    tmp_type = tstate->curexc_type;
-    tmp_value = tstate->curexc_value;
-    tmp_tb = tstate->curexc_traceback;
-    tstate->curexc_type = type;
-    tstate->curexc_value = value;
-    tstate->curexc_traceback = tb;
-    Py_XDECREF(tmp_type);
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(tmp_tb);
-#endif
-}
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject* exc_value;
-    exc_value = tstate->current_exception;
-    tstate->current_exception = 0;
-    *value = exc_value;
-    *type = NULL;
-    *tb = NULL;
-    if (exc_value) {
-        *type = (PyObject*) Py_TYPE(exc_value);
-        Py_INCREF(*type);
-        #if CYTHON_COMPILING_IN_CPYTHON
-        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
-        Py_XINCREF(*tb);
-        #else
-        *tb = PyException_GetTraceback(exc_value);
-        #endif
-    }
-#else
-    *type = tstate->curexc_type;
-    *value = tstate->curexc_value;
-    *tb = tstate->curexc_traceback;
-    tstate->curexc_type = 0;
-    tstate->curexc_value = 0;
-    tstate->curexc_traceback = 0;
-#endif
-}
-#endif
-
-/* WriteUnraisableException */
-static void __Pyx_WriteUnraisable(const char *name, int clineno,
-                                  int lineno, const char *filename,
-                                  int full_traceback, int nogil) {
-    PyObject *old_exc, *old_val, *old_tb;
-    PyObject *ctx;
-    __Pyx_PyThreadState_declare
-    PyGILState_STATE state;
-    if (nogil)
-        state = PyGILState_Ensure();
-    else state = (PyGILState_STATE)0;
-    CYTHON_UNUSED_VAR(clineno);
-    CYTHON_UNUSED_VAR(lineno);
-    CYTHON_UNUSED_VAR(filename);
-    CYTHON_MAYBE_UNUSED_VAR(nogil);
-    __Pyx_PyThreadState_assign
-    __Pyx_ErrFetch(&old_exc, &old_val, &old_tb);
-    if (full_traceback) {
-        Py_XINCREF(old_exc);
-        Py_XINCREF(old_val);
-        Py_XINCREF(old_tb);
-        __Pyx_ErrRestore(old_exc, old_val, old_tb);
-        PyErr_PrintEx(0);
-    }
-    ctx = PyUnicode_FromString(name);
-    __Pyx_ErrRestore(old_exc, old_val, old_tb);
-    if (!ctx) {
-        PyErr_WriteUnraisable(Py_None);
-    } else {
-        PyErr_WriteUnraisable(ctx);
-        Py_DECREF(ctx);
-    }
-    if (nogil)
-        PyGILState_Release(state);
-}
 
 /* TupleAndListFromArray (used by fastcall) */
 #if !CYTHON_COMPILING_IN_CPYTHON && CYTHON_METH_FASTCALL
@@ -10579,6 +10353,101 @@ static void __Pyx_RaiseArgtupleInvalid(
                  "%.200s() takes %.8s %" CYTHON_FORMAT_SSIZE_T "d positional argument%.1s (%" CYTHON_FORMAT_SSIZE_T "d given)",
                  func_name, more_or_less, num_expected,
                  (num_expected == 1) ? "" : "s", num_found);
+}
+
+/* PyErrFetchRestore (used by WriteUnraisableException) */
+#if CYTHON_FAST_THREAD_STATE
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject *tmp_value;
+    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
+    if (value) {
+        #if CYTHON_COMPILING_IN_CPYTHON
+        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
+        #endif
+            PyException_SetTraceback(value, tb);
+    }
+    tmp_value = tstate->current_exception;
+    tstate->current_exception = value;
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(type);
+    Py_XDECREF(tb);
+#else
+    PyObject *tmp_type, *tmp_value, *tmp_tb;
+    tmp_type = tstate->curexc_type;
+    tmp_value = tstate->curexc_value;
+    tmp_tb = tstate->curexc_traceback;
+    tstate->curexc_type = type;
+    tstate->curexc_value = value;
+    tstate->curexc_traceback = tb;
+    Py_XDECREF(tmp_type);
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(tmp_tb);
+#endif
+}
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject* exc_value;
+    exc_value = tstate->current_exception;
+    tstate->current_exception = 0;
+    *value = exc_value;
+    *type = NULL;
+    *tb = NULL;
+    if (exc_value) {
+        *type = (PyObject*) Py_TYPE(exc_value);
+        Py_INCREF(*type);
+        #if CYTHON_COMPILING_IN_CPYTHON
+        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
+        Py_XINCREF(*tb);
+        #else
+        *tb = PyException_GetTraceback(exc_value);
+        #endif
+    }
+#else
+    *type = tstate->curexc_type;
+    *value = tstate->curexc_value;
+    *tb = tstate->curexc_traceback;
+    tstate->curexc_type = 0;
+    tstate->curexc_value = 0;
+    tstate->curexc_traceback = 0;
+#endif
+}
+#endif
+
+/* WriteUnraisableException */
+static void __Pyx_WriteUnraisable(const char *name, int clineno,
+                                  int lineno, const char *filename,
+                                  int full_traceback, int nogil) {
+    PyObject *old_exc, *old_val, *old_tb;
+    PyObject *ctx;
+    __Pyx_PyThreadState_declare
+    PyGILState_STATE state;
+    if (nogil)
+        state = PyGILState_Ensure();
+    else state = (PyGILState_STATE)0;
+    CYTHON_UNUSED_VAR(clineno);
+    CYTHON_UNUSED_VAR(lineno);
+    CYTHON_UNUSED_VAR(filename);
+    CYTHON_MAYBE_UNUSED_VAR(nogil);
+    __Pyx_PyThreadState_assign
+    __Pyx_ErrFetch(&old_exc, &old_val, &old_tb);
+    if (full_traceback) {
+        Py_XINCREF(old_exc);
+        Py_XINCREF(old_val);
+        Py_XINCREF(old_tb);
+        __Pyx_ErrRestore(old_exc, old_val, old_tb);
+        PyErr_PrintEx(0);
+    }
+    ctx = PyUnicode_FromString(name);
+    __Pyx_ErrRestore(old_exc, old_val, old_tb);
+    if (!ctx) {
+        PyErr_WriteUnraisable(Py_None);
+    } else {
+        PyErr_WriteUnraisable(ctx);
+        Py_DECREF(ctx);
+    }
+    if (nogil)
+        PyGILState_Release(state);
 }
 
 /* FunctionExport */
