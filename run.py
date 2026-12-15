@@ -42,7 +42,7 @@ pyximport.install(inplace=True, language_level='3', build_in_temp=False)
 # %% Import evolution functions.
 from Cevolution_functions import update_Tpv, evaluate_fluxes, evaluate_psi,\
     ho_update_taudot, ho_update_Zdot, update_phidot, lo_update_taudot, \
-    lo_update_Zdot, lo_newton, lo_newton_fast, evolve_plasma, evolve_field
+    lo_update_Zdot, evolve_plasma, evolve_field
 # end: Import evolution functions.
 
 # %% Importing FCT variables.
@@ -63,7 +63,8 @@ from Cflux_corrected_transport import check
 #from Cpotential import dVTdT, d2VTdT2
 # end: Import potential derivatives.
 
-#from Cpotential import dVTdphi, VT
+from Cpotential import dVTdphi, VT
+from Cthermo import gam
 
 # # %% Import matrices of the low order integration scheme.
 # from Cmatrices_low_order_dynamically import advection
@@ -149,20 +150,22 @@ axs_diag[2, 1].set_xlim(0, 1)
 #axs_diag[1, 1].set_ylim(0, 1.)
 #axs_diag[2, 1].set_ylim(0, 1.)
 
-psteps = 1000
-nsteps = 1000
+psteps = 500
+nsteps = 100000
 
 # initial values
 phi, T, P, tau, Z, v = (x.copy() for x in (phi, T, P, tau, Z, v))
 phidot = np.zeros((N + 1, ), dtype=float)
-phi_H, tau_H, Z_H = cp.deepcopy(phi), cp.deepcopy(tau), cp.deepcopy(Z)
-T_H, v_H, P_H = cp.deepcopy(T), cp.deepcopy(v), cp.deepcopy(P)
+# phi_H, tau_H, Z_H = cp.deepcopy(phi), cp.deepcopy(tau), cp.deepcopy(Z)
+# T_H, v_H, P_H = cp.deepcopy(T), cp.deepcopy(v), cp.deepcopy(P)
+phi_H, T_H, P_H, tau_H, Z_H, v_H = (x.copy() for x in (phi, T, P, tau, Z, v))
 q_H = np.zeros(r.size)
 phidot_H, taudot_H, Zdot_H = np.zeros(r.size), np.zeros(r.size), np.zeros(r.size)
 psi_H = np.zeros(r.size)
 
-phi_L, tau_L, Z_L = cp.deepcopy(phi), cp.deepcopy(tau), cp.deepcopy(Z)
-T_L, v_L, P_L = cp.deepcopy(T), cp.deepcopy(v), cp.deepcopy(P)
+# phi_L, tau_L, Z_L = cp.deepcopy(phi), cp.deepcopy(tau), cp.deepcopy(Z)
+# T_L, v_L, P_L = cp.deepcopy(T), cp.deepcopy(v), cp.deepcopy(P)
+phi_L, T_L, P_L, tau_L, Z_L, v_L = (x.copy() for x in (phi, T, P, tau, Z, v))
 q_L = np.zeros(r.size)
 phidot_L, taudot_L, Zdot_L = np.zeros(r.size), np.zeros(r.size), np.zeros(r.size)
 psi_L = np.zeros(r.size)
@@ -207,8 +210,9 @@ alpha_limiter2 = np.ones((N + 1, 3), dtype=float)
 limited_flux_tau = np.zeros((N + 1, 3), dtype=float)
 limited_flux_Z = np.zeros((N + 1, 3), dtype=float)
 KL = np.zeros_like(ho_advection_matrix)
+KL_old = np.zeros_like(ho_advection_matrix)
 
-precision = 1.e-7
+precision = 1.48e-8
 n_run = 1
 
 # loop over time
@@ -222,26 +226,26 @@ for k in tqdm(range(nsteps)):
     ho_update_taudot(phi_H, phidot_H, psi_H, T_H, v_H, Ftau_H, taudot_H, Gtau_H)
     ho_update_Zdot(phi_H, phidot_H, psi_H, T_H, P_H, v_H, q_H, FZ_H, Zdot_H, GZ_H)
 
+    # ------phi evolution (half step)
+    # phi_H += 0.5 * dt * phidot_H
+    evolve_field(phi_H, phidot_H, 0.5 * dt)
+    evaluate_psi(phi_H, psi_H)
+    
     # ------tau, Z evolution (temporary values)
     # tau_temp = tau_H - 0.5 * dt * taudot_H
     # Z_temp = Z_H - 0.5 * dt * Zdot_H
     evolve_plasma(tau_H, Z_H, taudot_H, Zdot_H, 0.5 * dt)
-
-    # ------phi evolution (half step)
-    # phi_H += 0.5 * dt * phidot_H
-    evolve_field(phi_H, phidot_H, 0.5 * dt)
-
-    # ------ update variables
-    # update_Tpv(T_H, P_H, v_H, phi_H, tau_temp, Z_temp)
     update_Tpv(T_H, P_H, v_H, phi_H, tau_H, Z_H)
-    ## Ptilde_H = ptilde(phi_H, T_H)
     evaluate_psi(P_H, q_H)
     evaluate_fluxes(tau_H, Z_H, P_H, v_H, Ftau_H, FZ_H)
+    
+    # ------ update variables
+    # update_Tpv(T_H, P_H, v_H, phi_H, tau_temp, Z_temp)
+    ## Ptilde_H = ptilde(phi_H, T_H)
 
-    phidot_H_old = cp.copy(phidot_H)
-    update_phidot(phi_H, phidot_H, psi_H, v_H, T_H)
+    phidot_H_old = phidot_H.copy()
+    update_phidot(phi_H, phidot_H, psi_H, v_H, T_H, dt)
     phidot_H_mean = (phidot_H + phidot_H_old) / 2
-    evaluate_psi(phi_H, psi_H)
     
     ho_update_taudot(phi_H, phidot_H_mean, psi_H, T_H, v_H, Ftau_H, taudot_H, Gtau_H)
     ho_update_Zdot(phi_H, phidot_H_mean, psi_H, T_H, P_H, v_H, q_H, FZ_H, Zdot_H, GZ_H)
@@ -258,10 +262,14 @@ for k in tqdm(range(nsteps)):
     # ################LOW ORDER##################
     update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L)
     # Ptilde_L = ptilde(phi_L, T_L)
+    evaluate_psi(phi_L, psi_L)
     evaluate_psi(P_L, q_L)
-    Ftau_L = tau_L + P_L
-    FZ_L = cp.deepcopy(Z_L)
+    Ftau_L = tau_L.copy() + P_L
+    FZ_L = Z_L.copy()
     
+    # v_old = v_L.copy()
+    # tau_old = tau_L.copy()
+    # Z_old = Z_L.copy()
     # v_old = cp.deepcopy(v_L)
     # tau_old = cp.deepcopy(tau_L)
     # Z_old = cp.deepcopy(Z_L)
@@ -270,30 +278,66 @@ for k in tqdm(range(nsteps)):
     #KL = advection(v_L)
     advection(v_L, KL, ho_advection_matrix)
     #print(sum(abs(KL[:,-1]) + abs(KL[:,-1])) < sum(abs(KL[:,0])))
-    evaluate_psi(phi_L, psi_L)
     lo_update_taudot(phi_L, phidot_L, psi_L, T_L, v_L, Ftau_L, KL, taudot_L, Gtau_L)
     lo_update_Zdot(phi_L, phidot_L, psi_L, T_L, P_L, v_L, q_L, FZ_L, KL, Zdot_L, GZ_L)
 
     # ------phi evolution (half step)
     # phi_L += 0.5 * dt * phidot_L
     evolve_field(phi_L, phidot_L, 0.5 * dt)
+    evaluate_psi(phi_L, psi_L)
 
     # ------tau, Z evolution (half step)
     # tau_L -= 0.5 * dt * taudot_L
     # Z_L -= 0.5 * dt * Zdot_L
     evolve_plasma(tau_L, Z_L, taudot_L, Zdot_L, 0.5 * dt)
+    update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L) # TODO: Check if this should be here.
+    evaluate_psi(P_L, q_L)
+    
+    #update_phidot(phi_L, phidot_L, psi_L, v_L, T_L, dt)
+    phidot_L_old = phidot_L.copy()
+    update_phidot(phi_L, phidot_L, psi_L, v_L, T_L, dt)
+    phidot_L_mean = (phidot_L + phidot_L_old) / 2
 
-    #update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L) # TODO: Check if this should be here.
-    update_phidot(phi_L, phidot_L, psi_L, v_L, T_L)
+    advection(v_L, KL, ho_advection_matrix)
+    lo_update_taudot(phi_L, phidot_L, psi_L, T_L, v_L, Ftau_L, KL, taudot_L, Gtau_L)
+    lo_update_Zdot(phi_L, phidot_L, psi_L, T_L, P_L, v_L, q_L, FZ_L, KL, Zdot_L, GZ_L)
 
     # ------phi evolution (half step)
     # phi_L += 0.5 * dt * phidot_L
-    evolve_field(phi_L, phidot_L, 0.5 * dt)
+    #evolve_field(phi_L, phidot_L, 0.5 * dt)
 
     # ------tau, Z evolution (half step)
     # tau_L -= 0.5 * dt * taudot_L
     # Z_L -= 0.5 * dt * Zdot_L
-    evolve_plasma(tau_L, Z_L, taudot_L, Zdot_L, 0.5 * dt)
+    tau_L = tau.copy()
+    Z_L = Z.copy()
+    evolve_plasma(tau_L, Z_L, taudot_L, Zdot_L, dt)
+    
+    ###########################################################################
+    ########################## IMPLICIT!!!!   #################################
+    ###########################################################################
+    
+    # advection(v_old, KL_old, ho_advection_matrix)
+    # rtol = 1.e-4 #1.e-6
+    # atol = 1.e-5
+    # #print("Newton method: ")
+    # while(True):
+    #     tau_Lm = tau_L.copy()
+    #     Z_Lm = Z_L.copy()
+    #     Ftau_L = tau_L + P_L
+    #     FZ_L = Z_L.copy()
+    #     lo_update_taudot(phi_L, phidot_L, psi_L, T_L, v_L, Ftau_L, KL, taudot_L, Gtau_L)
+    #     lo_update_Zdot(phi_L, phidot_L, psi_L, T_L, P_L, v_L, q_L, FZ_L, KL, Zdot_L, GZ_L) 
+    #     update_Tpv(T_L, P_L, v_L, phi_L, tau_L, Z_L)
+    #     lo_newton_fast(tau_old, tau_L, taudot_L, Z_old, Z_L, Zdot_L, Tf_L_banded, phi_L, phidot_L, psi_L, T_L, v_L, P_L, KL_old)
+    #     # lo_newton_thomas(tau_old, tau_L, taudot_L, Z_old, Z_L, Zdot_L, phi_L, phidot_L, psi_L, T_L, v_L, P_L, KL_old)
+    #     #lo_newton(tau_old, tau_L, taudot_L, Z_old, Z_L, Zdot_L, Tf_L, Tf_L_banded, phi_L, phidot_L, psi_L, T_L, v_L, P_L, KL_old)
+    #     tau_mean = np.mean(tau_L[0:-2]**2 + tau_Lm[0:-2]**2)
+    #     Z_mean = np.mean(Z_L[0:-2]**2 + Z_Lm[0:-2]**2)
+    #     if max(abs((tau_L[0:-2] - tau_Lm[0:-2])/np.sqrt(tau_L[0:-2]**2 + tau_Lm[0:-2]**2 + atol*np.sqrt(tau_mean)))) <=rtol and max(abs((Z_L[0:-2] - Z_Lm[0:-2])/np.sqrt(Z_L[0:-2]**2 + Z_Lm[0:-2]**2 + atol*np.sqrt(Z_mean)))) <= rtol: break
+   
+    
+    ###########################################################################
     
     antidiffusive_matrix(KL, FZ_H, FZ_L, dt, antidiffusive_flux_Z)
     antidiffusive_matrix(KL, Ftau_H, Ftau_L, dt, antidiffusive_flux_tau)
@@ -394,12 +438,12 @@ for k in tqdm(range(nsteps)):
     
     
     # #########PLOTTING############
-    #colors = colormap(0.99)
     #print(k+1, "H: ", phi_H[0:20], v_H[0:20], T_H[0:20], P_H[0:20], Z_H[0:20], tau_H[0:20])
     #print(k+1, "L: ", phi_L[0], v_L[0], T_L[0], P_L[0])
     if((k+1) % psteps == 0):
         colormap = plt.get_cmap('Blues')
         colors = colormap(k / nsteps)
+        # colors = colormap(0.99)
         #cs2 = dVTdT(phi_H, T_H)/(T_H*d2VTdT2(phi_H,T_H))
         xi = r/t
         axs[0, 0].plot(xi / GeV**(-1), phi_H / GeV, c=colors)

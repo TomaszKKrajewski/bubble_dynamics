@@ -36,7 +36,9 @@ vt = xi[np.where(Vs == Vmin)[0]][0]  # Find location of the global minimum.
 print("vt =", vt)
 vb = SingleFieldInstanton(vt, 0., V, dV).findBarrierLocation()
 print("vb =", vb)
-profile = SingleFieldInstanton(vt, 0., V, dV).findProfile(npoints=10000)
+profile = SingleFieldInstanton(vt, 0., V, dV).findProfile(npoints=len(r), 
+                                                          xtol=1e-9,
+                                                          phitol=1e-9)
 #profile = SingleFieldInstanton(vt, 0., V, dV, phi_bar=vb).findProfile(npoints=1000)
 fphi = interpolate.interp1d(profile.R, profile.Phi,
                             fill_value=(0), bounds_error=False)
