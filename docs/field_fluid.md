@@ -88,7 +88,8 @@ reads (misspelt, or not used by the model) is reported on stderr.
 | key | meaning | default |
 |-----|---------|---------|
 | `model` | `conformal_BL` (Cpotential.pyx) or `polynomial` (verification/Cpotential.pyx) | |
-| `gBL`, `nZp`, `MBL`, `numBosonDof`, `numFermionDof`, `bosonic_table` | conformal B-L model: coupling, Z' degrees of freedom (an integer), M_BL (GeV), the other light bosons and fermions, the J_b table | |
+| `gBL`, `nZp`, `MBL`, `numBosonDof`, `numFermionDof` | conformal B-L model: coupling, Z' degrees of freedom (an integer), M_BL (GeV), the other light bosons and fermions | |
+| `thermal_tables` | folder of the J_b table `bosonic_thermal_functions_12_8.h5` (external/thermal_functions) | the tables the build generates |
 | `consistent_eos` | 1: T derivatives of V_T as written; 0: those of Cpotential.pyx (missing 1/(2 pi^2)) | 0 |
 | `gamma`, `T0`, `delta`, `lambda`, `gstar` | polynomial model | |
 | `Tn` | nucleation temperature (GeV): the bubble and the plasma start at Tn | |

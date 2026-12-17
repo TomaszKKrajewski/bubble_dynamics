@@ -17,7 +17,7 @@
 
 #include <cuda_runtime.h>
 
-#include "bosonic_thermal_functions.cuh"  // ThermalTables, ipow
+#include "bosonic_thermal_functions.cuh"  // BosonicJDevice, ipow
 
 #include "potential.hpp"      // PolynomialConstants, ConformalConstants, ModelConstants
 #include "step_formulas.hpp"  // the formulas the CPU step shares
@@ -32,9 +32,10 @@ constexpr double kZTiny = 1e-100;
 // plasma.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
 __host__ __device__ __forceinline__ double gam(double v) { return 1 / sqrt(1 - v * v); }
 
-// The bosonic thermal functions J_b0..J_b3 and the correctly rounded integer power (external/thermal_functions)
+// The bosonic thermal functions J_b0..J_b3, with the table of the host's BosonicJ (potential.hpp), and the
+// correctly rounded integer power (external/thermal_functions)
+using BosonicJDevice = thermal_functions::BosonicJDevice<kJIntervals, kJDegree>;
 using thermal_functions::ipow;
-using thermal_functions::ThermalTables;
 
 // ------------------------------------------------------------------------------------------------
 // Polynomial benchmark potential (Polynomial of potential.cpp)
@@ -71,7 +72,7 @@ struct PolynomialDevice : PolynomialConstants {  // g, T0sq, dl, lam, a_rad (src
 
 // The constants (nZp, log_s, nb, nf, kPi2, kPi4, c_MZ, c_dMZ, c_V0, c_dV0, consistent) are those of src/potential.hpp
 struct ConformalDevice : ConformalConstants {
-    ThermalTables Jt;
+    BosonicJDevice Jt;
 
     __device__ double MZp2(double phi) const { return c_MZ * ipow(phi, 2); }
     __device__ double dMZp2dphi(double phi) const { return c_dMZ * phi; }
@@ -223,15 +224,7 @@ inline PolynomialDevice polynomial_device(const ModelConstants& m) {
 inline ConformalDevice conformal_device(const ModelConstants& m, const double* table_device) {
     ConformalDevice c;
     static_cast<ConformalConstants&>(c) = m.conformal;
-    c.Jt.table = table_device;
-    c.Jt.zmin = m.J.zmin;
-    c.Jt.zmax = m.J.zmax;
-    c.Jt.rescaling_total = m.J.rescaling_total;
-    c.Jt.C0 = m.J.C0;
-    c.Jt.C1 = m.J.C1;
-    c.Jt.C2 = m.J.C2;
-    c.Jt.C3 = m.J.C3;
-    c.Jt.logAb = m.J.logAb;
+    c.Jt = BosonicJDevice(m.J, table_device);
     return c;
 }
 
