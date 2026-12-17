@@ -5,7 +5,7 @@
 #include <stdexcept>
 
 #include "config.hpp"
-#include "thermal_functions.hpp"
+#include "bosonic_thermal_functions.hpp"
 
 namespace {
 

@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "thermal_functions.hpp"  // BosonicJConstants
+#include "bosonic_thermal_functions.hpp"  // BosonicJConstants
 
 class Config;
 

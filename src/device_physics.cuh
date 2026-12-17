@@ -1,6 +1,6 @@
 // Device (GPU) versions of the potential V_T, the friction sources and the primitive-variable solver
 // of the host code (src/potential.cpp, evolution.cpp, plasma.cpp), as far as the time step uses them.
-// The bosonic thermal functions J_b come from external/thermal_functions (thermal_functions.cuh).
+// The bosonic thermal functions J_b come from external/thermal_functions (bosonic_thermal_functions.cuh).
 //
 // Every expression is written as in the host code (which follows the Cython code), with the same
 // operation order; the build uses --fmad=false, so no multiply-adds are fused. Only +, -, *, / and
@@ -17,7 +17,7 @@
 
 #include <cuda_runtime.h>
 
-#include "thermal_functions.cuh"   // ThermalTables, ipow
+#include "bosonic_thermal_functions.cuh"  // ThermalTables, ipow
 
 #include "potential.hpp"      // PolynomialConstants, ConformalConstants, ModelConstants
 #include "step_formulas.hpp"  // the formulas the CPU step shares
