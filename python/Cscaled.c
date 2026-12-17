@@ -5,7 +5,7 @@
     "distutils": {
         "name": "Cscaled",
         "sources": [
-            "/home/Tomek/repositories/FCT_bak/Cscaled.pyx"
+            "/home/Tomek/repositories/FCT_bak/python/Cscaled.pyx"
         ]
     },
     "module_name": "Cscaled"

@@ -6,7 +6,7 @@
         "depends": [],
         "name": "Cpotential",
         "sources": [
-            "/home/Tomek/repositories/FCT_bak/Cpotential.pyx"
+            "/home/Tomek/repositories/FCT_bak/python/Cpotential.pyx"
         ]
     },
     "module_name": "Cpotential"

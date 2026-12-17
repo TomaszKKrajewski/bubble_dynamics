@@ -50,7 +50,7 @@ except:
 	print("error")
 	
 P_off = 0 * np.ones(r.size)
-print(T)
-print(Z)
-print(P)
+# print(T)
+# print(Z)
+# print(P)
 

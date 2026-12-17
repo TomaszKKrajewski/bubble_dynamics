@@ -151,7 +151,7 @@ axs_diag[2, 1].set_xlim(0, 1)
 #axs_diag[2, 1].set_ylim(0, 1.)
 
 psteps = 500
-nsteps = 100000
+nsteps = 4000
 
 # initial values
 phi, T, P, tau, Z, v = (x.copy() for x in (phi, T, P, tau, Z, v))
@@ -361,7 +361,7 @@ for k in tqdm(range(nsteps)):
 
     ###########################################################################
     
-    for m in range(10):
+    for m in range(100):
         limit_fluxes(antidiffusive_flux_tau, antidiffusive_flux_Z,
                  tau, Z, phi, v,
                  tau_H, Z_H, phi_L,# tau_bar, Z_bar, phi_bar,

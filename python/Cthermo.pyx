@@ -94,7 +94,7 @@ cpdef inline double d2wdT(const double field, const double temp)  noexcept nogil
 # %% Defining relativistic gamma factor.
 @cython.cdivision(True)
 cpdef inline double gam(const double vel)  noexcept nogil:
-    return 1 / sqrt(1 - vel**2)
+    return 1 / sqrt((1 - vel) * (1 + vel))
 # end: Defining relativistic gamma factor.
 
 # %% Defining first derivative of the gamma factor.

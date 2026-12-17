@@ -6,7 +6,7 @@
         "depends": [],
         "name": "Csolver",
         "sources": [
-            "/home/Tomek/repositories/FCT_bak/Csolver.pyx"
+            "/home/Tomek/repositories/FCT_bak/python/Csolver.pyx"
         ]
     },
     "module_name": "Csolver"

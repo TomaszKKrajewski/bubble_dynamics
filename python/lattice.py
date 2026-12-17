@@ -17,9 +17,9 @@ c_beta = 0.
 c_gamma = 0.
 
 rmin = 0. * GeV**(-1)
-rmax = 0.1 * GeV**(-1)
-dr = 0.00001 * GeV**(-1)
-dt = 0.000001 * GeV**(-1)
+rmax = 0.02 * GeV**(-1)
+dr = 0.00005 * GeV**(-1)
+dt = 0.00001 * GeV**(-1)
 N = int(np.floor((rmax - rmin) / dr))
 
 r = np.array(range(0, N + 1)) * dr

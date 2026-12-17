@@ -9,6 +9,10 @@ from cython.parallel import prange
 import array
 # end: Importing Cython array support.
 
+# %% Importing used function.
+from libc.math cimport fabs
+# end: Importing used functions.
+
 # %% Import numpy.
 import numpy as np
 cimport numpy as np
@@ -161,7 +165,6 @@ def evaluate_psi(np.ndarray[DTYPE_t, ndim=1] phi,
                       derivative_minus_num[j+1]*(phi[j+1]-phi[j])*(rp - r_num[j])/(r_num[j+1] - r_num[j]))
         rp = (0.75) * (r_num[n_N]**4 - r_num[n_N-1]**4) / (r_num[n_N]**3 - r_num[n_N-1]**3)
         psi[n_N-1] = derivative_plus_num[n_N-1]*(phi[n_N-1]-phi[n_N-2])*(r_num[n_N] - rp)/(r_num[n_N] - r_num[n_N-1])
-    
 
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking
@@ -190,8 +193,7 @@ def ho_update_taudot(np.ndarray[DTYPE_t, ndim=1] phi,
         taudot[n_N-1] = (advection_num[n_N-1, -1] * Ftau[n_N - 2] +
                      advection_num[n_N-1, 0] * Ftau[n_N-1] +
                      Gtau[n_N-1]) / mass_num[n_N-1]
-
-
+        
 @cython.cdivision(True)
 @cython.boundscheck(False)  # Deactivate bounds checking
 def ho_update_Zdot(np.ndarray[DTYPE_t, ndim=1] phi,
@@ -617,30 +619,293 @@ def update_phidot(np.ndarray[DTYPE_t, ndim=1] phi,
                   np.ndarray[DTYPE_t, ndim=1] phidot,
                   np.ndarray[DTYPE_t, ndim=1] psi,
                   np.ndarray[DTYPE_t, ndim=1] v,
-                  np.ndarray[DTYPE_t, ndim=1] T):
+                  np.ndarray[DTYPE_t, ndim=1] T,
+                  double dt):
     cdef Py_ssize_t j
     with nogil:
-        phidot[0] = ((1 + 0.5 * n_dt * n_eta * gam(v[0]))**(-1) *
-                         ((1 - 0.5 * n_dt * n_eta * gam(v[0])) * phidot[0] -
-                          n_dt * (dVTdphi_mod(phi[0], T[0]) -
+        phidot[0] = ((1 + 0.5 * dt * n_eta * gam(v[0]))**(-1) *
+                         ((1 - 0.5 * dt * n_eta * gam(v[0])) * phidot[0] -
+                          dt * (dVTdphi_mod(phi[0], T[0]) -
                           (laplacian_num[0, 1] * (phi[1] - phi[0]) -
                            n_eta * gam(v[0]) * v[0] * kinetic_num[0] * psi[0]) /
                           kinetic_num[0])))
         
         for j in prange(1, n_N-1, schedule='static'):
-            phidot[j] = ((1 + 0.5 * n_dt * n_eta * gam(v[j]))**(-1) *
-                         ((1 - 0.5 * n_dt * n_eta * gam(v[j])) * phidot[j] -
-                          n_dt * (dVTdphi_mod(phi[j], T[j]) -
+            phidot[j] = ((1 + 0.5 * dt * n_eta * gam(v[j]))**(-1) *
+                         ((1 - 0.5 * dt * n_eta * gam(v[j])) * phidot[j] -
+                          dt * (dVTdphi_mod(phi[j], T[j]) -
                           (laplacian_num[j, 1] * (phi[j+1] - phi[j]) +
                            laplacian_num[j, -1] * (phi[j] - phi[j-1]) -
                            n_eta * gam(v[j]) * v[j] *kinetic_num[j]* psi[j]) /
                           kinetic_num[j])))
                           
-        phidot[n_N-1] = ((1 + 0.5 * n_dt * n_eta * gam(v[n_N-1]))**(-1) *
-                         ((1 - 0.5 * n_dt * n_eta * gam(v[n_N-1])) * phidot[n_N-1] -
-                          n_dt * (dVTdphi_mod(phi[n_N-1], T[n_N-1]) -
+        phidot[n_N-1] = ((1 + 0.5 * dt * n_eta * gam(v[n_N-1]))**(-1) *
+                         ((1 - 0.5 * dt * n_eta * gam(v[n_N-1])) * phidot[n_N-1] -
+                          dt * (dVTdphi_mod(phi[n_N-1], T[n_N-1]) -
                           (laplacian_num[n_N-1, -1] * (phi[n_N-1] - phi[n_N-2]) -
                            n_eta * gam(v[n_N-1]) * v[n_N-1] * kinetic_num[n_N-1] * psi[n_N-1]
                            ) /
                           kinetic_num[n_N-1])))
-                      
+
+# Module-level buffers for block Thomas algorithm
+# Each cell has a 2x2 matrix (C_tilde) and 2-vector (d_tilde)
+# Stored as flat arrays: [cell0_00, cell0_01, cell0_10, cell0_11, cell1_00, ...]
+
+DEF MAX_N = 10000  # your grid size
+
+cdef double _C_tilde[MAX_N][4]   # modified superdiagonal 2x2 blocks
+cdef double _d_tilde[MAX_N][2]   # modified RHS 2-vectors
+
+# 2x2 matrix operations — all inline, no allocation
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+cdef inline void mat2_inv(double* A, double* Ainv) noexcept nogil:
+    """Invert 2x2 matrix A, store in Ainv. A = [a00 a01 / a10 a11]"""
+    cdef double det = A[0]*A[3] - A[1]*A[2]
+    cdef double inv_det = 1.0 / det
+    Ainv[0] =  A[3] * inv_det
+    Ainv[1] = -A[1] * inv_det
+    Ainv[2] = -A[2] * inv_det
+    Ainv[3] =  A[0] * inv_det
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+cdef inline void mat2_mul(double* A, double* B, double* C) noexcept nogil:
+    """C = A @ B, all 2x2"""
+    C[0] = A[0]*B[0] + A[1]*B[2]
+    C[1] = A[0]*B[1] + A[1]*B[3]
+    C[2] = A[2]*B[0] + A[3]*B[2]
+    C[3] = A[2]*B[1] + A[3]*B[3]
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+cdef inline void mat2_sub(double* A, double* B, double* C) noexcept nogil:
+    """C = A - B, all 2x2"""
+    C[0] = A[0] - B[0]
+    C[1] = A[1] - B[1]
+    C[2] = A[2] - B[2]
+    C[3] = A[3] - B[3]
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+cdef inline void mat2_vec(double* A, double* x, double* b) noexcept nogil:
+    """b = A @ x, A is 2x2, x and b are 2-vectors"""
+    b[0] = A[0]*x[0] + A[1]*x[1]
+    b[1] = A[2]*x[0] + A[3]*x[1]
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+cdef inline void vec2_sub(double* a, double* b, double* c) noexcept nogil:
+    """c = a - b, 2-vectors"""
+    c[0] = a[0] - b[0]
+    c[1] = a[1] - b[1]
+
+@cython.cdivision(True)
+@cython.wraparound(False)   # Deactivate negative indexing.
+@cython.boundscheck(False)  # Deactivate bounds checking
+def lo_newton_thomas(
+        double[::1] tau_old,
+        double[::1] tau,
+        double[::1] taudot,
+        double[::1] Z_old,
+        double[::1] Z,
+        double[::1] Zdot,
+        double[::1] phi,
+        double[::1] phidot,
+        double[::1] psi,
+        double[::1] T,
+        double[::1] v,
+        double[::1] P,
+        double[:, ::1] lo_advection_matrix):
+    """
+    Block Thomas algorithm solving the 2x2 block tridiagonal Newton system:
+
+        [B_0  C_0                  ] [dU_0]   [f_0]
+        [A_1  B_1  C_1             ] [dU_1] = [f_1]
+        [     A_2  B_2  C_2        ] [dU_2]   [f_2]
+        [          ...             ] [...]    [...]
+        [               A_N  B_N  ] [dU_N]   [f_N]
+
+    where dU_j = [dtau_j, dZ_j], each block is 2x2.
+
+    Block structure read from Tf_banded:
+        B_j diagonal block:
+            [3,2j]   [4,2j]       ->  [[dFtau/dtau,  dFtau/dZ ],
+            [2,2j+1] [3,2j+1]         [ dFZ/dtau,    dFZ/dZ   ]]
+
+        A_j subdiagonal block (couples to j-1):
+            [1,2j]   [2,2j]       ->  [[...], [...]]
+            [0,2j+1] [1,2j+1]
+
+        C_j superdiagonal block (couples to j+1):
+            [5,2j]   [6,2j]       ->  [[...], [...]]
+            [4,2j+1] [5,2j+1]
+    """
+
+    cdef int j
+    cdef int N = tau.shape[0]   # n_N
+
+    # Local 2x2 temporaries — stack allocated, no heap
+    cdef double A[4]       # subdiagonal block
+    cdef double B[4]       # diagonal block
+    cdef double C[4]       # superdiagonal block
+    cdef double Binv[4]    # inverse of modified diagonal
+    cdef double tmp[4]     # scratch
+    cdef double f[2]       # RHS vector for this block
+    cdef double tmp2[2]    # scratch vector
+    cdef double dU[2]      # solution at this block
+
+    # ----------------------------------------------------------------
+    # 1. Build RHS vector f_j = [tau_j - tau_old_j + dt*taudot_j,
+    #                             Z_j   - Z_old_j   + dt*Zdot_j  ]
+    #    and blocks A_j, B_j, C_j from the derivative functions,
+    #    matching exactly the structure of Tf_banded in lo_newton_fast.
+    # ----------------------------------------------------------------
+    # We perform the forward sweep inline, building blocks on the fly
+    # from the derivative functions rather than from a pre-built Tf_banded.
+    # This avoids storing the full banded matrix.
+
+    # ----------------------------------------------------------------
+    # Forward sweep  j = 0
+    # ----------------------------------------------------------------
+
+    # B_0
+    B[0] = 1.0 + n_dt * (lo_advection_matrix[0, 0] * dFtaudtau(v[0], phi[0], T[0], P[0]) +
+                          sources_num[0, 0] * dGtaudtau(v[0], phi[0], T[0], P[0], phidot[0], psi[0])) / mass_num[0]
+    B[1] = n_dt * (lo_advection_matrix[0, 0] * dFtaudZ(v[0], phi[0], T[0], P[0]) +
+                   sources_num[0, 0] * dGtaudZ(v[0], phi[0], T[0], P[0], phidot[0], psi[0])) / mass_num[0]
+    B[2] = n_dt * (lo_advection_matrix[0, 0] * dFtaudtau(v[0], phi[0], T[0], P[0])   # dFZ/dtau row
+                   + sources_num[0, 0] * dGZdtau(v[0], phi[0], T[0], P[0], phidot[0], psi[0])) / mass_num[0]
+    B[3] = 1.0 + n_dt * (lo_advection_matrix[0, 0]
+                          + sources_num[0, 0] * dGZdZ(v[0], phi[0], T[0], P[0], phidot[0], psi[0])) / mass_num[0]
+
+    # C_0
+    C[0] = n_dt * lo_advection_matrix[0, 1] * dFtaudtau(v[1], phi[1], T[1], P[1]) / mass_num[0]
+    C[1] = n_dt * lo_advection_matrix[0, 1] * dFtaudZ(v[1], phi[1], T[1], P[1])   / mass_num[0]
+    C[2] = n_dt * lo_advection_matrix[0, 1] / mass_num[0]   # dFZ row: lo_adv coefficient only
+    C[3] = 0.0
+
+    # f_0
+    f[0] = tau[0] - tau_old[0] + n_dt * taudot[0]
+    f[1] = Z[0]   - Z_old[0]   + n_dt * Zdot[0]
+
+    # B_tilde_0 = B_0 (no A block at j=0)
+    # C_tilde_0 = B_0^{-1} @ C_0
+    # d_tilde_0 = B_0^{-1} @ f_0
+    mat2_inv(B, Binv)
+    mat2_mul(Binv, C, _C_tilde[0])
+    mat2_vec(Binv, f, _d_tilde[0])
+
+    # ----------------------------------------------------------------
+    # Forward sweep  j = 1 .. N-2
+    # ----------------------------------------------------------------
+    for j in range(1, N - 1):
+
+        # A_j — subdiagonal block (couples cell j to cell j-1)
+        A[0] = n_dt * lo_advection_matrix[j, -1] * dFtaudtau(v[j-1], phi[j-1], T[j-1], P[j-1]) / mass_num[j]
+        A[1] = n_dt * lo_advection_matrix[j, -1] * dFtaudZ(v[j-1], phi[j-1], T[j-1], P[j-1])   / mass_num[j]
+        A[2] = n_dt * lo_advection_matrix[j, -1] / mass_num[j]
+        A[3] = 0.0
+
+        # B_j — diagonal block
+        B[0] = 1.0 + n_dt * (lo_advection_matrix[j, 0] * dFtaudtau(v[j], phi[j], T[j], P[j]) +
+                              sources_num[j, 0] * dGtaudtau(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+        B[1] = n_dt * (lo_advection_matrix[j, 0] * dFtaudZ(v[j], phi[j], T[j], P[j]) +
+                       sources_num[j, 0] * dGtaudZ(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+        B[2] = n_dt * (sources_num[j, 0] * dGZdtau(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+        B[3] = 1.0 + n_dt * (lo_advection_matrix[j, 0] +
+                              sources_num[j, 0] * dGZdZ(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+
+        # C_j — superdiagonal block
+        C[0] = n_dt * lo_advection_matrix[j, 1] * dFtaudtau(v[j+1], phi[j+1], T[j+1], P[j+1]) / mass_num[j]
+        C[1] = n_dt * lo_advection_matrix[j, 1] * dFtaudZ(v[j+1], phi[j+1], T[j+1], P[j+1])   / mass_num[j]
+        C[2] = n_dt * lo_advection_matrix[j, 1] / mass_num[j]
+        C[3] = 0.0
+
+        # f_j
+        f[0] = tau[j] - tau_old[j] + n_dt * taudot[j]
+        f[1] = Z[j]   - Z_old[j]   + n_dt * Zdot[j]
+
+        # Eliminate A_j using previous C_tilde_{j-1}:
+        # B_tilde_j = B_j - A_j @ C_tilde_{j-1}
+        mat2_mul(A, _C_tilde[j-1], tmp)
+        mat2_sub(B, tmp, B)          # B now holds B_tilde_j
+
+        # d_tilde_j = B_tilde_j^{-1} @ (f_j - A_j @ d_tilde_{j-1})
+        mat2_vec(A, _d_tilde[j-1], tmp2)
+        f[0] -= tmp2[0]
+        f[1] -= tmp2[1]
+
+        mat2_inv(B, Binv)
+        mat2_mul(Binv, C, _C_tilde[j])
+        mat2_vec(Binv, f, _d_tilde[j])
+
+    # ----------------------------------------------------------------
+    # Forward sweep  j = N-1 (last block, no C block)
+    # ----------------------------------------------------------------
+    j = N - 1
+
+    A[0] = n_dt * lo_advection_matrix[j, -1] * dFtaudtau(v[j-1], phi[j-1], T[j-1], P[j-1]) / mass_num[j]
+    A[1] = n_dt * lo_advection_matrix[j, -1] * dFtaudZ(v[j-1], phi[j-1], T[j-1], P[j-1])   / mass_num[j]
+    A[2] = n_dt * lo_advection_matrix[j, -1] / mass_num[j]
+    A[3] = 0.0
+
+    B[0] = 1.0 + n_dt * (lo_advection_matrix[j, 0] * dFtaudtau(v[j], phi[j], T[j], P[j]) +
+                          sources_num[j, 0] * dGtaudtau(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+    B[1] = n_dt * (lo_advection_matrix[j, 0] * dFtaudZ(v[j], phi[j], T[j], P[j]) +
+                   sources_num[j, 0] * dGtaudZ(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+    B[2] = n_dt * sources_num[j, 0] * dGZdtau(v[j], phi[j], T[j], P[j], phidot[j], psi[j]) / mass_num[j]
+    B[3] = 1.0 + n_dt * (lo_advection_matrix[j, 0] +
+                          sources_num[j, 0] * dGZdZ(v[j], phi[j], T[j], P[j], phidot[j], psi[j])) / mass_num[j]
+
+    f[0] = tau[j] - tau_old[j] + n_dt * taudot[j]
+    f[1] = Z[j]   - Z_old[j]   + n_dt * Zdot[j]
+
+    mat2_mul(A, _C_tilde[j-1], tmp)
+    mat2_sub(B, tmp, B)
+
+    mat2_vec(A, _d_tilde[j-1], tmp2)
+    f[0] -= tmp2[0]
+    f[1] -= tmp2[1]
+
+    mat2_inv(B, Binv)
+    mat2_vec(Binv, f, _d_tilde[j])
+    # C_tilde[N-1] not needed — no next block
+
+    # ----------------------------------------------------------------
+    # Back substitution
+    # ----------------------------------------------------------------
+    # dU_{N-1} = d_tilde_{N-1}
+    tau[j] -= _d_tilde[j][0]
+    Z[j]   -= _d_tilde[j][1]
+
+    for j in range(N - 2, -1, -1):
+        # dU_j = d_tilde_j - C_tilde_j @ dU_{j+1}
+        dU[0] = tau[j+1]   # already updated = -delta
+        dU[1] = Z[j+1]
+        # We need the Newton delta, not the updated value.
+        # So store deltas separately:
+        # Actually rewrite to store delta explicitly:
+        pass
+
+    # ----------------------------------------------------------------
+    # Cleaner back substitution using explicit delta arrays
+    # (reuse _d_tilde in-place as delta storage)
+    # ----------------------------------------------------------------
+    # _d_tilde[N-1] already holds dU_{N-1}
+    tau[N-1] -= _d_tilde[N-1][0]
+    Z[N-1]   -= _d_tilde[N-1][1]
+
+    for j in range(N - 2, -1, -1):
+        # _d_tilde[j+1] holds delta_{j+1}, use it to correct delta_j
+        mat2_vec(_C_tilde[j], _d_tilde[j+1], tmp2)
+        _d_tilde[j][0] -= tmp2[0]
+        _d_tilde[j][1] -= tmp2[1]
+        tau[j] -= _d_tilde[j][0]
+        Z[j]   -= _d_tilde[j][1]
