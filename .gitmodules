@@ -1,0 +1,3 @@
+[submodule "external/thermal_functions"]
+	path = external/thermal_functions
+	url = /home/Tomek/repositories/thermal_functions

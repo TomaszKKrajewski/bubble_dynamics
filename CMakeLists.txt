@@ -47,6 +47,9 @@ add_compile_options($<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>)
 
 find_package(Doxygen)
 
+enable_testing()  # before the subdirectories, which add tests
+
+add_subdirectory(external)
 add_subdirectory(src)
 
 if (Doxygen_FOUND)
@@ -61,7 +64,7 @@ if (Doxygen_FOUND)
     doxygen_add_docs(doxygen_doc ${CMAKE_CURRENT_SOURCE_DIR}/src)
 endif()
 
-enable_testing()
 add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure)
+add_dependencies(check thermal_functions_tests)
 
 add_subdirectory(test EXCLUDE_FROM_ALL)
