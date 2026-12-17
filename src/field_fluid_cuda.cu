@@ -13,7 +13,7 @@
 #include <vector>
 
 #include "config.hpp"
-#include "gpu_simulation.hpp"
+#include "gpu_simulation.cuh"
 #include "power_throttling.hpp"
 #include "run.hpp"
 

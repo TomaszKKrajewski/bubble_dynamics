@@ -34,7 +34,7 @@
 //
 // This file is the host side: the arrays on the GPU and the time loop (TimeLoop), which launches the
 // kernels in segments between snapshots and reads each segment back while the GPU computes the next.
-#include "gpu_simulation.hpp"
+#include "gpu_simulation.cuh"
 
 #include <algorithm>
 #include <array>
