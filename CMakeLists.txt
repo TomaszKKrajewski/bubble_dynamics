@@ -65,6 +65,9 @@ if (Doxygen_FOUND)
 endif()
 
 add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure)
-add_dependencies(check thermal_functions_tests)
+add_dependencies(check thermal_functions_tests field_fluid)  # the tests run the programs: build them first
+if (TARGET field_fluid_cuda)
+    add_dependencies(check field_fluid_cuda)
+endif()
 
 add_subdirectory(test EXCLUDE_FROM_ALL)
