@@ -33,7 +33,7 @@ struct ModelConstants {
     enum Kind { kPolynomial, kConformal } kind = kPolynomial;
     PolynomialConstants polynomial;  // kPolynomial
     ConformalConstants conformal;    // kConformal, and the table of J_b:
-    BosonicJConstants J;             //   its constants,
+    thermal_functions::BosonicJConstants J;  //   its constants,
     std::vector<double> J_table;     //   its coefficients c0..c3 (108 values each) followed by the 13 interval edges
 };
 

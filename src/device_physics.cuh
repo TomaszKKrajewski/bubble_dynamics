@@ -1,6 +1,6 @@
-// Device (GPU) versions of the potential V_T, the bosonic thermal functions J_b, the friction
-// sources and the primitive-variable solver of the host code (src/potential.cpp,
-// thermal_functions.cpp, evolution.cpp, plasma.cpp), as far as the time step uses them.
+// Device (GPU) versions of the potential V_T, the friction sources and the primitive-variable solver
+// of the host code (src/potential.cpp, evolution.cpp, plasma.cpp), as far as the time step uses them.
+// The bosonic thermal functions J_b come from external/thermal_functions (thermal_functions.cuh).
 //
 // Every expression is written as in the host code (which follows the Cython code), with the same
 // operation order; the build uses --fmad=false, so no multiply-adds are fused. Only +, -, *, / and
@@ -11,11 +11,13 @@
 //
 // Constants that the host code computes with the host's math library (pi^2, pi^4, log of the
 // renormalisation scale, the high-temperature expansion constants, powers of g_BL) are passed in as the
-// host potential computes them (Potential::constants and BosonicJ::constants in src/), so that they are the
+// host potential computes them (Potential::constants, and BosonicJ::constants of thermal_functions), so that they are the
 // same values.
 #pragma once
 
 #include <cuda_runtime.h>
+
+#include "thermal_functions.cuh"   // ThermalTables, ipow
 
 #include "potential.hpp"      // PolynomialConstants, ConformalConstants, ModelConstants
 #include "step_formulas.hpp"  // the formulas the CPU step shares
@@ -30,143 +32,9 @@ constexpr double kZTiny = 1e-100;
 // plasma.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
 __host__ __device__ __forceinline__ double gam(double v) { return 1 / sqrt(1 - v * v); }
 
-// pow(x, k) for an integer exponent k (-1 <= k <= 8), correctly rounded: x^2 and 1/x by one
-// rounded operation, higher powers as exact double-double products rounded once. The host C
-// library returns this value for all but ~0.05% of arguments; CUDA's pow (error up to 2 ulp)
-// differs from it for 10-25% of arguments (README.md of the retired cuda/), so the host code's
-// pow(x, k) are evaluated with ipow.
-__device__ __forceinline__ double ipow(double x, int k) {
-    if (k == 0) return 1.0;
-    if (k == 1) return x;
-    if (k == 2) return x * x;
-    if (k == -1) return 1.0 / x;
-    if (!isfinite(x)) return pow(x, static_cast<double>(k));
-    double hi = x * x;
-    double lo = fma(x, x, -hi);  // x^2 = hi + lo exactly
-    for (int i = 3; i <= k; ++i) {
-        const double p = hi * x;
-        const double e = fma(hi, x, -p);  // hi x = p + e exactly
-        const double l = lo * x + e;
-        hi = p + l;
-        lo = l - (hi - p);
-    }
-    return hi;
-}
-
-// ------------------------------------------------------------------------------------------------
-// Bosonic thermal functions J_b0..J_b3 (thermal_functions.cpp)
-// ------------------------------------------------------------------------------------------------
-
-constexpr int kTableDegree = 8;                         // polynomial degree per interval
-constexpr int kTableIntervals = 12;                     // number of intervals
-constexpr int kTableSize = kTableIntervals * (kTableDegree + 1);  // 108 coefficients per function
-constexpr int kTableIntervalOffset = 4 * kTableSize;    // the 13 interval edges follow c0..c3
-
-struct ThermalTables {
-    const double* table = nullptr;  // device: c0, c1, c2, c3 (108 each), then the 13 interval edges
-    double zmin = 0, zmax = 0, rescaling_total = 0;
-    double C0 = 0, C1 = 0, C2 = 0, C3 = 0, logAb = 0;  // high-temperature expansion
-
-    // ---- expansions outside the table (low T: large z, high T: small z) ----
-    __device__ static double Jb0_low(double x) { return sqrt(kPi / 2.) * pow(x, 0.75) * exp(-sqrt(x)); }
-    __device__ static double Jb1_low(double x) {
-        return sqrt(kPi / 2) / 4. * exp(-sqrt(x)) * (-3. + 2. * sqrt(x)) / pow(x, 0.25);
-    }
-    __device__ static double Jb2_low(double x) {
-        return sqrt(kPi / 2.) / 16. * exp(-sqrt(x)) * (3. + 8. * sqrt(x) - 4. * x) / pow(x, 1.25);
-    }
-    __device__ static double Jb3_low(double x) {
-        return sqrt(kPi / 2.) / 64. * exp(-sqrt(x)) * (-15. - 30. * sqrt(x) - 12. * x + 8. * pow(x, 1.5)) /
-               pow(x, 2.25);
-    }
-    __device__ double Jb0_high(double x) const {
-        const double x2 = x * x;
-        if (x > 0) return C0 + C1 * x + C2 * pow(x, 1.5) + C3 * x2 * (log(x) - logAb);
-        return C0;
-    }
-    __device__ double Jb1_high(double x) const {
-        if (x > 0) return C1 - sqrt(x) * kPi * 0.25 + 2 * C3 * x * (log(x) - logAb) + C3 * x;
-        return C1;
-    }
-    __device__ double Jb2_high(double x) const { return -0.128 * kPi / sqrt(x) + 2 * C3 * (log(x) - logAb) + 3. * C3; }
-    __device__ double Jb3_high(double x) const { return 0.0625 * kPi / ipow(sqrt(x), 3) + 2 * C3 / x; }
-
-    // ---- derivatives of x(z) = asinh(120 z) (bosonic_thermal_functions_jacobian.c) ----
-    __device__ static double jacobian_1_1(double x) { return 120.0 / sqrt(14400.0 * ipow(x, 2) + 1); }
-    __device__ static double jacobian_2_1(double x) {
-        return -1728000.0 * x / pow(14400.0 * ipow(x, 2) + 1, 3.0 / 2.0);
-    }
-    __device__ static double jacobian_2_2(double x) { return 14400.0 / (14400.0 * ipow(x, 2) + 1); }
-    __device__ static double jacobian_3_1(double x) {
-        return 74649600000.0 * ipow(x, 2) / pow(14400.0 * ipow(x, 2) + 1, 5.0 / 2.0) -
-               1728000.0 / pow(14400.0 * ipow(x, 2) + 1, 3.0 / 2.0);
-    }
-    __device__ static double jacobian_3_2(double x) { return -622080000.0 * x / ipow(14400.0 * ipow(x, 2) + 1, 2); }
-    __device__ static double jacobian_3_3(double x) { return 1728000.0 / pow(14400.0 * ipow(x, 2) + 1, 3.0 / 2.0); }
-
-    // ---- piecewise polynomial in x = asinh(120 z) ----
-    __device__ int bisection(double x) const {
-        const double* edges = table + kTableIntervalOffset;
-        int i = 0;
-        int j = kTableIntervals;
-        int mid = (i + j) / 2;
-        while (j - i > 1) {
-            if (x >= edges[mid])
-                i = mid;
-            else
-                j = mid;
-            mid = (i + j) / 2;
-        }
-        return i;
-    }
-    // table(c_k, derivative = k, x) of thermal_functions.cpp: sum_m c[9 i + m] arg^(m - k)
-    __device__ double poly(int k, int i, double x) const {
-        const double* c = table + k * kTableSize;
-        const double* edges = table + kTableIntervalOffset;
-        const int j = i + 1;
-        const double arg = (x - edges[i]) / (edges[j] - edges[j - 1]);
-        double result = 0;
-        for (int m = k; m <= kTableDegree; ++m)
-            result += c[(kTableDegree + 1) * i + m] * ipow(arg, m - k);
-        return result;
-    }
-
-    // J_b0 .. J_b(nmax) at z. The host's J1, J2, J3 each evaluate the tables they need (with the
-    // same x, so with the same result); here every table is evaluated once and reused. The term
-    // J_b0 times a zero Jacobian entry of the Cython code is kept, as in cpp/src; the host code
-    // drops it, which can change only the sign of a zero result.
-    __device__ void J(double z, int nmax, double* out) const {
-        if (z <= zmin) {
-            out[0] = Jb0_high(z);
-            if (nmax >= 1) out[1] = Jb1_high(z);
-            if (nmax >= 2) out[2] = Jb2_high(z);
-            if (nmax >= 3) out[3] = Jb3_high(z);
-            return;
-        }
-        if (z >= zmax) {
-            out[0] = Jb0_low(z);
-            if (nmax >= 1) out[1] = Jb1_low(z);
-            if (nmax >= 2) out[2] = Jb2_low(z);
-            if (nmax >= 3) out[3] = Jb3_low(z);
-            return;
-        }
-        const double x = asinh(rescaling_total * z);
-        const int i = bisection(x);
-        const double t0 = poly(0, i, x);
-        out[0] = t0;
-        if (nmax < 1) return;
-        const double t1 = poly(1, i, x);
-        out[1] = t0 * 0.0 + t1 * jacobian_1_1(z);
-        if (nmax < 2) return;
-        const double t2 = poly(2, i, x);
-        out[2] = t0 * 0.0 + t1 * jacobian_2_1(z) + t2 * jacobian_2_2(z);
-        if (nmax < 3) return;
-        const double t3 = poly(3, i, x);
-        out[3] = t0 * 0.0 + t1 * jacobian_3_1(z) + t2 * jacobian_3_2(z) + t3 * jacobian_3_3(z);
-    }
-    __device__ double J0(double z) const { double o[4]; J(z, 0, o); return o[0]; }
-    __device__ double J1(double z) const { double o[4]; J(z, 1, o); return o[1]; }
-};
+// The bosonic thermal functions J_b0..J_b3 and the correctly rounded integer power (external/thermal_functions)
+using thermal_functions::ipow;
+using thermal_functions::ThermalTables;
 
 // ------------------------------------------------------------------------------------------------
 // Polynomial benchmark potential (Polynomial of potential.cpp)

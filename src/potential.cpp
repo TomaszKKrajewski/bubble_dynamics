@@ -116,7 +116,7 @@ private:
     }
 
     double g_, nZp_, MBL_, nb_, nf_;
-    BosonicJ J_;
+    thermal_functions::BosonicJ J_;
     bool consistent_;
     double log_v2_, cV0_, cdV0_;
 };

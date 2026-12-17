@@ -8,9 +8,9 @@ add_library(bubble_core STATIC
     potential.cpp
     power_throttling.cpp
     run.cpp
-    thermal_functions.cpp
 )
 target_include_directories(bubble_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(bubble_core PUBLIC thermal_functions)
 if (OPENMP_FOUND)
     target_link_libraries(bubble_core PUBLIC OpenMP::OpenMP_CXX)
 endif()
