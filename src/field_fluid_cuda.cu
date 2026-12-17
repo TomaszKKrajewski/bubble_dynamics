@@ -76,7 +76,7 @@ int main(int argc, char** argv) {
         const RunResult res =
             gpu_loop ? ffcuda::evolve_gpu(run.settings(), run.lattice(), run.potential(), run.state(), gs, gpu)
                      : evolve(run.settings(), run.lattice(), run.potential(), run.state());
-        JsonObject program{{"program", json_string("field_fluid_cuda (CUDA, human_redable)")},
+        JsonObject program{{"program", json_string("field_fluid_cuda (CUDA)")},
                            {"backend", json_string(backend)},
                            {"threads", json_number(threads)}};
         if (!throttling.empty()) program.emplace_back("power_throttling", json_string(throttling));

@@ -47,7 +47,7 @@ int main(int argc, char** argv) {
         run.start(throttling);
         run.log_time_loop(std::to_string(run.threads()) + " thread(s)");
         const RunResult res = evolve(run.settings(), run.lattice(), run.potential(), run.state());
-        JsonObject program{{"program", json_string("field_fluid (C++, human_redable)")},
+        JsonObject program{{"program", json_string("field_fluid (C++, OpenMP)")},
                            {"threads", json_number(run.threads())}};
         if (!throttling.empty()) program.emplace_back("power_throttling", json_string(throttling));
         return run.finish(program, res, 1, t_start);
