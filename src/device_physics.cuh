@@ -11,13 +11,13 @@
 //
 // Constants that the host code computes with the host's math library (pi^2, pi^4, log of the
 // renormalisation scale, the high-temperature expansion constants, powers of g_BL) are passed in as the
-// host potential computes them (Potential::constants, and BosonicJ::constants of thermal_functions), so that they are the
-// same values.
+// host potential computes them (Potential::constants; those of the bosonic thermal function come with
+// its GPU copy), so that they are the same values.
 #pragma once
 
 #include <cuda_runtime.h>
 
-#include "bosonic_thermal_functions.cuh"  // BosonicJDevice, ipow
+#include "bosonic_thermal_functions.cuh"  // thermal_functions::gpu::BosonicThermalFunction, gpu::ipow
 
 #include "potential.hpp"      // PolynomialConstants, ConformalConstants, ModelConstants
 #include "step_formulas.hpp"  // the formulas the CPU step shares
@@ -32,10 +32,11 @@ constexpr double kZTiny = 1e-100;
 // plasma.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
 __host__ __device__ __forceinline__ double gam(double v) { return 1 / sqrt(1 - v * v); }
 
-// The bosonic thermal functions J_b0..J_b3, with the table of the host's BosonicJ (potential.hpp), and the
-// correctly rounded integer power (external/thermal_functions)
-using BosonicJDevice = thermal_functions::BosonicJDevice<kJIntervals, kJDegree>;
-using thermal_functions::ipow;
+// The bosonic thermal function J_b on the GPU, made from the host's (BosonicThermalFunction, potential.hpp);
+// kernels take its view. The correctly rounded integer power (external/thermal_functions).
+using BosonicThermalFunctionGpu =
+    thermal_functions::gpu::BosonicThermalFunction<kThermalTableIntervals, kThermalTableDegree>;
+using thermal_functions::gpu::ipow;
 
 // ------------------------------------------------------------------------------------------------
 // Polynomial benchmark potential (Polynomial of potential.cpp)
@@ -72,7 +73,7 @@ struct PolynomialDevice : PolynomialConstants {  // g, T0sq, dl, lam, a_rad (src
 
 // The constants (nZp, log_s, nb, nf, kPi2, kPi4, c_MZ, c_dMZ, c_V0, c_dV0, consistent) are those of src/potential.hpp
 struct ConformalDevice : ConformalConstants {
-    BosonicJDevice Jt;
+    BosonicThermalFunctionGpu::View bosonic;  // J_b of the Z' loop
 
     __device__ double MZp2(double phi) const { return c_MZ * ipow(phi, 2); }
     __device__ double dMZp2dphi(double phi) const { return c_dMZ * phi; }
@@ -98,7 +99,7 @@ struct ConformalDevice : ConformalConstants {
         const double T2 = T * T;
         const double T4 = T2 * T2;
         double y = 0;
-        y += nZp * Jt.J0(MZp2(phi) / T2);
+        y += nZp * bosonic(MZp2(phi) / T2);
         y -= nb * kPi4 / 45.;
         y -= nf * 7 * kPi4 / 360.;
         return V0(phi) + y * T4 / (2 * kPi * kPi);
@@ -106,7 +107,7 @@ struct ConformalDevice : ConformalConstants {
     __device__ double dVTdphi(double phi, double T) const {
         const double T2 = T * T;
         double y = 0;
-        y += nZp * (T2 / (2 * kPi2)) * dMZp2dphi(phi) * Jt.J1(MZp2(phi) / T2);
+        y += nZp * (T2 / (2 * kPi2)) * dMZp2dphi(phi) * bosonic.derivative<1>(MZp2(phi) / T2);
         return dV0dphi(phi) + y;
     }
     // ConformalBL::T_derivatives: VT, dVT/dT, d2VT/dT2, d3VT/dT3 with each J_b evaluated once
@@ -118,8 +119,8 @@ struct ConformalDevice : ConformalConstants {
         const double m2 = MZp2(phi);
         const double z = m2 / T2;
         const bool full = phi > 0 && z > kZTiny;
-        double j[4];
-        Jt.J(z, full ? 3 : 1, j);
+        double j[4];  // J_b and its derivatives
+        bosonic.derivatives(z, full ? 3 : 1, j);
         const double J0 = j[0];
         const double J1 = j[1];
         double y;
@@ -213,18 +214,18 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
     v = Z / (tau + P);
 }
 
-// The device potentials, with the constants of the host potential (Potential::constants); table_device: the
-// coefficients and edges of J_b (ModelConstants::J_table) on the device
+// The device potentials, with the constants of the host potential (Potential::constants); bosonic: the GPU
+// copy of its bosonic thermal function (which must outlive the kernels)
 inline PolynomialDevice polynomial_device(const ModelConstants& m) {
     PolynomialDevice p;
     static_cast<PolynomialConstants&>(p) = m.polynomial;
     return p;
 }
 
-inline ConformalDevice conformal_device(const ModelConstants& m, const double* table_device) {
+inline ConformalDevice conformal_device(const ModelConstants& m, const BosonicThermalFunctionGpu& bosonic) {
     ConformalDevice c;
     static_cast<ConformalConstants&>(c) = m.conformal;
-    c.Jt = BosonicJDevice(m.J, table_device);
+    c.bosonic = bosonic.view();
     return c;
 }
 

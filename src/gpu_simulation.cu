@@ -408,8 +408,7 @@ RunResult evolve_gpu(const Settings& settings, const Lattice& L, const Potential
     const ModelConstants model = V.constants();
     const std::size_t n = static_cast<std::size_t>(L.N) + 1;
     Resources res;
-    const std::size_t table = model.J_table.size();
-    CK(cudaMalloc(&res.dev, ((kLatticeArrays + kWorkArrays) * n + table) * sizeof(double)));
+    CK(cudaMalloc(&res.dev, (kLatticeArrays + kWorkArrays) * n * sizeof(double)));
     CK(cudaMalloc(&res.ctl, 24));
     CK(cudaMallocHost(&res.host, 2 * kSnapshotArrays * n * sizeof(double)));
     CK(cudaMallocHost(&res.hfail, 2 * sizeof(unsigned long long)));
@@ -417,12 +416,10 @@ RunResult evolve_gpu(const Settings& settings, const Lattice& L, const Potential
     for (cudaEvent_t* e : {&res.ready[0], &res.ready[1], &res.seg_begin[0], &res.seg_begin[1], &res.seg_end[0],
                            &res.seg_end[1]})
         CK(cudaEventCreate(e));
-    double* table_device = res.dev + (kLatticeArrays + kWorkArrays) * n;
-    if (table)
-        CK(cudaMemcpy(table_device, model.J_table.data(), table * sizeof(double), cudaMemcpyHostToDevice));
     if (model.kind == ModelConstants::kPolynomial)
         return TimeLoop<PolynomialDevice>(settings, L, polynomial_device(model), s, gs, res).run(info);
-    return TimeLoop<ConformalDevice>(settings, L, conformal_device(model, table_device), s, gs, res).run(info);
+    const BosonicThermalFunctionGpu bosonic(*model.bosonic_thermal_function);  // its table, copied to the GPU
+    return TimeLoop<ConformalDevice>(settings, L, conformal_device(model, bosonic), s, gs, res).run(info);
 }
 
 }  // namespace ffcuda

@@ -28,30 +28,32 @@ const double kZTiny = 1e-100;
 // of V_T as written. V_T and dV_T/dphi, and with them the critical bubble, are the same in both.
 class ConformalBL final : public Potential {
 public:
-    // tables: the folder of the J_b table
+    // tables: the folder of the table of the bosonic thermal function
     ConformalBL(double gBL, double nZp, double MBL, double nb, double nf, const std::string& tables, bool consistent_eos)
-        : g_(gBL), nZp_(nZp), MBL_(MBL), nb_(nb), nf_(nf), J_(tables), consistent_(consistent_eos),
+        : g_(gBL), nZp_(nZp), MBL_(MBL), nb_(nb), nf_(nf), bosonic_(tables), consistent_(consistent_eos),
           log_v2_(std::log(MBL * MBL / (4 * std::pow(gBL, 2)))),  // renormalisation scale v_phi^2 = M_BL^2 / (4 g^2)
           cV0_(nZp * std::pow(gBL, 4) / (4 * kPi2)),
           cdV0_(nZp * std::pow(gBL, 4) / kPi2) {}
 
     double V(double phi, double T) const override {
         const double T2 = T * T;
-        const double y = nZp_ * J_.J0(M2(phi) / T2) - nb_ * kPi4 / 45. - nf_ * 7 * kPi4 / 360.;
+        const double y = nZp_ * bosonic_(M2(phi) / T2) - nb_ * kPi4 / 45. - nf_ * 7 * kPi4 / 360.;
         return V0(phi) + y * (T2 * T2) / (2 * kPi * kPi);
     }
 
     double dV_dphi(double phi, double T) const override {
         const double T2 = T * T;
-        return dV0_dphi(phi) + nZp_ * (T2 / (2 * kPi2)) * (8 * std::pow(g_, 2) * phi) * J_.J1(M2(phi) / T2);
+        return dV0_dphi(phi) +
+               nZp_ * (T2 / (2 * kPi2)) * (8 * std::pow(g_, 2) * phi) * bosonic_.derivative<1>(M2(phi) / T2);
     }
 
     TempDerivatives T_derivatives(double phi, double T) const override {
         const double T2 = T * T, T3 = T2 * T, T4 = T2 * T2, T5 = T2 * T3;
         const double m2 = M2(phi), m4 = std::pow(m2, 2), m6 = std::pow(m2, 3), z = m2 / T2;
-        const double J0 = J_.J0(z), J1 = J_.J1(z);
+        // J_b and its derivatives
+        const double J0 = bosonic_(z), J1 = bosonic_.derivative<1>(z);
         const bool massive = phi > 0 && z > kZTiny;
-        const double J2 = massive ? J_.J2(z) : 0., J3 = massive ? J_.J3(z) : 0.;
+        const double J2 = massive ? bosonic_.derivative<2>(z) : 0., J3 = massive ? bosonic_.derivative<3>(z) : 0.;
         // J_b2 coefficient of the second derivative (Cpotential.pyx: 1/2 instead of 2) and the
         // J_b2, J_b3 coefficients of the third (9 and 1 instead of 6 and 4)
         const double J2_term = consistent_ ? nZp_ * 2 * m4 / (T2 * kPi2) * J2 : nZp_ * m4 / (2 * T2 * kPi2) * J2;
@@ -91,8 +93,7 @@ public:
         c.c_V0 = cV0_;
         c.c_dV0 = cdV0_;
         c.consistent = consistent_;
-        m.J = J_.constants();
-        m.J_table = J_.coefficients_and_edges();
+        m.bosonic_thermal_function = &bosonic_;
         return m;
     }
 
@@ -117,7 +118,7 @@ private:
     }
 
     double g_, nZp_, MBL_, nb_, nf_;
-    BosonicJ J_;
+    BosonicThermalFunction bosonic_;  // J_b of the Z' loop
     bool consistent_;
     double log_v2_, cV0_, cdV0_;
 };

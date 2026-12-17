@@ -7,14 +7,14 @@
 #include <string>
 #include <vector>
 
-#include "bosonic_thermal_functions.hpp"  // BosonicJ, BosonicJConstants
+#include "bosonic_thermal_functions.hpp"  // thermal_functions::cpu::BosonicThermalFunction
 
 class Config;
 
-// J_b from the table of 12 intervals of degree 8 (thermal_functions: bosonic_thermal_functions_12_8.h5);
-// the GPU's copy (device_physics.cuh) takes the same size
-constexpr int kJIntervals = 12, kJDegree = 8;
-using BosonicJ = thermal_functions::BosonicJ<kJIntervals, kJDegree>;
+// The bosonic thermal function J_b from the table of 12 intervals of degree 8 (thermal_functions:
+// bosonic_thermal_functions_12_8.h5); the GPU's copy (device_physics.cuh) is made from it
+constexpr int kThermalTableIntervals = 12, kThermalTableDegree = 8;
+using BosonicThermalFunction = thermal_functions::cpu::BosonicThermalFunction<kThermalTableIntervals, kThermalTableDegree>;
 
 // V_T and its first three temperature derivatives at fixed phi.
 struct TempDerivatives {
@@ -37,9 +37,8 @@ struct ConformalConstants {
 struct ModelConstants {
     enum Kind { kPolynomial, kConformal } kind = kPolynomial;
     PolynomialConstants polynomial;  // kPolynomial
-    ConformalConstants conformal;    // kConformal, and the table of J_b:
-    thermal_functions::BosonicJConstants J;  //   its constants,
-    std::vector<double> J_table;             //   its coefficients and interval edges (BosonicJ::coefficients_and_edges)
+    ConformalConstants conformal;    // kConformal, and its bosonic thermal function
+    const BosonicThermalFunction* bosonic_thermal_function = nullptr;  //   (the GPU copies its table)
 };
 
 class Potential {
