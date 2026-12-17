@@ -1,0 +1,58 @@
+{
+ "description": "Verification set: deflagration, hybrid and detonation of benchmark M2 and a deflagration/detonation pair of M1 (arXiv:2303.18216). Expected xi_w from the fig5_scan suite run on 2026-11-28 with the project's run.py (Python 3.14.2, numpy 2.4.0, scipy 1.16.3, Cython 3.3.2, solver modules built with MinGW gcc 15.2, polynomial Cpotential with MSVC 14.44). Re-checked on 2026-11-28 after fix B was applied to run.py: xi_w within 1e-4 of these values. v_max and T_max/Tc (informational, not checked) are taken outside r < R_w/2, where the grid-scale noise sits.",
+ "settings": {
+  "dr": 0.02,
+  "dt": 0.002,
+  "R": 23.0,
+  "t_max": 20.0
+ },
+ "fit_from": 0.5,
+ "tolerance_xi_w": 0.01,
+ "cases": {
+  "M2_deflagration": {
+   "model": "M2",
+   "eta_over_Tc": 0.4,
+   "type": "deflagration",
+   "xi_w": 0.4456,
+   "xi_w_paper": 0.449,
+   "v_max": 0.1017,
+   "T_max_over_Tc": 0.8403
+  },
+  "M2_hybrid": {
+   "model": "M2",
+   "eta_over_Tc": 0.18,
+   "type": "hybrid",
+   "xi_w": 0.6245,
+   "xi_w_paper": 0.6287,
+   "v_max": 0.2483,
+   "T_max_over_Tc": 0.9214
+  },
+  "M2_detonation": {
+   "model": "M2",
+   "eta_over_Tc": 0.09,
+   "type": "detonation",
+   "xi_w": 0.8801,
+   "xi_w_paper": 0.8893,
+   "v_max": 0.0898,
+   "T_max_over_Tc": 0.8504
+  },
+  "M1_deflagration": {
+   "model": "M1",
+   "eta_over_Tc": 0.3,
+   "type": "deflagration",
+   "xi_w": 0.3087,
+   "xi_w_paper": 0.3151,
+   "v_max": 0.0054,
+   "T_max_over_Tc": 0.8619
+  },
+  "M1_detonation": {
+   "model": "M1",
+   "eta_over_Tc": 0.05,
+   "type": "detonation",
+   "xi_w": 0.8797,
+   "xi_w_paper": 0.8853,
+   "v_max": 0.0088,
+   "T_max_over_Tc": 0.8655
+  }
+ }
+}

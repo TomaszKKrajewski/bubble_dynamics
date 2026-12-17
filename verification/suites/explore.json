@@ -1,0 +1,15 @@
+{
+ "defaults": {"dr": 0.02, "dt": 0.004, "R": 45.0, "t_max": 40.0},
+ "cases": [
+  {"name": "M2_eta0.50",        "model": "M2", "eta_over_Tc": 0.50},
+  {"name": "M2_eta0.18",        "model": "M2", "eta_over_Tc": 0.18},
+  {"name": "M2_eta0.07",        "model": "M2", "eta_over_Tc": 0.07},
+  {"name": "M1_eta0.30",        "model": "M1", "eta_over_Tc": 0.30},
+  {"name": "M1_eta0.05",        "model": "M1", "eta_over_Tc": 0.05},
+  {"name": "M2_eta0.50_dt0.002", "model": "M2", "eta_over_Tc": 0.50, "dt": 0.002},
+  {"name": "M2_eta0.07_dt0.002", "model": "M2", "eta_over_Tc": 0.07, "dt": 0.002},
+  {"name": "M2_eta0.50_paperres", "model": "M2", "eta_over_Tc": 0.50, "dr": 0.01, "dt": 0.001, "R": 35.0, "t_max": 30.0},
+  {"name": "M2_eta0.18_paperres", "model": "M2", "eta_over_Tc": 0.18, "dr": 0.01, "dt": 0.001, "R": 35.0, "t_max": 30.0},
+  {"name": "M2_eta0.07_paperres", "model": "M2", "eta_over_Tc": 0.07, "dr": 0.01, "dt": 0.001, "R": 35.0, "t_max": 30.0}
+ ]
+}
