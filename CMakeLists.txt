@@ -48,6 +48,7 @@ add_compile_options($<$<COMPILE_LANGUAGE:CUDA>:--fmad=false>)
 find_package(Doxygen)
 
 enable_testing()  # before the subdirectories, which add tests
+set(THERMAL_FUNCTIONS_TESTS_FIXTURE build)  # the test build (test/) builds the unit tests of thermal_functions
 
 add_subdirectory(external)
 add_subdirectory(src)
@@ -64,10 +65,6 @@ if (Doxygen_FOUND)
     doxygen_add_docs(doxygen_doc ${CMAKE_CURRENT_SOURCE_DIR}/src)
 endif()
 
-add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure)
-add_dependencies(check thermal_functions_tests field_fluid)  # the tests run the programs: build them first
-if (TARGET field_fluid_cuda)
-    add_dependencies(check field_fluid_cuda)
-endif()
+add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure)  # ctest builds the tests (test/)
 
 add_subdirectory(test EXCLUDE_FROM_ALL)
