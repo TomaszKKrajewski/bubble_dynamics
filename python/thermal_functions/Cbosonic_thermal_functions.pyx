@@ -207,7 +207,7 @@ cdef double Jb1_high(const double x) noexcept nogil:
 @cython.cdivision(True)
 cdef double Jb2_high(const double x) noexcept nogil:
     #return -pi / sqrt(x) / 8. - log(x / a_b) / 16. - 3. / 32.
-    return -0.128 * pi / sqrt(x) + 2 * C3 * (log(x) -log_ab) + 3. * C3
+    return -0.125 * pi / sqrt(x) + 2 * C3 * (log(x) -log_ab) + 3. * C3
 
 
 @cython.cdivision(True)
