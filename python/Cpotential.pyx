@@ -183,6 +183,8 @@ cpdef inline double dVTdphi(const double field, const double T) noexcept nogil:
 
 # %% Defining first derivative with respect to the temperature of
 #    thermally corrected potential of the model.
+#    The T derivatives below are those of Vtherm: of nZp * Jb0(z) * T^4 / (2 pi^2), z = MZp2 / T^2,
+#    with dz/dT = -2 z / T, and of the radiation term.
 @cython.cdivision(True)
 cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
     cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
@@ -190,8 +192,8 @@ cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
     cdef double T2 = T * T
     cdef double T3 = T2 * T
     cdef double y = 0
-    y += nZp * 2 * T3 * Jb0_interpolated(MZp2(field) / T2) - \
-    nZp * T * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
+    y += nZp * 4 * T3 * Jb0_interpolated(MZp2(field) / T2) - \
+    nZp * 2 * T * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)# + \
     # nh * 2 * T3 / pi**2 * Jb0_interpolated(mh2(field) / T2) - \
     # nh * (T / pi**2) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
     # nW * 2 * T3 / pi**2 * Jb0_interpolated(MW2(field) / T2) - \
@@ -208,14 +210,11 @@ cpdef inline double dVTdT(const double field, const double T) noexcept nogil:
 # %% Defining second mixed derivative of thermally corrected potential of the model.
 @cython.cdivision(True)
 cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogil:
-    cdef double nb = num_boson_dof - nZp# - nh - nW - nZ
-    cdef double nf = num_fermion_dof# - nt
     cdef double T2 = T * T
-    cdef double T3 = T2 * T
     cdef double y = 0
     if field > 0:
-        y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2) - \
-        nZp * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2)# + \
+        y += nZp * dMZp2dphi(field) * (2 * T * Jb1_interpolated(MZp2(field)/T2) - \
+        2 * (MZp2(field)/T) * Jb2_interpolated(MZp2(field)/T2))# + \
         # nh * dmh2dphi(field) * (T/(pi**2) * Jb1_interpolated(mh2(field)/T2) - \
         # nh * mh2(field)/(T*pi**2) * Jb2_interpolated(mh2(field)/T2)) + \
         # nW * dMW2dphi(field) * (T/(pi**2) * Jb1_interpolated(MW2(field)/T2) - \
@@ -225,8 +224,9 @@ cpdef inline double d2VTdphidT(const double field, const double T) noexcept nogi
         # nt * dMt2dphi(field) * (T/(pi**2) * Jf1_interpolated(Mt2(field)/T2) - \
         # nt * Mt2(field)/(T*pi**2) * Jf2_interpolated(Mt2(field)/T2)) 
     else:
-        y += nZp * dMZp2dphi(field) * T * Jb1_interpolated(MZp2(field)/T2)
-    return (y - 4 * T3 * nb * pi**4 / 45. - 4 * T3 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
+        y += nZp * dMZp2dphi(field) * 2 * T * Jb1_interpolated(MZp2(field)/T2)
+    # the radiation term does not depend on the field
+    return y / (2 * pi * pi)
 # end: Defining second mixed derivative of thermally corrected potential of the model.
 
 
@@ -239,9 +239,9 @@ cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
     cdef double T2 = T * T
     cdef double y = 0
     if field > 0:
-        y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2) + \
-        nZp * (MZp2(field)**2 / (2 * T2)) * Jb2_interpolated(MZp2(field) / T2)# + \
+        y += nZp * 12 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field) * 10 * Jb1_interpolated(MZp2(field) / T2) + \
+        nZp * (4 * MZp2(field)**2 / T2) * Jb2_interpolated(MZp2(field) / T2)# + \
         # nh * 6 * (T2 / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
         # nh * mh2(field) * (5 / pi**2) * Jb1_interpolated(mh2(field) / T2) + \
         # nh * mh2(field)**2 / (2 * T2 * pi**2) * Jb2_interpolated(mh2(field) / T2) + \
@@ -255,8 +255,8 @@ cpdef inline double d2VTdT2(const double field, const double T) noexcept nogil:
         # nt * Mt2(field) * (5 / pi**2) * Jf1_interpolated(Mt2(field) / T2) + \
         # nt * Mt2(field)**2 / (2 * T2 * pi**2) * Jf2_interpolated(Mt2(field) / T2)
     else:
-        y += nZp * 6 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field) * 5 * Jb1_interpolated(MZp2(field) / T2)
+        y += nZp * 12 * T2 * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field) * 10 * Jb1_interpolated(MZp2(field) / T2)
     return (y - 12 * T2 * nb * pi**4 / 45. - 12 * T2 * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining second derivative with respect to the temperature of
 #      thermally corrected potential of the model.
@@ -273,10 +273,10 @@ cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
     cdef double T5 = T2 * T3
     cdef double y = 0
     if field > 0:
-        y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
-        nZp * MZp2(field)**2 * (9 / T3) * Jb2_interpolated(MZp2(field) / T2) - \
-        nZp * MZp2(field)**3 * (1 / T5) * Jb3_interpolated(MZp2(field) / T2)# + \
+        y += nZp * 24 * T * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * (24 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2) + \
+        nZp * MZp2(field)**2 * (12 / T3) * Jb2_interpolated(MZp2(field) / T2) - \
+        nZp * MZp2(field)**3 * (8 / T5) * Jb3_interpolated(MZp2(field) / T2)# + \
         # nh * 12 * (T / pi**2) * Jb0_interpolated(mh2(field) / T2) - \
         # nh * (12 / (T * pi**2)) * mh2(field) * Jb1_interpolated(mh2(field) / T2) + \
         # nh * mh2(field)**2 * (9 / (T3 * pi**2)) * Jb2_interpolated(mh2(field) / T2) - \
@@ -294,8 +294,8 @@ cpdef inline double d3VTdT3(const double field, const double T) noexcept nogil:
         # nt * MZp2(field)**2 * (9 / (T3 * pi**2)) * Jf2_interpolated(Mt2(field) / T2) - \
         # nt * MZp2(field)**3 * (1 / (T5 * pi**2)) * Jf3_interpolated(Mt2(field) / T2)
     else:
-        y += nZp * 12 * T * Jb0_interpolated(MZp2(field) / T2) - \
-        nZp * (12 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
+        y += nZp * 24 * T * Jb0_interpolated(MZp2(field) / T2) - \
+        nZp * (24 / T) * MZp2(field) * Jb1_interpolated(MZp2(field) / T2)
     return (y - 24 * T * nb * pi**4 / 45. - 24 * T * nf * 7 * pi**4 / 360.) / (2 * pi * pi)
 # end: Defining third derivative with respect to the temperature of
 #      thermally corrected potential of the model.
