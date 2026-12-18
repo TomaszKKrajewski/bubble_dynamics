@@ -1,5 +1,5 @@
 // Device (GPU) versions of the friction sources and the primitive-variable solver of the host code
-// (evolution.cpp, plasma.cpp), as far as the time step uses them. The potentials on the GPU are in
+// (evolution.cpp, src/primitive_variables), as far as the time step uses them. The potentials on the GPU are in
 // src/potential (potential::gpu::PolynomialPotential, potential::gpu::ConformalPotential).
 //
 // Every expression is written as in the host code (which follows the Cython code), with the same
@@ -18,7 +18,7 @@
 
 namespace ffcuda {
 
-// plasma.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
+// step_formulas.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
 __host__ __device__ __forceinline__ double gam(double v) { return 1 / sqrt(1 - v * v); }
 
 // The correctly rounded integer power (external/thermal_functions)
@@ -26,7 +26,7 @@ using thermal_functions::gpu::ipow;
 
 // ------------------------------------------------------------------------------------------------
 // Friction sources (field_source of evolution.cpp) with dV = dV_T/dphi(phi, T) passed in, and the
-// primitive-variable solver (solve_primitives of plasma.cpp)
+// primitive-variable solver (primitive_variables::from_conserved on the host)
 // ------------------------------------------------------------------------------------------------
 
 __device__ __forceinline__ double Gf_tau(double dV, double eta, double dphidt, double dphidr, double v) {

@@ -31,7 +31,7 @@ struct TauZ {
 // Its Jacobian, without the dV_T/dphi part and the pressure gradient, is J = (phidot, -psi) c^T with
 // c = (dF/dv) grad v: one eigenvalue, lambda = c . (phidot, -psi), about -eta psi^2 / w. c of a node with the
 // plasma's quantities q at its T, its v, and the field phidot, psi of the source, with s = dp/dT, w = T s and
-// w_T = dw/dT as solve_primitives takes them:
+// w_T = dw/dT as the conversion to primitive variables takes them:
 //   c = eta gamma (v phidot + psi) / (w (w_T - s (1 + v^2))) (-w_T v, w_T - s (1 - v^2)).
 FF_HD TauZ source_gradient(const thermodynamics::Quantities& q, double v, double phidot, double psi, double eta) {
     const double w = q.w, s = q.dpdT, w_T = q.dwdT;

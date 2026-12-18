@@ -2,13 +2,13 @@
 #pragma once
 
 #include "lattice.hpp"
-#include "plasma.hpp"
 #include "potential/potential.hpp"
+#include "primitive_variables/primitive_variables.hpp"
 
 struct State {
-    Vec phi, phidot;  // the field
-    Vec tau, Z;       // the fluid's conserved densities
-    Primitives prim;  // and its T, P, v
+    Vec phi, phidot;                     // the field
+    Vec tau, Z;                          // the fluid's conserved densities
+    primitive_variables::Primitives prim;  // and its T, P, v
     Vec psi;          // d_r phi at the middle of the last step (written to the snapshots)
 };
 
@@ -48,6 +48,8 @@ public:
         : L(L), V(V), scheme(scheme), next(initial) {}
 
     // s: the initial state, advanced by the earlier calls; eta: the friction (GeV) during the step.
+    // Throws primitive_variables::ConversionError where T, P, v of a node cannot be found (s is then
+    // part of the way through the step).
     void advance(State& s, double eta);
 
     // edge-steps so far whose antidiffusive fluxes the admissibility limiter scaled down
@@ -70,7 +72,8 @@ private:
     Vec tau_half = zeros(), Z_half = zeros(), phi_half = zeros(), phidot_mean = zeros();
     Vec F0_tau = zeros(), G0_tau = zeros(), G0_Z = zeros(), tau_lo = zeros(), Z_lo = zeros();
     Vec Fm_tau = zeros(), Fm_Z = zeros(), Gm_tau = zeros(), Gm_Z = zeros();
-    Primitives start{zeros(), zeros(), zeros()}, end{zeros(), zeros(), zeros()}, mid{zeros(), zeros(), zeros()};
+    primitive_variables::Primitives start{zeros(), zeros(), zeros()}, end{zeros(), zeros(), zeros()},
+        mid{zeros(), zeros(), zeros()};
     // implicit_source (evolution.cpp): the gradient c of each node's source, and c . the low-order rate
     Vec c_tau = zeros(), c_Z = zeros(), sigma_lo = zeros();
     Tridiag K = Tridiag(L.N + 1), Km = Tridiag(L.N + 1);  // low-order advection matrices

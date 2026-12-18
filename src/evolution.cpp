@@ -23,7 +23,7 @@ FieldSource field_source(double dVTdphi, double phidot, double psi, double v, do
 // energy and momentum, and the pressure gradient dP in the momentum. run.py takes phidot = 0 at the
 // last evolved node.
 void sources(const Lattice& L, const potential::cpu::Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
-             const Primitives& f, const Vec& dP, double eta, Vec& G_tau, Vec& G_Z) {
+             const primitive_variables::Primitives& f, const Vec& dP, double eta, Vec& G_tau, Vec& G_Z) {
     const int N = L.N;
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
     for (int j = 0; j < N; ++j) {
@@ -37,7 +37,7 @@ void sources(const Lattice& L, const potential::cpu::Potential& V, const Vec& ph
 //   phi'' = Laplacian(phi) - dV_T/dphi - eta gamma (phidot + v d_r phi),
 // with the friction on phidot implicit (trapezoidal), the rest explicit.
 void field_step(const Lattice& L, const potential::cpu::Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
-                const Primitives& f, double eta, Vec& phidot_new) {
+                const primitive_variables::Primitives& f, double eta, Vec& phidot_new) {
     const double dt = L.dt;
 #pragma omp parallel for schedule(dynamic, 256) if (L.N > 2048)
     for (int j = 0; j < L.N; ++j) {
@@ -114,7 +114,7 @@ void TimeStep::advance(State& s, double eta) {
         phi_half[j] = s.phi[j] + hdt * s.phidot[j];
     }
     next.prim = s.prim;  // the solver starts from T, P, v at t
-    solve_primitives(V, tau_half, Z_half, phi_half, next.prim, N);
+    primitive_variables::from_conserved(V,tau_half, Z_half, phi_half, next.prim, N);
 
     // 2. Field from t to t + dt: phidot in one step with phi(t + dt/2) in the predictor's plasma, but
     //    d_r phi still at t (as in run.py); phi in two half steps.
@@ -128,7 +128,7 @@ void TimeStep::advance(State& s, double eta) {
     // 3. Fluid from t to t + dt with the low-order fluxes and the sources at t. run.py solves for
     //    T, P, v at t once more, which can move them by an ulp.
     start = s.prim;
-    solve_primitives(V, s.tau, s.Z, s.phi, start, N);
+    primitive_variables::from_conserved(V,s.tau, s.Z, s.phi, start, N);
     L.gradient(start.P, dP);
     L.upwind_matrix(start.v, K);
     sources(L, V, s.phi, s.phidot, psi, start, dP, eta, G0_tau, G0_Z);
@@ -160,7 +160,7 @@ void TimeStep::advance(State& s, double eta) {
     // 4. Fix B: replace the sources at t by sources with phi(t + dt/2), the mean phidot, and T, P, v
     //    averaged over the low-order step; with implicit_source, stepped L-stably.
     end = start;
-    solve_primitives(V, tau_lo, Z_lo, next.phi, end, N);
+    primitive_variables::from_conserved(V,tau_lo, Z_lo, next.phi, end, N);
     for (int j = 0; j < N; ++j) {
         mid.T[j] = 0.5 * (start.T[j] + end.T[j]);
         mid.P[j] = 0.5 * (start.P[j] + end.P[j]);
@@ -201,7 +201,7 @@ void TimeStep::advance(State& s, double eta) {
     if (scheme.fct.on) correct_fluxes(s);
 
     // 7. T, P, v at t + dt, starting from the predictor's.
-    solve_primitives(V, next.tau, next.Z, next.phi, next.prim, N);
+    primitive_variables::from_conserved(V,next.tau, next.Z, next.phi, next.prim, N);
     std::swap(s, next);
 }
 

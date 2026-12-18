@@ -5,7 +5,7 @@
  * potential::cpu::Potential of the models, and make_potential, which makes the model a configuration names.
  *
  * V_T = V0 + its thermal part, where V0 is the potential at T = 0. V_T includes the radiation of the light
- * species, so that the plasma has p = -V_T and e = V_T - T dV_T/dT (plasma.hpp). The models are in subfolders: conformal/ (the classically conformal
+ * species, so that the plasma has p = -V_T and e = V_T - T dV_T/dT (thermodynamics/equation_of_state.hpp). The models are in subfolders: conformal/ (the classically conformal
  * U(1)_{B-L} model, potential::cpu::ConformalPotential) and polynomial/ (the polynomial benchmark,
  * potential::cpu::PolynomialPotential); each with its GPU copy (potential::gpu::, .cuh).
  */

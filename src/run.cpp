@@ -15,6 +15,7 @@
 #include "bounce.hpp"
 #include "config.hpp"
 #include "npy.hpp"
+#include "primitive_variables/primitive_variables.hpp"
 
 namespace fs = std::filesystem;
 
@@ -230,8 +231,13 @@ RunResult evolve(const Settings& settings, const Lattice& L, const potential::cp
     for (long long k = 1; k <= nsteps; ++k) {  // step k takes the state from t = (k - 1) dt to k dt
         for (; next_switch < settings.eta_schedule.size() && settings.eta_schedule[next_switch].step < k; ++next_switch)
             eta = settings.eta_schedule[next_switch].eta;
-        step.advance(s, eta);
         res.steps = k;
+        try {
+            step.advance(s, eta);
+        } catch (const primitive_variables::ConversionError& e) {
+            res.error = std::string(e.what()) + " in step " + std::to_string(k);
+            break;
+        }
         if (const std::string bad = first_nonfinite(s, L.N); !bad.empty()) {
             res.error = "non-finite " + bad + " in step " + std::to_string(k);
             break;
