@@ -109,18 +109,20 @@ struct PolynomialPotentialView : PolynomialConstants
 };
 
 /*!
- * \brief cpu::PolynomialPotential with its view for the GPU.
+ * \brief The polynomial potential on the GPU, made from cpu::PolynomialPotential: it keeps its constants for the
+ * view.
  */
-class PolynomialPotential : public cpu::PolynomialPotential
+class PolynomialPotential
 {
 public:
     using View = PolynomialPotentialView;  /*!< what kernels take */
 
     /*!
-     * \brief The potential of the host.
+     * \brief The potential of the host on the GPU.
      * \param potential the potential on the CPU
      */
-    explicit PolynomialPotential(const cpu::PolynomialPotential& potential) : cpu::PolynomialPotential(potential)
+    explicit PolynomialPotential(const cpu::PolynomialPotential& potential)
+        : constants_(potential.constants())
     {
     }
 
@@ -131,9 +133,12 @@ public:
     View view() const
     {
         View v;
-        static_cast<PolynomialConstants&>(v) = constants();
+        static_cast<PolynomialConstants&>(v) = constants_;
         return (v);
     }
+
+private:
+    PolynomialConstants constants_;  /*!< the constants, as the host computes them */
 };
 
 }  /* namespace gpu */

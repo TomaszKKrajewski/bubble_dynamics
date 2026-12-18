@@ -203,9 +203,10 @@ private:
 };
 
 /*!
- * \brief cpu::ConformalPotential with the table of its bosonic thermal function on the GPU, which it owns.
+ * \brief The conformal potential on the GPU, made from cpu::ConformalPotential: it keeps its constants and owns
+ * the table of its bosonic thermal function on the device.
  */
-class ConformalPotential : public cpu::ConformalPotential
+class ConformalPotential
 {
 public:
     using View = ConformalPotentialView;  /*!< what kernels take */
@@ -216,7 +217,7 @@ public:
      * \throw std::runtime_error if the table cannot be copied
      */
     explicit ConformalPotential(const cpu::ConformalPotential& potential)
-        : cpu::ConformalPotential(potential), bosonic_gpu_(potential.bosonic_thermal_function())
+        : constants_(potential.constants()), bosonic_(potential.bosonic_thermal_function())
     {
     }
 
@@ -228,13 +229,14 @@ public:
     View view() const
     {
         View v;
-        static_cast<ConformalConstants&>(v) = constants();
-        v.bosonic = bosonic_gpu_.view();
+        static_cast<ConformalConstants&>(v) = constants_;
+        v.bosonic = bosonic_.view();
         return (v);
     }
 
 private:
-    BosonicThermalFunction bosonic_gpu_;  /*!< J_b of the Z' loop, with its table on the device */
+    ConformalConstants constants_;    /*!< the constants, as the host computes them */
+    BosonicThermalFunction bosonic_;  /*!< J_b of the Z' loop, with its table on the device */
 };
 
 }  /* namespace gpu */
