@@ -1,5 +1,6 @@
 # The logical units, each in its folder
 add_subdirectory(potential)
+add_subdirectory(thermodynamics)
 
 # The rest of the physics and the CPU time loop, shared by both programs.
 add_library(bubble_core STATIC
@@ -12,7 +13,7 @@ add_library(bubble_core STATIC
     run.cpp
 )
 target_include_directories(bubble_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(bubble_core PUBLIC potential thermal_functions)
+target_link_libraries(bubble_core PUBLIC potential thermodynamics thermal_functions)
 if (OPENMP_FOUND)
     target_link_libraries(bubble_core PUBLIC OpenMP::OpenMP_CXX)
 endif()
