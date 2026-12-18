@@ -150,7 +150,7 @@ cdef double interpolated_function_3(const double z) noexcept:
 
 @cython.cdivision(True)
 cdef double Jf0_low(const double x) noexcept:
-    return sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))
+    return -sqrt(pi/2.) * pow(x,0.75) * exp(-sqrt(x))
 
 
 @cython.cdivision(True)

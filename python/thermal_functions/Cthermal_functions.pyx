@@ -186,7 +186,7 @@ cdef double J3_full(const double x2):
 
 @cython.cdivision(True)
 cdef double J0_low(const double x) noexcept:
-    return sqrt(pi/2.) * pow(x,0.75)*exp(-sqrt(x))
+    return -sqrt(pi/2.) * pow(x,0.75)*exp(-sqrt(x))
 
 
 @cython.cdivision(True)
