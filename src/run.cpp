@@ -49,7 +49,7 @@ std::vector<EtaSwitch> parse_eta_schedule(const std::string& text, double dt, lo
 
 // "tau[j]" for the first value that is not finite (nodes 0..N-1), "" if there is none.
 std::string first_nonfinite(const State& s, int N) {
-    const std::pair<const char*, const Vec*> fields[] = {{"tau", &s.tau},       {"Z", &s.Z},       {"phi", &s.phi},
+    const std::pair<const char*, const Vec*> fields[] = {{"tau", &s.cons.tau},  {"Z", &s.cons.Z},  {"phi", &s.phi},
                                                          {"phidot", &s.phidot}, {"T", &s.prim.T}, {"v", &s.prim.v}};
     for (const auto& [name, a] : fields)
         for (int j = 0; j < N; ++j)
@@ -202,7 +202,8 @@ InitialField initial_field(const Settings& settings, const potential::cpu::Poten
 void write_initial_state(const Settings& settings, const Lattice& L, const State& s) {
     const fs::path dir = settings.output_dir;
     write_npz((dir / "critical_bubble.npz").string(), {{"r", L.r}, {"phi", s.phi}});
-    write_npz((dir / "critical_plasma.npz").string(), {{"r", L.r}, {"P", s.prim.P}, {"tau", s.tau}, {"Z", s.Z}});
+    write_npz((dir / "critical_plasma.npz").string(),
+              {{"r", L.r}, {"P", s.prim.P}, {"tau", s.cons.tau}, {"Z", s.cons.Z}});
 }
 
 void write_snapshot(const Settings& settings, const Lattice& L, long long step, const State& s) {
@@ -211,7 +212,8 @@ void write_snapshot(const Settings& settings, const Lattice& L, long long step, 
     for (std::size_t j = 0; j < xi.size(); ++j) xi[j] = L.r[j] / t;
     const fs::path file = fs::path(settings.output_dir) / ("profiles_step_new" + std::to_string(step) + ".npz");
     write_npz(file.string(), {{"r", L.r}, {"xi", xi}, {"phi", s.phi}, {"phidot", s.phidot}, {"psi", s.psi},
-                              {"v", s.prim.v}, {"T", s.prim.T}, {"P", s.prim.P}, {"tau", s.tau}, {"Z", s.Z}});
+                              {"v", s.prim.v}, {"T", s.prim.T}, {"P", s.prim.P}, {"tau", s.cons.tau},
+                              {"Z", s.cons.Z}});
 }
 
 double ms_per_step(const RunResult& res) {

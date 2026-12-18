@@ -125,7 +125,7 @@ DevWork device_work(double* dev, std::size_t n, void* ctl) {
 
 // The arrays of a state in snapshot order, that of the first kSnapshotArrays work arrays (kWorkMembers)
 std::array<Vec*, kSnapshotArrays> snapshot_fields(State& s) {
-    return {&s.phi, &s.phidot, &s.psi, &s.prim.v, &s.prim.T, &s.prim.P, &s.tau, &s.Z};
+    return {&s.phi, &s.phidot, &s.psi, &s.prim.v, &s.prim.T, &s.prim.P, &s.cons.tau, &s.cons.Z};
 }
 
 // CUDA objects of one run, released in any case

@@ -80,8 +80,8 @@ State initial_state(const potential::cpu::Potential& V, const Vec& phi, double T
     State s;
     s.phi = phi;
     s.phidot.assign(n, 0.0);
-    s.tau.assign(n, 0.0);
-    s.Z.assign(n, 0.0);  // tau = w gamma^2 - P and Z = w gamma^2 v, at v = 0
+    s.cons.tau.assign(n, 0.0);
+    s.cons.Z.assign(n, 0.0);  // tau = w gamma^2 - P and Z = w gamma^2 v, at v = 0
     s.prim.T.assign(n, Tn);
     s.prim.P.assign(n, 0.0);
     s.prim.v.assign(n, 0.0);
@@ -89,7 +89,7 @@ State initial_state(const potential::cpu::Potential& V, const Vec& phi, double T
     for (std::size_t j = 0; j < n; ++j) {
         const potential::TemperatureDerivatives VT = V.T_derivatives(phi[j], Tn);
         s.prim.P[j] = thermodynamics::pressure(VT);
-        s.tau[j] = thermodynamics::enthalpy_density(VT, Tn) - s.prim.P[j];
+        s.cons.tau[j] = thermodynamics::enthalpy_density(VT, Tn) - s.prim.P[j];
     }
     return s;
 }
@@ -103,16 +103,16 @@ void TimeStep::advance(State& s, double eta) {
     L.gradient(s.prim.P, dP);
     sources(L, V, s.phi, s.phidot, psi, s.prim, dP, eta, G_tau, G_Z);
     for (int j = 0; j < N; ++j) {
-        F_tau[j] = (s.tau[j] + s.prim.P[j]) * s.prim.v[j];
-        F_Z[j] = s.Z[j] * s.prim.v[j];
+        F_tau[j] = (s.cons.tau[j] + s.prim.P[j]) * s.prim.v[j];
+        F_Z[j] = s.cons.Z[j] * s.prim.v[j];
     }
     for (int j = 0; j < N; ++j) {
-        tau_half[j] = s.tau[j] - hdt * L.rate(L.H, F_tau, G_tau, j);
-        Z_half[j] = s.Z[j] - hdt * L.rate(L.H, F_Z, G_Z, j);
+        predictor.tau[j] = s.cons.tau[j] - hdt * L.rate(L.H, F_tau, G_tau, j);
+        predictor.Z[j] = s.cons.Z[j] - hdt * L.rate(L.H, F_Z, G_Z, j);
         phi_half[j] = s.phi[j] + hdt * s.phidot[j];
     }
     next.prim = s.prim;  // the solver starts from T, P, v at t
-    primitive_variables::from_conserved(V,tau_half, Z_half, phi_half, next.prim, N);
+    primitive_variables::from_conserved(V, predictor, phi_half, next.prim, N);
 
     // 2. Field from t to t + dt: phidot in one step with phi(t + dt/2) in the predictor's plasma, but
     //    d_r phi still at t (as in run.py); phi in two half steps.
@@ -126,18 +126,18 @@ void TimeStep::advance(State& s, double eta) {
     // 3. Fluid from t to t + dt with the low-order fluxes and the sources at t. run.py solves for
     //    T, P, v at t once more, which can move them by an ulp.
     start = s.prim;
-    primitive_variables::from_conserved(V,s.tau, s.Z, s.phi, start, N);
+    primitive_variables::from_conserved(V, s.cons, s.phi, start, N);
     L.gradient(start.P, dP);
     L.upwind_matrix(start.v, K);
     sources(L, V, s.phi, s.phidot, psi, start, dP, eta, G0_tau, G0_Z);
     // run.py takes d_r phi = 0 in the low-order tau source at r = 0
     G0_tau[0] = -L.vol[0] * field_source(V.dVTdphi(s.phi[0], start.T[0]), s.phidot[0], 0.0, start.v[0], eta).tau;
-    for (int j = 0; j < N; ++j) F0_tau[j] = s.tau[j] + start.P[j];  // the velocity is in K
+    for (int j = 0; j < N; ++j) F0_tau[j] = s.cons.tau[j] + start.P[j];  // the velocity is in K
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
     for (int j = 0; j < N; ++j) {  // in two half steps with the same rate, as in run.py
-        const double tau_rate = L.rate(K, F0_tau, G0_tau, j), Z_rate = L.rate(K, s.Z, G0_Z, j);
-        tau_lo[j] = s.tau[j] - hdt * tau_rate - hdt * tau_rate;
-        Z_lo[j] = s.Z[j] - hdt * Z_rate - hdt * Z_rate;
+        const double tau_rate = L.rate(K, F0_tau, G0_tau, j), Z_rate = L.rate(K, s.cons.Z, G0_Z, j);
+        low_order.tau[j] = s.cons.tau[j] - hdt * tau_rate - hdt * tau_rate;
+        low_order.Z[j] = s.cons.Z[j] - hdt * Z_rate - hdt * Z_rate;
         if (!scheme.implicit_source) continue;
         // c of the node's source (plasma at t, field of the source at t + dt/2), and the stiff mode of the
         // low-order step stopped at the balance of its source and fluxes
@@ -151,15 +151,15 @@ void TimeStep::advance(State& s, double eta) {
         const double z = stiff_z(c, phidot, psi_m, dt);
         if (z < -1) {
             const double k = low_order_damping(z, sigma_lo[j], dt);
-            tau_lo[j] += k * phidot;
-            Z_lo[j] -= k * psi_m;
+            low_order.tau[j] += k * phidot;
+            low_order.Z[j] -= k * psi_m;
         }
     }
 
     // 4. Fix B: replace the sources at t by sources with phi(t + dt/2), the mean phidot, and T, P, v
     //    averaged over the low-order step; with implicit_source, stepped L-stably.
     end = start;
-    primitive_variables::from_conserved(V,tau_lo, Z_lo, next.phi, end, N);
+    primitive_variables::from_conserved(V, low_order, next.phi, end, N);
     for (int j = 0; j < N; ++j) {
         mid.T[j] = 0.5 * (start.T[j] + end.T[j]);
         mid.P[j] = 0.5 * (start.P[j] + end.P[j]);
@@ -168,8 +168,8 @@ void TimeStep::advance(State& s, double eta) {
     L.gradient(mid.P, dP);
     sources(L, V, phi_half, phidot_mean, next.psi, mid, dP, eta, Gm_tau, Gm_Z);
     for (int j = 0; j < N; ++j) {
-        next.tau[j] = tau_lo[j] + ((-dt) * (Gm_tau[j] - G0_tau[j])) / L.vol[j];
-        next.Z[j] = Z_lo[j] + ((-dt) * (Gm_Z[j] - G0_Z[j])) / L.vol[j];
+        next.cons.tau[j] = low_order.tau[j] + ((-dt) * (Gm_tau[j] - G0_tau[j])) / L.vol[j];
+        next.cons.Z[j] = low_order.Z[j] + ((-dt) * (Gm_Z[j] - G0_Z[j])) / L.vol[j];
         if (!scheme.implicit_source) continue;
         const double phidot = j == N - 1 ? 0.0 : phidot_mean[j], psi_m = next.psi[j];
         const double z = stiff_z({c_tau[j], c_Z[j]}, phidot, psi_m, dt);
@@ -177,8 +177,8 @@ void TimeStep::advance(State& s, double eta) {
         const double sigma0 = -(c_tau[j] * G0_tau[j] + c_Z[j] * G0_Z[j]) / L.vol[j];
         const double sigma_m = -(c_tau[j] * Gm_tau[j] + c_Z[j] * Gm_Z[j]) / L.vol[j];
         const double k = stiff_correction(z, sigma0, sigma_m, sigma_lo[j], dt);
-        next.tau[j] += k * phidot;
-        next.Z[j] -= k * psi_m;
+        next.cons.tau[j] += k * phidot;
+        next.cons.Z[j] -= k * psi_m;
     }
 
     // 5. centred_fluxes: the same correction for the fluxes, with tau + P, Z and the advection matrix
@@ -186,13 +186,13 @@ void TimeStep::advance(State& s, double eta) {
     //    instability of forward-Euler fluxes with centred sources.
     if (scheme.centred_fluxes) {
         for (int j = 0; j < N; ++j) {
-            Fm_tau[j] = 0.5 * (F0_tau[j] + (tau_lo[j] + end.P[j]));
-            Fm_Z[j] = 0.5 * (s.Z[j] + Z_lo[j]);
+            Fm_tau[j] = 0.5 * (F0_tau[j] + (low_order.tau[j] + end.P[j]));
+            Fm_Z[j] = 0.5 * (s.cons.Z[j] + low_order.Z[j]);
         }
         L.upwind_matrix(mid.v, Km);
         for (int j = 0; j < N; ++j) {
-            next.tau[j] += ((-dt) * (L.apply(Km, Fm_tau, j) - L.apply(K, F0_tau, j))) / L.vol[j];
-            next.Z[j] += ((-dt) * (L.apply(Km, Fm_Z, j) - L.apply(K, s.Z, j))) / L.vol[j];
+            next.cons.tau[j] += ((-dt) * (L.apply(Km, Fm_tau, j) - L.apply(K, F0_tau, j))) / L.vol[j];
+            next.cons.Z[j] += ((-dt) * (L.apply(Km, Fm_Z, j) - L.apply(K, s.cons.Z, j))) / L.vol[j];
         }
     }
 
@@ -200,7 +200,7 @@ void TimeStep::advance(State& s, double eta) {
     if (scheme.fct.on) correct_fluxes(s);
 
     // 7. T, P, v at t + dt, starting from the predictor's.
-    primitive_variables::from_conserved(V,next.tau, next.Z, next.phi, next.prim, N);
+    primitive_variables::from_conserved(V, next.cons, next.phi, next.prim, N);
     std::swap(s, next);
 }
 
@@ -222,17 +222,17 @@ void TimeStep::correct_fluxes(const State& s) {
         const double c = fct.acoustic;
         for (int e = 0; e < N - 1; ++e) {
             const double d = acoustic_coefficient(c, start.v[e], start.v[e + 1], L.r[e + 1]);
-            ac_tau[e] = dt * d * (s.tau[e + 1] - s.tau[e]);
-            ac_Z[e] = dt * d * (s.Z[e + 1] - s.Z[e]);
+            ac_tau[e] = dt * d * (s.cons.tau[e + 1] - s.cons.tau[e]);
+            ac_Z[e] = dt * d * (s.cons.Z[e + 1] - s.cons.Z[e]);
         }
         for (int j = 0; j < N; ++j) {  // edge j adds to node j, then edge j - 1 takes from it
             if (j < N - 1) {
-                next.tau[j] += ac_tau[j] / L.vol[j];
-                next.Z[j] += ac_Z[j] / L.vol[j];
+                next.cons.tau[j] += ac_tau[j] / L.vol[j];
+                next.cons.Z[j] += ac_Z[j] / L.vol[j];
             }
             if (j > 0) {
-                next.tau[j] -= ac_tau[j - 1] / L.vol[j];
-                next.Z[j] -= ac_Z[j - 1] / L.vol[j];
+                next.cons.tau[j] -= ac_tau[j - 1] / L.vol[j];
+                next.cons.Z[j] -= ac_Z[j - 1] / L.vol[j];
             }
         }
     }
@@ -254,18 +254,18 @@ void TimeStep::correct_fluxes(const State& s) {
             fz -= ac_Z[e];
         }
         // prelimiting: no antidiffusion down the gradient of the low-order solution
-        f_tau[e] = prelimit(ft, next.tau[e], next.tau[e + 1]);
-        f_Z[e] = prelimit(fz, next.Z[e], next.Z[e + 1]);
+        f_tau[e] = prelimit(ft, next.cons.tau[e], next.cons.tau[e + 1]);
+        f_Z[e] = prelimit(fz, next.cons.Z[e], next.cons.Z[e + 1]);
     }
-    zalesak_limit(L, f_tau, next.tau, R_plus, R_minus);
-    zalesak_limit(L, f_Z, next.Z, R_plus, R_minus);
+    zalesak_limit(L, f_tau, next.cons.tau, R_plus, R_minus);
+    zalesak_limit(L, f_Z, next.cons.Z, R_plus, R_minus);
     if (fct.admissible > 0) keep_admissible();
-    add_fluxes(L, f_tau, next.tau);
-    add_fluxes(L, f_Z, next.Z);
+    add_fluxes(L, f_tau, next.cons.tau);
+    add_fluxes(L, f_Z, next.cons.Z);
 }
 
 // The admissibility limiter (fct.admissible = kappa; admissible_factor in step_formulas.hpp), on the
-// limited fluxes f_tau, f_Z before they are added to the low-order solution next.tau, next.Z.
+// limited fluxes f_tau, f_Z before they are added to the low-order solution next.cons.tau, next.cons.Z.
 void TimeStep::keep_admissible() {
     const int N = L.N;
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
@@ -276,7 +276,7 @@ void TimeStep::keep_admissible() {
     long long cuts = 0;
 #pragma omp parallel for schedule(dynamic, 256) reduction(+ : cuts) if (N > 2048)
     for (int e = 0; e < N - 1; ++e) {
-        const double a = admissible_factor(scheme.fct.admissible, e, N, next.tau.data(), next.Z.data(), vac.data(),
+        const double a = admissible_factor(scheme.fct.admissible, e, N, next.cons.tau.data(), next.cons.Z.data(), vac.data(),
                                            L.vol.data(), f_tau[e], f_Z[e]);
         if (a < 1.) {
             f_tau[e] *= a;

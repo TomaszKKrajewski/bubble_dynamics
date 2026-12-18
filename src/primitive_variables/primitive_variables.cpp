@@ -18,8 +18,8 @@ ConversionError::ConversionError(int node, const ConversionReport& report)
 {
 }
 
-void from_conserved(const potential::cpu::Potential& V, const std::vector<double>& tau, const std::vector<double>& Z,
-                    const std::vector<double>& phi, Primitives& x, int N)
+void from_conserved(const potential::cpu::Potential& V, const Conserved& u, const std::vector<double>& phi,
+                    Primitives& x, int N)
 {
     const ConservedToPrimitive<potential::cpu::Potential> to_primitive(V);
     /* an exception cannot leave an OpenMP loop: the loop finds the first node that fails */
@@ -29,7 +29,7 @@ void from_conserved(const potential::cpu::Potential& V, const std::vector<double
     {
         PrimitiveVariables y{x.T[j], x.v[j], x.P[j]};
         ConversionReport report;
-        to_primitive(y, ConservedVariables{tau[j], Z[j]}, phi[j], report);
+        to_primitive(y, ConservedVariables{u.tau[j], u.Z[j]}, phi[j], report);
         if(!report.failed())
         {
             x.T[j] = y.T;
@@ -47,7 +47,7 @@ void from_conserved(const potential::cpu::Potential& V, const std::vector<double
         const int j = first_failure;
         PrimitiveVariables y{x.T[j], x.v[j], x.P[j]};
         ConversionReport report;
-        to_primitive(y, ConservedVariables{tau[j], Z[j]}, phi[j], report);
+        to_primitive(y, ConservedVariables{u.tau[j], u.Z[j]}, phi[j], report);
         throw ConversionError(j, report);
     }
 }

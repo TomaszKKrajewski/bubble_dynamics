@@ -176,29 +176,30 @@ int main()
 
     /* all nodes, as the time step converts them: nodes 2 and 4 fail, the error names node 2 */
     const int N = 6;
-    std::vector<double> tau(N), Z(N), phi(N), T(N);
+    std::vector<double> phi(N), T(N);
+    primitive_variables::Conserved u{std::vector<double>(N), std::vector<double>(N)};
     primitive_variables::Primitives x{std::vector<double>(N, 1000.), std::vector<double>(N, 0.),
                                       std::vector<double>(N, 0.)};
     for(int j = 0; j < N; ++j)
     {
         phi[j] = 500. * j;
         T[j] = 1000. + 100. * j;
-        const ConservedVariables u = primitive_variables::conserved(conformal, phi[j], T[j], 0.1 * j);
-        tau[j] = u.tau;
-        Z[j] = u.Z;
+        const ConservedVariables node = primitive_variables::conserved(conformal, phi[j], T[j], 0.1 * j);
+        u.tau[j] = node.tau;
+        u.Z[j] = node.Z;
     }
-    primitive_variables::from_conserved(conformal, tau, Z, phi, x, N);
+    primitive_variables::from_conserved(conformal, u, phi, x, N);
     for(int j = 0; j < N; ++j)
     {
         check::close("T of node " + std::to_string(j), x.T[j], T[j], 1e-12);
     }
-    tau[2] = nan;
-    tau[4] = nan;
+    u.tau[2] = nan;
+    u.tau[4] = nan;
     x.T.assign(N, 1000.);
     bool thrown = false;
     try
     {
-        primitive_variables::from_conserved(conformal, tau, Z, phi, x, N);
+        primitive_variables::from_conserved(conformal, u, phi, x, N);
     }
     catch(const primitive_variables::ConversionError& e)
     {

@@ -1,8 +1,9 @@
 /*!
  * \file primitive_variables.hpp
  *
- * \brief The primitive variables of the plasma at the nodes, primitive_variables::Primitives, and their
- * conversion from the conserved ones on the CPU (OpenMP), which throws primitive_variables::ConversionError with
+ * \brief The conserved and the primitive variables of the plasma at the nodes, primitive_variables::Conserved and
+ * primitive_variables::Primitives, and the conversion on the CPU (OpenMP), which throws
+ * primitive_variables::ConversionError with
  * the report of the first node where it fails (the variables and the conversion of one node: variables.hpp,
  * conserved_to_primitive.hpp).
  */
@@ -17,6 +18,13 @@
 
 namespace primitive_variables
 {
+
+/*! The conserved variables at the nodes */
+struct Conserved
+{
+    std::vector<double> tau;  /*!< the energy density tau = w gamma^2 - p */
+    std::vector<double> Z;    /*!< the momentum density Z = w gamma^2 v */
+};
 
 /*! The primitive variables at the nodes */
 struct Primitives
@@ -63,16 +71,15 @@ private:
 /*!
  * \brief The primitive variables at the nodes 0..N-1 from the conserved ones, in parallel (OpenMP).
  * \param V the potential
- * \param tau the energy densities tau = w gamma^2 - p
- * \param Z the momentum densities Z = w gamma^2 v
+ * \param u the conserved variables of the nodes
  * \param phi the field (GeV)
  * \param x on entry: the temperatures to start from (x.T); on return the primitive variables of the nodes
  * \param N the number of nodes
  * \throw ConversionError for the first node where the conversion fails, with its report (after all nodes were
  * converted; the nodes that failed keep their values of x)
  */
-void from_conserved(const potential::cpu::Potential& V, const std::vector<double>& tau, const std::vector<double>& Z,
-                    const std::vector<double>& phi, Primitives& x, int N);
+void from_conserved(const potential::cpu::Potential& V, const Conserved& u, const std::vector<double>& phi,
+                    Primitives& x, int N);
 
 }  /* namespace primitive_variables */
 

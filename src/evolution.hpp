@@ -6,10 +6,10 @@
 #include "primitive_variables/primitive_variables.hpp"
 
 struct State {
-    Vec phi, phidot;                     // the field
-    Vec tau, Z;                          // the fluid's conserved densities
+    Vec phi, phidot;                       // the field
+    primitive_variables::Conserved cons;   // the fluid's conserved densities tau, Z
     primitive_variables::Primitives prim;  // and its T, P, v
-    Vec psi;          // d_r phi at the middle of the last step (written to the snapshots)
+    Vec psi;  // d_r phi at the middle of the last step (written to the snapshots)
 };
 
 // initialization.py: plasma at rest at temperature Tn around the field phi.
@@ -57,7 +57,7 @@ public:
 
 private:
     Vec zeros() const { return Vec(L.N + 1, 0.0); }
-    // stage 6 of advance(): the limited antidiffusive fluxes, added to next.tau and next.Z
+    // stage 6 of advance(): the limited antidiffusive fluxes, added to next.cons
     void correct_fluxes(const State& s);
     // part of stage 6: the admissibility limiter on f_tau and f_Z
     void keep_admissible();
@@ -69,8 +69,10 @@ private:
     // scratch, by the stages of advance()
     Vec psi = zeros(), dP = zeros();  // d_r phi at t, d_r P
     Vec F_tau = zeros(), F_Z = zeros(), G_tau = zeros(), G_Z = zeros();
-    Vec tau_half = zeros(), Z_half = zeros(), phi_half = zeros(), phidot_mean = zeros();
-    Vec F0_tau = zeros(), G0_tau = zeros(), G0_Z = zeros(), tau_lo = zeros(), Z_lo = zeros();
+    primitive_variables::Conserved predictor{zeros(), zeros()};  // the fluid at t + dt/2 (stage 1)
+    Vec phi_half = zeros(), phidot_mean = zeros();
+    Vec F0_tau = zeros(), G0_tau = zeros(), G0_Z = zeros();
+    primitive_variables::Conserved low_order{zeros(), zeros()};  // the fluid after the low-order step (stage 3)
     Vec Fm_tau = zeros(), Fm_Z = zeros(), Gm_tau = zeros(), Gm_Z = zeros();
     primitive_variables::Primitives start{zeros(), zeros(), zeros()}, end{zeros(), zeros(), zeros()},
         mid{zeros(), zeros(), zeros()};
