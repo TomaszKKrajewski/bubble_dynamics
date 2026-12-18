@@ -32,8 +32,8 @@ const double kZTiny = 1e-100;
 }  /* namespace */
 
 ConformalPotential::ConformalPotential(double gBL, double nZp, double MBL, double nb, double nf,
-                                       const std::string& tables, bool consistent_eos)
-    : g_(gBL), nZp_(nZp), MBL_(MBL), nb_(nb), nf_(nf), bosonic_(tables), consistent_(consistent_eos),
+                                       const std::string& tables)
+    : g_(gBL), nZp_(nZp), MBL_(MBL), nb_(nb), nf_(nf), bosonic_(tables),
       log_v2_(std::log(MBL * MBL / (4 * std::pow(gBL, 2)))),
       cV0_(nZp * std::pow(gBL, 4) / (4 * kPi2)),
       cdV0_(nZp * std::pow(gBL, 4) / kPi2)
@@ -62,18 +62,18 @@ TemperatureDerivatives ConformalPotential::T_derivatives(double phi, double T) c
     const double J0 = bosonic_(z), J1 = bosonic_.derivative<1>(z);
     const bool massive = phi > 0 && z > kZTiny;
     const double J2 = massive ? bosonic_.derivative<2>(z) : 0., J3 = massive ? bosonic_.derivative<3>(z) : 0.;
-    /*
-     * J_b2 coefficient of the second derivative (Cpotential.pyx: 1/2 instead of 2) and the J_b2, J_b3
-     * coefficients of the third (9 and 1 instead of 6 and 4)
-     */
-    const double J2_term = consistent_ ? nZp_ * 2 * m4 / (T2 * kPi2) * J2 : nZp_ * m4 / (2 * T2 * kPi2) * J2;
-    const double c2 = consistent_ ? 6 : 9, c3 = consistent_ ? 4 : 1;
 
+    /*
+     * The Z' term nZp J_b(z) T^4 / (2 pi^2) with z = M^2/T^2, differentiated with dz/dT = -2 z / T:
+     *   d/dT     = nZp (4 T^3 J_b - 2 T M^2 J_b') / (2 pi^2),
+     *   d^2/dT^2 = nZp (12 T^2 J_b - 10 M^2 J_b' + 4 M^4/T^2 J_b'') / (2 pi^2),
+     *   d^3/dT^3 = nZp (24 T J_b - 24 M^2/T J_b' + 12 M^4/T^3 J_b'' - 8 M^6/T^5 J_b''') / (2 pi^2)
+     */
     const double V = V0(phi) + (nZp_ * J0 - nb_ * kPi4 / 45. - nf_ * 7 * kPi4 / 360.) * T4 / (2 * kPi * kPi);
     const double d1 = nZp_ * (2 * T3 / kPi2) * J0 - nZp_ * (T / kPi2) * m2 * J1;
-    const double d2 = nZp_ * 6 * (T2 / kPi2) * J0 - nZp_ * m2 * (5 / kPi2) * J1 + J2_term;
+    const double d2 = nZp_ * 6 * (T2 / kPi2) * J0 - nZp_ * m2 * (5 / kPi2) * J1 + nZp_ * 2 * m4 / (T2 * kPi2) * J2;
     const double d3 = nZp_ * 12 * (T / kPi2) * J0 - nZp_ * (12 / (T * kPi2)) * m2 * J1 +
-                      nZp_ * m4 * (c2 / (T3 * kPi2)) * J2 - nZp_ * m6 * (c3 / (T5 * kPi2)) * J3;
+                      nZp_ * m4 * (6 / (T3 * kPi2)) * J2 - nZp_ * m6 * (4 / (T5 * kPi2)) * J3;
     return (TemperatureDerivatives{V, minus_radiation(d1, 4 * T3), minus_radiation(d2, 12 * T2),
                                    minus_radiation(d3, 24 * T)});
 }
@@ -87,8 +87,7 @@ std::string ConformalPotential::describe() const
 {
     std::ostringstream s;
     s << "conformal B-L: gBL = " << g_ << ", nZp = " << nZp_ << ", MBL = " << MBL_
-      << " GeV, light bosons/fermions = " << nb_ << "/" << nf_
-      << (consistent_ ? ", consistent EoS (T derivatives of V_T)" : ", EoS of Cpotential.pyx");
+      << " GeV, light bosons/fermions = " << nb_ << "/" << nf_;
     return (s.str());
 }
 
@@ -105,7 +104,6 @@ ConformalConstants ConformalPotential::constants() const
     c.c_dMZ = 8 * std::pow(g_, 2);  /* dV_dphi */
     c.c_V0 = cV0_;
     c.c_dV0 = cdV0_;
-    c.consistent = consistent_;
     return (c);
 }
 
@@ -136,7 +134,7 @@ double ConformalPotential::dV0_dphi(double phi) const
 double ConformalPotential::minus_radiation(double y, double c) const
 {
     const double bosons = c * nb_ * kPi4 / 45., fermions = c * nf_ * 7 * kPi4 / 360.;
-    return (consistent_ ? y - (bosons + fermions) / (2 * kPi * kPi) : y - bosons - fermions);
+    return (y - (bosons + fermions) / (2 * kPi * kPi));
 }
 
 }  /* namespace cpu */

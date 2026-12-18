@@ -90,7 +90,7 @@ reads (misspelt, or not used by the model) is reported on stderr.
 | `model` | `conformal_BL` (Cpotential.pyx) or `polynomial` (verification/Cpotential.pyx) | |
 | `gBL`, `nZp`, `MBL`, `numBosonDof`, `numFermionDof` | conformal B-L model: coupling, Z' degrees of freedom (an integer), M_BL (GeV), the other light bosons and fermions | |
 | `thermal_tables` | folder of the J_b table `bosonic_thermal_functions_12_8.h5` (external/thermal_functions) | the tables the build generates |
-| `consistent_eos` | 1: T derivatives of V_T as written; 0: those of Cpotential.pyx (missing 1/(2 pi^2)) | 0 |
+| `consistent_eos` | only 1 is accepted, from older configurations: the T derivatives are always those of V_T (0, those of Cpotential.pyx, is gone) | 1 |
 | `gamma`, `T0`, `delta`, `lambda`, `gstar` | polynomial model | |
 | `Tn` | nucleation temperature (GeV): the bubble and the plasma start at Tn | |
 | `eta` or `eta_over_Tc` (with `Tc`) | friction (GeV) | 0 |
@@ -432,7 +432,9 @@ Some details of `run.py` change the last bits of the results, so they are kept:
   Halley's correction, not the root);
 - xi in the snapshots is r over the time at the start of the step.
 
-The default equation of state is still that of Cpotential.pyx (`consistent_eos = 0`).
+The equation of state is that of V_T: its T derivatives are those of V_T as written, not those of
+Cpotential.pyx (which halve the Z' terms of dV_T/dT and have other J_b2, J_b3 coefficients in the second
+and third derivatives); `consistent_eos = 0`, which chose the latter, is gone.
 
 ## What is different from `cpp/` and `cuda/`
 

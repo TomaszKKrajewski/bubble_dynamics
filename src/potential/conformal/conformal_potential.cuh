@@ -159,39 +159,44 @@ struct ConformalPotentialView : ConformalConstants
         out[0] = V0(phi) + y * T4 / (2 * kPi * kPi);
         y = 0;
         y += nZp * (2 * T3 / kPi2) * J0 - nZp * (T / kPi2) * m2 * J1;
-        out[1] = consistent ? y - (4 * T3 * nb * kPi4 / 45. + 4 * T3 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                            : y - 4 * T3 * nb * kPi4 / 45. - 4 * T3 * nf * 7 * kPi4 / 360.;
+        out[1] = minus_radiation(y, 4 * T3);
         if(full)
         {
             const double J2 = j[2];
             const double J3 = j[3];
             y = 0;
             y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1 +
-                 (consistent ? nZp * 2 * thermal_functions::gpu::ipow(m2, 2) / (T2 * kPi2) * J2
-                             : nZp * thermal_functions::gpu::ipow(m2, 2) / (2 * T2 * kPi2) * J2);
-            out[2] = consistent ? y - (12 * T2 * nb * kPi4 / 45. + 12 * T2 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 12 * T2 * nb * kPi4 / 45. - 12 * T2 * nf * 7 * kPi4 / 360.;
+                 nZp * 2 * thermal_functions::gpu::ipow(m2, 2) / (T2 * kPi2) * J2;
+            out[2] = minus_radiation(y, 12 * T2);
             y = 0;
             y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1 +
-                 nZp * thermal_functions::gpu::ipow(m2, 2) * ((consistent ? 6 : 9) / (T3 * kPi2)) * J2 -
-                 nZp * thermal_functions::gpu::ipow(m2, 3) * ((consistent ? 4 : 1) / (T5 * kPi2)) * J3;
-            out[3] = consistent ? y - (24 * T * nb * kPi4 / 45. + 24 * T * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 24 * T * nb * kPi4 / 45. - 24 * T * nf * 7 * kPi4 / 360.;
+                 nZp * thermal_functions::gpu::ipow(m2, 2) * (6 / (T3 * kPi2)) * J2 -
+                 nZp * thermal_functions::gpu::ipow(m2, 3) * (4 / (T5 * kPi2)) * J3;
+            out[3] = minus_radiation(y, 24 * T);
         }
         else
         {
             y = 0;
             y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1;
-            out[2] = consistent ? y - (12 * T2 * nb * kPi4 / 45. + 12 * T2 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 12 * T2 * nb * kPi4 / 45. - 12 * T2 * nf * 7 * kPi4 / 360.;
+            out[2] = minus_radiation(y, 12 * T2);
             y = 0;
             y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1;
-            out[3] = consistent ? y - (24 * T * nb * kPi4 / 45. + 24 * T * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 24 * T * nb * kPi4 / 45. - 24 * T * nf * 7 * kPi4 / 360.;
+            out[3] = minus_radiation(y, 24 * T);
         }
     }
 
 private:
+    /*!
+     * \brief A T derivative less that of the radiation term, as cpu::ConformalPotential::minus_radiation.
+     * \param y the derivative of the rest
+     * \param c 4 T^3, 12 T^2, 24 T for the first, second, third derivative
+     * \return y less the derivative of the radiation
+     */
+    __device__ double minus_radiation(double y, double c) const
+    {
+        return (y - (c * nb * kPi4 / 45. + c * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi));
+    }
+
     static constexpr double kPi = 3.14159265358979323846;  /*!< pi */
     /*! as in conformal_potential.cpp: for z <= kZTiny the T derivatives take the phi = 0 expressions */
     static constexpr double kZTiny = 1e-100;
