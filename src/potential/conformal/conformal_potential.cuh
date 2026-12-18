@@ -127,9 +127,9 @@ struct ConformalPotentialView : ConformalConstants
      * cpu::ConformalPotential::T_derivatives, with each J_b evaluated once.
      * \param phi the field (GeV)
      * \param T the temperature (GeV)
-     * \param out V_T, dV_T/dT, d^2V_T/dT^2, d^3V_T/dT^3
+     * \return V_T, dV_T/dT, d^2V_T/dT^2, d^3V_T/dT^3 at (phi, T)
      */
-    __device__ void T_derivatives(double phi, double T, double out[4]) const
+    __device__ TemperatureDerivatives T_derivatives(double phi, double T) const
     {
         const double T2 = T * T;
         const double T3 = T2 * T;
@@ -142,15 +142,16 @@ struct ConformalPotentialView : ConformalConstants
         bosonic.derivatives(z, full ? 3 : 1, j);
         const double J0 = j[0];
         const double J1 = j[1];
+        TemperatureDerivatives d;
         double y;
         y = 0;
         y += nZp * J0;
         y -= nb * kPi4 / 45.;
         y -= nf * 7 * kPi4 / 360.;
-        out[0] = V0(phi) + y * T4 / (2 * kPi * kPi);
+        d.VT = V0(phi) + y * T4 / (2 * kPi * kPi);
         y = 0;
         y += nZp * (2 * T3 / kPi2) * J0 - nZp * (T / kPi2) * m2 * J1;
-        out[1] = minus_radiation(y, 4 * T3);
+        d.dVTdT = minus_radiation(y, 4 * T3);
         if(full)
         {
             const double J2 = j[2];
@@ -158,22 +159,23 @@ struct ConformalPotentialView : ConformalConstants
             y = 0;
             y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1 +
                  nZp * 2 * thermal_functions::gpu::ipow(m2, 2) / (T2 * kPi2) * J2;
-            out[2] = minus_radiation(y, 12 * T2);
+            d.d2VTdT2 = minus_radiation(y, 12 * T2);
             y = 0;
             y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1 +
                  nZp * thermal_functions::gpu::ipow(m2, 2) * (6 / (T3 * kPi2)) * J2 -
                  nZp * thermal_functions::gpu::ipow(m2, 3) * (4 / (T5 * kPi2)) * J3;
-            out[3] = minus_radiation(y, 24 * T);
+            d.d3VTdT3 = minus_radiation(y, 24 * T);
         }
         else
         {
             y = 0;
             y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1;
-            out[2] = minus_radiation(y, 12 * T2);
+            d.d2VTdT2 = minus_radiation(y, 12 * T2);
             y = 0;
             y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1;
-            out[3] = minus_radiation(y, 24 * T);
+            d.d3VTdT3 = minus_radiation(y, 24 * T);
         }
+        return (d);
     }
 
 private:

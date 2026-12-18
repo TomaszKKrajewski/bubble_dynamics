@@ -46,10 +46,7 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
     double x = T;
     double x0 = T;
     for (int itr = 0; itr < maxiter; ++itr) {
-        double d[4];
-        V.T_derivatives(phi, x0, d);
-        const thermodynamics::EquationOfState eos =
-            thermodynamics::equation_of_state(potential::TemperatureDerivatives{d[0], d[1], d[2], d[3]}, x0);
+        const thermodynamics::EquationOfState eos = thermodynamics::equation_of_state(V.T_derivatives(phi, x0), x0);
         const double p = eos.p;
         const double w = eos.w;
         const double dpdT = eos.dpdT;

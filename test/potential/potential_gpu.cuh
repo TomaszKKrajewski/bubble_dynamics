@@ -38,9 +38,13 @@ __global__ void evaluate_potential(View view, const Point* points, int n, double
     if(i < n)
     {
         const double phi = points[i].phi, T = points[i].T;
+        const potential::TemperatureDerivatives d = view.T_derivatives(phi, T);
         out[7 * i] = view.VT(phi, T);
         out[7 * i + 1] = view.dVTdphi(phi, T);
-        view.T_derivatives(phi, T, out + 7 * i + 2);
+        out[7 * i + 2] = d.VT;
+        out[7 * i + 3] = d.dVTdT;
+        out[7 * i + 4] = d.d2VTdT2;
+        out[7 * i + 5] = d.d3VTdT3;
         out[7 * i + 6] = view.V0(phi);
     }
 }

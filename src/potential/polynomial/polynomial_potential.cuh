@@ -95,14 +95,11 @@ struct PolynomialPotentialView : PolynomialConstants
      * \brief The potential and its first three temperature derivatives, as cpu::PolynomialPotential::T_derivatives.
      * \param phi the field (GeV)
      * \param T the temperature (GeV)
-     * \param out V_T, dV_T/dT, d^2V_T/dT^2, d^3V_T/dT^3
+     * \return V_T, dV_T/dT, d^2V_T/dT^2, d^3V_T/dT^3 at (phi, T)
      */
-    __device__ void T_derivatives(double phi, double T, double out[4]) const
+    __device__ TemperatureDerivatives T_derivatives(double phi, double T) const
     {
-        out[0] = VT(phi, T);
-        out[1] = dVTdT(phi, T);
-        out[2] = d2VTdT2(phi, T);
-        out[3] = d3VTdT3(phi, T);
+        return (TemperatureDerivatives{VT(phi, T), dVTdT(phi, T), d2VTdT2(phi, T), d3VTdT3(phi, T)});
     }
 };
 
