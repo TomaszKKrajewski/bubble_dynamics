@@ -59,7 +59,8 @@ struct ConformalPotentialView : ConformalConstants
     }
 
     /*!
-     * \brief The Coleman-Weinberg potential of the Z' loop.
+     * \brief The zero-temperature potential, the Coleman-Weinberg potential of the Z' loop, as
+     * cpu::ConformalPotential::V0.
      * \param phi the field (GeV)
      * \return V0(phi)
      */
@@ -73,16 +74,6 @@ struct ConformalPotentialView : ConformalConstants
             return (c_V0 * (phi2 * phi2) * b);
         }
         return (0.);
-    }
-
-    /*!
-     * \brief The vacuum energy, as cpu::ConformalPotential::V_vacuum.
-     * \param phi the field (GeV)
-     * \return V0(phi)
-     */
-    __device__ double V_vacuum(double phi) const
-    {
-        return (V0(phi));
     }
 
     /*!

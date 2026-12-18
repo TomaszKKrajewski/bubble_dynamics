@@ -78,9 +78,14 @@ TemperatureDerivatives ConformalPotential::T_derivatives(double phi, double T) c
                                    minus_radiation(d3, 24 * T)});
 }
 
-double ConformalPotential::V_vacuum(double phi) const
+double ConformalPotential::V0(double phi) const
 {
-    return (V0(phi));
+    if(!(phi > 0.))
+    {
+        return (0.);
+    }
+    const double phi2 = phi * phi;
+    return (cV0_ * (phi2 * phi2) * (2.0 * std::log(phi) - log_v2_ - 0.5));
 }
 
 std::string ConformalPotential::describe() const
@@ -110,16 +115,6 @@ ConformalConstants ConformalPotential::constants() const
 double ConformalPotential::M2(double phi) const
 {
     return (4 * std::pow(g_, 2) * std::pow(phi, 2));
-}
-
-double ConformalPotential::V0(double phi) const
-{
-    if(!(phi > 0.))
-    {
-        return (0.);
-    }
-    const double phi2 = phi * phi;
-    return (cV0_ * (phi2 * phi2) * (2.0 * std::log(phi) - log_v2_ - 0.5));
 }
 
 double ConformalPotential::dV0dphi(double phi) const

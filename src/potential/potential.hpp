@@ -4,8 +4,8 @@
  * \brief The thermally corrected effective potential V_T(phi, T) of the scalar field: the interface
  * potential::cpu::Potential of the models, and make_potential, which makes the model a configuration names.
  *
- * V_T includes the radiation of the light species, so that the plasma has p = -V_T and
- * e = V_T - T dV_T/dT (plasma.hpp). The models are in subfolders: conformal/ (the classically conformal
+ * V_T = V0 + its thermal part, where V0 is the potential at T = 0. V_T includes the radiation of the light
+ * species, so that the plasma has p = -V_T and e = V_T - T dV_T/dT (plasma.hpp). The models are in subfolders: conformal/ (the classically conformal
  * U(1)_{B-L} model, potential::cpu::ConformalPotential) and polynomial/ (the polynomial benchmark,
  * potential::cpu::PolynomialPotential); each with its GPU copy (potential::gpu::, .cuh).
  */
@@ -66,11 +66,11 @@ public:
     virtual TemperatureDerivatives T_derivatives(double phi, double T) const = 0;
 
     /*!
-     * \brief The vacuum energy: the plasma's pressure tends to -V_vacuum(phi) as T -> 0.
+     * \brief The zero-temperature potential, the vacuum energy: the plasma's pressure tends to -V0(phi) as T -> 0.
      * \param phi the field (GeV)
-     * \return V_T(phi, 0)
+     * \return V0(phi) = V_T(phi, 0)
      */
-    virtual double V_vacuum(double phi) const = 0;
+    virtual double V0(double phi) const = 0;
 
     /*!
      * \brief The broken-phase minimum when it is known in closed form (otherwise the bounce searches for it).

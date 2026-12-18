@@ -28,8 +28,7 @@ PolynomialPotential::PolynomialPotential(double gamma, double T0, double delta, 
 
 double PolynomialPotential::VT(double phi, double T) const
 {
-    const double V0 = -0.5 * g_ * (T0_ * T0_) * phi * phi + 0.25 * lam_ * phi * phi * phi * phi;
-    return (V0 + (-a_ * T * T * T * T + 0.5 * g_ * T * T * phi * phi - dl_ * T * phi * phi * phi / 3.));
+    return (V0(phi) + (-a_ * T * T * T * T + 0.5 * g_ * T * T * phi * phi - dl_ * T * phi * phi * phi / 3.));
 }
 
 double PolynomialPotential::dVTdphi(double phi, double T) const
@@ -43,9 +42,9 @@ TemperatureDerivatives PolynomialPotential::T_derivatives(double phi, double T) 
                                    -12. * a_ * T * T + g_ * phi * phi, -24. * a_ * T});
 }
 
-double PolynomialPotential::V_vacuum(double phi) const
+double PolynomialPotential::V0(double phi) const
 {
-    return (VT(phi, 0.));
+    return (-0.5 * g_ * (T0_ * T0_) * phi * phi + 0.25 * lam_ * phi * phi * phi * phi);
 }
 
 std::optional<double> PolynomialPotential::broken_minimum(double T) const

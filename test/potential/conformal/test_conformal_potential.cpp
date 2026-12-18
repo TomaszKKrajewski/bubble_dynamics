@@ -50,12 +50,12 @@ int main()
         check::close("c_s^2 = 1/3" + check::at(0., T), d.dVTdT / (T * d.d2VTdT2), 1. / 3, 1e-12);
     }
 
-    /* the vacuum energy: at low T, V_T = V_vacuum less the radiation (J_b vanishes for M_Z' >> T) */
+    /* the vacuum energy: at low T, V_T = V0 less the radiation (J_b vanishes for M_Z' >> T) */
     for(const double phi : {1000., 3000.})
     {
         const double T = 1.;
         const double radiation = (nb * std::pow(kPi, 4) / 45. + nf * 7 * std::pow(kPi, 4) / 360.) / (2 * kPi * kPi);
-        check::close("V_vacuum" + check::at(phi, T), V.V_vacuum(phi), V.VT(phi, T) + radiation, 1e-9, radiation);
+        check::close("V0" + check::at(phi, T), V.V0(phi), V.VT(phi, T) + radiation, 1e-9, radiation);
     }
     return (check::result());
 }

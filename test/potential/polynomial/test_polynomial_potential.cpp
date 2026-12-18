@@ -38,7 +38,7 @@ int main()
                          check::central_difference([&](double t) { return (V.T_derivatives(phi, t).d2VTdT2); }, T, h_T),
                          1e-7, scale_T / (T * T));
         }
-        check::that("V_vacuum(phi) = VT(phi, 0)" + check::at(phi, 0.), V.V_vacuum(phi) == V.VT(phi, 0.));
+        check::that("V0(phi) = VT(phi, 0)" + check::at(phi, 0.), V.V0(phi) == V.VT(phi, 0.));
     }
 
     /* the broken minimum below the critical temperature (T_n = 80 GeV): dV_T/dphi = 0, below the false vacuum */

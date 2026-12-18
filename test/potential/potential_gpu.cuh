@@ -2,7 +2,7 @@
  * \file potential_gpu.cuh
  *
  * \brief The check of a potential's view on the GPU against the potential on the CPU: VT, dVTdphi,
- * T_derivatives and V_vacuum of the view against those of the CPU potential.
+ * T_derivatives and V0 of the view against those of the CPU potential.
  */
 #ifndef BUBBLE_DYNAMICS_TEST_POTENTIAL_POTENTIAL_GPU_CUH_
 #define BUBBLE_DYNAMICS_TEST_POTENTIAL_POTENTIAL_GPU_CUH_
@@ -25,7 +25,7 @@ struct Point
 };
 
 /*!
- * \brief The view's functions at the points, seven values each: VT, dVTdphi, the four T derivatives, V_vacuum.
+ * \brief The view's functions at the points, seven values each: VT, dVTdphi, the four T derivatives, V0.
  * \param view the view of the potential
  * \param points the points
  * \param n the number of points
@@ -41,7 +41,7 @@ __global__ void evaluate_potential(View view, const Point* points, int n, double
         out[7 * i] = view.VT(phi, T);
         out[7 * i + 1] = view.dVTdphi(phi, T);
         view.T_derivatives(phi, T, out + 7 * i + 2);
-        out[7 * i + 6] = view.V_vacuum(phi);
+        out[7 * i + 6] = view.V0(phi);
     }
 }
 
@@ -73,13 +73,13 @@ void check_view(const std::string& name, const potential::cpu::Potential& cpu, c
     cudaFree(points_device);
     cudaFree(out_device);
 
-    const char* names[7] = {"VT", "dVTdphi", "T_derivatives VT", "dVTdT", "d2VTdT2", "d3VTdT3", "V_vacuum"};
+    const char* names[7] = {"VT", "dVTdphi", "T_derivatives VT", "dVTdT", "d2VTdT2", "d3VTdT3", "V0"};
     for(int i = 0; i < n; ++i)
     {
         const double phi = points[i].phi, T = points[i].T;
         const potential::TemperatureDerivatives d = cpu.T_derivatives(phi, T);
         const double expected[7] = {cpu.VT(phi, T), cpu.dVTdphi(phi, T), d.VT, d.dVTdT, d.d2VTdT2, d.d3VTdT3,
-                                    cpu.V_vacuum(phi)};
+                                    cpu.V0(phi)};
         for(int k = 0; k < 7; ++k)
         {
             close(name + " " + names[k] + " on the GPU" + at(phi, T), out[7 * i + k], expected[k], tolerance);

@@ -34,9 +34,18 @@ struct PolynomialPotentialView : PolynomialConstants
      */
     __device__ double VT(double phi, double T) const
     {
-        const double V0 = -0.5 * g * T0sq * phi * phi + 0.25 * lam * phi * phi * phi * phi;
         const double Vtherm = -a_rad * T * T * T * T + 0.5 * g * T * T * phi * phi - dl * T * phi * phi * phi / 3.;
-        return (V0 + Vtherm);
+        return (V0(phi) + Vtherm);
+    }
+
+    /*!
+     * \brief The zero-temperature potential, the vacuum energy, as cpu::PolynomialPotential::V0.
+     * \param phi the field (GeV)
+     * \return V0(phi) = V_T(phi, 0)
+     */
+    __device__ double V0(double phi) const
+    {
+        return (-0.5 * g * T0sq * phi * phi + 0.25 * lam * phi * phi * phi * phi);
     }
 
     /*!
@@ -48,16 +57,6 @@ struct PolynomialPotentialView : PolynomialConstants
     __device__ double dVTdphi(double phi, double T) const
     {
         return (g * (T * T - T0sq) * phi - dl * T * phi * phi + lam * phi * phi * phi);
-    }
-
-    /*!
-     * \brief The vacuum energy, as cpu::PolynomialPotential::V_vacuum.
-     * \param phi the field (GeV)
-     * \return V_T(phi, 0)
-     */
-    __device__ double V_vacuum(double phi) const
-    {
-        return (VT(phi, 0.));
     }
 
     /*!

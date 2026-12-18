@@ -53,7 +53,7 @@ FF_HD double stiff_z(const TauZ& c, double phidot, double psi, double dt) { retu
 
 // The stiff mode in the step from t to t + dt; sigma = c . S of the sources S = -G / vol at t and at t + dt/2
 // (sigma0, sigma_m), and sigma_lo = c . the low-order step's whole rate (its fluxes and the source at t; with
-// sigma_vacuum also the change of V_vacuum(phi) in tau). Both increments are along (phidot, -psi).
+// sigma_vacuum also the change of V0(phi) in tau). Both increments are along (phidot, -psi).
 //  - The low-order step carries the mode by 1 + z, past the balance of its source and fluxes for z < -1.
 //    low_order_damping stops it there: the rate along c times P = min(1, -1/z).
 //  - stiff_correction, added to fix B's step, makes it the W-method with the stability function
@@ -117,7 +117,7 @@ FF_HD double zalesak_factor(double f, const double* R_plus, const double* R_minu
 }
 
 // The admissibility limiter (fct.admissible = kappa) on the limited fluxes ft, fz of edge e, before they are
-// added to tau, Z. A plasma state (T > 0, |v| < 1) exists only where q = tau - V_vacuum(phi) - |Z| > 0, and
+// added to tau, Z. A plasma state (T > 0, |v| < 1) exists only where q = tau - V0(phi) - |Z| > 0, and
 // Zalesak's bounds on tau and Z, taken separately, cannot keep q positive. q is concave in (tau, Z), so q of
 // a node keeps at least kappa times its value before the fluxes if each of its edges, its fluxes taken n
 // times (n: the number of edges of the node), would keep that on its own. The edge gets one factor for both

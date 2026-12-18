@@ -23,7 +23,7 @@ struct Fct {
     bool on = false;
     double acoustic = 0;    // c of the acoustic (Rusanov) dissipation added to the low-order step (0: off)
     double cap = 0;         // delta of the expansion cap on the advective antidiffusion (0: off)
-    double admissible = 0;  // kappa of the admissibility limiter: q = tau - V_vacuum(phi) - |Z| of a node
+    double admissible = 0;  // kappa of the admissibility limiter: q = tau - V0(phi) - |Z| of a node
                             // keeps at least kappa times its value before the antidiffusive fluxes (0: off)
 };
 
@@ -33,7 +33,7 @@ struct Scheme {
     bool centred_fluxes = false;   // Heun step for the fluxes
     Fct fct;                       // flux-corrected transport
     bool implicit_source = false;  // the field source of the fluid stepped L-stably
-    bool sigma_vacuum = false;     // with it: sigma_lo includes the change of V_vacuum(phi)
+    bool sigma_vacuum = false;     // with it: sigma_lo includes the change of V0(phi)
 };
 
 // One step t -> t + dt of run.py's scheme for nodes 0..N-1; node N keeps its initial values. The
@@ -75,7 +75,7 @@ private:
     Vec c_tau = zeros(), c_Z = zeros(), sigma_lo = zeros();
     Tridiag K = Tridiag(L.N + 1), Km = Tridiag(L.N + 1);  // low-order advection matrices
     // fct, per edge e between nodes e and e + 1: acoustic dissipation and antidiffusive fluxes of tau and
-    // Z (limited in place); per node: Zalesak's ratios, and V_vacuum(phi) for the admissibility limiter
+    // Z (limited in place); per node: Zalesak's ratios, and V0(phi) for the admissibility limiter
     Vec ac_tau = zeros(), ac_Z = zeros(), f_tau = zeros(), f_Z = zeros(), R_plus = zeros(), R_minus = zeros();
     Vec vac = zeros();
     long long admissible_cuts_ = 0;

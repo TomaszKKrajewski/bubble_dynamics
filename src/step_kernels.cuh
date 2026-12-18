@@ -56,7 +56,7 @@ struct DevWork {
     // these fluxes averaged over t and t + dt
     double *advTL, *advZL, *Ftm, *FZm;
     // fct: tau, Z of the low-order step; per edge e (nodes e, e + 1): acoustic dissipation and the
-    // antidiffusive fluxes; per node: Zalesak's ratios R+, R-; V_vacuum(phi) at t + dt (admissibility
+    // antidiffusive fluxes; per node: Zalesak's ratios R+, R-; V0(phi) at t + dt (admissibility
     // limiter); per edge: the limited fluxes
     double *tauH, *ZH, *gacT, *gacZ, *fT, *fZ, *RpT, *RmT, *RpZ, *RmZ, *vacH, *LT, *LZ;
     double *cT, *cZ, *sigL;    // implicit_source: the gradient c of each node's source, c . low-order rate
@@ -238,7 +238,7 @@ __global__ void step_part1(DevLattice L, DevWork W, Pot V, double eta) {
 // of tau and Z, and T, P, v of that solution at t + dt (first part of the source correction and,
 // with centred_fluxes, of the flux correction). With implicit_source the gradient c of the node's
 // source, and the stiff mode of the low-order step stopped at the balance of its source and fluxes
-// (with sigma_vacuum, sigma_lo includes the change of V_vacuum(phi), as in evolution.cpp).
+// (with sigma_vacuum, sigma_lo includes the change of V0(phi), as in evolution.cpp).
 template <class Pot>
 __global__ void step_part2(DevLattice L, DevWork W, Pot V, double eta, Scheme S) {
     const int N = L.N;
@@ -292,7 +292,7 @@ __global__ void step_part2(DevLattice L, DevWork W, Pot V, double eta, Scheme S)
         W.cT[j] = c.tau;
         W.cZ[j] = c.Z;
         double sigma_lo = -(c.tau * taudot + c.Z * Zdot);
-        if (S.sigma_vacuum) sigma_lo -= c.tau * (V.V_vacuum(W.phi_end[j]) - V.V_vacuum(W.phi[j])) / L.dt;
+        if (S.sigma_vacuum) sigma_lo -= c.tau * (V.V0(W.phi_end[j]) - V.V0(W.phi[j])) / L.dt;
         W.sigL[j] = sigma_lo;
         const double z = stiff_z(c, dphidt, psi_m, L.dt);
         if (z < -1) {
@@ -444,7 +444,7 @@ __global__ void step_part3(DevLattice L, DevWork W, Pot V, double eta, Scheme S)
         }
         W.tauH[j] = tau;
         W.ZH[j] = Z;
-        if (F.admissible > 0) W.vacH[j] = V.V_vacuum(W.phi_end[j]);
+        if (F.admissible > 0) W.vacH[j] = V.V0(W.phi_end[j]);
         return;
     }
     finish_node(L, W, V, j, tau, Z);

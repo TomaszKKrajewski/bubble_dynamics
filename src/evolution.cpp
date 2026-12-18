@@ -143,7 +143,7 @@ void TimeStep::advance(State& s, double eta) {
         c_tau[j] = c.tau;
         c_Z[j] = c.Z;
         sigma_lo[j] = -(c.tau * tau_rate + c.Z * Z_rate);
-        if (scheme.sigma_vacuum) sigma_lo[j] -= c.tau * (V.V_vacuum(next.phi[j]) - V.V_vacuum(s.phi[j])) / dt;
+        if (scheme.sigma_vacuum) sigma_lo[j] -= c.tau * (V.V0(next.phi[j]) - V.V0(s.phi[j])) / dt;
         const double z = stiff_z(c, phidot, psi_m, dt);
         if (z < -1) {
             const double k = low_order_damping(z, sigma_lo[j], dt);
@@ -265,7 +265,7 @@ void TimeStep::correct_fluxes(const State& s) {
 void TimeStep::keep_admissible() {
     const int N = L.N;
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
-    for (int j = 0; j < N; ++j) vac[j] = V.V_vacuum(next.phi[j]);
+    for (int j = 0; j < N; ++j) vac[j] = V.V0(next.phi[j]);
     // In parallel, unlike the rest of the flux correction: on one thread this loop and the one above
     // made the step on 20 threads up to 1.6 times slower (13 Dec 2026). Each edge changes only its own
     // fluxes, so the results do not depend on the threads.

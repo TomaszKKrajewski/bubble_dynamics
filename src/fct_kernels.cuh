@@ -57,7 +57,7 @@ __device__ __forceinline__ double limited_flux(const double* f, const double* Rp
 }
 
 // fct, N - 1 threads, edge e between nodes e and e + 1: the fluxes limited by Zalesak's ratios. With
-// F.admissible = kappa > 0 both are then multiplied by one factor, so that q = tau - V_vacuum(phi) - |Z|
+// F.admissible = kappa > 0 both are then multiplied by one factor, so that q = tau - V0(phi) - |Z|
 // of each of the two nodes keeps at least kappa times its low-order value (admissible_factor in
 // src/step_formulas.hpp, which explains the factor). A cut is counted only before the first failed step.
 __global__ void fct_limit(DevLattice L, DevWork W, Fct F) {

@@ -4,7 +4,9 @@
  * \brief potential::cpu::PolynomialPotential: the polynomial benchmark potential of Krajewski, Lewicki &
  * Zych, PRD 108 (2023) 103523, Eq. (3).
  *
- *     V = 1/2 gamma (T^2 - T0^2) phi^2 - 1/3 delta T phi^3 + 1/4 lambda phi^4 - a T^4,   a = pi^2 g* / 90.
+ *     V_T = 1/2 gamma (T^2 - T0^2) phi^2 - 1/3 delta T phi^3 + 1/4 lambda phi^4 - a T^4,   a = pi^2 g* / 90,
+ *
+ * whose zero-temperature part is V0 = -1/2 gamma T0^2 phi^2 + 1/4 lambda phi^4.
  *
  * potential::gpu::PolynomialPotential (polynomial_potential.cuh) is the same potential on the GPU.
  */
@@ -51,7 +53,7 @@ public:
     double VT(double phi, double T) const override;
     double dVTdphi(double phi, double T) const override;
     TemperatureDerivatives T_derivatives(double phi, double T) const override;
-    double V_vacuum(double phi) const override;
+    double V0(double phi) const override;
 
     /*!
      * \brief The broken-phase minimum, the larger root of dV/dphi = 0.

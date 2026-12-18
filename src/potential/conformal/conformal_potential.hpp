@@ -72,11 +72,12 @@ public:
     TemperatureDerivatives T_derivatives(double phi, double T) const override;
 
     /*!
-     * \brief The vacuum energy, the Coleman-Weinberg potential V0 (V_T(phi, 0) would evaluate J_b at z = infinity).
+     * \brief The zero-temperature potential, the Coleman-Weinberg potential of the Z' loop (not computed as
+     * V_T(phi, 0), which would evaluate J_b at z = infinity).
      * \param phi the field (GeV)
      * \return V0(phi)
      */
-    double V_vacuum(double phi) const override;
+    double V0(double phi) const override;
 
     std::string describe() const override;
 
@@ -102,13 +103,6 @@ private:
      * \return M_Z'^2 = 4 gBL^2 phi^2
      */
     double M2(double phi) const;
-
-    /*!
-     * \brief The Coleman-Weinberg potential of the Z' loop.
-     * \param phi the field (GeV)
-     * \return V0(phi)
-     */
-    double V0(double phi) const;
 
     /*!
      * \brief The field derivative of the Coleman-Weinberg potential.
