@@ -6,56 +6,35 @@
 #include "primitive_variables/primitive_variables.hpp"
 
 #include <algorithm>
-#include <cstdio>
 #include <string>
 
 namespace primitive_variables
 {
 
-namespace
-{
-
-/*!
- * \brief The message of a conversion that failed.
- * \param node the node
- * \param status why the conversion failed
- * \param tau the node's tau
- * \param Z the node's Z
- * \param phi the node's field (GeV)
- * \param T the temperature the conversion started from (GeV)
- * \return the message
- */
-std::string message(int node, Status status, double tau, double Z, double phi, double T)
-{
-    char text[320];
-    std::snprintf(text, sizeof text,
-                  "conversion to primitive variables failed at node %d: %s (tau = %.17g, Z = %.17g, phi = %.17g, "
-                  "starting from T = %.17g)",
-                  node, reason(status), tau, Z, phi, T);
-    return (text);
-}
-
-}  /* namespace */
-
-ConversionError::ConversionError(int node, Status status, double tau, double Z, double phi, double T)
-    : std::runtime_error(message(node, status, tau, Z, phi, T)), node_(node), status_(status)
+ConversionError::ConversionError(int node, const ConversionReport& report)
+    : std::runtime_error("conversion to primitive variables failed at node " + std::to_string(node) + ": " +
+                         report.message()),
+      node_(node), report_(report)
 {
 }
 
 void from_conserved(const potential::cpu::Potential& V, const std::vector<double>& tau, const std::vector<double>& Z,
                     const std::vector<double>& phi, Primitives& x, int N)
 {
+    const ConservedToPrimitive<potential::cpu::Potential> to_primitive(V);
     /* an exception cannot leave an OpenMP loop: the loop finds the first node that fails */
     int first_failure = N;
 #pragma omp parallel for schedule(dynamic, 128) if(N > 2048) reduction(min : first_failure)
     for(int j = 0; j < N; ++j)
     {
-        PrimitiveVariables y{x.T[j], x.P[j], x.v[j]};
-        if(from_conserved(V, tau[j], Z[j], phi[j], y) == Status::converged)
+        PrimitiveVariables y{x.T[j], x.v[j], x.P[j]};
+        ConversionReport report;
+        to_primitive(y, ConservedVariables{tau[j], Z[j]}, phi[j], report);
+        if(!report.failed())
         {
             x.T[j] = y.T;
-            x.P[j] = y.p;
             x.v[j] = y.v;
+            x.P[j] = y.p;
         }
         else
         {
@@ -64,10 +43,12 @@ void from_conserved(const potential::cpu::Potential& V, const std::vector<double
     }
     if(first_failure < N)
     {
-        /* that node again, for why it failed: it kept the temperature it started from */
+        /* that node again, for its report: it kept the temperature it started from */
         const int j = first_failure;
-        PrimitiveVariables y{x.T[j], x.P[j], x.v[j]};
-        throw ConversionError(j, from_conserved(V, tau[j], Z[j], phi[j], y), tau[j], Z[j], phi[j], x.T[j]);
+        PrimitiveVariables y{x.T[j], x.v[j], x.P[j]};
+        ConversionReport report;
+        to_primitive(y, ConservedVariables{tau[j], Z[j]}, phi[j], report);
+        throw ConversionError(j, report);
     }
 }
 

@@ -1,9 +1,10 @@
 /*!
  * \file test_conserved_to_primitive.cpp
  *
- * \brief primitive_variables::from_conserved: (T, v) -> (tau, Z) -> (T, v) for pure radiation, the conformal and
- * the polynomial potentials; its failures (a vanishing derivative, no convergence, no physical solution); the
- * conversion of all nodes, which throws primitive_variables::ConversionError for the first node that fails.
+ * \brief primitive_variables::ConservedToPrimitive: (T, v) -> (tau, Z) (primitive_variables::conserved) -> (T, v)
+ * for pure radiation, the conformal and the polynomial potentials; its failures (a vanishing derivative, no
+ * convergence, no physical solution) and their reports; the conversion of all nodes, which throws
+ * primitive_variables::ConversionError for the first node that fails.
  */
 #include <cmath>
 #include <limits>
@@ -15,11 +16,15 @@
 #include "potential/polynomial/polynomial_potential.hpp"
 #include "primitive_variables/conserved_to_primitive.hpp"
 #include "primitive_variables/primitive_variables.hpp"
+#include "primitive_variables/variables.hpp"
 #include "thermodynamics/radiation.hpp"
 
 namespace
 {
 
+using primitive_variables::ConservedToPrimitive;
+using primitive_variables::ConservedVariables;
+using primitive_variables::ConversionReport;
 using primitive_variables::PrimitiveVariables;
 using primitive_variables::Status;
 
@@ -51,32 +56,8 @@ struct Vacuum
     }
 };
 
-/*! The conserved densities of a node */
-struct Conserved
-{
-    double tau;  /*!< w gamma^2 - p */
-    double Z;    /*!< w gamma^2 v */
-};
-
 /*!
- * \brief The conserved densities of the plasma at a temperature and a velocity.
- * \tparam Potential the class of the potential
- * \param V the potential
- * \param phi the field (GeV)
- * \param T the temperature (GeV)
- * \param v the velocity
- * \return tau and Z
- */
-template<class Potential>
-Conserved conserved(const Potential& V, double phi, double T, double v)
-{
-    const double w = thermodynamics::enthalpy_density(V, phi, T), p = thermodynamics::pressure(V, phi, T);
-    const double gamma2 = 1 / (1 - v * v);
-    return (Conserved{w * gamma2 - p, w * gamma2 * v});
-}
-
-/*!
- * \brief The conversion of the conserved densities of (T, v) back to T, v, from below and from above.
+ * \brief The conversion of the conserved variables of (T, v) back to T, v, from below and from above.
  * \tparam Potential the class of the potential
  * \param name the potential, for the messages
  * \param V the potential
@@ -87,45 +68,51 @@ Conserved conserved(const Potential& V, double phi, double T, double v)
 template<class Potential>
 void check_round_trip(const std::string& name, const Potential& V, double phi, double T, double v)
 {
-    const Conserved u = conserved(V, phi, T, v);
+    const ConservedToPrimitive<Potential> to_primitive(V);
+    const ConservedVariables u = primitive_variables::conserved(V, phi, T, v);
     for(const double start : {0.7 * T, 1.4 * T})
     {
         const std::string at = " (" + name + ", v = " + std::to_string(v) + ", from T = " + std::to_string(start) +
                                ")" + check::at(phi, T);
         PrimitiveVariables x{start, 0., 0.};
-        if(check::that("converged" + at, primitive_variables::from_conserved(V, u.tau, u.Z, phi, x) ==
-                                             Status::converged))
+        ConversionReport report;
+        to_primitive(x, u, phi, report);
+        if(check::that("converged" + at, !report.failed()))
         {
             check::close("T" + at, x.T, T, 1e-12);
             check::close("v" + at, x.v, v, 1e-12, 1e-12);
             check::that("p = p(phi, T)" + at, x.p == thermodynamics::pressure(V, phi, x.T));
+            check::that("iterations" + at, report.iterations > 0 && report.iterations < 20);
         }
     }
 }
 
 /*!
- * \brief A failed conversion: its status, and the primitive variables left as they were.
+ * \brief A failed conversion: its report, and the primitive variables left as they were.
  * \tparam Potential the class of the potential
  * \param what the case, for the messages
- * \param V the potential
- * \param u the conserved densities
+ * \param to_primitive the conversion
+ * \param u the conserved variables
  * \param phi the field (GeV)
  * \param expected the status, or Status::converged for any failure
  */
 template<class Potential>
-void check_failure(const std::string& what, const Potential& V, const Conserved& u, double phi, Status expected)
+void check_failure(const std::string& what, const ConservedToPrimitive<Potential>& to_primitive,
+                   const ConservedVariables& u, double phi, Status expected)
 {
-    PrimitiveVariables x{100., 1., 0.5};
-    const Status status = primitive_variables::from_conserved(V, u.tau, u.Z, phi, x);
-    if(expected == Status::converged)
+    PrimitiveVariables x{100., 0.5, 1.};
+    ConversionReport report;
+    to_primitive(x, u, phi, report);
+    check::that(what + ": failed", report.failed());
+    if(expected != Status::converged)
     {
-        check::that(what + ": not converged", status != Status::converged);
+        check::that(what + ": " + primitive_variables::reason(expected), report.status == expected);
     }
-    else
-    {
-        check::that(what + ": " + primitive_variables::reason(expected), status == expected);
-    }
-    check::that(what + ": unchanged", x.T == 100. && x.p == 1. && x.v == 0.5);
+    check::that(what + ": unchanged", x.T == 100. && x.v == 0.5 && x.p == 1.);
+    /* the report keeps what was converted (NaN is not equal to itself) */
+    check::that(what + ": the report's tau", report.u.tau == u.tau || (std::isnan(report.u.tau) && std::isnan(u.tau)));
+    check::that(what + ": the report's Z, phi and T", report.u.Z == u.Z && report.phi == phi && report.T_start == 100.);
+    check::that(what + ": the message", report.message().find(primitive_variables::reason(report.status)) == 0);
 }
 
 }  /* namespace */
@@ -173,9 +160,19 @@ int main()
     }
 
     /* the failures */
-    check_failure("V_T independent of T", Vacuum{1.}, Conserved{3., 1.}, 0., Status::vanishing_derivative);
-    check_failure("tau not a number", radiation, Conserved{nan, 0.}, 0., Status::no_convergence);
-    check_failure("|Z| > tau, no physical state", radiation, Conserved{1., 2.}, 0., Status::converged);
+    const Vacuum vacuum{1.};
+    const ConservedToPrimitive<Vacuum> vacuum_to_primitive(vacuum);
+    const ConservedToPrimitive<check::Radiation> radiation_to_primitive(radiation);
+    check_failure("V_T independent of T", vacuum_to_primitive, ConservedVariables{3., 1.}, 0.,
+                  Status::vanishing_derivative);
+    check_failure("tau not a number", radiation_to_primitive, ConservedVariables{nan, 0.}, 0.,
+                  Status::no_convergence);
+    check_failure("|Z| > tau, no physical state", radiation_to_primitive, ConservedVariables{1., 2.}, 0.,
+                  Status::converged);
+    /* the most iterations: one is not enough from twice the temperature */
+    const ConservedToPrimitive<check::Radiation> one_iteration(radiation, 1);
+    check_failure("one iteration", one_iteration, primitive_variables::conserved(radiation, 0., 50., 0.3), 0.,
+                  Status::no_convergence);
 
     /* all nodes, as the time step converts them: nodes 2 and 4 fail, the error names node 2 */
     const int N = 6;
@@ -186,7 +183,7 @@ int main()
     {
         phi[j] = 500. * j;
         T[j] = 1000. + 100. * j;
-        const Conserved u = conserved(conformal, phi[j], T[j], 0.1 * j);
+        const ConservedVariables u = primitive_variables::conserved(conformal, phi[j], T[j], 0.1 * j);
         tau[j] = u.tau;
         Z[j] = u.Z;
     }
@@ -207,7 +204,8 @@ int main()
     {
         thrown = true;
         check::that("the error names node 2", e.node() == 2);
-        check::that("the error: no convergence", e.status() == Status::no_convergence);
+        check::that("the error: no convergence", e.report().status == Status::no_convergence);
+        check::that("the error: all iterations", e.report().iterations == primitive_variables::kMaxIterations);
         check::that("the message names node 2", std::string(e.what()).find("node 2:") != std::string::npos);
     }
     check::that("ConversionError thrown", thrown);
