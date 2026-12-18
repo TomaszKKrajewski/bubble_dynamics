@@ -27,6 +27,9 @@ add_test(NAME build
                  --build-nocmake)
 set_tests_properties(build PROPERTIES FIXTURES_SETUP build)
 
+# unit tests, one folder per logical unit of src/
+add_subdirectory(potential)
+
 # smoke_<name>: a short run of a program, which must end without an error
 function(smoke_test name)
     add_test(NAME smoke_${name} COMMAND ${ARGN})
