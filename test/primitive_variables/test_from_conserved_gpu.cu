@@ -21,10 +21,9 @@ namespace
 
 using primitive_variables::PrimitiveVariables;
 using primitive_variables::Status;
-using thermodynamics::EquationOfState;
 
 /*!
- * \brief The conversion of the nodes with the equation of state of a potential.
+ * \brief The conversion of the nodes with a potential.
  * \tparam Potential the class of the potential on the device
  * \param potential the potential
  * \param tau the nodes' tau
@@ -42,9 +41,8 @@ __global__ void convert(Potential potential, const double* tau, const double* Z,
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     if(i < n)
     {
-        const EquationOfState<Potential> eos(potential);
         PrimitiveVariables y{start[i], 0., 0.};
-        status[i] = primitive_variables::from_conserved(eos, tau[i], Z[i], phi[i], y);
+        status[i] = primitive_variables::from_conserved(potential, tau[i], Z[i], phi[i], y);
         x[i] = y;
     }
 }
@@ -96,11 +94,10 @@ void check_gpu(const std::string& name, const DevicePotential& device, const Hos
     cudaFree(x_device);
     cudaFree(status_device);
 
-    const EquationOfState<HostPotential> eos(host);
     for(int i = 0; i < n; ++i)
     {
         PrimitiveVariables y{start[i], 0., 0.};
-        const Status expected = primitive_variables::from_conserved(eos, tau[i], Z[i], phi[i], y);
+        const Status expected = primitive_variables::from_conserved(host, tau[i], Z[i], phi[i], y);
         const std::string at = " on the GPU (" + name + ", node " + std::to_string(i) + ")";
         check::that(std::string("status ") + primitive_variables::reason(expected) + at, status[i] == expected);
         if(expected == Status::converged)
@@ -118,7 +115,6 @@ int main()
 {
     const double kPi = 3.14159265358979323846;
     const potential::cpu::ConformalPotential cpu(0.3, 57, 10000, 28, 90, THERMAL_FUNCTIONS_DATA_DIR);
-    const EquationOfState<potential::cpu::ConformalPotential> eos(cpu);
     std::vector<double> tau, Z, phi, start;
     for(const double T : {500., 1140., 2000.})
     {
@@ -126,10 +122,10 @@ int main()
         {
             for(const double v : {0., 0.5, -0.95})
             {
-                const thermodynamics::Quantities q = eos(f, T);
+                const double w = thermodynamics::enthalpy_density(cpu, f, T), p = thermodynamics::pressure(cpu, f, T);
                 const double gamma2 = 1 / (1 - v * v);
-                tau.push_back(q.w * gamma2 - q.p);
-                Z.push_back(q.w * gamma2 * v);
+                tau.push_back(w * gamma2 - p);
+                Z.push_back(w * gamma2 * v);
                 phi.push_back(f);
                 start.push_back(0.8 * T);
             }

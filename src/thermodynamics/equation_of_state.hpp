@@ -1,16 +1,22 @@
 /*!
  * \file equation_of_state.hpp
  *
- * \brief The equation of state of the plasma from the thermally corrected potential V_T alone, the same for
- * every model: thermodynamics::EquationOfState, a template over the class of the potential, on the CPU and
- * the GPU, and the quantities it gives, thermodynamics::Quantities.
+ * \brief The equation of state of the plasma from the thermally corrected potential V_T alone, the same for every
+ * model (Cthermo.pyx): the pressure, the energy and enthalpy densities, their temperature derivatives and the
+ * speed of sound, each a function of its own, on the CPU and the GPU.
  *
  * V_T(phi, T) is the free energy density of the plasma at the field phi, so the generic relations
  *
  *     p = -V_T,   eps = V_T - T dV_T/dT,   w = eps + p = T s,   s = dp/dT = -dV_T/dT
  *
- * give the pressure, the energy density, the enthalpy density and the entropy density, and their temperature
- * derivatives follow from those of V_T (potential::TemperatureDerivatives).
+ * give the pressure p, the energy density eps, the enthalpy density w and the entropy density s; their temperature
+ * derivatives follow from those of V_T. Each quantity has two forms:
+ *  - a function template over the class of the potential, at a field and a temperature, e.g.
+ *    thermodynamics::enthalpy_density(V, phi, T), which evaluates the potential there;
+ *  - the relation itself, a function of the values of V_T and its temperature derivatives at a point
+ *    (potential::TemperatureDerivatives), e.g. thermodynamics::enthalpy_density(V, T): for several quantities at
+ *    one point from one evaluation of the potential (the conversion to primitive variables takes six of them at
+ *    each iteration).
  */
 #ifndef THERMODYNAMICS_EQUATION_OF_STATE_HPP_
 #define THERMODYNAMICS_EQUATION_OF_STATE_HPP_
@@ -43,108 +49,265 @@
 namespace thermodynamics
 {
 
-/*! The pressure, the energy density and the enthalpy density of the plasma, and their first two T derivatives */
-struct Quantities
+/*!
+ * \brief The pressure.
+ * \param V V_T and its temperature derivatives at the point
+ * \return p = -V_T
+ */
+CUDA_HOST_DEVICE inline double pressure(const potential::TemperatureDerivatives& V)
 {
-    double p;         /*!< the pressure, -V_T */
-    double eps;       /*!< the energy density, V_T - T dV_T/dT */
-    double w;         /*!< the enthalpy density, eps + p = T s */
-    double dpdT;      /*!< dp/dT, the entropy density s */
-    double d2pdT2;    /*!< d^2p/dT^2 */
-    double depsdT;    /*!< deps/dT = T ds/dT */
-    double d2epsdT2;  /*!< d^2eps/dT^2 */
-    double dwdT;      /*!< dw/dT */
-    double d2wdT2;    /*!< d^2w/dT^2 */
-};
+    return (-V.VT);
+}
 
 /*!
- * \brief The generic relations: the quantities at a temperature from V_T and its temperature derivatives there.
- * \param d V_T and its first three temperature derivatives at the field and the temperature
+ * \brief The energy density.
+ * \param V V_T and its temperature derivatives at the point
  * \param T the temperature (GeV)
- * \return the pressure, the energy and enthalpy densities and their first two temperature derivatives
+ * \return eps = V_T - T dV_T/dT
  */
-CUDA_HOST_DEVICE inline Quantities quantities(const potential::TemperatureDerivatives& d, double T)
+CUDA_HOST_DEVICE inline double energy_density(const potential::TemperatureDerivatives& V, double T)
 {
-    Quantities q;
-    q.p = -d.VT;
-    q.eps = d.VT - T * d.dVTdT;
-    q.w = q.eps + q.p;
-    q.dpdT = -d.dVTdT;
-    q.d2pdT2 = -d.d2VTdT2;
-    q.depsdT = -T * d.d2VTdT2;
-    q.d2epsdT2 = -d.d2VTdT2 - T * d.d3VTdT3;
-    q.dwdT = q.depsdT + q.dpdT;
-    q.d2wdT2 = q.d2epsdT2 + q.d2pdT2;
-    return (q);
+    return (V.VT - T * V.dVTdT);
+}
+
+/*!
+ * \brief The enthalpy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
+ * \return w = eps + p (= T s)
+ */
+CUDA_HOST_DEVICE inline double enthalpy_density(const potential::TemperatureDerivatives& V, double T)
+{
+    return (energy_density(V, T) + pressure(V));
+}
+
+/*!
+ * \brief The temperature derivative of the pressure, the entropy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \return s = dp/dT = -dV_T/dT
+ */
+CUDA_HOST_DEVICE inline double dpdT(const potential::TemperatureDerivatives& V)
+{
+    return (-V.dVTdT);
+}
+
+/*!
+ * \brief The second temperature derivative of the pressure.
+ * \param V V_T and its temperature derivatives at the point
+ * \return d^2p/dT^2 = -d^2V_T/dT^2
+ */
+CUDA_HOST_DEVICE inline double d2pdT2(const potential::TemperatureDerivatives& V)
+{
+    return (-V.d2VTdT2);
+}
+
+/*!
+ * \brief The temperature derivative of the energy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
+ * \return deps/dT = -T d^2V_T/dT^2 (= T ds/dT)
+ */
+CUDA_HOST_DEVICE inline double depsdT(const potential::TemperatureDerivatives& V, double T)
+{
+    return (-T * V.d2VTdT2);
+}
+
+/*!
+ * \brief The second temperature derivative of the energy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
+ * \return d^2eps/dT^2 = -d^2V_T/dT^2 - T d^3V_T/dT^3
+ */
+CUDA_HOST_DEVICE inline double d2epsdT2(const potential::TemperatureDerivatives& V, double T)
+{
+    return (-V.d2VTdT2 - T * V.d3VTdT3);
+}
+
+/*!
+ * \brief The temperature derivative of the enthalpy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
+ * \return dw/dT = deps/dT + dp/dT
+ */
+CUDA_HOST_DEVICE inline double dwdT(const potential::TemperatureDerivatives& V, double T)
+{
+    return (depsdT(V, T) + dpdT(V));
+}
+
+/*!
+ * \brief The second temperature derivative of the enthalpy density.
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
+ * \return d^2w/dT^2 = d^2eps/dT^2 + d^2p/dT^2
+ */
+CUDA_HOST_DEVICE inline double d2wdT2(const potential::TemperatureDerivatives& V, double T)
+{
+    return (d2epsdT2(V, T) + d2pdT2(V));
 }
 
 /*!
  * \brief The speed of sound squared at fixed field.
- * \param q the quantities at a temperature
+ * \param V V_T and its temperature derivatives at the point
+ * \param T the temperature (GeV)
  * \return c_s^2 = dp/deps = (dp/dT) / (deps/dT)
  */
-CUDA_HOST_DEVICE inline double sound_speed_squared(const Quantities& q)
+CUDA_HOST_DEVICE inline double sound_speed_squared(const potential::TemperatureDerivatives& V, double T)
 {
-    return (q.dpdT / q.depsdT);
+    return (dpdT(V) / depsdT(V, T));
 }
 
 /*!
- * \brief The equation of state of the plasma with the potential V_T of a model.
- * \tparam Potential the class of the potential, with VT(phi, T) and T_derivatives(phi, T), which returns
+ * \brief The pressure at a field and a temperature, from V_T alone.
+ * \tparam Potential the class of the potential, with VT(phi, T): potential::cpu::Potential and its models on the
+ * CPU, the views of the potentials of potential::gpu on the GPU
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return p = -V_T(phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double pressure(const Potential& V, double phi, double T)
+{
+    return (-V.VT(phi, T));
+}
+
+/*!
+ * \brief The energy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T), which returns
  * potential::TemperatureDerivatives: potential::cpu::Potential and its models on the CPU, the views of the
  * potentials of potential::gpu on the GPU
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return eps(phi, T)
  */
+NV_EXEC_CHECK_DISABLE
 template<class Potential>
-class EquationOfState
+CUDA_HOST_DEVICE double energy_density(const Potential& V, double phi, double T)
 {
-public:
-    /*!
-     * \brief The equation of state of a potential, which it refers to.
-     * \param potential the potential (it must outlive the equation of state)
-     */
-    CUDA_HOST_DEVICE explicit EquationOfState(const Potential& potential)
-        : potential_(potential)
-    {
-    }
+    return (energy_density(V.T_derivatives(phi, T), T));
+}
 
-    /*!
-     * \brief The quantities at a point, from one evaluation of V_T and its temperature derivatives.
-     * \param phi the field (GeV)
-     * \param T the temperature (GeV)
-     * \return the pressure, the energy and enthalpy densities and their first two temperature derivatives
-     */
-    NV_EXEC_CHECK_DISABLE
-    CUDA_HOST_DEVICE Quantities operator()(double phi, double T) const
-    {
-        return (quantities(potential_.T_derivatives(phi, T), T));
-    }
+/*!
+ * \brief The enthalpy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return w(phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double enthalpy_density(const Potential& V, double phi, double T)
+{
+    return (enthalpy_density(V.T_derivatives(phi, T), T));
+}
 
-    /*!
-     * \brief The pressure, from V_T alone.
-     * \param phi the field (GeV)
-     * \param T the temperature (GeV)
-     * \return p = -V_T(phi, T)
-     */
-    NV_EXEC_CHECK_DISABLE
-    CUDA_HOST_DEVICE double pressure(double phi, double T) const
-    {
-        return (-potential_.VT(phi, T));
-    }
+/*!
+ * \brief The temperature derivative of the pressure, the entropy density, at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return s = dp/dT at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double dpdT(const Potential& V, double phi, double T)
+{
+    return (dpdT(V.T_derivatives(phi, T)));
+}
 
-    /*!
-     * \brief The speed of sound squared at fixed field.
-     * \param phi the field (GeV)
-     * \param T the temperature (GeV)
-     * \return c_s^2 = (dp/dT) / (deps/dT) at (phi, T)
-     */
-    CUDA_HOST_DEVICE double sound_speed_squared(double phi, double T) const
-    {
-        return (thermodynamics::sound_speed_squared((*this)(phi, T)));
-    }
+/*!
+ * \brief The second temperature derivative of the pressure at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return d^2p/dT^2 at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double d2pdT2(const Potential& V, double phi, double T)
+{
+    return (d2pdT2(V.T_derivatives(phi, T)));
+}
 
-private:
-    const Potential& potential_;  /*!< the potential V_T */
-};
+/*!
+ * \brief The temperature derivative of the energy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return deps/dT at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double depsdT(const Potential& V, double phi, double T)
+{
+    return (depsdT(V.T_derivatives(phi, T), T));
+}
+
+/*!
+ * \brief The second temperature derivative of the energy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return d^2eps/dT^2 at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double d2epsdT2(const Potential& V, double phi, double T)
+{
+    return (d2epsdT2(V.T_derivatives(phi, T), T));
+}
+
+/*!
+ * \brief The temperature derivative of the enthalpy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return dw/dT at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double dwdT(const Potential& V, double phi, double T)
+{
+    return (dwdT(V.T_derivatives(phi, T), T));
+}
+
+/*!
+ * \brief The second temperature derivative of the enthalpy density at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return d^2w/dT^2 at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double d2wdT2(const Potential& V, double phi, double T)
+{
+    return (d2wdT2(V.T_derivatives(phi, T), T));
+}
+
+/*!
+ * \brief The speed of sound squared at fixed field, at a field and a temperature.
+ * \tparam Potential the class of the potential, with T_derivatives(phi, T) (as for energy_density)
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \return c_s^2 at (phi, T)
+ */
+NV_EXEC_CHECK_DISABLE
+template<class Potential>
+CUDA_HOST_DEVICE double sound_speed_squared(const Potential& V, double phi, double T)
+{
+    return (sound_speed_squared(V.T_derivatives(phi, T), T));
+}
 
 }  /* namespace thermodynamics */
 

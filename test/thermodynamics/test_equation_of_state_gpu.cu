@@ -1,9 +1,10 @@
 /*!
  * \file test_equation_of_state_gpu.cu
  *
- * \brief thermodynamics::EquationOfState on the GPU against the CPU: with pure radiation (radiation.hpp) the
- * same values; with the view of the conformal potential (potential::gpu::ConformalPotential) those of the CPU
- * potential up to the last bits of CUDA's log, exp and asinh (1e-12 of the scale of p and eps).
+ * \brief The equation of state (thermodynamics/equation_of_state.hpp) on the GPU against the CPU: with pure
+ * radiation (radiation.hpp) the same values; with the view of the conformal potential
+ * (potential::gpu::ConformalPotential) those of the CPU potential up to the last bits of CUDA's log, exp and asinh
+ * (1e-12 of the scale of p and eps).
  */
 #include <cmath>
 #include <string>
@@ -19,28 +20,52 @@
 namespace
 {
 
-using thermodynamics::EquationOfState;
-using thermodynamics::Quantities;
+/*! The number of quantities of the equation of state the test compares */
+constexpr int kQuantities = 10;
+
+/*! Their names, by the order of their temperature derivative, and the speed of sound squared last */
+const char* const kNames[kQuantities] = {"p",     "eps",     "w",         "dp/dT",   "deps/dT",
+                                         "dw/dT", "d2p/dT2", "d2eps/dT2", "d2w/dT2", "c_s^2"};
 
 /*!
- * \brief The quantities and the speed of sound squared of the equation of state of a potential at the points.
+ * \brief The quantities of the equation of state of a potential at a point, in the order of kNames.
+ * \tparam Potential the class of the potential
+ * \param V the potential
+ * \param phi the field (GeV)
+ * \param T the temperature (GeV)
+ * \param q the kQuantities quantities
+ */
+template<class Potential>
+CUDA_HOST_DEVICE void quantities(const Potential& V, double phi, double T, double* q)
+{
+    q[0] = thermodynamics::pressure(V, phi, T);
+    q[1] = thermodynamics::energy_density(V, phi, T);
+    q[2] = thermodynamics::enthalpy_density(V, phi, T);
+    q[3] = thermodynamics::dpdT(V, phi, T);
+    q[4] = thermodynamics::depsdT(V, phi, T);
+    q[5] = thermodynamics::dwdT(V, phi, T);
+    q[6] = thermodynamics::d2pdT2(V, phi, T);
+    q[7] = thermodynamics::d2epsdT2(V, phi, T);
+    q[8] = thermodynamics::d2wdT2(V, phi, T);
+    q[9] = thermodynamics::sound_speed_squared(V, phi, T);
+}
+
+/*!
+ * \brief The quantities of the equation of state of a potential at the points.
  * \tparam Potential the class of the potential on the device
- * \param potential the potential
+ * \param V the potential
  * \param phi the fields (GeV)
  * \param T the temperatures (GeV)
  * \param n the number of points
- * \param q the quantities
- * \param cs2 the speeds of sound squared
+ * \param q the kQuantities quantities of each point
  */
 template<class Potential>
-__global__ void evaluate(Potential potential, const double* phi, const double* T, int n, Quantities* q, double* cs2)
+__global__ void evaluate(Potential V, const double* phi, const double* T, int n, double* q)
 {
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     if(i < n)
     {
-        const EquationOfState<Potential> eos(potential);
-        q[i] = eos(phi[i], T[i]);
-        cs2[i] = eos.sound_speed_squared(phi[i], T[i]);
+        quantities(V, phi[i], T[i], q + kQuantities * i);
     }
 }
 
@@ -54,55 +79,46 @@ __global__ void evaluate(Potential potential, const double* phi, const double* T
  * \param phi the fields (GeV)
  * \param T the temperatures (GeV)
  * \param tolerance the tolerance relative to the scale of p and eps (of p and eps over T, T^2 for the first and
- * second derivatives; 0: the same values)
+ * second derivatives; relative for c_s^2; 0: the same values)
  */
 template<class DevicePotential, class HostPotential>
 void check_gpu(const std::string& name, const DevicePotential& device, const HostPotential& host,
                const std::vector<double>& phi, const std::vector<double>& T, double tolerance)
 {
     const int n = static_cast<int>(T.size());
-    double *phi_device = nullptr, *T_device = nullptr, *cs2_device = nullptr;
-    Quantities* q_device = nullptr;
+    double *phi_device = nullptr, *T_device = nullptr, *q_device = nullptr;
     cudaMalloc(&phi_device, n * sizeof(double));
     cudaMalloc(&T_device, n * sizeof(double));
-    cudaMalloc(&cs2_device, n * sizeof(double));
-    cudaMalloc(&q_device, n * sizeof(Quantities));
+    cudaMalloc(&q_device, kQuantities * n * sizeof(double));
     cudaMemcpy(phi_device, phi.data(), n * sizeof(double), cudaMemcpyHostToDevice);
     cudaMemcpy(T_device, T.data(), n * sizeof(double), cudaMemcpyHostToDevice);
-    evaluate<<<(n + 63) / 64, 64>>>(device, phi_device, T_device, n, q_device, cs2_device);
+    evaluate<<<(n + 63) / 64, 64>>>(device, phi_device, T_device, n, q_device);
     if(!check::that(name + ": the kernel", cudaDeviceSynchronize() == cudaSuccess))
     {
         return;
     }
-    std::vector<Quantities> q(n);
-    std::vector<double> cs2(n);
-    cudaMemcpy(q.data(), q_device, n * sizeof(Quantities), cudaMemcpyDeviceToHost);
-    cudaMemcpy(cs2.data(), cs2_device, n * sizeof(double), cudaMemcpyDeviceToHost);
+    std::vector<double> q(kQuantities * n);
+    cudaMemcpy(q.data(), q_device, kQuantities * n * sizeof(double), cudaMemcpyDeviceToHost);
     cudaFree(phi_device);
     cudaFree(T_device);
-    cudaFree(cs2_device);
     cudaFree(q_device);
 
-    /* the quantities, by the order of their temperature derivative */
-    double Quantities::*const quantities[9] = {&Quantities::p,      &Quantities::eps,    &Quantities::w,
-                                               &Quantities::dpdT,   &Quantities::depsdT, &Quantities::dwdT,
-                                               &Quantities::d2pdT2, &Quantities::d2epsdT2, &Quantities::d2wdT2};
-    const char* names[9] = {"p", "eps", "w", "dp/dT", "deps/dT", "dw/dT", "d2p/dT2", "d2eps/dT2", "d2w/dT2"};
-    const EquationOfState<HostPotential> eos(host);
     for(int i = 0; i < n; ++i)
     {
-        const Quantities expected = eos(phi[i], T[i]);
+        double expected[kQuantities];
+        quantities(host, phi[i], T[i], expected);
         const std::string at = " on the GPU (" + name + ")" + check::at(phi[i], T[i]);
-        double scale = std::fabs(expected.p) + std::fabs(expected.eps);
-        for(int k = 0; k < 9; ++k)
+        double scale = std::fabs(expected[0]) + std::fabs(expected[1]);
+        for(int k = 0; k < kQuantities - 1; ++k)
         {
             if(k == 3 || k == 6)
             {
                 scale /= T[i];
             }
-            check::close(names[k] + at, q[i].*quantities[k], expected.*quantities[k], tolerance, scale);
+            check::close(kNames[k] + at, q[kQuantities * i + k], expected[k], tolerance, scale);
         }
-        check::close("c_s^2" + at, cs2[i], eos.sound_speed_squared(phi[i], T[i]), tolerance);
+        check::close(kNames[kQuantities - 1] + at, q[kQuantities * i + kQuantities - 1], expected[kQuantities - 1],
+                     tolerance);
     }
 }
 

@@ -2,7 +2,7 @@
  * \file radiation.hpp
  *
  * \brief A potential for the tests of the equation of state: pure radiation, V_T = -a T^4 at every field, on
- * the CPU and the GPU (the least a class needs for thermodynamics::EquationOfState).
+ * the CPU and the GPU (the least a class needs for the equation of state, thermodynamics/equation_of_state.hpp).
  */
 #ifndef BUBBLE_DYNAMICS_TEST_THERMODYNAMICS_RADIATION_HPP_
 #define BUBBLE_DYNAMICS_TEST_THERMODYNAMICS_RADIATION_HPP_

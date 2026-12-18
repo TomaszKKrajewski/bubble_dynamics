@@ -81,25 +81,28 @@ CUDA_HOST_DEVICE inline const char* reason(Status status)
 
 /*!
  * \brief The primitive variables of a node from its conserved ones.
- * \tparam Potential the class of the potential of the equation of state (CPU or GPU, thermodynamics::EquationOfState)
- * \param eos the equation of state
+ * \tparam Potential the class of the potential, with VT(phi, T) and T_derivatives(phi, T) (CPU or GPU, as for
+ * thermodynamics::energy_density)
+ * \param V the potential
  * \param tau the energy density tau = w gamma^2 - p
  * \param Z the momentum density Z = w gamma^2 v
  * \param phi the field (GeV)
  * \param x on entry: the temperature to start from (x.T); on success the primitive variables, else unchanged
  * \return Status::converged, or why the conversion failed
  */
+NV_EXEC_CHECK_DISABLE
 template<class Potential>
-CUDA_HOST_DEVICE Status from_conserved(const thermodynamics::EquationOfState<Potential>& eos, double tau, double Z,
-                                       double phi, PrimitiveVariables& x)
+CUDA_HOST_DEVICE Status from_conserved(const Potential& V, double tau, double Z, double phi, PrimitiveVariables& x)
 {
     double T = x.T, T0 = x.T;
     bool converged = false;
     for(int iteration = 0; iteration < kMaxIterations; ++iteration)
     {
-        const thermodynamics::Quantities q = eos(phi, T0);
-        const double p = q.p, w = q.w;
-        const double dp = q.dpdT, d2p = q.d2pdT2, dw = q.dwdT, d2w = q.d2wdT2;
+        /* p, w and their derivatives at T0 from one evaluation of V_T and its temperature derivatives */
+        const potential::TemperatureDerivatives VT = V.T_derivatives(phi, T0);
+        const double p = thermodynamics::pressure(VT), w = thermodynamics::enthalpy_density(VT, T0);
+        const double dp = thermodynamics::dpdT(VT), d2p = thermodynamics::d2pdT2(VT);
+        const double dw = thermodynamics::dwdT(VT, T0), d2w = thermodynamics::d2wdT2(VT, T0);
         const double root = sqrt(w * w + 4 * Z * Z);
 
         const double f = tau + p - 0.5 * (w + root);
@@ -138,7 +141,7 @@ CUDA_HOST_DEVICE Status from_conserved(const thermodynamics::EquationOfState<Pot
     {
         return (Status::no_convergence);
     }
-    const double p = eos.pressure(phi, T);
+    const double p = thermodynamics::pressure(V, phi, T);
     const double v = Z / (tau + p);
     /* also false for values that are not finite */
     if(!(T > 0 && fabs(v) < 1))

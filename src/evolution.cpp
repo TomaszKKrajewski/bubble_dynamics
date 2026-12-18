@@ -86,11 +86,10 @@ State initial_state(const potential::cpu::Potential& V, const Vec& phi, double T
     s.prim.P.assign(n, 0.0);
     s.prim.v.assign(n, 0.0);
     s.psi.assign(n, 0.0);
-    const thermodynamics::EquationOfState<potential::cpu::Potential> eos(V);
     for (std::size_t j = 0; j < n; ++j) {
-        const thermodynamics::Quantities q = eos(phi[j], Tn);
-        s.prim.P[j] = q.p;
-        s.tau[j] = q.w - q.p;
+        const potential::TemperatureDerivatives VT = V.T_derivatives(phi[j], Tn);
+        s.prim.P[j] = thermodynamics::pressure(VT);
+        s.tau[j] = thermodynamics::enthalpy_density(VT, Tn) - s.prim.P[j];
     }
     return s;
 }
@@ -98,7 +97,6 @@ State initial_state(const potential::cpu::Potential& V, const Vec& phi, double T
 void TimeStep::advance(State& s, double eta) {
     const int N = L.N;
     const double dt = L.dt, hdt = 0.5 * dt;
-    const thermodynamics::EquationOfState<potential::cpu::Potential> eos(V);
 
     // 1. Fluid predictor at t + dt/2 with the high-order (centred) fluxes, for the field equation.
     L.gradient(s.phi, psi);
@@ -144,7 +142,8 @@ void TimeStep::advance(State& s, double eta) {
         // c of the node's source (plasma at t, field of the source at t + dt/2), and the stiff mode of the
         // low-order step stopped at the balance of its source and fluxes
         const double phidot = j == N - 1 ? 0.0 : phidot_mean[j], psi_m = next.psi[j];
-        const TauZ c = source_gradient(eos(s.phi[j], start.T[j]), start.v[j], phidot, psi_m, eta);
+        const TauZ c =
+            source_gradient(V.T_derivatives(s.phi[j], start.T[j]), start.T[j], start.v[j], phidot, psi_m, eta);
         c_tau[j] = c.tau;
         c_Z[j] = c.Z;
         sigma_lo[j] = -(c.tau * tau_rate + c.Z * Z_rate);

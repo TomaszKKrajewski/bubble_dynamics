@@ -6,7 +6,8 @@
 
 #include <math.h>
 
-#include "thermodynamics/equation_of_state.hpp"  // thermodynamics::Quantities
+#include "potential/potential.hpp"                // potential::TemperatureDerivatives
+#include "thermodynamics/equation_of_state.hpp"  // w, s = dp/dT and dw/dT
 
 #ifdef __CUDACC__
 #define FF_HD __host__ __device__ __forceinline__
@@ -29,12 +30,14 @@ struct TauZ {
 // The field source of a node, S = (dV_T/dphi + F) (phidot, -d_r phi) for tau and Z, depends on them through
 // the plasma's T and v, and through the friction F = eta gamma (phidot + v d_r phi) it is stiff for large eta.
 // Its Jacobian, without the dV_T/dphi part and the pressure gradient, is J = (phidot, -psi) c^T with
-// c = (dF/dv) grad v: one eigenvalue, lambda = c . (phidot, -psi), about -eta psi^2 / w. c of a node with the
-// plasma's quantities q at its T, its v, and the field phidot, psi of the source, with s = dp/dT, w = T s and
+// c = (dF/dv) grad v: one eigenvalue, lambda = c . (phidot, -psi), about -eta psi^2 / w. c of a node with V_T and
+// its T derivatives VT at the node's T, its v, and the field phidot, psi of the source, with s = dp/dT, w = T s and
 // w_T = dw/dT as the conversion to primitive variables takes them:
 //   c = eta gamma (v phidot + psi) / (w (w_T - s (1 + v^2))) (-w_T v, w_T - s (1 - v^2)).
-FF_HD TauZ source_gradient(const thermodynamics::Quantities& q, double v, double phidot, double psi, double eta) {
-    const double w = q.w, s = q.dpdT, w_T = q.dwdT;
+FF_HD TauZ source_gradient(const potential::TemperatureDerivatives& VT, double T, double v, double phidot, double psi,
+                           double eta) {
+    const double w = thermodynamics::enthalpy_density(VT, T), s = thermodynamics::dpdT(VT),
+                 w_T = thermodynamics::dwdT(VT, T);
     const double k = eta * lorentz_gamma(v) * (v * phidot + psi) / (w * (w_T - s * (1 + v * v)));
     return {-k * w_T * v, k * (w_T - s * (1 - v * v))};
 }

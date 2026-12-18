@@ -286,7 +286,7 @@ __global__ void step_part2(DevLattice L, DevWork W, Pot V, double eta, Scheme S)
     if (S.implicit_source && j < N) {  // c with the plasma at t and the field of the corrected sources (kernel 3)
         const double dphidt = (j == N - 1) ? 0.0 : W.phidot_mean[j];
         const double psi_m = W.psi[j];
-        const TauZ c = source_gradient(thermodynamics::EquationOfState<Pot>(V)(W.phi[j], TL), vL, dphidt, psi_m, eta);
+        const TauZ c = source_gradient(V.T_derivatives(W.phi[j], TL), TL, vL, dphidt, psi_m, eta);
         W.cT[j] = c.tau;
         W.cZ[j] = c.Z;
         double sigma_lo = -(c.tau * taudot + c.Z * Zdot);

@@ -43,17 +43,16 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
     const int maxiter = 100;
     const double tol = 1.11e-16;
     const double rtol = 1.48e-8;
-    const thermodynamics::EquationOfState<Pot> eos(V);
     double x = T;
     double x0 = T;
     for (int itr = 0; itr < maxiter; ++itr) {
-        const thermodynamics::Quantities q = eos(phi, x0);
-        const double p = q.p;
-        const double w = q.w;
-        const double dpdT = q.dpdT;
-        const double d2pdT = q.d2pdT2;
-        const double dwdT = q.dwdT;
-        const double d2wdT = q.d2wdT2;
+        const potential::TemperatureDerivatives VT = V.T_derivatives(phi, x0);
+        const double p = thermodynamics::pressure(VT);
+        const double w = thermodynamics::enthalpy_density(VT, x0);
+        const double dpdT = thermodynamics::dpdT(VT);
+        const double d2pdT = thermodynamics::d2pdT2(VT);
+        const double dwdT = thermodynamics::dwdT(VT, x0);
+        const double d2wdT = thermodynamics::d2wdT2(VT, x0);
         const double root = sqrt(w * w + 4 * Z * Z);
 
         const double fval = tau + p - 0.5 * (w + root);
@@ -71,7 +70,7 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
         x0 = x;
     }
     T = x;
-    P = eos.pressure(phi, x);
+    P = thermodynamics::pressure(V, phi, x);
     v = Z / (tau + P);
 }
 

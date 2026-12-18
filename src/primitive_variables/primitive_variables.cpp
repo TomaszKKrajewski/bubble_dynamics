@@ -9,8 +9,6 @@
 #include <cstdio>
 #include <string>
 
-#include "thermodynamics/equation_of_state.hpp"
-
 namespace primitive_variables
 {
 
@@ -47,14 +45,13 @@ ConversionError::ConversionError(int node, Status status, double tau, double Z, 
 void from_conserved(const potential::cpu::Potential& V, const std::vector<double>& tau, const std::vector<double>& Z,
                     const std::vector<double>& phi, Primitives& x, int N)
 {
-    const thermodynamics::EquationOfState<potential::cpu::Potential> eos(V);
     /* an exception cannot leave an OpenMP loop: the loop finds the first node that fails */
     int first_failure = N;
 #pragma omp parallel for schedule(dynamic, 128) if(N > 2048) reduction(min : first_failure)
     for(int j = 0; j < N; ++j)
     {
         PrimitiveVariables y{x.T[j], x.P[j], x.v[j]};
-        if(from_conserved(eos, tau[j], Z[j], phi[j], y) == Status::converged)
+        if(from_conserved(V, tau[j], Z[j], phi[j], y) == Status::converged)
         {
             x.T[j] = y.T;
             x.P[j] = y.p;
@@ -70,7 +67,7 @@ void from_conserved(const potential::cpu::Potential& V, const std::vector<double
         /* that node again, for why it failed: it kept the temperature it started from */
         const int j = first_failure;
         PrimitiveVariables y{x.T[j], x.P[j], x.v[j]};
-        throw ConversionError(j, from_conserved(eos, tau[j], Z[j], phi[j], y), tau[j], Z[j], phi[j], x.T[j]);
+        throw ConversionError(j, from_conserved(V, tau[j], Z[j], phi[j], y), tau[j], Z[j], phi[j], x.T[j]);
     }
 }
 
