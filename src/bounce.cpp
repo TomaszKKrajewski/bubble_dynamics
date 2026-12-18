@@ -33,7 +33,7 @@ using Y = std::array<double, 4>;  // phi, phi', K = int r^2 phi'^2/2 dr, U = int
 
 // The bounce equation at temperature T, with the integrands of K and U.
 struct Equation {
-    const Potential& V;
+    const potential::cpu::Potential& V;
     double T, V_false;
     double dV(double phi) const { return V.dV_dphi(phi, T); }
     double U(double phi) const { return V.V(phi, T) - V_false; }
@@ -260,7 +260,7 @@ double matching_radius(const Shot& under, const Shot& over) {
 
 }  // namespace
 
-Bounce critical_bubble(const Potential& V, double T, const Vec& r_nodes, double scan_max, long long scan_points) {
+Bounce critical_bubble(const potential::cpu::Potential& V, double T, const Vec& r_nodes, double scan_max, long long scan_points) {
     const Equation eq{V, T, V.V(0.0, T)};
     Bounce b;
     std::tie(b.vt, b.vt_grid) = broken_minimum(eq, scan_max, scan_points);

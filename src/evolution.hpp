@@ -3,7 +3,7 @@
 
 #include "lattice.hpp"
 #include "plasma.hpp"
-#include "potential.hpp"
+#include "potential/potential.hpp"
 
 struct State {
     Vec phi, phidot;  // the field
@@ -13,7 +13,7 @@ struct State {
 };
 
 // initialization.py: plasma at rest at temperature Tn around the field phi.
-State initial_state(const Potential& V, const Vec& phi, double Tn);
+State initial_state(const potential::cpu::Potential& V, const Vec& phi, double Tn);
 
 // Flux-corrected transport of the fluid (keys fct, fct_acoustic, fct_exp_pre, fct_admissible): the
 // antidiffusive fluxes that run.py switches off, added to the centred low-order step through Zalesak's
@@ -44,7 +44,7 @@ struct Scheme {
 // with the plasma of a high-order predictor.
 class TimeStep {
 public:
-    TimeStep(const Lattice& L, const Potential& V, const State& initial, const Scheme& scheme)
+    TimeStep(const Lattice& L, const potential::cpu::Potential& V, const State& initial, const Scheme& scheme)
         : L(L), V(V), scheme(scheme), next(initial) {}
 
     // s: the initial state, advanced by the earlier calls; eta: the friction (GeV) during the step.
@@ -61,7 +61,7 @@ private:
     void keep_admissible();
 
     const Lattice& L;
-    const Potential& V;
+    const potential::cpu::Potential& V;
     const Scheme scheme;
     State next;  // the state at t + dt; s and next swap at the end of each step
     // scratch, by the stages of advance()

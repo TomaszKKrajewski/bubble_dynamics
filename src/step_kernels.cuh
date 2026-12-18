@@ -288,7 +288,7 @@ __global__ void step_part2(DevLattice L, DevWork W, Pot V, double eta, Scheme S)
         const double psi_m = W.psi[j];
         double d[4];
         V.T_derivatives(W.phi[j], TL, d);
-        const TauZ c = source_gradient(TempDerivatives{d[0], d[1], d[2], d[3]}, TL, vL, dphidt, psi_m, eta);
+        const TauZ c = source_gradient(potential::TemperatureDerivatives{d[0], d[1], d[2], d[3]}, TL, vL, dphidt, psi_m, eta);
         W.cT[j] = c.tau;
         W.cZ[j] = c.Z;
         double sigma_lo = -(c.tau * taudot + c.Z * Zdot);

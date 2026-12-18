@@ -6,7 +6,7 @@
 #include <cmath>
 
 #include "lattice.hpp"
-#include "potential.hpp"
+#include "potential/potential.hpp"
 #include "step_formulas.hpp"  // lorentz_gamma, pressure_enthalpy
 
 struct Primitives {
@@ -14,4 +14,4 @@ struct Primitives {
 };
 
 // T, P, v at nodes 0..N-1 from tau, Z and phi; x.T holds the starting values of the iteration.
-void solve_primitives(const Potential& V, const Vec& tau, const Vec& Z, const Vec& phi, Primitives& x, int N);
+void solve_primitives(const potential::cpu::Potential& V, const Vec& tau, const Vec& Z, const Vec& phi, Primitives& x, int N);

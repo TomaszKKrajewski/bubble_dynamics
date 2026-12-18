@@ -7,7 +7,7 @@
 #pragma once
 
 #include "lattice.hpp"
-#include "potential.hpp"
+#include "potential/potential.hpp"
 
 struct Bounce {
     double vt = 0, vt_grid = 0;    // broken minimum, and its value on the search grid (bubble.py's)
@@ -24,4 +24,4 @@ struct Bounce {
 
 // Without a closed form for the broken minimum, it is the lowest point of V on scan_points equally
 // spaced values in [0, scan_max] (bubble.py: np.linspace(0, 20000, 1000000)), refined by bisection.
-Bounce critical_bubble(const Potential& V, double T, const Vec& r, double scan_max, long long scan_points);
+Bounce critical_bubble(const potential::cpu::Potential& V, double T, const Vec& r, double scan_max, long long scan_points);

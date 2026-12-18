@@ -7,10 +7,10 @@ namespace {
 // at most 100 iterations, until |dT| <= 1.11e-16 + 1.48e-8 |T|; then P = p(phi, T), v = Z / (tau + P).
 // If f' vanishes, T, P and v keep their values (Csolver raises there, but the exception cannot leave
 // its cdef function).
-void solve_node(const Potential& V, double tau, double Z, double phi, double& T, double& P, double& v) {
+void solve_node(const potential::cpu::Potential& V, double tau, double Z, double phi, double& T, double& P, double& v) {
     double x = T, x0 = T;
     for (int iteration = 0; iteration < 100; ++iteration) {
-        const TempDerivatives d = V.T_derivatives(phi, x0);
+        const potential::TemperatureDerivatives d = V.T_derivatives(phi, x0);
         const auto [p, w] = pressure_enthalpy(d, x0);
         const double dp = -d.dV_dT, d2p = -d.d2V_dT2;
         const double dw = -x0 * d.d2V_dT2 + dp, d2w = (-d.d2V_dT2 - x0 * d.d3V_dT3) + d2p;
@@ -38,7 +38,7 @@ void solve_node(const Potential& V, double tau, double Z, double phi, double& T,
 
 }  // namespace
 
-void solve_primitives(const Potential& V, const Vec& tau, const Vec& Z, const Vec& phi, Primitives& x, int N) {
+void solve_primitives(const potential::cpu::Potential& V, const Vec& tau, const Vec& Z, const Vec& phi, Primitives& x, int N) {
 #pragma omp parallel for schedule(dynamic, 128) if (N > 2048)
     for (int j = 0; j < N; ++j) solve_node(V, tau[j], Z[j], phi[j], x.T[j], x.P[j], x.v[j]);
 }

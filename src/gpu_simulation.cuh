@@ -26,7 +26,7 @@ GpuInfo describe_device(int device);
 
 // evolve() of run.hpp on the GPU, from the state s: the same steps, snapshots, progress lines and stop at
 // the first non-finite value, with the GPU's copy of the potential V. Sets info.kernel_seconds.
-RunResult evolve_gpu(const Settings& settings, const Lattice& L, const Potential& V, const State& s,
+RunResult evolve_gpu(const Settings& settings, const Lattice& L, const potential::cpu::Potential& V, const State& s,
                      const GpuSettings& gs, GpuInfo& info);
 
 }  // namespace ffcuda

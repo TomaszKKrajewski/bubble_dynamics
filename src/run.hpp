@@ -12,7 +12,7 @@
 
 #include "evolution.hpp"
 #include "lattice.hpp"
-#include "potential.hpp"
+#include "potential/potential.hpp"
 
 class Config;
 
@@ -68,7 +68,7 @@ struct InitialField {
     Vec phi;
     JsonObject about;
 };
-InitialField initial_field(const Settings& settings, const Potential& V, const Lattice& L);
+InitialField initial_field(const Settings& settings, const potential::cpu::Potential& V, const Lattice& L);
 
 // critical_bubble.npz (r, phi) and critical_plasma.npz (r, P, tau, Z), as bubble.py and
 // initialization.py save them.
@@ -90,12 +90,12 @@ double ms_per_step(const RunResult& res);
 
 // The time loop on the CPU: nsteps steps with the friction of the schedule, snapshots, progress lines.
 // It stops at the first non-finite value (run.py stops at the first floating-point warning).
-RunResult evolve(const Settings& settings, const Lattice& L, const Potential& V, State& s);
+RunResult evolve(const Settings& settings, const Lattice& L, const potential::cpu::Potential& V, State& s);
 
 // What ran and how it ended. `program` describes the executable (name, threads, ...), `start` the
 // initial field; the configuration is recorded as given (relative input paths in it start at the
 // folder of config_file).
-void write_run_info(const Config& cfg, const Settings& settings, const Potential& V, const Lattice& L,
+void write_run_info(const Config& cfg, const Settings& settings, const potential::cpu::Potential& V, const Lattice& L,
                     const JsonObject& program, const JsonObject& start, const RunResult& res, double elapsed);
 
 // The steps of a run that field_fluid and field_fluid_cuda share, in their order. A program reads its own keys
@@ -118,7 +118,7 @@ public:
     int finish(const JsonObject& program, const RunResult& res, int decimals,
                std::chrono::steady_clock::time_point t_start) const;
 
-    const Potential& potential() const { return *V_; }
+    const ::potential::cpu::Potential& potential() const { return *V_; }
     const Settings& settings() const { return settings_; }
     int threads() const { return threads_; }
     const Lattice& lattice() const { return *L_; }  // after start()
@@ -127,7 +127,7 @@ public:
 private:
     const Config& cfg_;
     const std::string tag_;
-    const std::unique_ptr<Potential> V_;
+    const std::unique_ptr<::potential::cpu::Potential> V_;
     const Settings settings_;
     int threads_ = 0;
     std::optional<Lattice> L_;

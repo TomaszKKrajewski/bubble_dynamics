@@ -1,16 +1,18 @@
-# The physics and the CPU time loop, shared by both programs.
+# The logical units, each in its folder
+add_subdirectory(potential)
+
+# The rest of the physics and the CPU time loop, shared by both programs.
 add_library(bubble_core STATIC
     bounce.cpp
     evolution.cpp
     lattice.cpp
     npy.cpp
     plasma.cpp
-    potential.cpp
     power_throttling.cpp
     run.cpp
 )
 target_include_directories(bubble_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(bubble_core PUBLIC thermal_functions)
+target_link_libraries(bubble_core PUBLIC potential thermal_functions)
 if (OPENMP_FOUND)
     target_link_libraries(bubble_core PUBLIC OpenMP::OpenMP_CXX)
 endif()

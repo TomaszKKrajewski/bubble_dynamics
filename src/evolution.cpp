@@ -19,7 +19,7 @@ FieldSource field_source(double dV_dphi, double phidot, double psi, double v, do
 // Sources G of tau and Z at nodes 0..N-1, in the code's convention (rate = (K F + G) / vol): the field's
 // energy and momentum, and the pressure gradient dP in the momentum. run.py takes phidot = 0 at the
 // last evolved node.
-void sources(const Lattice& L, const Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
+void sources(const Lattice& L, const potential::cpu::Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
              const Primitives& f, const Vec& dP, double eta, Vec& G_tau, Vec& G_Z) {
     const int N = L.N;
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
@@ -33,7 +33,7 @@ void sources(const Lattice& L, const Potential& V, const Vec& phi, const Vec& ph
 // phidot from t to t + dt at phi(t + dt/2) (Cevolution_functions.update_phidot):
 //   phi'' = Laplacian(phi) - dV_T/dphi - eta gamma (phidot + v d_r phi),
 // with the friction on phidot implicit (trapezoidal), the rest explicit.
-void field_step(const Lattice& L, const Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
+void field_step(const Lattice& L, const potential::cpu::Potential& V, const Vec& phi, const Vec& phidot, const Vec& psi,
                 const Primitives& f, double eta, Vec& phidot_new) {
     const double dt = L.dt;
 #pragma omp parallel for schedule(dynamic, 256) if (L.N > 2048)
@@ -72,7 +72,7 @@ void add_fluxes(const Lattice& L, const Vec& f, Vec& u) {
 
 }  // namespace
 
-State initial_state(const Potential& V, const Vec& phi, double Tn) {
+State initial_state(const potential::cpu::Potential& V, const Vec& phi, double Tn) {
     const std::size_t n = phi.size();
     State s;
     s.phi = phi;

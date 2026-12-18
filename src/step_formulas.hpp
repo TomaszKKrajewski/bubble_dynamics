@@ -6,7 +6,7 @@
 
 #include <math.h>
 
-#include "potential.hpp"  // TempDerivatives
+#include "potential/potential.hpp"  // potential::TemperatureDerivatives
 
 #ifdef __CUDACC__
 #define FF_HD __host__ __device__ __forceinline__
@@ -24,7 +24,7 @@ FF_HD double lorentz_gamma(double v) { return 1 / sqrt(1 - v * v); }
 struct PressureEnthalpy {
     double p, w;
 };
-FF_HD PressureEnthalpy pressure_enthalpy(const TempDerivatives& d, double T) {
+FF_HD PressureEnthalpy pressure_enthalpy(const potential::TemperatureDerivatives& d, double T) {
     const double p = -d.V;
     return {p, (d.V - T * d.dV_dT) + p};
 }
@@ -42,7 +42,7 @@ struct TauZ {
 // plasma's T, v (d: V_T and its T derivatives there) and the field phidot, psi of the source, with s = dp/dT,
 // w = T s and w_T = dw/dT as solve_primitives takes them:
 //   c = eta gamma (v phidot + psi) / (w (w_T - s (1 + v^2))) (-w_T v, w_T - s (1 - v^2)).
-FF_HD TauZ source_gradient(const TempDerivatives& d, double T, double v, double phidot, double psi, double eta) {
+FF_HD TauZ source_gradient(const potential::TemperatureDerivatives& d, double T, double v, double phidot, double psi, double eta) {
     const double w = pressure_enthalpy(d, T).w, s = -d.dV_dT, w_T = -T * d.d2V_dT2 + s;
     const double k = eta * lorentz_gamma(v) * (v * phidot + psi) / (w * (w_T - s * (1 + v * v)));
     return {-k * w_T * v, k * (w_T - s * (1 - v * v))};

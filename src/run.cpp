@@ -176,7 +176,7 @@ std::string json_text(const JsonObject& object, int level) {
     return out + "\n" + std::string(2 * static_cast<std::size_t>(level), ' ') + "}";
 }
 
-InitialField initial_field(const Settings& settings, const Potential& V, const Lattice& L) {
+InitialField initial_field(const Settings& settings, const potential::cpu::Potential& V, const Lattice& L) {
     if (!settings.initial_profile.empty()) {
         NpyArray a = read_npy(settings.initial_profile);
         if (a.shape.size() != 1 || a.data.size() != L.r.size())
@@ -217,7 +217,7 @@ double ms_per_step(const RunResult& res) {
     return res.steps > 0 ? 1e3 * res.seconds / static_cast<double>(res.steps) : 0.0;
 }
 
-RunResult evolve(const Settings& settings, const Lattice& L, const Potential& V, State& s) {
+RunResult evolve(const Settings& settings, const Lattice& L, const potential::cpu::Potential& V, State& s) {
     TimeStep step(L, V, s, settings.scheme);
     const long long nsteps = settings.nsteps;
     const long long report = progress_interval(settings);
@@ -252,7 +252,7 @@ RunResult evolve(const Settings& settings, const Lattice& L, const Potential& V,
     return res;
 }
 
-void write_run_info(const Config& cfg, const Settings& settings, const Potential& V, const Lattice& L,
+void write_run_info(const Config& cfg, const Settings& settings, const potential::cpu::Potential& V, const Lattice& L,
                     const JsonObject& program, const JsonObject& start, const RunResult& res, double elapsed) {
     JsonObject config;
     for (const auto& [key, value] : cfg.values()) config.emplace_back(key, json_string(value));
@@ -290,7 +290,7 @@ void write_run_info(const Config& cfg, const Settings& settings, const Potential
 }
 
 Run::Run(const Config& cfg, std::string tag)
-    : cfg_(cfg), tag_(std::move(tag)), V_(make_potential(cfg)), settings_(read_settings(cfg)) {}
+    : cfg_(cfg), tag_(std::move(tag)), V_(::potential::make_potential(cfg)), settings_(read_settings(cfg)) {}
 
 void Run::start(const std::string& throttling) {
     const char* tag = tag_.c_str();

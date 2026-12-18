@@ -1,164 +1,27 @@
-// Device (GPU) versions of the potential V_T, the friction sources and the primitive-variable solver
-// of the host code (src/potential.cpp, evolution.cpp, plasma.cpp), as far as the time step uses them.
-// The bosonic thermal functions J_b come from external/thermal_functions (bosonic_thermal_functions.cuh).
+// Device (GPU) versions of the friction sources and the primitive-variable solver of the host code
+// (evolution.cpp, plasma.cpp), as far as the time step uses them. The potentials on the GPU are in
+// src/potential (potential::gpu::PolynomialPotential, potential::gpu::ConformalPotential).
 //
 // Every expression is written as in the host code (which follows the Cython code), with the same
 // operation order; the build uses --fmad=false, so no multiply-adds are fused. Only +, -, *, / and
 // sqrt are correctly rounded on both sides. pow with an integer exponent is evaluated correctly
-// rounded (ipow below), as the host library does almost always; log, exp, asinh and pow with a
-// fractional exponent come from the CUDA math library and can differ from the host's C library in
-// the last bit (the polynomial benchmarks use none of them in the time step).
-//
-// Constants that the host code computes with the host's math library (pi^2, pi^4, log of the
-// renormalisation scale, the high-temperature expansion constants, powers of g_BL) are passed in as the
-// host potential computes them (Potential::constants; those of the bosonic thermal function come with
-// its GPU copy), so that they are the same values.
+// rounded (ipow), as the host library does almost always.
 #pragma once
 
 #include <cuda_runtime.h>
 
-#include "bosonic_thermal_functions.cuh"  // thermal_functions::gpu::BosonicThermalFunction, gpu::ipow
-
-#include "potential.hpp"      // PolynomialConstants, ConformalConstants, ModelConstants
+#include "interpolation_function_1D.cuh"           // thermal_functions::gpu::ipow
+#include "potential/conformal/conformal_potential.cuh"
+#include "potential/polynomial/polynomial_potential.cuh"
 #include "step_formulas.hpp"  // the formulas the CPU step shares
 
 namespace ffcuda {
 
-constexpr double kPi = 3.14159265358979323846;
-// potential.cpp: for z = M_Z'^2 / T^2 <= kZTiny the T-derivatives take the phi = 0 expressions (the
-// J_b2, J_b3 terms are below rounding there, and give 0 * inf = NaN once M_Z'^2 or z underflows)
-constexpr double kZTiny = 1e-100;
-
 // plasma.hpp: lorentz_gamma(v) = 1 / sqrt(1 - v^2)
 __host__ __device__ __forceinline__ double gam(double v) { return 1 / sqrt(1 - v * v); }
 
-// The bosonic thermal function J_b on the GPU, made from the host's (BosonicThermalFunction, potential.hpp);
-// kernels take its view. The correctly rounded integer power (external/thermal_functions).
-using BosonicThermalFunctionGpu =
-    thermal_functions::gpu::BosonicThermalFunction<kThermalTableIntervals, kThermalTableDegree>;
+// The correctly rounded integer power (external/thermal_functions)
 using thermal_functions::gpu::ipow;
-
-// ------------------------------------------------------------------------------------------------
-// Polynomial benchmark potential (Polynomial of potential.cpp)
-// ------------------------------------------------------------------------------------------------
-
-struct PolynomialDevice : PolynomialConstants {  // g, T0sq, dl, lam, a_rad (src/potential.hpp)
-    __device__ double VT(double field, double temp) const {
-        const double V0 = -0.5 * g * T0sq * field * field + 0.25 * lam * field * field * field * field;
-        const double Vtherm = -a_rad * temp * temp * temp * temp + 0.5 * g * temp * temp * field * field -
-                              dl * temp * field * field * field / 3.;
-        return V0 + Vtherm;
-    }
-    __device__ double dVTdphi(double field, double T) const {
-        return g * (T * T - T0sq) * field - dl * T * field * field + lam * field * field * field;
-    }
-    __device__ double V_vacuum(double field) const { return VT(field, 0.); }  // Potential::V_vacuum
-    __device__ double dVTdT(double field, double T) const {
-        return -4. * a_rad * T * T * T + g * T * field * field - dl * field * field * field / 3.;
-    }
-    __device__ double d2VTdT2(double field, double T) const { return -12. * a_rad * T * T + g * field * field; }
-    __device__ double d3VTdT3(double /*field*/, double T) const { return -24. * a_rad * T; }
-    // Polynomial::T_derivatives: the four functions one by one
-    __device__ void T_derivatives(double phi, double T, double out[4]) const {
-        out[0] = VT(phi, T);
-        out[1] = dVTdT(phi, T);
-        out[2] = d2VTdT2(phi, T);
-        out[3] = d3VTdT3(phi, T);
-    }
-};
-
-// ------------------------------------------------------------------------------------------------
-// Conformal B-L potential (ConformalBL of potential.cpp)
-// ------------------------------------------------------------------------------------------------
-
-// The constants (nZp, log_s, nb, nf, kPi2, kPi4, c_MZ, c_dMZ, c_V0, c_dV0, consistent) are those of src/potential.hpp
-struct ConformalDevice : ConformalConstants {
-    BosonicThermalFunctionGpu::View bosonic;  // J_b of the Z' loop
-
-    __device__ double MZp2(double phi) const { return c_MZ * ipow(phi, 2); }
-    __device__ double dMZp2dphi(double phi) const { return c_dMZ * phi; }
-
-    __device__ double V0(double phi) const {
-        if (phi > 0.) {
-            const double a = log(phi);
-            const double b = 2.0 * a - log_s - 0.5;
-            const double phi2 = phi * phi;
-            return c_V0 * (phi2 * phi2) * b;
-        }
-        return 0.;
-    }
-    __device__ double V_vacuum(double phi) const { return V0(phi); }  // Potential::V_vacuum
-    __device__ double dV0dphi(double phi) const {
-        if (phi > 0) {
-            const double phi2 = phi * phi;
-            return c_dV0 * phi2 * phi * (2.0 * log(phi) - log_s);
-        }
-        return 0.;
-    }
-    __device__ double VT(double phi, double T) const {
-        const double T2 = T * T;
-        const double T4 = T2 * T2;
-        double y = 0;
-        y += nZp * bosonic(MZp2(phi) / T2);
-        y -= nb * kPi4 / 45.;
-        y -= nf * 7 * kPi4 / 360.;
-        return V0(phi) + y * T4 / (2 * kPi * kPi);
-    }
-    __device__ double dVTdphi(double phi, double T) const {
-        const double T2 = T * T;
-        double y = 0;
-        y += nZp * (T2 / (2 * kPi2)) * dMZp2dphi(phi) * bosonic.derivative<1>(MZp2(phi) / T2);
-        return dV0dphi(phi) + y;
-    }
-    // ConformalBL::T_derivatives: VT, dVT/dT, d2VT/dT2, d3VT/dT3 with each J_b evaluated once
-    __device__ void T_derivatives(double phi, double T, double out[4]) const {
-        const double T2 = T * T;
-        const double T3 = T2 * T;
-        const double T4 = T2 * T2;
-        const double T5 = T2 * T3;
-        const double m2 = MZp2(phi);
-        const double z = m2 / T2;
-        const bool full = phi > 0 && z > kZTiny;
-        double j[4];  // J_b and its derivatives
-        bosonic.derivatives(z, full ? 3 : 1, j);
-        const double J0 = j[0];
-        const double J1 = j[1];
-        double y;
-        y = 0;
-        y += nZp * J0;
-        y -= nb * kPi4 / 45.;
-        y -= nf * 7 * kPi4 / 360.;
-        out[0] = V0(phi) + y * T4 / (2 * kPi * kPi);
-        y = 0;
-        y += nZp * (2 * T3 / kPi2) * J0 - nZp * (T / kPi2) * m2 * J1;
-        out[1] = consistent ? y - (4 * T3 * nb * kPi4 / 45. + 4 * T3 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                            : y - 4 * T3 * nb * kPi4 / 45. - 4 * T3 * nf * 7 * kPi4 / 360.;
-        if (full) {
-            const double J2 = j[2];
-            const double J3 = j[3];
-            y = 0;
-            y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1 +
-                 (consistent ? nZp * 2 * ipow(m2, 2) / (T2 * kPi2) * J2 : nZp * ipow(m2, 2) / (2 * T2 * kPi2) * J2);
-            out[2] = consistent ? y - (12 * T2 * nb * kPi4 / 45. + 12 * T2 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 12 * T2 * nb * kPi4 / 45. - 12 * T2 * nf * 7 * kPi4 / 360.;
-            y = 0;
-            y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1 +
-                 nZp * ipow(m2, 2) * ((consistent ? 6 : 9) / (T3 * kPi2)) * J2 -
-                 nZp * ipow(m2, 3) * ((consistent ? 4 : 1) / (T5 * kPi2)) * J3;
-            out[3] = consistent ? y - (24 * T * nb * kPi4 / 45. + 24 * T * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 24 * T * nb * kPi4 / 45. - 24 * T * nf * 7 * kPi4 / 360.;
-        } else {
-            y = 0;
-            y += nZp * 6 * (T2 / kPi2) * J0 - nZp * m2 * (5 / kPi2) * J1;
-            out[2] = consistent ? y - (12 * T2 * nb * kPi4 / 45. + 12 * T2 * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 12 * T2 * nb * kPi4 / 45. - 12 * T2 * nf * 7 * kPi4 / 360.;
-            y = 0;
-            y += nZp * 12 * (T / kPi2) * J0 - nZp * (12 / (T * kPi2)) * m2 * J1;
-            out[3] = consistent ? y - (24 * T * nb * kPi4 / 45. + 24 * T * nf * 7 * kPi4 / 360.) / (2 * kPi * kPi)
-                                : y - 24 * T * nb * kPi4 / 45. - 24 * T * nf * 7 * kPi4 / 360.;
-        }
-    }
-};
 
 // ------------------------------------------------------------------------------------------------
 // Friction sources (field_source of evolution.cpp) with dV = dV_T/dphi(phi, T) passed in, and the
@@ -212,21 +75,6 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
     T = x;
     P = -V.VT(phi, x);
     v = Z / (tau + P);
-}
-
-// The device potentials, with the constants of the host potential (Potential::constants); bosonic: the GPU
-// copy of its bosonic thermal function (which must outlive the kernels)
-inline PolynomialDevice polynomial_device(const ModelConstants& m) {
-    PolynomialDevice p;
-    static_cast<PolynomialConstants&>(p) = m.polynomial;
-    return p;
-}
-
-inline ConformalDevice conformal_device(const ModelConstants& m, const BosonicThermalFunctionGpu& bosonic) {
-    ConformalDevice c;
-    static_cast<ConformalConstants&>(c) = m.conformal;
-    c.bosonic = bosonic.view();
-    return c;
 }
 
 }  // namespace ffcuda

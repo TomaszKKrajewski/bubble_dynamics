@@ -400,12 +400,11 @@ GpuInfo describe_device(int device) {
     return g;
 }
 
-RunResult evolve_gpu(const Settings& settings, const Lattice& L, const Potential& V, const State& s,
+RunResult evolve_gpu(const Settings& settings, const Lattice& L, const potential::cpu::Potential& V, const State& s,
                      const GpuSettings& gs, GpuInfo& info) {
     if (gs.block_size < 32 || gs.block_size > 1024 || gs.block_size % 32 != 0)
         throw std::runtime_error("block_size must be a multiple of 32 between 32 and 1024");
     CK(cudaSetDevice(gs.device));
-    const ModelConstants model = V.constants();
     const std::size_t n = static_cast<std::size_t>(L.N) + 1;
     Resources res;
     CK(cudaMalloc(&res.dev, (kLatticeArrays + kWorkArrays) * n * sizeof(double)));
@@ -416,10 +415,18 @@ RunResult evolve_gpu(const Settings& settings, const Lattice& L, const Potential
     for (cudaEvent_t* e : {&res.ready[0], &res.ready[1], &res.seg_begin[0], &res.seg_begin[1], &res.seg_end[0],
                            &res.seg_end[1]})
         CK(cudaEventCreate(e));
-    if (model.kind == ModelConstants::kPolynomial)
-        return TimeLoop<PolynomialDevice>(settings, L, polynomial_device(model), s, gs, res).run(info);
-    const BosonicThermalFunctionGpu bosonic(*model.bosonic_thermal_function);  // its table, copied to the GPU
-    return TimeLoop<ConformalDevice>(settings, L, conformal_device(model, bosonic), s, gs, res).run(info);
+    // the potential on the GPU, made from the host's (the conformal one copies the table of J_b to the device)
+    if (const auto* polynomial = dynamic_cast<const potential::cpu::PolynomialPotential*>(&V)) {
+        const potential::gpu::PolynomialPotential device_potential(*polynomial);
+        return TimeLoop<potential::gpu::PolynomialPotential::View>(settings, L, device_potential.view(), s, gs, res)
+            .run(info);
+    }
+    if (const auto* conformal = dynamic_cast<const potential::cpu::ConformalPotential*>(&V)) {
+        const potential::gpu::ConformalPotential device_potential(*conformal);
+        return TimeLoop<potential::gpu::ConformalPotential::View>(settings, L, device_potential.view(), s, gs, res)
+            .run(info);
+    }
+    throw std::runtime_error("this potential has no GPU version");
 }
 
 }  // namespace ffcuda
