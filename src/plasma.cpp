@@ -1,5 +1,7 @@
 #include "plasma.hpp"
 
+#include "thermodynamics/equation_of_state.hpp"
+
 namespace {
 
 // Csolver.tauZphi2Tpv_new: Newton-Halley iteration for the temperature in
@@ -10,10 +12,9 @@ namespace {
 void solve_node(const potential::cpu::Potential& V, double tau, double Z, double phi, double& T, double& P, double& v) {
     double x = T, x0 = T;
     for (int iteration = 0; iteration < 100; ++iteration) {
-        const potential::TemperatureDerivatives d = V.T_derivatives(phi, x0);
-        const auto [p, w] = pressure_enthalpy(d, x0);
-        const double dp = -d.dVTdT, d2p = -d.d2VTdT2;
-        const double dw = -x0 * d.d2VTdT2 + dp, d2w = (-d.d2VTdT2 - x0 * d.d3VTdT3) + d2p;
+        const thermodynamics::EquationOfState eos = thermodynamics::equation_of_state(V.T_derivatives(phi, x0), x0);
+        const double p = eos.p, w = eos.w;
+        const double dp = eos.dpdT, d2p = eos.d2pdT2, dw = eos.dwdT, d2w = eos.d2wdT2;
         const double root = std::sqrt(w * w + 4 * Z * Z);
 
         const double f = tau + p - 0.5 * (w + root);

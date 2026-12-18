@@ -14,6 +14,7 @@
 #include "potential/conformal/conformal_potential.cuh"
 #include "potential/polynomial/polynomial_potential.cuh"
 #include "step_formulas.hpp"  // the formulas the CPU step shares
+#include "thermodynamics/equation_of_state.hpp"
 
 namespace ffcuda {
 
@@ -47,15 +48,14 @@ __device__ void tauZphi2Tpv(const Pot& V, double tau, double Z, double phi, doub
     for (int itr = 0; itr < maxiter; ++itr) {
         double d[4];
         V.T_derivatives(phi, x0, d);
-        const double p = -d[0];
-        const double eps = d[0] - x0 * d[1];
-        const double w = eps + p;
-        const double dpdT = -d[1];
-        const double d2pdT = -d[2];
-        const double depsdT = -x0 * d[2];
-        const double d2epsdT = -d[2] - x0 * d[3];
-        const double dwdT = depsdT + dpdT;
-        const double d2wdT = d2epsdT + d2pdT;
+        const thermodynamics::EquationOfState eos =
+            thermodynamics::equation_of_state(potential::TemperatureDerivatives{d[0], d[1], d[2], d[3]}, x0);
+        const double p = eos.p;
+        const double w = eos.w;
+        const double dpdT = eos.dpdT;
+        const double d2pdT = eos.d2pdT2;
+        const double dwdT = eos.dwdT;
+        const double d2wdT = eos.d2wdT2;
         const double root = sqrt(w * w + 4 * Z * Z);
 
         const double fval = tau + p - 0.5 * (w + root);
