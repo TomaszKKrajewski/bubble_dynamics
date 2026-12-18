@@ -4,6 +4,9 @@
 #include <cmath>
 #include <utility>
 
+#include "step_formulas.hpp"
+#include "thermodynamics/equation_of_state.hpp"
+
 namespace {
 
 // Energy and momentum the field passes to the plasma at one node (Cthermo.Gf_tau, Gf_Z): the force
@@ -84,9 +87,9 @@ State initial_state(const potential::cpu::Potential& V, const Vec& phi, double T
     s.prim.v.assign(n, 0.0);
     s.psi.assign(n, 0.0);
     for (std::size_t j = 0; j < n; ++j) {
-        const auto [P, w] = pressure_enthalpy(V.T_derivatives(phi[j], Tn), Tn);
-        s.prim.P[j] = P;
-        s.tau[j] = w - P;
+        const thermodynamics::EquationOfState eos = thermodynamics::equation_of_state(V.T_derivatives(phi[j], Tn), Tn);
+        s.prim.P[j] = eos.p;
+        s.tau[j] = eos.w - eos.p;
     }
     return s;
 }

@@ -7,7 +7,6 @@
 
 #include "lattice.hpp"
 #include "potential/potential.hpp"
-#include "step_formulas.hpp"  // lorentz_gamma, pressure_enthalpy
 
 struct Primitives {
     Vec T, P, v;

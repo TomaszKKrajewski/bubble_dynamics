@@ -7,6 +7,7 @@
 #include <math.h>
 
 #include "potential/potential.hpp"  // potential::TemperatureDerivatives
+#include "thermodynamics/equation_of_state.hpp"
 
 #ifdef __CUDACC__
 #define FF_HD __host__ __device__ __forceinline__
@@ -19,15 +20,6 @@ FF_HD double max2(double a, double b) { return (a < b) ? b : a; }
 FF_HD double min2(double a, double b) { return (b < a) ? b : a; }
 
 FF_HD double lorentz_gamma(double v) { return 1 / sqrt(1 - v * v); }
-
-// Pressure and enthalpy density from V_T at temperature T: p = -V_T, w = e + p with e = V_T - T dV_T/dT.
-struct PressureEnthalpy {
-    double p, w;
-};
-FF_HD PressureEnthalpy pressure_enthalpy(const potential::TemperatureDerivatives& d, double T) {
-    const double p = -d.VT;
-    return {p, (d.VT - T * d.dVTdT) + p};
-}
 
 // A pair of values for tau and Z.
 struct TauZ {
@@ -43,7 +35,8 @@ struct TauZ {
 // w = T s and w_T = dw/dT as solve_primitives takes them:
 //   c = eta gamma (v phidot + psi) / (w (w_T - s (1 + v^2))) (-w_T v, w_T - s (1 - v^2)).
 FF_HD TauZ source_gradient(const potential::TemperatureDerivatives& d, double T, double v, double phidot, double psi, double eta) {
-    const double w = pressure_enthalpy(d, T).w, s = -d.dVTdT, w_T = -T * d.d2VTdT2 + s;
+    const thermodynamics::EquationOfState eos = thermodynamics::equation_of_state(d, T);
+    const double w = eos.w, s = eos.dpdT, w_T = eos.dwdT;
     const double k = eta * lorentz_gamma(v) * (v * phidot + psi) / (w * (w_T - s * (1 + v * v)));
     return {-k * w_T * v, k * (w_T - s * (1 - v * v))};
 }
