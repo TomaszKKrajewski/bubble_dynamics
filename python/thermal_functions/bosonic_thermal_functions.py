@@ -105,7 +105,7 @@ n = 12
 p = 8
 k = 3
 zmin = 10**(-3)
-zmax = 10**(3)
+zmax = 200  # above, the functions fall below the fit's error (about 1e-5 of their value at z = 0)
 
 rescaling = 120 * 10**(-3)
 argument_function = lambda x: zmin * np.sinh(x) / rescaling
