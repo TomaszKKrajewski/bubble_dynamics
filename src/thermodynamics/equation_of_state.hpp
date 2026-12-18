@@ -2,7 +2,8 @@
  * \file equation_of_state.hpp
  *
  * \brief The equation of state of the plasma from the thermally corrected potential V_T alone, the same for
- * every model: thermodynamics::EquationOfState and thermodynamics::equation_of_state, on the CPU and the GPU.
+ * every model: thermodynamics::EquationOfState, a template over the class of the potential, on the CPU and
+ * the GPU, and the quantities it gives, thermodynamics::Quantities.
  *
  * V_T(phi, T) is the free energy density of the plasma at the field phi, so the generic relations
  *
@@ -26,11 +27,24 @@
 #endif
 #endif
 
+#ifndef NV_EXEC_CHECK_DISABLE
+#ifdef __CUDACC__
+/*!
+ * Before a template for both the host and the device that calls functions of its parameter: nvcc then checks the
+ * calls only where the template is used (a CPU potential on the host, a GPU one on the device)
+ */
+#define NV_EXEC_CHECK_DISABLE _Pragma("nv_exec_check_disable")
+#else
+/*! Before a template for both the host and the device that calls functions of its parameter (nothing without CUDA) */
+#define NV_EXEC_CHECK_DISABLE
+#endif
+#endif
+
 namespace thermodynamics
 {
 
 /*! The pressure, the energy density and the enthalpy density of the plasma, and their first two T derivatives */
-struct EquationOfState
+struct Quantities
 {
     double p;         /*!< the pressure, -V_T */
     double eps;       /*!< the energy density, V_T - T dV_T/dT */
@@ -44,35 +58,93 @@ struct EquationOfState
 };
 
 /*!
- * \brief The equation of state at a temperature, from V_T and its temperature derivatives there.
+ * \brief The generic relations: the quantities at a temperature from V_T and its temperature derivatives there.
  * \param d V_T and its first three temperature derivatives at the field and the temperature
  * \param T the temperature (GeV)
  * \return the pressure, the energy and enthalpy densities and their first two temperature derivatives
  */
-CUDA_HOST_DEVICE inline EquationOfState equation_of_state(const potential::TemperatureDerivatives& d, double T)
+CUDA_HOST_DEVICE inline Quantities quantities(const potential::TemperatureDerivatives& d, double T)
 {
-    EquationOfState eos;
-    eos.p = -d.VT;
-    eos.eps = d.VT - T * d.dVTdT;
-    eos.w = eos.eps + eos.p;
-    eos.dpdT = -d.dVTdT;
-    eos.d2pdT2 = -d.d2VTdT2;
-    eos.depsdT = -T * d.d2VTdT2;
-    eos.d2epsdT2 = -d.d2VTdT2 - T * d.d3VTdT3;
-    eos.dwdT = eos.depsdT + eos.dpdT;
-    eos.d2wdT2 = eos.d2epsdT2 + eos.d2pdT2;
-    return (eos);
+    Quantities q;
+    q.p = -d.VT;
+    q.eps = d.VT - T * d.dVTdT;
+    q.w = q.eps + q.p;
+    q.dpdT = -d.dVTdT;
+    q.d2pdT2 = -d.d2VTdT2;
+    q.depsdT = -T * d.d2VTdT2;
+    q.d2epsdT2 = -d.d2VTdT2 - T * d.d3VTdT3;
+    q.dwdT = q.depsdT + q.dpdT;
+    q.d2wdT2 = q.d2epsdT2 + q.d2pdT2;
+    return (q);
 }
 
 /*!
  * \brief The speed of sound squared at fixed field.
- * \param eos the equation of state at a temperature
+ * \param q the quantities at a temperature
  * \return c_s^2 = dp/deps = (dp/dT) / (deps/dT)
  */
-CUDA_HOST_DEVICE inline double sound_speed_squared(const EquationOfState& eos)
+CUDA_HOST_DEVICE inline double sound_speed_squared(const Quantities& q)
 {
-    return (eos.dpdT / eos.depsdT);
+    return (q.dpdT / q.depsdT);
 }
+
+/*!
+ * \brief The equation of state of the plasma with the potential V_T of a model.
+ * \tparam Potential the class of the potential, with VT(phi, T) and T_derivatives(phi, T), which returns
+ * potential::TemperatureDerivatives: potential::cpu::Potential and its models on the CPU, the views of the
+ * potentials of potential::gpu on the GPU
+ */
+template<class Potential>
+class EquationOfState
+{
+public:
+    /*!
+     * \brief The equation of state of a potential, which it refers to.
+     * \param potential the potential (it must outlive the equation of state)
+     */
+    CUDA_HOST_DEVICE explicit EquationOfState(const Potential& potential)
+        : potential_(potential)
+    {
+    }
+
+    /*!
+     * \brief The quantities at a point, from one evaluation of V_T and its temperature derivatives.
+     * \param phi the field (GeV)
+     * \param T the temperature (GeV)
+     * \return the pressure, the energy and enthalpy densities and their first two temperature derivatives
+     */
+    NV_EXEC_CHECK_DISABLE
+    CUDA_HOST_DEVICE Quantities operator()(double phi, double T) const
+    {
+        return (quantities(potential_.T_derivatives(phi, T), T));
+    }
+
+    /*!
+     * \brief The pressure, from V_T alone.
+     * \param phi the field (GeV)
+     * \param T the temperature (GeV)
+     * \return p = -V_T(phi, T)
+     */
+    NV_EXEC_CHECK_DISABLE
+    CUDA_HOST_DEVICE double pressure(double phi, double T) const
+    {
+        return (-potential_.VT(phi, T));
+    }
+
+    /*!
+     * \brief The speed of sound squared at fixed field.
+     * \param phi the field (GeV)
+     * \param T the temperature (GeV)
+     * \return c_s^2 = (dp/dT) / (deps/dT) at (phi, T)
+     */
+    CUDA_HOST_DEVICE double sound_speed_squared(double phi, double T) const
+    {
+        return (thermodynamics::sound_speed_squared((*this)(phi, T)));
+    }
+
+private:
+    const Potential& potential_;  /*!< the potential V_T */
+};
 
 }  /* namespace thermodynamics */
 

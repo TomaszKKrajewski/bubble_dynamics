@@ -10,11 +10,12 @@ namespace {
 // If f' vanishes, T, P and v keep their values (Csolver raises there, but the exception cannot leave
 // its cdef function).
 void solve_node(const potential::cpu::Potential& V, double tau, double Z, double phi, double& T, double& P, double& v) {
+    const thermodynamics::EquationOfState<potential::cpu::Potential> eos(V);
     double x = T, x0 = T;
     for (int iteration = 0; iteration < 100; ++iteration) {
-        const thermodynamics::EquationOfState eos = thermodynamics::equation_of_state(V.T_derivatives(phi, x0), x0);
-        const double p = eos.p, w = eos.w;
-        const double dp = eos.dpdT, d2p = eos.d2pdT2, dw = eos.dwdT, d2w = eos.d2wdT2;
+        const thermodynamics::Quantities q = eos(phi, x0);
+        const double p = q.p, w = q.w;
+        const double dp = q.dpdT, d2p = q.d2pdT2, dw = q.dwdT, d2w = q.d2wdT2;
         const double root = std::sqrt(w * w + 4 * Z * Z);
 
         const double f = tau + p - 0.5 * (w + root);
@@ -33,7 +34,7 @@ void solve_node(const potential::cpu::Potential& V, double tau, double Z, double
         x0 = x;
     }
     T = x;
-    P = -V.VT(phi, x);
+    P = eos.pressure(phi, x);
     v = Z / (tau + P);
 }
 
