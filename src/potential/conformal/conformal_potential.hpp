@@ -23,9 +23,10 @@
 namespace potential
 {
 
-/*! The size of the table of the bosonic thermal function J_b (thermal_functions: bosonic_thermal_functions_12_8.h5) */
+/*! The intervals of the table of J_b (thermal_functions: bosonic_thermal_functions_12_8.h5) */
 constexpr int kThermalTableIntervals = 12;
-constexpr int kThermalTableDegree = 8;  /*!< \copydoc kThermalTableIntervals */
+/*! The degree of the polynomials of the table of J_b (thermal_functions: bosonic_thermal_functions_12_8.h5) */
+constexpr int kThermalTableDegree = 8;
 
 /*! The bosonic thermal function J_b of the Z' loop on the CPU */
 using BosonicThermalFunction =

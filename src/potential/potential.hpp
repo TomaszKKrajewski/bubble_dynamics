@@ -77,7 +77,7 @@ public:
      * \param T the temperature (GeV)
      * \return the field at the minimum, or nothing
      */
-    virtual std::optional<double> broken_minimum(double /*T*/) const
+    virtual std::optional<double> broken_minimum([[maybe_unused]] double T) const
     {
         return (std::nullopt);
     }
