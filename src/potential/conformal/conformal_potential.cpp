@@ -40,17 +40,17 @@ ConformalPotential::ConformalPotential(double gBL, double nZp, double MBL, doubl
 {
 }
 
-double ConformalPotential::V(double phi, double T) const
+double ConformalPotential::VT(double phi, double T) const
 {
     const double T2 = T * T;
     const double y = nZp_ * bosonic_(M2(phi) / T2) - nb_ * kPi4 / 45. - nf_ * 7 * kPi4 / 360.;
     return (V0(phi) + y * (T2 * T2) / (2 * kPi * kPi));
 }
 
-double ConformalPotential::dV_dphi(double phi, double T) const
+double ConformalPotential::dVTdphi(double phi, double T) const
 {
     const double T2 = T * T;
-    return (dV0_dphi(phi) +
+    return (dV0dphi(phi) +
             nZp_ * (T2 / (2 * kPi2)) * (8 * std::pow(g_, 2) * phi) * bosonic_.derivative<1>(M2(phi) / T2));
 }
 
@@ -101,7 +101,7 @@ ConformalConstants ConformalPotential::constants() const
     c.kPi2 = kPi2;
     c.kPi4 = kPi4;
     c.c_MZ = 4 * std::pow(g_, 2);   /* M2 */
-    c.c_dMZ = 8 * std::pow(g_, 2);  /* dV_dphi */
+    c.c_dMZ = 8 * std::pow(g_, 2);  /* dVTdphi */
     c.c_V0 = cV0_;
     c.c_dV0 = cdV0_;
     return (c);
@@ -122,7 +122,7 @@ double ConformalPotential::V0(double phi) const
     return (cV0_ * (phi2 * phi2) * (2.0 * std::log(phi) - log_v2_ - 0.5));
 }
 
-double ConformalPotential::dV0_dphi(double phi) const
+double ConformalPotential::dV0dphi(double phi) const
 {
     if(!(phi > 0))
     {

@@ -26,26 +26,26 @@ PolynomialPotential::PolynomialPotential(double gamma, double T0, double delta, 
 {
 }
 
-double PolynomialPotential::V(double f, double T) const
+double PolynomialPotential::VT(double phi, double T) const
 {
-    const double V0 = -0.5 * g_ * (T0_ * T0_) * f * f + 0.25 * lam_ * f * f * f * f;
-    return (V0 + (-a_ * T * T * T * T + 0.5 * g_ * T * T * f * f - dl_ * T * f * f * f / 3.));
+    const double V0 = -0.5 * g_ * (T0_ * T0_) * phi * phi + 0.25 * lam_ * phi * phi * phi * phi;
+    return (V0 + (-a_ * T * T * T * T + 0.5 * g_ * T * T * phi * phi - dl_ * T * phi * phi * phi / 3.));
 }
 
-double PolynomialPotential::dV_dphi(double f, double T) const
+double PolynomialPotential::dVTdphi(double phi, double T) const
 {
-    return (g_ * (T * T - T0_ * T0_) * f - dl_ * T * f * f + lam_ * f * f * f);
+    return (g_ * (T * T - T0_ * T0_) * phi - dl_ * T * phi * phi + lam_ * phi * phi * phi);
 }
 
-TemperatureDerivatives PolynomialPotential::T_derivatives(double f, double T) const
+TemperatureDerivatives PolynomialPotential::T_derivatives(double phi, double T) const
 {
-    return (TemperatureDerivatives{V(f, T), -4. * a_ * T * T * T + g_ * T * f * f - dl_ * f * f * f / 3.,
-                                   -12. * a_ * T * T + g_ * f * f, -24. * a_ * T});
+    return (TemperatureDerivatives{VT(phi, T), -4. * a_ * T * T * T + g_ * T * phi * phi - dl_ * phi * phi * phi / 3.,
+                                   -12. * a_ * T * T + g_ * phi * phi, -24. * a_ * T});
 }
 
-double PolynomialPotential::V_vacuum(double f) const
+double PolynomialPotential::V_vacuum(double phi) const
 {
-    return (V(f, 0.));
+    return (VT(phi, 0.));
 }
 
 std::optional<double> PolynomialPotential::broken_minimum(double T) const

@@ -24,10 +24,10 @@ namespace potential
 /*! V_T and its first three temperature derivatives at fixed phi */
 struct TemperatureDerivatives
 {
-    double V;        /*!< V_T */
-    double dV_dT;    /*!< dV_T/dT */
-    double d2V_dT2;  /*!< d^2V_T/dT^2 */
-    double d3V_dT3;  /*!< d^3V_T/dT^3 */
+    double VT;       /*!< V_T */
+    double dVTdT;    /*!< dV_T/dT */
+    double d2VTdT2;  /*!< d^2V_T/dT^2 */
+    double d3VTdT3;  /*!< d^3V_T/dT^3 */
 };
 
 namespace cpu
@@ -42,12 +42,12 @@ public:
     virtual ~Potential() = default;
 
     /*!
-     * \brief The potential.
+     * \brief The thermally corrected potential.
      * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return V_T(phi, T)
      */
-    virtual double V(double phi, double T) const = 0;
+    virtual double VT(double phi, double T) const = 0;
 
     /*!
      * \brief The field derivative of the potential.
@@ -55,7 +55,7 @@ public:
      * \param T the temperature (GeV)
      * \return dV_T/dphi at (phi, T)
      */
-    virtual double dV_dphi(double phi, double T) const = 0;
+    virtual double dVTdphi(double phi, double T) const = 0;
 
     /*!
      * \brief The potential and its first three temperature derivatives.

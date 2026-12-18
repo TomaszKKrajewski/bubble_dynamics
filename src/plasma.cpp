@@ -12,8 +12,8 @@ void solve_node(const potential::cpu::Potential& V, double tau, double Z, double
     for (int iteration = 0; iteration < 100; ++iteration) {
         const potential::TemperatureDerivatives d = V.T_derivatives(phi, x0);
         const auto [p, w] = pressure_enthalpy(d, x0);
-        const double dp = -d.dV_dT, d2p = -d.d2V_dT2;
-        const double dw = -x0 * d.d2V_dT2 + dp, d2w = (-d.d2V_dT2 - x0 * d.d3V_dT3) + d2p;
+        const double dp = -d.dVTdT, d2p = -d.d2VTdT2;
+        const double dw = -x0 * d.d2VTdT2 + dp, d2w = (-d.d2VTdT2 - x0 * d.d3VTdT3) + d2p;
         const double root = std::sqrt(w * w + 4 * Z * Z);
 
         const double f = tau + p - 0.5 * (w + root);
@@ -32,7 +32,7 @@ void solve_node(const potential::cpu::Potential& V, double tau, double Z, double
         x0 = x;
     }
     T = x;
-    P = -V.V(phi, x);
+    P = -V.VT(phi, x);
     v = Z / (tau + P);
 }
 

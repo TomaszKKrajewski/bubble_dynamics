@@ -48,8 +48,8 @@ public:
      */
     PolynomialPotential(double gamma, double T0, double delta, double lambda, double gstar);
 
-    double V(double phi, double T) const override;
-    double dV_dphi(double phi, double T) const override;
+    double VT(double phi, double T) const override;
+    double dVTdphi(double phi, double T) const override;
     TemperatureDerivatives T_derivatives(double phi, double T) const override;
     double V_vacuum(double phi) const override;
 

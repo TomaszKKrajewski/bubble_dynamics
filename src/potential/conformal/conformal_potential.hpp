@@ -67,8 +67,8 @@ public:
      */
     ConformalPotential(double gBL, double nZp, double MBL, double nb, double nf, const std::string& tables);
 
-    double V(double phi, double T) const override;
-    double dV_dphi(double phi, double T) const override;
+    double VT(double phi, double T) const override;
+    double dVTdphi(double phi, double T) const override;
     TemperatureDerivatives T_derivatives(double phi, double T) const override;
 
     /*!
@@ -115,7 +115,7 @@ private:
      * \param phi the field (GeV)
      * \return dV0/dphi
      */
-    double dV0_dphi(double phi) const;
+    double dV0dphi(double phi) const;
 
     /*!
      * \brief A T derivative less that of the radiation term -(nb pi^4/45 + nf 7 pi^4/360) T^4/(2 pi^2).

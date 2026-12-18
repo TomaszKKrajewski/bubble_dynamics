@@ -27,68 +27,67 @@ namespace gpu
 struct PolynomialPotentialView : PolynomialConstants
 {
     /*!
-     * \brief The potential, as cpu::PolynomialPotential::V.
-     * \param field the field (GeV)
-     * \param temp the temperature (GeV)
-     * \return V_T(field, temp)
+     * \brief The thermally corrected potential, as cpu::PolynomialPotential::VT.
+     * \param phi the field (GeV)
+     * \param T the temperature (GeV)
+     * \return V_T(phi, T)
      */
-    __device__ double VT(double field, double temp) const
+    __device__ double VT(double phi, double T) const
     {
-        const double V0 = -0.5 * g * T0sq * field * field + 0.25 * lam * field * field * field * field;
-        const double Vtherm = -a_rad * temp * temp * temp * temp + 0.5 * g * temp * temp * field * field -
-                              dl * temp * field * field * field / 3.;
+        const double V0 = -0.5 * g * T0sq * phi * phi + 0.25 * lam * phi * phi * phi * phi;
+        const double Vtherm = -a_rad * T * T * T * T + 0.5 * g * T * T * phi * phi - dl * T * phi * phi * phi / 3.;
         return (V0 + Vtherm);
     }
 
     /*!
-     * \brief The field derivative of the potential, as cpu::PolynomialPotential::dV_dphi.
-     * \param field the field (GeV)
+     * \brief The field derivative of the potential, as cpu::PolynomialPotential::dVTdphi.
+     * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return dV_T/dphi
      */
-    __device__ double dVTdphi(double field, double T) const
+    __device__ double dVTdphi(double phi, double T) const
     {
-        return (g * (T * T - T0sq) * field - dl * T * field * field + lam * field * field * field);
+        return (g * (T * T - T0sq) * phi - dl * T * phi * phi + lam * phi * phi * phi);
     }
 
     /*!
      * \brief The vacuum energy, as cpu::PolynomialPotential::V_vacuum.
-     * \param field the field (GeV)
-     * \return V_T(field, 0)
+     * \param phi the field (GeV)
+     * \return V_T(phi, 0)
      */
-    __device__ double V_vacuum(double field) const
+    __device__ double V_vacuum(double phi) const
     {
-        return (VT(field, 0.));
+        return (VT(phi, 0.));
     }
 
     /*!
      * \brief The first temperature derivative of the potential.
-     * \param field the field (GeV)
+     * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return dV_T/dT
      */
-    __device__ double dVTdT(double field, double T) const
+    __device__ double dVTdT(double phi, double T) const
     {
-        return (-4. * a_rad * T * T * T + g * T * field * field - dl * field * field * field / 3.);
+        return (-4. * a_rad * T * T * T + g * T * phi * phi - dl * phi * phi * phi / 3.);
     }
 
     /*!
      * \brief The second temperature derivative of the potential.
-     * \param field the field (GeV)
+     * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return d^2V_T/dT^2
      */
-    __device__ double d2VTdT2(double field, double T) const
+    __device__ double d2VTdT2(double phi, double T) const
     {
-        return (-12. * a_rad * T * T + g * field * field);
+        return (-12. * a_rad * T * T + g * phi * phi);
     }
 
     /*!
-     * \brief The third temperature derivative of the potential.
+     * \brief The third temperature derivative of the potential (independent of the field).
      * \param T the temperature (GeV)
      * \return d^3V_T/dT^3
      */
-    __device__ double d3VTdT3(double /*field*/, double T) const
+    __device__ double d3VTdT3(double /*phi*/, double T) const
     {
         return (-24. * a_rad * T);
     }

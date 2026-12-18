@@ -11,9 +11,9 @@ namespace {
 struct FieldSource {
     double tau, Z;
 };
-FieldSource field_source(double dV_dphi, double phidot, double psi, double v, double eta) {
+FieldSource field_source(double dVTdphi, double phidot, double psi, double v, double eta) {
     const double friction = eta * lorentz_gamma(v) * (phidot + v * psi);
-    return {dV_dphi * phidot + friction * phidot, -dV_dphi * psi - friction * psi};
+    return {dVTdphi * phidot + friction * phidot, -dVTdphi * psi - friction * psi};
 }
 
 // Sources G of tau and Z at nodes 0..N-1, in the code's convention (rate = (K F + G) / vol): the field's
@@ -24,7 +24,7 @@ void sources(const Lattice& L, const potential::cpu::Potential& V, const Vec& ph
     const int N = L.N;
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
     for (int j = 0; j < N; ++j) {
-        const FieldSource s = field_source(V.dV_dphi(phi[j], f.T[j]), j == N - 1 ? 0.0 : phidot[j], psi[j], f.v[j], eta);
+        const FieldSource s = field_source(V.dVTdphi(phi[j], f.T[j]), j == N - 1 ? 0.0 : phidot[j], psi[j], f.v[j], eta);
         G_tau[j] = -L.vol[j] * s.tau;
         G_Z[j] = -L.vol[j] * (s.Z - dP[j]);
     }
@@ -41,7 +41,7 @@ void field_step(const Lattice& L, const potential::cpu::Potential& V, const Vec&
         const double g = lorentz_gamma(f.v[j]);
         const double damping = 0.5 * dt * eta * g;
         const double drift = eta * g * f.v[j] * L.vol[j] * psi[j];  // eta gamma v d_r phi, times the cell volume
-        const double force = V.dV_dphi(phi[j], f.T[j]) - (L.laplacian(phi, j) - drift) / L.vol[j];
+        const double force = V.dVTdphi(phi[j], f.T[j]) - (L.laplacian(phi, j) - drift) / L.vol[j];
         // pow(x, -1) and pow(x, 2), not 1 / x and x * x, wherever cpp/ has them: README.md, Build
         phidot_new[j] = std::pow(1 + damping, -1) * ((1 - damping) * phidot[j] - dt * force);
     }
@@ -128,7 +128,7 @@ void TimeStep::advance(State& s, double eta) {
     L.upwind_matrix(start.v, K);
     sources(L, V, s.phi, s.phidot, psi, start, dP, eta, G0_tau, G0_Z);
     // run.py takes d_r phi = 0 in the low-order tau source at r = 0
-    G0_tau[0] = -L.vol[0] * field_source(V.dV_dphi(s.phi[0], start.T[0]), s.phidot[0], 0.0, start.v[0], eta).tau;
+    G0_tau[0] = -L.vol[0] * field_source(V.dVTdphi(s.phi[0], start.T[0]), s.phidot[0], 0.0, start.v[0], eta).tau;
     for (int j = 0; j < N; ++j) F0_tau[j] = s.tau[j] + start.P[j];  // the velocity is in K
 #pragma omp parallel for schedule(dynamic, 256) if (N > 2048)
     for (int j = 0; j < N; ++j) {  // in two half steps with the same rate, as in run.py

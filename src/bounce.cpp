@@ -35,8 +35,8 @@ using Y = std::array<double, 4>;  // phi, phi', K = int r^2 phi'^2/2 dr, U = int
 struct Equation {
     const potential::cpu::Potential& V;
     double T, V_false;
-    double dV(double phi) const { return V.dV_dphi(phi, T); }
-    double U(double phi) const { return V.V(phi, T) - V_false; }
+    double dV(double phi) const { return V.dVTdphi(phi, T); }
+    double U(double phi) const { return V.VT(phi, T) - V_false; }
     Y rhs(double r, const Y& y) const {
         return {y[1], dV(y[0]) - 2.0 / r * y[1], 0.5 * r * r * y[1] * y[1], r * r * U(y[0])};
     }
@@ -261,7 +261,7 @@ double matching_radius(const Shot& under, const Shot& over) {
 }  // namespace
 
 Bounce critical_bubble(const potential::cpu::Potential& V, double T, const Vec& r_nodes, double scan_max, long long scan_points) {
-    const Equation eq{V, T, V.V(0.0, T)};
+    const Equation eq{V, T, V.VT(0.0, T)};
     Bounce b;
     std::tie(b.vt, b.vt_grid) = broken_minimum(eq, scan_max, scan_points);
     const double vt = b.vt;

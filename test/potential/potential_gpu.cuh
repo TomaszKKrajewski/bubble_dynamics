@@ -2,7 +2,7 @@
  * \file potential_gpu.cuh
  *
  * \brief The check of a potential's view on the GPU against the potential on the CPU: VT, dVTdphi,
- * T_derivatives and V_vacuum of the view against V, dV_dphi, T_derivatives and V_vacuum of the CPU potential.
+ * T_derivatives and V_vacuum of the view against those of the CPU potential.
  */
 #ifndef BUBBLE_DYNAMICS_TEST_POTENTIAL_POTENTIAL_GPU_CUH_
 #define BUBBLE_DYNAMICS_TEST_POTENTIAL_POTENTIAL_GPU_CUH_
@@ -73,12 +73,12 @@ void check_view(const std::string& name, const potential::cpu::Potential& cpu, c
     cudaFree(points_device);
     cudaFree(out_device);
 
-    const char* names[7] = {"V", "dV/dphi", "T_derivatives V", "dV/dT", "d2V/dT2", "d3V/dT3", "V_vacuum"};
+    const char* names[7] = {"VT", "dVTdphi", "T_derivatives VT", "dVTdT", "d2VTdT2", "d3VTdT3", "V_vacuum"};
     for(int i = 0; i < n; ++i)
     {
         const double phi = points[i].phi, T = points[i].T;
         const potential::TemperatureDerivatives d = cpu.T_derivatives(phi, T);
-        const double expected[7] = {cpu.V(phi, T), cpu.dV_dphi(phi, T), d.V, d.dV_dT, d.d2V_dT2, d.d3V_dT3,
+        const double expected[7] = {cpu.VT(phi, T), cpu.dVTdphi(phi, T), d.VT, d.dVTdT, d.d2VTdT2, d.d3VTdT3,
                                     cpu.V_vacuum(phi)};
         for(int k = 0; k < 7; ++k)
         {

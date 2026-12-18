@@ -25,8 +25,8 @@ struct PressureEnthalpy {
     double p, w;
 };
 FF_HD PressureEnthalpy pressure_enthalpy(const potential::TemperatureDerivatives& d, double T) {
-    const double p = -d.V;
-    return {p, (d.V - T * d.dV_dT) + p};
+    const double p = -d.VT;
+    return {p, (d.VT - T * d.dVTdT) + p};
 }
 
 // A pair of values for tau and Z.
@@ -43,7 +43,7 @@ struct TauZ {
 // w = T s and w_T = dw/dT as solve_primitives takes them:
 //   c = eta gamma (v phidot + psi) / (w (w_T - s (1 + v^2))) (-w_T v, w_T - s (1 - v^2)).
 FF_HD TauZ source_gradient(const potential::TemperatureDerivatives& d, double T, double v, double phidot, double psi, double eta) {
-    const double w = pressure_enthalpy(d, T).w, s = -d.dV_dT, w_T = -T * d.d2V_dT2 + s;
+    const double w = pressure_enthalpy(d, T).w, s = -d.dVTdT, w_T = -T * d.d2VTdT2 + s;
     const double k = eta * lorentz_gamma(v) * (v * phidot + psi) / (w * (w_T - s * (1 + v * v)));
     return {-k * w_T * v, k * (w_T - s * (1 - v * v))};
 }

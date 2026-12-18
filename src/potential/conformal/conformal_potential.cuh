@@ -101,7 +101,7 @@ struct ConformalPotentialView : ConformalConstants
     }
 
     /*!
-     * \brief The potential, as cpu::ConformalPotential::V.
+     * \brief The thermally corrected potential, as cpu::ConformalPotential::VT.
      * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return V_T(phi, T)
@@ -118,7 +118,7 @@ struct ConformalPotentialView : ConformalConstants
     }
 
     /*!
-     * \brief The field derivative of the potential, as cpu::ConformalPotential::dV_dphi.
+     * \brief The field derivative of the potential, as cpu::ConformalPotential::dVTdphi.
      * \param phi the field (GeV)
      * \param T the temperature (GeV)
      * \return dV_T/dphi

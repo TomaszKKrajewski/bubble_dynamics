@@ -1,8 +1,8 @@
 /*!
  * \file test_polynomial_potential.cpp
  *
- * \brief potential::cpu::PolynomialPotential with the parameters of the benchmark M2: its derivatives against
- * central differences of V, its temperature derivatives against V, the vacuum energy and the broken minimum.
+ * \brief potential::cpu::PolynomialPotential with the parameters of the benchmark M2: the derivatives of V_T
+ * against its central differences, the vacuum energy and the broken minimum.
  */
 #include <cmath>
 
@@ -24,32 +24,32 @@ int main()
             /* steps of the central differences: truncation error (h/x)^2 ~ 1e-8 */
             const double h_phi = 1e-4 * std::fmax(phi, 1.), h_T = 1e-4 * T;
             /* the scale of the derivatives, for the cancellations in them */
-            const double scale_phi = std::fabs(V.V(phi, T)) / std::fmax(phi, 1.), scale_T = std::fabs(d.V) / T;
+            const double scale_phi = std::fabs(V.VT(phi, T)) / std::fmax(phi, 1.), scale_T = std::fabs(d.VT) / T;
 
-            check::close("dV/dphi" + at, V.dV_dphi(phi, T),
-                         check::central_difference([&](double x) { return (V.V(x, T)); }, phi, h_phi), 1e-7, scale_phi);
-            check::that("T_derivatives().V = V" + at, d.V == V.V(phi, T));
-            check::close("dV/dT" + at, d.dV_dT,
-                         check::central_difference([&](double t) { return (V.V(phi, t)); }, T, h_T), 1e-7, scale_T);
-            check::close("d2V/dT2" + at, d.d2V_dT2,
-                         check::central_difference([&](double t) { return (V.T_derivatives(phi, t).dV_dT); }, T, h_T),
+            check::close("dVT/dphi" + at, V.dVTdphi(phi, T),
+                         check::central_difference([&](double x) { return (V.VT(x, T)); }, phi, h_phi), 1e-7, scale_phi);
+            check::that("T_derivatives().VT = VT" + at, d.VT == V.VT(phi, T));
+            check::close("dVT/dT" + at, d.dVTdT,
+                         check::central_difference([&](double t) { return (V.VT(phi, t)); }, T, h_T), 1e-7, scale_T);
+            check::close("d2VT/dT2" + at, d.d2VTdT2,
+                         check::central_difference([&](double t) { return (V.T_derivatives(phi, t).dVTdT); }, T, h_T),
                          1e-7, scale_T / T);
-            check::close("d3V/dT3" + at, d.d3V_dT3,
-                         check::central_difference([&](double t) { return (V.T_derivatives(phi, t).d2V_dT2); }, T, h_T),
+            check::close("d3VT/dT3" + at, d.d3VTdT3,
+                         check::central_difference([&](double t) { return (V.T_derivatives(phi, t).d2VTdT2); }, T, h_T),
                          1e-7, scale_T / (T * T));
         }
-        check::that("V_vacuum(phi) = V(phi, 0)" + check::at(phi, 0.), V.V_vacuum(phi) == V.V(phi, 0.));
+        check::that("V_vacuum(phi) = VT(phi, 0)" + check::at(phi, 0.), V.V_vacuum(phi) == V.VT(phi, 0.));
     }
 
-    /* the broken minimum below the critical temperature (T_n = 80 GeV): dV/dphi = 0, below the false vacuum */
+    /* the broken minimum below the critical temperature (T_n = 80 GeV): dV_T/dphi = 0, below the false vacuum */
     const double T = 80.;
     const auto minimum = V.broken_minimum(T);
     if(check::that("a broken minimum at T = 80", minimum.has_value()))
     {
         const double vt = *minimum;
-        check::close("dV/dphi at the broken minimum", V.dV_dphi(vt, T), 0., 1e-12,
-                     std::fabs(V.V(vt, T) - V.V(0., T)) / vt);
-        check::that("the broken minimum below the false vacuum", V.V(vt, T) < V.V(0., T));
+        check::close("dVT/dphi at the broken minimum", V.dVTdphi(vt, T), 0., 1e-12,
+                     std::fabs(V.VT(vt, T) - V.VT(0., T)) / vt);
+        check::that("the broken minimum below the false vacuum", V.VT(vt, T) < V.VT(0., T));
     }
     return (check::result());
 }
