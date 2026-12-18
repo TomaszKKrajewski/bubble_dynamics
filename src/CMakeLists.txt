@@ -1,6 +1,7 @@
 # The logical units, each in its folder
 add_subdirectory(potential)
 add_subdirectory(thermodynamics)
+add_subdirectory(primitive_variables)
 
 # The rest of the physics and the CPU time loop, shared by both programs.
 add_library(bubble_core STATIC
