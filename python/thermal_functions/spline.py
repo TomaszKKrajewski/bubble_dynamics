@@ -139,8 +139,9 @@ def fit_parameters(p, k, intervals, external_bounds, data, dependencies):
     X = np.array(X)
     #print("Y :", Y)
     #print("X: ", X)
-    XT = X.transpose()
-    Beta = linalg.solve(np.matmul(XT, X), XT.dot(Y))
+    # lstsq, not the normal equations X^T X Beta = X^T Y: X^T X squares the condition number of X and is
+    # singular to working precision here (rcond ~ 1e-20), which left wiggles in the tables at large z
+    Beta = linalg.lstsq(X, Y)[0]
     #print(Beta)
     return coefficients(Beta), lambdas
 
@@ -238,8 +239,8 @@ def get_interpolation_coeffiecients(n, p, k, xmin, xmax, intervals,
                         get_base_function(number=r, der=l)(arg) / \
                             (intervals[j] - intervals[j-1])**l
 
-    XT = X.transpose()
-    Beta = linalg.solve(np.matmul(XT, X), XT.dot(Y))
+    # lstsq, not the normal equations (see fit_parameters)
+    Beta = linalg.lstsq(X, Y)[0]
 
     for row in range(n * (p+1) - (k+1) * (n+1)):
         vector[(k+1) * (n+1) + row] = Beta[row]
