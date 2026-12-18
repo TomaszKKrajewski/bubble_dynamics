@@ -1,5 +1,5 @@
-# Unit tests of the conversion to primitive variables (src/primitive_variables): test_from_conserved (CPU) and,
-# with CUDA, test_from_conserved_gpu.
+# Unit tests of the conversion to primitive variables (src/primitive_variables): test_conserved_to_primitive (CPU) and,
+# with CUDA, test_conserved_to_primitive_gpu.
 
 # primitive_variables_test(<name> <extension>): <name>.<extension>, run as the test primitive_variables.<name>
 function(primitive_variables_test name extension)
@@ -14,7 +14,7 @@ function(primitive_variables_test name extension)
     set_tests_properties(primitive_variables.${name} PROPERTIES FIXTURES_REQUIRED build)
 endfunction()
 
-primitive_variables_test(test_from_conserved cpp)
+primitive_variables_test(test_conserved_to_primitive cpp)
 if (CMAKE_CUDA_COMPILER)
-    primitive_variables_test(test_from_conserved_gpu cu)
+    primitive_variables_test(test_conserved_to_primitive_gpu cu)
 endif()

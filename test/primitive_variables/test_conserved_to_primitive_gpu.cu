@@ -1,5 +1,5 @@
 /*!
- * \file test_from_conserved_gpu.cu
+ * \file test_conserved_to_primitive_gpu.cu
  *
  * \brief primitive_variables::from_conserved on the GPU against the CPU: with pure radiation the same values;
  * with the view of the conformal potential those of the CPU potential up to the last bits of CUDA's log, exp and
@@ -13,7 +13,7 @@
 
 #include "check.hpp"
 #include "potential/conformal/conformal_potential.cuh"
-#include "primitive_variables/from_conserved.hpp"
+#include "primitive_variables/conserved_to_primitive.hpp"
 #include "thermodynamics/radiation.hpp"
 
 namespace

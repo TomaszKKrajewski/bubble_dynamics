@@ -3,7 +3,7 @@
  *
  * \brief The primitive variables of the plasma at the nodes, primitive_variables::Primitives, and their
  * conversion from the conserved ones on the CPU (OpenMP), which throws primitive_variables::ConversionError
- * where it fails (the conversion of one node: from_conserved.hpp).
+ * where it fails (the conversion of one node: conserved_to_primitive.hpp).
  */
 #ifndef PRIMITIVE_VARIABLES_PRIMITIVE_VARIABLES_HPP_
 #define PRIMITIVE_VARIABLES_PRIMITIVE_VARIABLES_HPP_
@@ -12,7 +12,7 @@
 #include <vector>
 
 #include "potential/potential.hpp"
-#include "primitive_variables/from_conserved.hpp"
+#include "primitive_variables/conserved_to_primitive.hpp"
 
 namespace primitive_variables
 {

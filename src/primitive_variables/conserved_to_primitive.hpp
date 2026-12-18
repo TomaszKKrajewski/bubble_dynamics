@@ -1,5 +1,5 @@
 /*!
- * \file from_conserved.hpp
+ * \file conserved_to_primitive.hpp
  *
  * \brief The conversion of the conserved variables of a node (tau, Z and the field phi) to the primitive ones
  * (T, v, and the pressure p), on the CPU and the GPU: primitive_variables::from_conserved (Csolver.pyx).
@@ -17,8 +17,8 @@
  * convergence does in scipy); from_conserved returns them as a Status, which the device can return too. The
  * CPU conversion of all nodes throws them (primitive_variables.hpp).
  */
-#ifndef PRIMITIVE_VARIABLES_FROM_CONSERVED_HPP_
-#define PRIMITIVE_VARIABLES_FROM_CONSERVED_HPP_
+#ifndef PRIMITIVE_VARIABLES_CONSERVED_TO_PRIMITIVE_HPP_
+#define PRIMITIVE_VARIABLES_CONSERVED_TO_PRIMITIVE_HPP_
 
 #include <math.h>
 
@@ -154,4 +154,4 @@ CUDA_HOST_DEVICE Status from_conserved(const Potential& V, double tau, double Z,
 
 }  /* namespace primitive_variables */
 
-#endif /* PRIMITIVE_VARIABLES_FROM_CONSERVED_HPP_ */
+#endif /* PRIMITIVE_VARIABLES_CONSERVED_TO_PRIMITIVE_HPP_ */

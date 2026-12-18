@@ -1,5 +1,5 @@
 /*!
- * \file test_from_conserved.cpp
+ * \file test_conserved_to_primitive.cpp
  *
  * \brief primitive_variables::from_conserved: (T, v) -> (tau, Z) -> (T, v) for pure radiation, the conformal and
  * the polynomial potentials; its failures (a vanishing derivative, no convergence, no physical solution); the
@@ -13,7 +13,7 @@
 #include "check.hpp"
 #include "potential/conformal/conformal_potential.hpp"
 #include "potential/polynomial/polynomial_potential.hpp"
-#include "primitive_variables/from_conserved.hpp"
+#include "primitive_variables/conserved_to_primitive.hpp"
 #include "primitive_variables/primitive_variables.hpp"
 #include "thermodynamics/radiation.hpp"
 
